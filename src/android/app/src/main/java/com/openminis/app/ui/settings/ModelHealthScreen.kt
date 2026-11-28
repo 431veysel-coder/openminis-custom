@@ -81,7 +81,7 @@ fun ModelHealthScreen(
     var total by remember { mutableStateOf(0) }
     var note by remember { mutableStateOf("") }
 
-    val instances = config.providerInstances.filter { it.isEnabled }
+    val instances = config.instances.filter { it.isEnabled }
     val entriesByInstance = remember(config) {
         config.modelEntries.groupBy { it.providerInstanceId }
     }

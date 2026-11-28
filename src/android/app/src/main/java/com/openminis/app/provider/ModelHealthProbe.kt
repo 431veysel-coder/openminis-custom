@@ -115,12 +115,16 @@ object ModelHealthProbe {
                 if (!resp.isSuccessful) return@runCatching null
                 val body = resp.body?.string() ?: return@runCatching null
                 val data = JSONObject(body).optJSONArray("data") ?: return@runCatching null
-                buildSet {
-                    for (i in 0 until data.length()) {
-                        data.optJSONObject(i)?.optString("id")?.takeIf { it.isNotBlank() }
-                            ?.let { add(it) }
-                    }
+                // `buildSet` burada tip çıkarımını bozuyordu (Kotlin 2.x
+                // NewConstraintError): iç içe `runCatching` + `use` arasında
+                // `Nothing?` ile birleşiyor. Açık `mutableSetOf` bunu kesin
+                // çözer ve okumayı da sadeleştirir.
+                val ids: MutableSet<String> = mutableSetOf()
+                for (i in 0 until data.length()) {
+                    val id = data.optJSONObject(i)?.optString("id").orEmpty()
+                    if (id.isNotBlank()) ids.add(id)
                 }
+                ids
             }
         }.getOrNull()
     }
