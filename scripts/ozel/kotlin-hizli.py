@@ -761,6 +761,7 @@ def main() -> int:
         # `.57`/`.58` turlarında üç CI turu yalnız bunun için yandı; yerel kapı
         # "kullanılmayan" importu görüyordu, "eksik" olanı görmüyordu.
         _eksik_import.check_file(path, problems, ROOT)
+        _eksik_import.check_kdoc_links(path, problems, ROOT)
 
     # ŞÜPHELİ: yalnız bilgi. Veri sınıfı alan denetimi üst kaynakta (builder
     # arayüzleri, iç içe sınıflar) yanlış-pozitif üretiyor; bu yüzden kapı

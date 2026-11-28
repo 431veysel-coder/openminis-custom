@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * [F0.5] Model sağlığı testleri.
+ * F0.5 Model sağlığı testleri.
  *
  * Sınanan şey "HTTP kodu doğru eşlendi mi" değil, **hangi durumun gruba
  * girdiği**. Yanlış eşleme iki yönde zarar verir: ölü modeli gruba almak

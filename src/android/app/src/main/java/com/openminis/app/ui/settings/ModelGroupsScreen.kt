@@ -97,7 +97,7 @@ fun ModelGroupsScreen(
     onAddAgentLoopModels: () -> Unit = {},
     /** T185: navigate to the groups picker for the agent-loop set. */
     onAddAgentLoopGroups: () -> Unit = {},
-    // [F0.5] Model sağlığı ekranı. Her zaman mevcut: ölçüm aracının
+    // F0.5 Model sağlığı ekranı. Her zaman mevcut: ölçüm aracının
     // "hedefi yok" hâli olmaz, ekran yoklama olmadan da durum gösterir.
     onOpenHealth: () -> Unit = {},
 ) {
@@ -171,7 +171,7 @@ fun ModelGroupsScreen(
                     }
                 },
                 actions = {
-                    // [F0.5] Model sağlığı. Simge konsey/ofis ailesinden ayrı:
+                    // F0.5 Model sağlığı. Simge konsey/ofis ailesinden ayrı:
                     // burada soru "hangi model yaşıyor", grup düzenleme değil.
                     IconButton(onClick = onOpenHealth) {
                         Icon(

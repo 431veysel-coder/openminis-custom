@@ -100,3 +100,34 @@ def check_file(path: Path, problems: list[str], root: Path) -> None:
         except ValueError:
             rel = path
         problems.append(f"{rel}: eksik import {name} ({fq})")
+
+
+# ── KDoc link tuzagi ────────────────────────────────────────────────────────
+# Kotlin KDoc icindeki `[...]` bir LINK'tir. Icerikte `.` varsa (ornek
+# `[F0.5]`) ayristirici "Closing bracket expected" der ve TUM dosya derlenmez.
+# 2026-11-28'de iki CI turu yalniz bunun icin gitti (ModelGroupsScreen,
+# ModelHealthTest). Kapi bunu yakalar: yalniz `.` iceren ve bilinen bir tur
+# etiketi olmayan koseli ifadeler.
+import re as _re
+
+_BAD_LINK = _re.compile(r"\[[A-Za-z0-9_]+\.[A-Za-z0-9_.]+\]")
+
+
+def check_kdoc_links(path: Path, problems: list[str], root: Path) -> None:
+    text = path.read_text(errors="ignore")
+    for m in _BAD_LINK.finditer(text):
+        # Yalniz YORUM satirlarinda anlamli: dizi indekslemesi `a[i]` bu kalipla
+        # eslesmiyor (icinde nokta yok), ama `map[1.0]` gibi bir sey olabilir —
+        # o yuzden satirin yorum oldugunu dogruluyoruz.
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        line = text[line_start:text.find("\n", m.start()) if "\n" in text[m.start():] else len(text)]
+        stripped = line.lstrip()
+        if not (stripped.startswith("*") or stripped.startswith("/*") or stripped.startswith("//")):
+            continue
+        try:
+            rel = path.relative_to(root)
+        except ValueError:
+            rel = path
+        problems.append(
+            f"{rel}: KDoc linki ayristirmayi bozar {m.group(0)} — koseli parantezi kaldir",
+        )

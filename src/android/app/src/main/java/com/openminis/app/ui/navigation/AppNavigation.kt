@@ -1249,7 +1249,7 @@ fun AppNavigation(
                 onAddAgentLoopGroups = {
                     navController.safeNavigate(Routes.ADD_GROUPS_TO_AGENT_LOOP)
                 },
-                // [F0.5] Model sağlığı: hangi model gerçekten yaşıyor.
+                // F0.5 Model sağlığı: hangi model gerçekten yaşıyor.
                 onOpenHealth = { navController.safeNavigate(Routes.MODEL_HEALTH) },
             )
         }
