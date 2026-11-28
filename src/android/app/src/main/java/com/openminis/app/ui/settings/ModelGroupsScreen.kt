@@ -24,6 +24,7 @@ import sh.calvin.reorderable.ReorderableLazyListState
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
@@ -96,6 +97,8 @@ fun ModelGroupsScreen(
     onAddAgentLoopModels: () -> Unit = {},
     /** T185: navigate to the groups picker for the agent-loop set. */
     onAddAgentLoopGroups: () -> Unit = {},
+    /** [F0.5] Model sağlığı ekranı. Boş = üst barda simge yok. */
+    onOpenHealth: (() -> Unit)? = null,
 ) {
     val config by providerRepository.config.collectAsState()
     val groups = config.modelGroups
@@ -167,6 +170,16 @@ fun ModelGroupsScreen(
                     }
                 },
                 actions = {
+                    // [F0.5] Model sağlığı. Simge konsey/ofis ailesinden ayrı:
+                    // burada soru "hangi model yaşıyor", grup düzenleme değil.
+                    if (onOpenHealth != null) {
+                        IconButton(onClick = onOpenHealth) {
+                            Icon(
+                                Icons.Outlined.MonitorHeart,
+                                contentDescription = stringResource(R.string.model_health_open),
+                            )
+                        }
+                    }
                     IconButton(onClick = { showNewGroupDialog = true }) {
                         Icon(Icons.Default.Add, contentDescription = stringResource(R.string.model_groups_new_group))
                     }

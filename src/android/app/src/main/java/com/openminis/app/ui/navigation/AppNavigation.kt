@@ -99,6 +99,9 @@ object Routes {
     /** [T-android-provider-voice] Read-only shadow Voice Service detail. */
     const val SHADOW_VOICE_DETAIL = "voice_service/{instanceId}"
     const val MODEL_GROUPS = "model_groups"
+
+    /** [F0.5 · 37139] Model sağlığı: hangi model yaşıyor, hangisi ücretsiz. */
+    const val MODEL_HEALTH = "model_health"
     const val MODEL_GROUP_DETAIL = "model_group/{groupId}"
     const val ADD_MODELS_TO_GROUP = "add_models_to_group/{groupId}"
     /** T185: picker that adds model *entries* to the agent-loop set. */
@@ -1246,6 +1249,15 @@ fun AppNavigation(
                 onAddAgentLoopGroups = {
                     navController.safeNavigate(Routes.ADD_GROUPS_TO_AGENT_LOOP)
                 },
+                // [F0.5] Model sağlığı: hangi model gerçekten yaşıyor.
+                onOpenHealth = { navController.safeNavigate(Routes.MODEL_HEALTH) },
+            )
+        }
+
+        composable(Routes.MODEL_HEALTH) {
+            com.openminis.app.ui.settings.ModelHealthScreen(
+                providerRepository = providerRepository,
+                onBack = { navController.safePopBackStack() },
             )
         }
 
