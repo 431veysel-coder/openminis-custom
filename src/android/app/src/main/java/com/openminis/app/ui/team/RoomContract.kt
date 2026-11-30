@@ -124,7 +124,6 @@ object RoomContract {
         "CouncilEvent.BudgetWarned",
         "CouncilEvent.Synthesized",
         "CouncilEvent.Audited",
-        "CouncilEvent.BudgetWarned",
         "CouncilEvent.Finished",
     )
 
