@@ -85,3 +85,43 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
 - **Sınırı:** Python aynası **davranışı** kanıtlar, **sözdizimini** kanıtlamaz. Bu yüzden yeni Kotlin'de
   KDoc/lenge tuzaklarına karşı `kotlin-hizli` kapısı zorunlu tutuldu.
 - **Geri alma:** Gerek yok.
+
+## K-010 · 2026-11-30 · Derleme GitHub'da; test filtresi `agent/team`'i de kapsıyor
+- **Karar:** Cihazda JVM başlamadığı için (K-009) derleme ve test **GitHub Actions**'ta koşuyor.
+  Doğrulama akışı: `compile-check/*` dalına push → `apk.yml` **debug** dispatch (yayın yapmaz, version-gate atlanır).
+- **Düzeltilen boşluk:** `Fork tests` adımı yalnız `--tests 'com.openminis.app.ozel.*'` koşuyordu =
+  785 test dosyasının 23'ü. `agent/team` (10 dosya, saf JVM, Android importu yok) kapsam dışıydı;
+  F3'te yazılan `CouncilTimelineCodecTest` **hiç koşmadı** ama iş "yeşil" göründü (koşu 46329156593).
+  Artık `--tests 'com.openminis.app.agent.team.*'` da var → 354 test.
+- **Ölçüm:** önce 3 kırmızı çıktı (aşağıdaki K-011), düzeltmeden sonra **354 test · 0 kırmızı**,
+  `Compile gate` ve `Assemble APK (debug)` yeşil (koşu 46331474659).
+- **Kalan boşluk:** 785 testin **431'i** hâlâ yalnız gecelik `upstream-tests` işinde ve orası
+  `continue-on-error` — yani hiçbir şeyi durdurmuyor. Kapsamı genişletmek ayrı bir karar (süre maliyeti).
+- **Geri alma:** `apk.yml`'deki ikinci `--tests` satırını sil.
+
+## K-011 · 2026-11-30 · `TaskLinks.orphans` ters çalışıyordu — kod düzeltildi, test değil
+- **Karar:** `orphans` artık `createdBy != "user"` istiyor. Test **değiştirilmedi**, kod değişti.
+- **Gerekçe:** Kullanıcının elle eklediği işin tek gerçek işareti `createdBy = "user"`
+  (`TaskHallScreen:449`). Modelin açtığı kaynaksız iş `"chair"`/`"council"`/üye adı taşıyor.
+  Eski kod `createdBy.isBlank()` istiyordu: modelin deliğini saklıyor, kullanıcının işini delik sayıyordu.
+  Testin beklentisi (2 kaynaksız) niyetle uyuşuyordu.
+- **İki bayat test de güncellendi** (kod değil): `CouncilDigestTest` settled 2→1 (kendi `open` iddiasıyla
+  çelişiyordu; "kapalı+açık=toplam" iddiası eklendi), `CouncilTimelineTest` 24→25 (off-by-one).
+- **Ders:** kırmızı bir test, "testi koda uydur" demek değildir. Her üçünde önce **hangisi doğru**
+  sorusu soruldu; ikisinde test, birinde kod yanlıştı.
+- **Geri alma:** `git revert` ilgili commit.
+
+## K-012 · 2026-11-30 · F4 karne: yalnız sayar, veri yoksa `null`
+- **Karar:** `MemberScorecard` hiçbir iddiayı "kapandı/açık" diye sınıflandırmaz (İ1). `sourcelessEvidence`/`points`
+  pozisyon verisi yoksa **`null`** döner; ekran "bu koşuda kaynak ölçülmedi" yazar (İ4) — `0` yazmak
+  "baktım, yok" demek olurdu.
+- **Gerekçe:** Karar `StanceMath`'in işi; karneye kopyalanırsa raporla karne çelişir (`.56` dersi).
+  Canlı koşu kaydında pozisyon verisi tutulmuyor → o yolda kanıt sütunu bilinmiyor, uydurulmuyor.
+- **Ölçüm:** CI 361 test · 0 kırmızı; `Compile gate` + `Assemble APK (debug)` yeşil.
+
+## K-013 · 2026-11-30 · `check_balance` tanımlıydı, çağrılmıyordu
+- **Karar:** `kotlin-hizli.py` içindeki `check_balance` artık her dosyada çağrılıyor.
+- **Gerekçe (ölçüldü):** F4'te `scoreLine` sonrası fazla bir `}` yerel kapıdan **geçti**; CI compile gate
+  48 saniyede yakaladı = 1 boşa tur. Fonksiyon dosyada vardı, çağrısı yoktu.
+  Kasıtlı hata ile sınandı: dosyaya `}` eklenince `süslü dengesi -1` veriyor.
+- **Ders:** "kapı var" ≠ "kapı koşuyor". Her yeni kural, **kasıtlı ihlalle** sınanmalı; yoksa dekoratif.
