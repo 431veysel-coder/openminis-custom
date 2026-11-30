@@ -50,6 +50,8 @@ data class HelperConfig(
      * Değer, ebeveynin `max_minutes` argümanıdır; varsayılan 10.
      */
     val minutes: Int = HelperRunner.DEFAULT_MINUTES,
+    /* F7: bu çocuğun ağaçtaki derinliği (0 = üst düzey, 1 = delegate_task çocuğu). */
+    val depth: Int = 1,
 )
 
 data class DelegateTaskArgs(
@@ -359,7 +361,7 @@ object HelperRunner {
      *
      * [T-android-browser-tab-ownership] already ENFORCES all of this — a child
      * may only touch tabs it owns, list_tabs shows only its own, and the quota
-     * is [BrowserTabPool.AGENT_TAB_QUOTA]. But enforcement without explanation
+     * is `BrowserTabPool.AGENT_TAB_QUOTA`. But enforcement without explanation
      * is what produced the incident that built the feature: agents guessed tab
      * ids they had never been handed, got refused, and reacted by opening more
      * tabs. Telling the child the rule up front is what turns a refusal it
@@ -770,7 +772,7 @@ object HelperRunner {
         thinkingLevel: String? = null,
         /**
          * [T-subagent-termination] How the run ended. When present, `result`
-         * becomes [SubAgentTerminationRules.helperResultText] (the answer, or a
+         * becomes `SubAgentTerminationRules.helperResultText` (the answer, or a
          * note naming the reason and the last tool) and the termination fields
          * are merged into the payload.
          */

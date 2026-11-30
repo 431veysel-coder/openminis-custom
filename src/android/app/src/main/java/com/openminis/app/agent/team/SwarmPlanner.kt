@@ -164,8 +164,31 @@ object SwarmPlanner {
     /** Verilen derinlikte `delegate_task` görünür mü? (F7 kuralı) */
     fun canDelegate(depth: Int): Boolean = depth < MAX_DEPTH
 
-    /** Görünmüyorsa sebebi — ret metni, tek cümle. */
+    /**
+     * [F7 · 2026-11-30] **Bugün açık olan** derinlik — ağacın kuralı değil.
+     *
+     * `MAX_DEPTH = 2` ağacın şekli: orkestratör → lider → işçi. Ama açmak bir
+     * **maliyet kararı**, mimari karar değil: bugüne kadar ölçülen tek şey
+     * tek kademeli devretmenin parası. İkinci kademe açıldığında bir çocuk
+     * kendi çocuklarını doğurabilir ve üst maliyet **çarpımsal** büyür
+     * (4 işçi × 4 torun = 16 eşzamanlı çağrı, akış yuvası 6).
+     *
+     * Bu yüzden bugün `1`: yalnız üst düzey devreder. Kural tek bir sabitte
+     * duruyor ki açmak bir karar olsun, üç ayrı `isHelper` kontrolünü
+     * kovalamak zorunda kalmasın.
+     */
+    const val ACTIVE_DEPTH = 1
+
+    /** [ACTIVE_DEPTH] sınırına göre: bu derinlikteki ajan devredebilir mi? */
+    fun mayDelegate(depth: Int): Boolean = depth < ACTIVE_DEPTH
+
+    /**
+     * Ret metni. `depth` çağıranın kendi derinliği: sebep "sen zaten çocuksun"
+     * değil, "bu dalda devretme kapalı, işi kendin yap ya da yukarı raporla"
+     * olmalı — modelin elindeki tek eylem yukarı raporlamak.
+     */
     fun delegateRefusal(depth: Int): String =
-        "Error: delegate_task is not available at depth $depth — the tree is at most " +
-            "$MAX_DEPTH levels (you → leader → worker). Report upward instead."
+        "Error: delegate_task is not available at depth $depth — delegation is open " +
+            "only at depth < $ACTIVE_DEPTH (the tree is at most $MAX_DEPTH levels: " +
+            "you → leader → worker). Do the work yourself, or report upward."
 }

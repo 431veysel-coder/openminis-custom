@@ -146,3 +146,26 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
 - **Not:** "Yeter" mevcut turu **iptal etmez**, tur sonunda sentezle biter. Yarıda kesilen tur, kayıtta
   "3 tur sürdü" derken 3. turun cevabının olmaması demek olurdu.
 - **Ölçüm:** CI Compile ✅ · Unit tests ✅ · Assemble APK(debug) ✅.
+
+## K-016 · 2026-11-30 · F7 derinlik: kural hazır, kablolama **kapı yüzünden** ayrı tur
+- **Karar:** `SwarmPlanner`'a `ACTIVE_DEPTH = 1` eklendi; devretme izni artık **tek** yerde
+  (`mayDelegate(depth)`), ret metni de oradan geliyor. `HelperConfig.depth` alanı eklendi (varsayılan 1).
+  **Kablolama (ChatViewModel'e yazmak) yapılmadı.**
+- **Neden kablolanmadı — ölçüldü:** `ChatViewModel.kt`'ye dokunulduğu anda `kotlin` kapısı üç ayrı
+  **yanlış pozitif** üretti ve push'u engelledi:
+  1. `KDoc linki ayristirmayi bozar` × 24+ ad — hepsi HEAD'de de aynı; kapı yalnız **değişen** dosyayı
+     taradığı için bugüne kadar görünmemişti (aynı sınıf: `HelperRunner.kt`'de 2 tane vardı, düzeltildi).
+  2. `buildAssistantPartsJson bu dosyada zaten tanimli` — **hata değil, aşırı yükleme**: iki imza farklı
+     (`(parts, toolBlockMeta)` ve `(parts)`); CI Compile gate aynı ağacı yeşil derledi.
+  3. `parantez dengesi +3` / `süslü dengesi -2` — dosyada fiilen `3249/3249` süslü var; tarayıcı
+     desenkronize oluyor.
+- **Gerekçe:** 19 bin satırlık dosyayı, üçü de yanlış olan üç kapıyı memnun etmek için biçimlendirmek
+  (24 KDoc linkini backtick'e çevirme denemesi 115 satır diff üretti) **kanıtsız bir onarım** olurdu.
+  Kural ve alan hazır; sıradaki iş kapıyı düzeltmek, sonra tek satırlık kablolama.
+- **Sıradaki adım (ölçülebilir):** (a) çift tanım kontrolü **imza** karşılaştırsın (ad + parametre listesi),
+  (b) KDoc link kontrolü yalnız gerçekten çözülemeyen linki göstersin, (c) parantez tarayıcısı ham string
+  ve yorumları doğru atlasın — her biri kasıtlı ihlal + kasıtlı aşırı yükleme vakasıyla sınanacak.
+- **Kablolama planı (hazır, tek commit):** `HelperConfig.depth` → `ChatViewModel.agentDepth` →
+  iki çocuk kurma yerinde `depth = agentDepth + 1` → dispatcher `mayDelegate(agentDepth)` →
+  istemdeki `delegationOffered` aynı kuraldan.
+- **Ölçüm (bu commit):** yerel `kapi.py` 15/15 yeşil.
