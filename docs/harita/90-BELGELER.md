@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 93 dosya
+# Belgeler — 95 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -16,6 +16,7 @@
 | `docs/ozel/HARITA.md` | HARİTA — Minis X | Bu dosya "ne, kim için, nasıl" sorusunun tek cevabı. Sayılar **ölçülmüş**; |
 | `docs/ozel/HATA-DEFTERI.md` | HATA DEFTERİ — Minis Özel | "Verileriniz daha yeni bir sürümden geliyor" ekranı. "Kapat" dışında hiçbir |
 | `docs/ozel/IS-LISTESI-2026-11-20.md` | İŞ LİSTESİ — 20 Kasım 2026 | `versionCode` yalnız **yayın anında** yakılır. 37095–37098 aynı sürümde (37092) |
+| `docs/ozel/KARAR-DEFTERI.md` | Karar Defteri — Minis X | Bu dosya, **benim verdiğim** ve geri alınabilir teknik kararların kaydıdır. |
 | `docs/ozel/KIMLIK.md` | YAYIN KİMLİĞİ — tek kaynak | `com.veysel.minis` kurulu bir cihaza `com.minis.x` **güncelleme olarak |
 | `docs/ozel/KONSEY-DILIMLERI.md` | Konsey hattı — dilim haritası (37037–37069) | Dal: `toplama-11.4` · taban `db2566e` · **derleme yok** (bu dal `apk.yml` |
 | `docs/ozel/OZELLIK-PAKETI.md` | ÖZELLİK PAKETİ — 37080–37090 (11 dilim) | Bu dosya, planlanan işlerin (konsey 37037–37069, proje hafızası 37070–37079, |
@@ -49,6 +50,7 @@
 | `docs/ozel/TERMUX-APK-KARARI.md` | KARAR — Termux: katman mı, ayrı APK mı? | Soru (kullanıcı, 2026-11-22): *"Termux araç zincirleri bölümünde olmalı, tek |
 | `docs/ozel/TERMUX-ENTEGRASYONU.md` | TERMUX ENTEGRASYONU — tasarım, güvenlik, ön/arka yüz, etkiler | Bu belge bir niyet beyanı değil. Her bölüm ya **ölçülmüş** bir gerçeğe, ya |
 | `docs/ozel/YAPILACAKLAR.md` | YAPILACAKLAR — geniş kapsamlı, kategori kategori | hâlâ üye başına tek satır**. Sağlayıcı hatası, JSON bozukluğu, kota, model yok |
+| `docs/ozel/YOL-HARITASI.md` | YOL HARİTASI — Minis X | 1. `.59` numarası F3'e ayrılmıştı ama model-sağlığı işine gitti → **faz numarası ile sürüm numarası ayrıştı.** |
 | `docs/ozel/arsiv/ANA-BAGLAM.md` | Minis Özel — ANA BAĞLAM | Bu dosya cihazda yaşar. Her oturumun başında okunur. Yeni özellik eklerken buradaki |
 | `docs/ozel/arsiv/DENETIM-HATTI.md` | DENETİM HATTI — nasıl çalışır, neden böyle | Aynı hata ailesi dört kez CI'da patladı, her biri 4–5 dakikalık tur: |
 | `docs/ozel/arsiv/DURUM-11.1.md` | 11.1 DURUM — ne hazır, ne değil | Son commit: `c151536` · Sürüm `1.15-ozel.11.1` (37028) · **CI yeşil** |
