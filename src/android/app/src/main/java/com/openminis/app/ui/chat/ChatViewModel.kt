@@ -1575,6 +1575,17 @@ class ChatViewModel(
     internal val isHelper: Boolean get() = helperConfig != null
 
     /**
+     * F7 · 2026-11-30 — Bu vm'in ağaçtaki derinliği. Üst düzey sohbet 0,
+     * `delegate_task` ile doğan çocuk 1.
+     *
+     * Tek okuma noktası: devretme izni (`SwarmPlanner.mayDelegate`), çocuğun
+     * derinliği, şemadaki `subagent_task` ve istemdeki devretme satırı hep
+     * buradan türüyor. Üç ayrı `isHelper` kontrolü aynı kuralı üç kez
+     * söylüyordu; biri unutulduğunda model görünmeyen bir aracı çağırıyordu.
+     */
+    internal val agentDepth: Int get() = helperConfig?.depth ?: 0
+
+    /**
      * [MINIS-OZEL 11.5 · 37060] A council member. Mutually exclusive with
      * [helperConfig] by construction: the council runtime sets this one, the
      * delegation path sets that one.
@@ -2752,6 +2763,9 @@ class ChatViewModel(
             ),
             memoryEnabled = _memoryEnabled.value,
             isHelper = isHelper,
+            // F7: derinlik kuralı şemada da geçerli — izin veren ile gösteren
+            // aynı fonksiyondan okur (`SwarmPlanner.mayDelegate`).
+            delegateAllowed = com.openminis.app.agent.team.SwarmPlanner.mayDelegate(agentDepth),
             delegateEnabled = com.openminis.app.tools.AgentToolSwitch.AGENTS.isEnabled(context),
             browserEnabled = com.openminis.app.tools.AgentToolSwitch.BROWSER.isEnabled(context),
             // [T-sub-agents-v1] Rebuilt on every schema build (this property is
@@ -2945,6 +2959,10 @@ class ChatViewModel(
                 agentName = subAgent.name.takeIf { !subAgent.isBuiltIn },
                 agentInstructions = subAgent.instructions,
                 minutes = com.openminis.app.agent.jobs.HelperRunner.DEFAULT_MINUTES,
+                // F7: sürdürülen iş de ağacın içinde kalır — ebeveynin bir altı.
+                // Sabit `1` yazmak, torun bir iş sürdürüldüğünde derinliği
+                // geri sıfırlardı.
+                depth = agentDepth + 1,
             )
             it.helperStartedAtMs = System.currentTimeMillis()
             it.adoptBrowserTabPool(browserTabPool)
@@ -15068,7 +15086,15 @@ class ChatViewModel(
             return ToolExecutionResult(hr.rejectionJson(reason, detail), false, toolTitle = title)
         }
         if (args.task.isEmpty()) return reject("empty_task", "`task` is required and must describe the whole job.")
-        if (isHelper) return reject("depth_limit", "Helpers cannot delegate further (max delegation depth is 1). Do the work yourself.")
+        // F7: kural tek yerde — `SwarmPlanner.mayDelegate`. Önceki hâli
+        // `isHelper` idi: her çocuğu "derinlik 1" varsaydığı için kural
+        // değiştiğinde sessizce yanlış cevap verirdi.
+        if (!com.openminis.app.agent.team.SwarmPlanner.mayDelegate(agentDepth)) {
+            return reject(
+                "depth_limit",
+                com.openminis.app.agent.team.SwarmPlanner.delegateRefusal(agentDepth),
+            )
+        }
         if (!com.openminis.app.agent.jobs.AgentSettings.isEnabled(context)) {
             return reject("disabled", "Delegation is turned off in Settings › Agents.")
         }
@@ -15270,6 +15296,9 @@ class ChatViewModel(
                     // [37099b] Saat bütçesi çocuğa taşınır. Ölçüm 2026-11-23:
                     // üç denetçi 11m30s'de kesildi, tur sınırına varmadan.
                     minutes = args.minutes,
+                    // F7: çocuğun derinliği = benim + 1. Bu satır olmadan
+                    // torun da "derinlik 1" sanılırdı (bkz. `HelperConfig.depth`).
+                    depth = agentDepth + 1,
                 )
                 it.helperStartedAtMs = System.currentTimeMillis()
                 it.adoptBrowserTabPool(browserTabPool)
@@ -17613,7 +17642,8 @@ Memory system (currently DISABLED):
         // look like plausible ways to hand work off, and neither runs a tool
         // loop. Pointing at subagent_task from the place the wrong choice is
         // being made is what makes the redirect land.
-        val delegationOffered = !isHelper &&
+        val delegationOffered =
+            com.openminis.app.agent.team.SwarmPlanner.mayDelegate(agentDepth) &&
             com.openminis.app.agent.jobs.AgentSettings.isEnabled(context)
         val scheduledDelegateNote = if (delegationOffered) {
             " (Do NOT run minis-scheduled to delegate work you could hand to subagent_task.)"

@@ -42,6 +42,15 @@ object AgentTools {
         // §4.3 — helpers have no long-term memory). memory_get stays so a
         // helper can still LOOK things up.
         isHelper: Boolean = false,
+        /**
+         * F7 · 2026-11-30 — `subagent_task` şemada görünsün mü?
+         *
+         * Varsayılan eski davranış (`isHelper` değilse görünür): mevcut çağrı
+         * yerlerinin hepsi aynı kalır. Fark, derinlik ikinci kademeye açıldığında
+         * ortaya çıkıyor — bir alt ajan da devredebiliyorsa **aracı görmeli**,
+         * yoksa çalıştırıcı izin verirken şema yasaklar ve model "yok" sanır.
+         */
+        delegateAllowed: Boolean = !isHelper,
         // [T-p2-agent-settings] Settings › Agents can remove delegation globally.
         delegateEnabled: Boolean = true,
         // [T-tools-granular-switches] Settings › Agent Tools can remove
@@ -105,7 +114,7 @@ object AgentTools {
                 if (agentKind != AgentKind.HELPER) add(memoryWriteDefinition())
                 add(memoryGetDefinition())
             }
-            if (agentKind != AgentKind.HELPER && delegateEnabled) {
+            if (delegateAllowed && delegateEnabled) {
                 add(subAgentTaskDefinition(rosterNames))
             }
             if (userAskExposed && agentKind != AgentKind.HELPER) {

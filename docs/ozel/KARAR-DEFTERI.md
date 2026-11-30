@@ -169,3 +169,22 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   iki çocuk kurma yerinde `depth = agentDepth + 1` → dispatcher `mayDelegate(agentDepth)` →
   istemdeki `delegationOffered` aynı kuraldan.
 - **Ölçüm (bu commit):** yerel `kapi.py` 15/15 yeşil.
+
+## K-017 · 2026-11-30 · Kapı onarıldı, sonra kablolama yapıldı (K-016 kapandı)
+- **Karar:** K-016'daki üç yanlış pozitif **kaynağında** düzeltildi; ardından derinlik kablolandı.
+  `SwarmPlanner.ACTIVE_DEPTH = 2` (kullanıcı onayı: bir lider kendi işçisini açabilir, torun açamaz).
+- **Kapı onarımları (her biri kasıtlı vakayla sınandı):**
+  1. `_eksik_import.check_kdoc_links`: `[Foo.bar]` geçerli referanssa **artık kırmızı değil**;
+     tuzak olan `[F0.5]` (noktayla ayrılan parça tanımlayıcı değil) hâlâ kırmızı. `[a..b]` aralık sayılır.
+  2. `kotlin-hizli.check_duplicate_members`: anahtar **ad + parametre listesi**. `f(a, b)` ile `f(a)`
+     aşırı yükleme sayılır; gerçek çift tanım (`f(a)` iki kez) kırmızı kalır.
+  3. `kotlin-hizli.strip_code`: kaçış **tüketilerek** atlanıyor (eski `text[i-1] != "\\"` iki ters bölüde
+     dizgeyi kapatmıyor, dosyanın kalanını yutuyordu → "parantez +3"). Doğrulandı: `"C:\\"` içeren dosyada
+     denge 0; gerçek fazla `}` → −1; eksik `}` → +1.
+- **Kablolama:** `HelperConfig.depth` → `ChatViewModel.agentDepth` → iki çocuk kurma yerinde `depth = +1`
+  → çalıştırıcı `mayDelegate(agentDepth)` → `AgentTools.delegateAllowed` (şema) → istemdeki
+  `delegationOffered`. Dört yer, **tek** fonksiyon.
+- **Neden `delegateAllowed` şart oldu:** izin veren yer ile şemayı çizen yer ayrı kalsaydı, ikinci kademe
+  açıldığında çalıştırıcı izin verirken şema aracı gizler, model "yok" sanardı — sessiz özellik kaybı.
+- **Ölçüm:** yerel `kapi.py` 15/15; `ChatViewModel.kt` değişmişken `kotlin` kapısı **yeşil** (K-016'nın
+  engellediği hâl).

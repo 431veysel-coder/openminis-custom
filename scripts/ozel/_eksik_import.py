@@ -112,10 +112,29 @@ import re as _re
 
 _BAD_LINK = _re.compile(r"\[[A-Za-z0-9_]+\.[A-Za-z0-9_.]+\]")
 
+# [K-016 · 2026-11-30] Gecerli referans != tuzak.
+# Kural `[...]` icinde `.` goren her seyi kirmizi yapiyordu; `[StopSummary.hasBackground]`
+# gibi **dogru** bir KDoc linki de bu kaliba uyuyor ve ChatViewModel'e dokunan her
+# commit 24 sahte hata aliyordu (olculdu: K-016). Tuzak olan `[F0.5]`: noktayla
+# ayrilan parca bir TANIMLAYICI degil ("5"). Kural artik bunu ayirir.
+_VALID_REF = _re.compile(r"^[A-Za-z_]\w*$")
+
+
+def _is_real_link(content: str) -> bool:
+    """KDoc icerigi gercek bir referans mi (o zaman tuzak degil)?"""
+    parts = [p for p in content.split(".") if p]
+    return bool(parts) and all(_VALID_REF.match(p) is not None for p in parts)
+
 
 def check_kdoc_links(path: Path, problems: list[str], root: Path) -> None:
     text = path.read_text(errors="ignore")
     for m in _BAD_LINK.finditer(text):
+        # Gecerli referanslari atla: onlar derlenir, kapi borc odetmemeli.
+        inner = m.group(0)[1:-1]
+        if ".." in inner:
+            continue  # `[insertIdx..]` bir aralik, KDoc linki degil
+        if _is_real_link(inner):
+            continue
         # Yalniz YORUM satirlarinda anlamli: dizi indekslemesi `a[i]` bu kalipla
         # eslesmiyor (icinde nokta yok), ama `map[1.0]` gibi bir sey olabilir —
         # o yuzden satirin yorum oldugunu dogruluyoruz.

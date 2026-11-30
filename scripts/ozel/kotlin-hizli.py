@@ -45,7 +45,20 @@ suspects: list[str] = []
 
 
 def strip_code(text: str) -> str:
-    """Yorumları ve string gövdelerini boşaltır; süslü parantez sayımı için."""
+    """Yorumları ve string gövdelerini boşaltır; süslü parantez sayımı için.
+
+    ## [K-016 · 2026-11-30] Kaçış (escape) düzeltmesi
+
+    Eski hâli `text[i - 1] != "\\"` ile kaçışı sezıyordu. Bu **tek** ters bölü
+    için doğru, iki ters bölü için yanlış: `"C:\\\\"` gibi bir dizgede son `"`
+    "kaçırılmış" sanılıp dizge kapanmıyor, tarayıcı dosyanın geri kalanını tek
+    bir string gibi yutuyordu. Sonuç: `ChatViewModel.kt` için "parantez +3 /
+    süslü −2" — dosyada fiilen `3249/3249` süslü var. Kapı, kendi
+    desenkronizasyonunu kaynağın hatası gibi raporluyordu.
+
+    Yeni tarayıcı kaçışı **tüketerek** ilerler: `\\` görünce bir sonraki
+    karakteri atlar. Sayım da bu yüzden tek geçişte ve doğru.
+    """
     out: list[str] = []
     i, n = 0, len(text)
     while i < n:
@@ -60,23 +73,40 @@ def strip_code(text: str) -> str:
             i += 2
         elif c == '"':
             triple = text.startswith('"""', i)
-            i += 3 if triple else 1
-            while i < n:
-                if triple and text.startswith('"""', i):
-                    i += 3
-                    break
-                if not triple and text[i] == '"' and text[i - 1] != "\\":
+            if triple:
+                i += 3
+                while i < n:
+                    if text.startswith('"""', i):
+                        i += 3
+                        break
                     i += 1
-                    break
-                if not triple and text[i] == "\n":
-                    break
+            else:
                 i += 1
+                while i < n:
+                    ch = text[i]
+                    if ch == "\\":
+                        i += 2  # kaçışı TÜKET: `\\"` dizgeyi bitirir
+                        continue
+                    if ch == '"':
+                        i += 1
+                        break
+                    if ch == "\n":
+                        break
+                    i += 1
             out.append('""')
         elif c == "'":
             i += 1
-            while i < n and not (text[i] == "'" and text[i - 1] != "\\"):
+            while i < n:
+                ch = text[i]
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == "'":
+                    i += 1
+                    break
+                if ch == "\n":
+                    break
                 i += 1
-            i += 1
             out.append("'x'")
         else:
             out.append(c)
@@ -648,18 +678,58 @@ def check_duplicate_members(path: Path, problems: list[str]) -> None:
     """
     text = strip_code(path.read_text(errors="ignore"))
     seen: dict[str, int] = {}
-    for i, line in enumerate(text.splitlines(), start=1):
+    offset = 0
+    for i, line in enumerate(text.splitlines(keepends=True), start=1):
+        line_start = offset
+        offset += len(line)  # her yolda ilerlet: erken `continue` ofseti bozmaz
         m = re.match(r"\s+(?:private|internal)\s+(?:val|var|fun|suspend fun)\s+(\w+)", line)
         if not m:
             continue
         name = m.group(1)
-        if name in seen:
+        # [K-016 · 2026-11-30] AŞIRI YÜKLEME ≠ yeniden tanımlama.
+        # Eski hâli yalnız adı anahtarlıyordu: `private fun f(parts, meta)` ile
+        # `private fun f(parts)` "çakışma" sanılıyordu. ChatViewModel'de tam bu
+        # ikisi var ve CI ağacı yeşil derledi — kapı sahibi olmadığı bir borcu
+        # ödetiyordu. Anahtar artık **ad + parametre listesi**; aşırı yükleme
+        # meşru, aynı imza iki kez hata.
+        params = ""
+        if "fun" in m.group(0):
+            # Konum DOSYA içinde olmalı: `m.start()` satır içindeki ofsettir ve
+            # dosyanın ilk `(` işaretini bulup iki farklı imzayı aynı sanardı
+            # (kasıtlı vakayla yakalandı: `f(a, b)` vs `f(a)` "çakışma" dedi).
+            params = _signature_params(text, line_start + m.start())
+        key = name + params
+        if key in seen:
             problems.append(
-                f"{path.relative_to(ROOT)}:{i}: `{name}` bu dosyada zaten tanimli "
-                f"(satir {seen[name]}) — yeniden tanimlama derleme hatasi"
+                f"{path.relative_to(ROOT)}:{i}: `{name}{params}` bu dosyada zaten "
+                f"tanimli (satir {seen[key]}) — yeniden tanimlama derleme hatasi"
             )
         else:
-            seen[name] = i
+            seen[key] = i
+
+
+def _signature_params(text: str, start: int) -> str:
+    """İmzanın parametre listesi, boşlukları normalize edilmiş.
+
+    Çok satırlı imzalar da doğru okunsun diye dosya bütünü üzerinde parantez
+    eşleştirmesi yapılır; satır bazlı kesme, `fun f(\n a: Int,\n b: Int)` gibi
+    bir imzayı yalnız ilk satırıyla karşılaştırıp iki farklı aşırı yüklemeyi
+    aynı sanabilirdi.
+    """
+    open_idx = text.find("(", start)
+    if open_idx < 0:
+        return ""
+    depth, j = 0, open_idx
+    while j < len(text):
+        ch = text[j]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return " ".join(text[open_idx:j + 1].split())
+        j += 1
+    return ""
 
 
 def check_double_comma(path: Path, problems: list[str]) -> None:

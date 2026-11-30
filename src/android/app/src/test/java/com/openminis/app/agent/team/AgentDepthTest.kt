@@ -23,8 +23,15 @@ class AgentDepthTest {
     }
 
     @Test
-    fun `cocuk bugun devredemez - ikinci kademe kapali`() {
-        assertFalse(SwarmPlanner.mayDelegate(1))
+    fun `cocuk devredebilir - ikinci kademe acildi`() {
+        // Kullanıcı kararı (2026-11-30): ACTIVE_DEPTH = 2. Bir lider kendi
+        // işçisini açabilir; torun açamaz.
+        assertTrue(SwarmPlanner.mayDelegate(1))
+    }
+
+    @Test
+    fun `torun devredemez - agac iki seviyede biter`() {
+        assertFalse(SwarmPlanner.mayDelegate(2))
     }
 
     @Test
@@ -32,13 +39,13 @@ class AgentDepthTest {
         // İkisi ÇELİŞMİYOR: ağaç 2 seviyeyi tanımlar, bugün 2. seviye kapalı.
         assertTrue(SwarmPlanner.canDelegate(1))
         assertEquals(2, SwarmPlanner.MAX_DEPTH)
-        assertEquals(1, SwarmPlanner.ACTIVE_DEPTH)
+        assertEquals(2, SwarmPlanner.ACTIVE_DEPTH)
     }
 
     @Test
     fun `ret metni derinligi ve kapiyi soyler`() {
-        val line = SwarmPlanner.delegateRefusal(1)
-        assertTrue(line.contains("depth 1"))
+        val line = SwarmPlanner.delegateRefusal(2)
+        assertTrue(line.contains("depth 2"))
         assertTrue(line.contains("${SwarmPlanner.ACTIVE_DEPTH}"))
         // Modelin elindeki tek eylem: yukarı raporla. Metin onu söylemeli.
         assertTrue(line.contains("report upward"))

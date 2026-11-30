@@ -165,19 +165,21 @@ object SwarmPlanner {
     fun canDelegate(depth: Int): Boolean = depth < MAX_DEPTH
 
     /**
-     * [F7 · 2026-11-30] **Bugün açık olan** derinlik — ağacın kuralı değil.
+     * F7 · 2026-11-30 — **Bugün açık olan** derinlik; ağacın kuralı değil.
      *
-     * `MAX_DEPTH = 2` ağacın şekli: orkestratör → lider → işçi. Ama açmak bir
-     * **maliyet kararı**, mimari karar değil: bugüne kadar ölçülen tek şey
-     * tek kademeli devretmenin parası. İkinci kademe açıldığında bir çocuk
-     * kendi çocuklarını doğurabilir ve üst maliyet **çarpımsal** büyür
-     * (4 işçi × 4 torun = 16 eşzamanlı çağrı, akış yuvası 6).
+     * `MAX_DEPTH = 2` ağacın şekli: orkestratör → lider → işçi. `ACTIVE_DEPTH`
+     * ise bir **maliyet ayarı**: kaçıncı kademeye kadar gerçekten devredilsin.
      *
-     * Bu yüzden bugün `1`: yalnız üst düzey devreder. Kural tek bir sabitte
-     * duruyor ki açmak bir karar olsun, üç ayrı `isHelper` kontrolünü
-     * kovalamak zorunda kalmasın.
+     * Değer `2` (kullanıcı onayı, 2026-11-30). Öncesi `1`'di ve gerekçesi
+     * şuydu: ikinci kademe **çarpımsal** maliyet demek (4 işçi × 4 torun = 16
+     * eşzamanlı çağrı, akış yuvası 6). Açıldığında bu tavan kendiliğinden
+     * uygulanmıyor; onu `CouncilScaling`/`SessionConcurrencyManager` sınırları
+     * ve `delegate_task` tur bütçesi tutuyor.
+     *
+     * Ayar tek sabitte duruyor ki kapatmak tek satır olsun: `1` yazınca
+     * davranış eski hâline döner, hiçbir çağrı yeri değişmez.
      */
-    const val ACTIVE_DEPTH = 1
+    const val ACTIVE_DEPTH = 2
 
     /** [ACTIVE_DEPTH] sınırına göre: bu derinlikteki ajan devredebilir mi? */
     fun mayDelegate(depth: Int): Boolean = depth < ACTIVE_DEPTH
