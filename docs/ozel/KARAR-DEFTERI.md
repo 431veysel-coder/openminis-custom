@@ -125,3 +125,14 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   48 saniyede yakaladı = 1 boşa tur. Fonksiyon dosyada vardı, çağrısı yoktu.
   Kasıtlı hata ile sınandı: dosyaya `}` eklenince `süslü dengesi -1` veriyor.
 - **Ders:** "kapı var" ≠ "kapı koşuyor". Her yeni kural, **kasıtlı ihlalle** sınanmalı; yoksa dekoratif.
+
+## K-014 · 2026-11-30 · F5 müdahale: çekirdek saf tutuldu, UI ayrı iş
+- **Karar:** F5'in riskli kısmı (kullanıcı notu → prompt → konsensüs) **saf** `UserSteer` olarak yazıldı ve
+  `CouncilLoop`'a tek bir varsayılan parametreyle bağlandı. Alt panel (düğmeler, metin kutusu) **ayrı committe**.
+- **Gerekçe:** Bu fazın tek gerçek riski İ2 ihlali. Onu negatif testle kilitlemek, UI'yi de aynı committe
+  değiştirmekten daha değerli: UI hatası görünür (ekran bozulur), İ2 ihlali görünmez (rapor "konsensüs" der).
+  `steer` varsayılanı boş olduğu için mevcut çağrı yerlerinin hiçbiri değişmedi.
+- **Kanıt:** `UserSteerTest` negatif testi — aynı matris, görüşlü ve görüşsüz `StanceMath.evaluate` →
+  aynı `unanimous/decided/contested`. `UserSteer`'ın `ClaimMatrix`'e yazan metodu yok.
+- **Ölçüm:** CI koşusu — Compile ✅ · Unit tests ✅ · Assemble APK(debug) ✅.
+- **Geri alma:** `CouncilLoop`'tan `steer` parametresini ve kullanımını sil; `UserSteer.kt` bağımsız kalır.
