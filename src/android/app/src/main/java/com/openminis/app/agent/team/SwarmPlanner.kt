@@ -100,8 +100,10 @@ object SwarmPlanner {
         }
 
         val nodes = mutableListOf(Node("ROOT", "", 0, ""))
-        val perLeader = mutableListOf<MutableList<String>>()
-        repeat(leaderCount) { perLeader += mutableListOf() }
+        // `+= mutableListOf()` Kotlin 2.x'te List<MutableList> aşırı yüklemesine
+        // düşüyor ('val' cannot be reassigned). Açık `add` bunu kesinleştirir.
+        val perLeader: MutableList<MutableList<String>> = mutableListOf()
+        repeat(leaderCount) { perLeader.add(mutableListOf()) }
         titles.take(usedWorkers).forEachIndexed { i, title ->
             perLeader[i % leaderCount] += title
         }
