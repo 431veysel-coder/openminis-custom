@@ -752,6 +752,11 @@ def main() -> int:
         # satır" daraltması burada yanlış olur (bkz. check_comments).
         check_comments(path, text)
         # [37126] Ayrıştırma gerektirmeyen tek sözdizimi sınıfı: çift virgül.
+        # [2026-11-30] `check_balance` TANIMLIYDI AMA HIC CAGRILMIYORDU.
+        # Sonuc: F4'te `scoreLine` sonrasinda kalan fazla `}` yerel kapidan
+        # gecti, CI compile gate yakaladi (1 tur, 48 s). Fonksiyon vardi,
+        # cagri yoktu - "kapi var" sanmak ile "kapi kosuyor" ayni sey degil.
+        check_balance(path, text)
         check_double_comma(path, problems)
         # [37127] İç içe dikey kaydırma: TaskHallScreen çökmesinin sınıfı.
         _nested_scroll.check_file(path, problems, ROOT)
