@@ -280,6 +280,40 @@ class MinisApp : Application(), ImageLoaderFactory {
         // [T-oauth-wait-fgs] Before anything can start an OAuth callback server:
         // gives it a context to keep the process out of the freezer with.
         com.openminis.app.service.OAuthWaitKeepAlive.install(this)
+        // [F8 · 2026-11-30] Kabuk havuzunun bellek kapısı. Ölçüm burada
+        // bağlanır, karar `ShellPool`'da verilir: `GlobalShellThrottle`
+        // kütüphane bağımsız kalsın diye `Context` enjekte ediliyor.
+        // Bağlanmazsa prob `-1` döner ve kapı **engellemez** — yanlış ölçümle
+        // iş durdurmak, ölçüm hatasını kullanıcının hatasına çevirirdi.
+        run {
+            val am = getSystemService(android.content.Context.ACTIVITY_SERVICE)
+                as? android.app.ActivityManager
+            // `getMemoryInfo` bir kez burada çağrılır: `info.availMem` ancak
+            // ondan sonra dolu olur. Sınıf ölçümü için de aynı çağrı gerekir —
+            // iki kez çağırmak iki farklı anı ölçmek olurdu.
+            val totalMb = runCatching {
+                val info = android.app.ActivityManager.MemoryInfo()
+                am?.getMemoryInfo(info)
+                (info.totalMem / (1024L * 1024L)).toInt()
+            }.getOrDefault(0)
+            com.openminis.app.sandbox.GlobalShellThrottle.memoryProbe = {
+                // -1 = okunamadı: bilinmeyen bir sinyal yüzünden sıraya girme.
+                if (am == null) {
+                    -1
+                } else {
+                    runCatching {
+                        val info = android.app.ActivityManager.MemoryInfo()
+                        am.getMemoryInfo(info)
+                        (info.availMem / (1024L * 1024L)).toInt()
+                    }.getOrDefault(-1)
+                }
+            }
+            com.openminis.app.sandbox.GlobalShellThrottle.memoryGate =
+                com.openminis.app.agent.team.ShellPool.forDevice(
+                    isLowRamDevice = am?.isLowRamDevice ?: false,
+                    totalRamMb = totalMb,
+                )
+        }
         // [T-android-tls-trust-error] Localized text for a rejected certificate;
         // LLMError has no Context of its own.
         com.openminis.app.data.model.CertificateErrorText.resolver = { kind, host ->

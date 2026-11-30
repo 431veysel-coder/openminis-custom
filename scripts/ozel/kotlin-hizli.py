@@ -94,6 +94,18 @@ def strip_code(text: str) -> str:
                         break
                     i += 1
             out.append('""')
+        elif c == "`":
+            # [K-018 · 2026-11-30] Kotlin ters tirnak: `...` icinde HER SEY
+            # serbesttir — test adlari dahil (`fun \`komut's zamani\``).
+            # Bu dal yoktu: ters tirnak icindeki `'` bir KARAKTER SABITI
+            # sanilip satirin geri kalanini yutuyordu. Kasitli vaka:
+            # `GlobalShellThrottleTest.kt` icinde "command's timeout" test adi
+            # yuzunden dosya "-1 suslu" dedi — dosyada 86/86 vardi.
+            i += 1
+            while i < n and text[i] != "`":
+                i += 1
+            i += 1
+            out.append("_id")
         elif c == "'":
             i += 1
             while i < n:

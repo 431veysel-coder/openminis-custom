@@ -35,6 +35,9 @@ class GlobalShellThrottleTest {
 
     @After
     fun restore() {
+        // [F8] Bellek kapısı testler arasında sızmamalı: varsayılan "bilinmiyor".
+        GlobalShellThrottle.memoryProbe = { -1 }
+        GlobalShellThrottle.memoryGate = com.openminis.app.agent.team.ShellPool()
         GlobalShellThrottle.clock = { System.nanoTime() / 1_000_000 }
         GlobalShellThrottle.processCounter = {
             GlobalShellThrottle.countDescendants(File("/proc"), android.os.Process.myPid())
@@ -275,5 +278,34 @@ class GlobalShellThrottleTest {
         val tail = vm.substringAfter("val withBashReminder = bashReminder?.let")
         assertTrue(tail.contains("val withReminder = result.queueNote?.let { \"\$withBashReminder\\n\\n\$it\" } ?: withBashReminder"))
         assertTrue(tail.indexOf("output = withReminder,") > 0)
+    }
+    // ── [F8 · 2026-11-30] Bellek kapısı ────────────────────────────────────
+
+    @Test
+    fun `bos RAM esigin altindaysa kabuk siraya girer`() = runTest {
+        useFakes(); assertIdle()
+        // Boş RAM 120 MB < 600 MB eşiği; süreç bütçesi bol.
+        GlobalShellThrottle.memoryProbe = { 120 }
+        val outcome = GlobalShellThrottle.run("mem-blocked", maxQueueWaitMs = 3_000) { 1 }
+        assertTrue(outcome is GlobalShellThrottle.Outcome.QueueTimedOut)
+        assertEquals(0, GlobalShellThrottle.runningCount)
+    }
+
+    @Test
+    fun `RAM esigin ustundeyse kabuk kosar`() = runTest {
+        useFakes(); assertIdle()
+        GlobalShellThrottle.memoryProbe = { 2_000 }
+        val outcome = GlobalShellThrottle.run("mem-ok") { 42 }
+        assertTrue(outcome is GlobalShellThrottle.Outcome.Ran)
+        assertEquals(42, (outcome as GlobalShellThrottle.Outcome.Ran).value)
+    }
+
+    @Test
+    fun `olculemeyen RAM is durdurmaz`() = runTest {
+        useFakes(); assertIdle()
+        // -1 = Okunamadı. Ölçüm hatası kullanıcının hatasına çevrilmez.
+        GlobalShellThrottle.memoryProbe = { -1 }
+        val outcome = GlobalShellThrottle.run("mem-unknown") { 7 }
+        assertTrue(outcome is GlobalShellThrottle.Outcome.Ran)
     }
 }

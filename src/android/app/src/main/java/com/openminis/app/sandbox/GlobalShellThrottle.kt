@@ -1,6 +1,7 @@
 package com.openminis.app.sandbox
 
 import android.util.Log
+import com.openminis.app.agent.team.ShellPool
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.delay
@@ -222,12 +223,42 @@ object GlobalShellThrottle {
         while (true) {
             val live = safeCount()
             val reserved = reservedProcesses(live)
-            // An idle gate always admits: see the class comment.
-            if (running.get() == 0 || live + reserved + PROCESSES_PER_COMMAND <= processBudget) return live
-            announce(live, "process budget full")
+            // [F8 · 2026-11-30] Bellek kapısı — süreç bütçesinden ÖNCE.
+            //
+            // Neden önce: süreç sayısı ucuz bir vekil, RAM ise asıl kaynak.
+            // 16 süreç sınırına varmadan cihaz boğulabilir (konsey üyeleri +
+            // tarayıcı sekmeleri). Kabuk açmak, zaten sıkışmış bir cihazda
+            // en pahalı işi yapmak demek: bir derleme başlatıp OOM yemek.
+            //
+            // `-1` = okunamadı → engellemez (bkz. ShellPool.systemMemoryBlocks).
+            val avail = runCatching { memoryProbe() }.getOrDefault(-1)
+            val memoryLow = memoryGate.systemMemoryBlocks(avail)
+            // Boşta olan bir kapı yine de kabul eder: sistem kapalıysa hiçbir
+            // şey çalışmaz ve bekleyen komut asla koşmaz. Sadece *ek* kabuk
+            // açılırken bellek sorulur.
+            val roomByProcess = live + reserved + PROCESSES_PER_COMMAND <= processBudget
+            if (running.get() == 0 || (roomByProcess && !memoryLow)) return live
+            if (memoryLow) {
+                announce(live, "boş RAM ${avail}MB < ${ShellPool.SYSTEM_MEMORY_FLOOR_MB}MB")
+                Log.i(TAG, "[memory-gate] shell queued: available=${avail}MB floor=${ShellPool.SYSTEM_MEMORY_FLOOR_MB}MB")
+            } else {
+                announce(live, "process budget full")
+            }
             delay(POLL_MS)
         }
     }
+
+    /**
+     * [F8] Boş sistem RAM'i (MB); `-1` = bilinmiyor. Varsayılan "bilinmiyor":
+     * kütüphane bağımsız bir sınıfa `Context` sızdırmadan Android ölçümü
+     * enjekte edilir (`AndroidCouncilRuntime`/`MinisApp` bir kez bağlar).
+     */
+    @Volatile
+    internal var memoryProbe: () -> Int = { -1 }
+
+    /** [F8] Kapı politikası — tavanlar `ShellPool`'da, burada yalnız uygulanır. */
+    @Volatile
+    internal var memoryGate: ShellPool = ShellPool()
 
     /** Processes charged for recently admitted commands not yet seen in [live]. */
     private fun reservedProcesses(live: Int): Int {

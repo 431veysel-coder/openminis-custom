@@ -94,4 +94,75 @@ object OfficeGrid {
     const val MAX_COLUMNS = 4
 
     const val GAP_DP = 8
+
+    // ── [F8 · 2026-11-30] Ölçek: 24 kutu taşmaz ──────────────────────────
+    //
+    // 24 üyeli bir kadro 2 sütunda 12 satır demek. Tek ekranda 12 satır
+    // kaydırmadan sığmaz; "hepsini göster" demek kutuları 40 dp'ye ezmek
+    // olurdu (ad bile sığmaz). Çözüm katlama: ızgara **sabit satır sayısı**
+    // gösterir, kalanı `+12 üye daha` başlığı altında toplanır. Katlanmış
+    // grup **gizlenmiş değil**, sayılmış: kullanıcı kaç üyenin nerede
+    // olduğunu bilir (İ4 — bilinmeyeni "yok" gibi gösterme).
+
+    /** Tek ekranda kaydırmadan gösterilen satır sayısı. */
+    const val MAX_VISIBLE_ROWS = 4
+
+    /** Bir katlama dilimi: kaçıncı üyeden başlayıp kaç üye. */
+    data class Fold(val start: Int, val count: Int)
+
+    /**
+     * [memberCount] üyeyi, [columns] sütun ve [maxRows] satırlık bir ekrana
+     * sığacak şekilde dilimlere böl.
+     *
+     * İlk dilim her zaman **dolu** ekran (columns × maxRows); kalanlar aynı
+     * boyutta devam eder. Sonuç boş liste = hiç üye yok.
+     */
+    fun folds(
+        memberCount: Int,
+        columns: Int,
+        maxRows: Int = MAX_VISIBLE_ROWS,
+    ): List<Fold> {
+        if (memberCount <= 0) return emptyList()
+        val page = (columns.coerceAtLeast(1) * maxRows.coerceAtLeast(1))
+        if (page <= 0) return listOf(Fold(0, memberCount))
+        if (memberCount <= page) return listOf(Fold(0, memberCount))
+        val out = mutableListOf<Fold>()
+        var start = 0
+        while (start < memberCount) {
+            val count = minOf(page, memberCount - start)
+            out += Fold(start, count)
+            start += count
+        }
+        return out
+    }
+
+    /**
+     * Katlanmış dilimin başlığı: `12 üye daha (13–24)`.
+     *
+     * Aralık **1 tabanlı ve kapsayıcı** gösterilir: kullanıcı "13. üye" diye
+     * sayar, programcı gibi 0'dan değil.
+     */
+    fun foldLabel(fold: Fold): String {
+        val first = fold.start + 1
+        val last = fold.start + fold.count
+        return "$first–$last üye (${fold.count})"
+    }
+
+    /**
+     * Sürü grup başlığı: `Lider A · 4 işçi · 3 bitti · 1 hata`.
+     *
+     * Neden tek satır: 12 işçili bir sürüde her işçi için bir satır, ekranı
+     * doldurup liderin durumunu görünmez kılıyor. Kullanıcının sürüden ilk
+     * sorusu "hangisi bitti" değil, "hangi kol takıldı" — bu satır onu
+     * söylüyor. `failed > 0` ise hata **her zaman** yazılır, sıfırsa yazılmaz
+     * (sıfır hata satırı gürültüdür, ama gizlenen hata yalandır).
+     */
+    fun swarmHeader(leader: String, workers: Int, done: Int, failed: Int): String {
+        val parts = mutableListOf(leader, "$workers işçi")
+        val running = (workers - done - failed).coerceAtLeast(0)
+        if (done > 0) parts += "$done bitti"
+        if (failed > 0) parts += "$failed hata"
+        if (running > 0) parts += "$running sürüyor"
+        return parts.joinToString(" · ")
+    }
 }

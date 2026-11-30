@@ -267,6 +267,19 @@ private fun OfficeHeader(
             Spacer(Modifier.height(4.dp))
             com.openminis.app.ui.team.RoundReasonLine(reason)
         }
+        // [F8] Bütçe uyarısı. Tur gerekçesinden farkı: koşu bitince de
+        // anlamlıdır (uyarı geçmişte kaldı), o yüzden `running` şartı yok.
+        val warn = live.budgetWarn
+        if (!warn.isNullOrBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                warn,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.tertiary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         if (live.preflightNote.isNotBlank()) {
             Spacer(Modifier.height(4.dp))
             Text(

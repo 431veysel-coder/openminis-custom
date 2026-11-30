@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -65,6 +66,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
 import com.openminis.app.agent.team.CouncilLiveRegistry
@@ -347,6 +349,13 @@ internal fun FloorTab(
         val availableDp = maxWidth.value.toInt()
         val members = live.members.values.toList()
         val cols = OfficeGrid.columns(availableDp, members.size).coerceAtLeast(1)
+        // [F8 · 2026-11-30] **24 kutu taşmaz.** 24 üye 2 sütunda 12 satır
+        // demek; hepsini aynı anda çizmek kutuları ezip adı bile gizler.
+        // İlk sayfa gösterilir, kalanı **sayıyla** katlanır — gizlemek değil,
+        // ertelemek: kullanıcı kaç üyenin nerede olduğunu bilir.
+        var gridExpanded by remember(live.runId) { mutableStateOf(false) }
+        val folds = OfficeGrid.folds(members.size, cols)
+        val visibleCount = if (gridExpanded) members.size else folds.firstOrNull()?.count ?: members.size
         // Soru okları: `council → member` eşlemesi bir kez, O(soru).
         val asksByMember = remember(live.questions) {
             live.questions.groupBy { it.from.lowercase() }
@@ -364,7 +373,7 @@ internal fun FloorTab(
                     RoundReasonLine(reason, Modifier.padding(bottom = 2.dp))
                 }
             }
-            itemsIndexed(members) { index, member ->
+            itemsIndexed(members.take(visibleCount)) { index, member ->
                 val state = OfficeGrid.stateOf(
                     member = member,
                     waveIndex = index,
@@ -379,6 +388,29 @@ internal fun FloorTab(
                     asks = asksByMember[member.name.lowercase()].orEmpty(),
                     onClick = { if (member.sessionId != null) onOpenMember(member.name) },
                 )
+            }
+            if (folds.size > 1) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    val rest = members.drop(visibleCount)
+                    val label = if (!gridExpanded && rest.isNotEmpty()) {
+                        val hidden = folds.drop(1).sumOf { it.count }
+                        stringResource(
+                            R.string.council_grid_more,
+                            OfficeGrid.foldLabel(OfficeGrid.Fold(visibleCount, hidden)),
+                        )
+                    } else {
+                        stringResource(R.string.council_grid_fold, folds.first().count)
+                    }
+                    Text(
+                        text = if (!gridExpanded) "$label (+${members.size - visibleCount})" else label,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { gridExpanded = !gridExpanded }
+                            .padding(vertical = 10.dp),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
     }

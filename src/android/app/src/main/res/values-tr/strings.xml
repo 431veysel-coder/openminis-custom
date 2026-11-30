@@ -2754,6 +2754,9 @@
     <string name="council_not_relations">Araç çıktısını veya raporu göstermez.</string>
     <string name="council_tl_title">Kayıt</string>
     <string name="council_tl_truncated">En eski %1$d satır gösterilmiyor (bellek sınırlı).</string>
+    <!-- [F8] Ofis ızgarası katlama: 24 üye tek ekranda taşmasın. -->
+    <string name="council_grid_more">%1$s göster</string>
+    <string name="council_grid_fold">İlk %1$d üyeye katla</string>
     <string name="council_tl_saved">Son koşu (bitmiş) — diskten okundu, canlı değil.</string>
     <!-- [F4] Üye karnesi: yalnız sayar, karar vermez. -->
     <string name="council_sc_title">Üye karnesi (yalnız sayar)</string>

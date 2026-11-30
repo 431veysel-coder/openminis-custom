@@ -203,3 +203,22 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   Zorunlu kapıya çevirmek için önce etiketlerin kayda bağlanması gerekir.
 - **Etiket kuralı:** `TODO(ad)` / `TODO [ad]` biçimindeki ad bir **konudur**, kayıt değildir.
   Yük taşıyan TODO gerekçesini yazar (`sameSite` örneği: neden uygulanmadığı 3 satırda).
+
+## K-018 · 2026-11-30 · F8 çekirdeği: muhasebe, kabuk havuzu, ofis ölçeği
+- **Karar:** F8'in üç saf parçası yazıldı **ve üretim yoluna bağlandı** (F6'nın dersi: yazılıp
+  çağrılmayan sınıf ölü koddur).
+  1. `RunLedger` — koşu jeton defteri. `CouncilLoop` her turun harcamasını buraya yazar; `%80`de
+     **bir kez** `CouncilEvent.BudgetWarned` yayılır, tavan aşılınca `CouncilStop.TOKENS` +
+     `CouncilOutcome.stopReason` (rapora da girer: "kaç jeton, ne kadar kaldı").
+  2. `ShellPool` — kabuk slotları + 1 GB **sert** bellek tavanı. `GlobalShellThrottle.awaitRoom`
+     artık **önce bellek** sorar: boş RAM < 600 MB ise yeni kabuk sıraya girer. Prob `-1` ise
+     (okunamadı) **engellemez** — ölçüm hatası kullanıcının hatasına çevrilmez. Ölçüm `MinisApp`'te
+     bağlanır (kütüphane bağımsız sınıfa `Context` sızdırmadan).
+  3. `OfficeGrid.folds/foldLabel/swarmHeader` — 24 üye ilk sayfada gösterilir, kalanı
+     `13–24 üye (12)` diye **sayılarak** katlanır. `FloorTab` bunu kullanır.
+- **Neden "reddetme" değil "sıraya alma":** reddetmek ajanı boş tur yakmaya iter; sıraya almak
+  gerçekten çalışır. Yalnız sıra da dolarsa (`MAX_WAITING`) ret + sebep.
+- **Kapı bir gerçek hata daha buldu:** `strip_code` ters tırnak (`` ` ``) dalı yoktu; test adındaki
+  `'` karakter sabiti sanılıp süslü parantez yutuluyordu (`GlobalShellThrottleTest` "-1 süslü",
+  dosyada 86/86). Düzeltildi, kasıtlı vakalarla sınandı.
+- **Ölçüm:** yerel `kapi.py` 15/16 (1 uyarı: `serpinti` — önceden var olan TODO kayıtları).

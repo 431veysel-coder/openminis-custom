@@ -62,6 +62,9 @@ object RoomContract {
                 // (Kat odasının başı + ofis şeridi) — aynı composable, iki
                 // yüzey, tek cümle.
                 "CouncilEvent.RoundAdvanced",
+                // [F8] Bütçe uyarısı Kat'ın sorusuna aittir: "şu an ne
+                // oluyor, neden durmuyor". Tüketicisi ofis şeridi.
+                "CouncilEvent.BudgetWarned",
             ),
             claimsNot = "council_not_floor",
             fromRecord = false,
@@ -79,6 +82,11 @@ object RoomContract {
             feeds = listOf(
                 "CouncilEvent.Synthesized",
                 "CouncilEvent.Audited",
+                // [F8] Bütçe uyarısı **Sonuç** odasının sorusuna aittir:
+                // "koşu ne üretti" ve "neden durdu". Uyarı, duruşun
+                // habercisi; ikisini ayrı odalara koymak "uyardı ama sonuç
+                // odasında hiçbir iz yok" dedirtirdi.
+                "CouncilEvent.BudgetWarned",
                 "CouncilEvent.Finished",
             ),
             claimsNot = "council_not_result",
@@ -113,8 +121,10 @@ object RoomContract {
         "CouncilEvent.ConsensusReached",
         "CouncilEvent.StableRound",
         "CouncilEvent.RoundAdvanced",
+        "CouncilEvent.BudgetWarned",
         "CouncilEvent.Synthesized",
         "CouncilEvent.Audited",
+        "CouncilEvent.BudgetWarned",
         "CouncilEvent.Finished",
     )
 

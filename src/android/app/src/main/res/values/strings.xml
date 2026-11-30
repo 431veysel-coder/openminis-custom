@@ -3444,6 +3444,9 @@
     <string name="council_not_relations">Does not show tool output or the report.</string>
     <string name="council_tl_title">Transcript</string>
     <string name="council_tl_truncated">Oldest %1$d lines are not shown (memory is bounded).</string>
+    <!-- [F8] Ofis ızgarası katlama: 24 üye tek ekranda taşmasın. -->
+    <string name="council_grid_more">Show %1$s</string>
+    <string name="council_grid_fold">Fold back to the first %1$d</string>
     <string name="council_tl_saved">Last run (finished) — read from disk, not live.</string>
     <!-- [F4] Üye karnesi: yalnız sayar, karar vermez. -->
     <string name="council_sc_title">Member scorecard (counts only)</string>

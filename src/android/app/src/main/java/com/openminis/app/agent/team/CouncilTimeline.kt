@@ -98,11 +98,17 @@ object CouncilTimeline {
                     append(e.reason.majorityPercent)
                 },
             )
+            // [F8] Bütçe uyarısı kayda da düşer: geçmiş koşuda "neden
+            // yavaşladı / neden durdu" sorusunun ilk yarısı burada.
+            is CouncilEvent.BudgetWarned -> Line(e.atMs, "", "budget_warn", e.line.take(200))
             is CouncilEvent.Synthesized -> Line(e.atMs, "", "synthesized", e.chars.toString())
             is CouncilEvent.Audited -> Line(
                 e.atMs, "", if (e.passed) "audited_ok" else "audited_fail",
                 e.problems.firstOrNull()?.take(120).orEmpty(),
             )
+            // [F8] Bütçe uyarısı kayda düşer: "ne zaman uyarıldım" sorusu
+            // sonradan okunabilmeli — bildirim kaçırılmış olabilir.
+            is CouncilEvent.BudgetWarned -> Line(e.atMs, "", "budget_warned", e.line.take(160))
             is CouncilEvent.Finished -> Line(e.atMs, "", "finished", e.stoppedBy.name)
         }
     }

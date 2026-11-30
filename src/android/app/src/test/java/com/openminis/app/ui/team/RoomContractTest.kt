@@ -20,6 +20,22 @@ class RoomContractTest {
     }
 
     @Test
+    fun butce_uyarisi_Kat_odasinda_gorunuyor() {
+        // F8: olay uretiliyordu ama EVENT_TYPES'ta yoktu ve hicbir oda
+        // beslemiyordu = "ureten var, gosteren yok". Uyari Kat'in sorusuna
+        // aittir ("su an ne oluyor, neden durmuyor"), sonuc odasina degil.
+        assertTrue(
+            "BudgetWarned EVENT_TYPES'ta yok",
+            RoomContract.EVENT_TYPES.contains("CouncilEvent.BudgetWarned"),
+        )
+        val floor = RoomContract.ROOMS.first { it.id == RoomContract.Id.FLOOR }
+        assertTrue(
+            "BudgetWarned'i hicbir oda beslemiyor",
+            floor.feeds.contains("CouncilEvent.BudgetWarned"),
+        )
+    }
+
+    @Test
     fun her_odanin_bir_sorusu_var() {
         RoomContract.ROOMS.forEach { r ->
             assertTrue("${r.id} sorusuz", r.question.isNotBlank())

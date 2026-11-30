@@ -85,6 +85,14 @@ object CouncilLiveRegistry {
          */
         val roundReason: RoundReason.Next? = null,
         /**
+         * [F8] Jeton bütçesi uyarısı — `RunLedger` eşiği geçtiğinde tek satır.
+         *
+         * Neden ayrı alan: uyarı **bir kez** üretilir ve koşu boyunca geçerli
+         * kalır (`roundReason` her turda yenilenir). `null` = uyarı yok; boş
+         * dize **yazılmaz**, yoksa "uyarı var" ile "uyarı boş" karışırdı.
+         */
+        val budgetWarn: String? = null,
+        /**
          * [37051] The task board this run is writing to, keyed by task id.
          *
          * Held as a map rather than a list so a task that changes state updates in
@@ -400,6 +408,18 @@ object CouncilLiveRegistry {
         _runs.update { current ->
             val run = current[runId] ?: return@update current
             current + (runId to run.copy(roundReason = reason))
+        }
+    }
+
+    /**
+     * [F8] Bütçe uyarısı. Koşu bitince **silinmez**: geçmiş koşuya bakan
+     * kullanıcı "neden burada uyarı vardı" cevabını görebilmeli. Arayüz
+     * yalnız `running` iken "şu an" diye çizer.
+     */
+    fun budgetWarn(runId: String, line: String) {
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(budgetWarn = line))
         }
     }
 

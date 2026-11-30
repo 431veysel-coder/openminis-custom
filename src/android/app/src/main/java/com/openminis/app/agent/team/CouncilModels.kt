@@ -308,6 +308,14 @@ data class CouncilOutcome(
      * assert the hand-over without a filesystem.
      */
     val requestedTasks: List<TaskRequest> = emptyList(),
+    /**
+     * F8 · 2026-11-30 — **Neden durdu**, cümle olarak. Boş = normal bitiş.
+     *
+     * `stoppedBy` bir enum: "TOKENS" der ama "kaç jeton harcandı, ne kadar
+     * kaldı" demez. Bütçeyle kesilen bir koşuda kullanıcının ilk sorusu bu
+     * oluyor; cevabı raporda olmalı, logda değil.
+     */
+    val stopReason: String = "",
 )
 
 /** Everything the screen draws, in order. */
@@ -376,5 +384,12 @@ sealed class CouncilEvent {
     data class StableRound(val streak: Int) : CouncilEvent()
     data class Synthesized(val chars: Int) : CouncilEvent()
     data class Audited(val passed: Boolean, val problems: List<String>) : CouncilEvent()
+    /**
+     * F8 · 2026-11-30 — Bütçe uyarısı (tavanın %80'i). **Bir kez** yayılır.
+     *
+     * Neden olay, neden doğrudan Bildirim: uyarı koşunun ZAMAN ÇİZGİSİNDE
+     * olmalı — "ne zaman uyarıldım" sorusu sonradan kayıttan okunabilsin.
+     */
+    data class BudgetWarned(val line: String) : CouncilEvent()
     data class Finished(val stoppedBy: CouncilStop, val verified: Boolean) : CouncilEvent()
 }

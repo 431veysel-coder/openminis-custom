@@ -138,6 +138,10 @@ class CouncilLoop(
 
         val startedAt = clock()
         var tokens = 0
+        // F8: koşu muhasebesi. Tavan bütçeden gelir — iki ayrı sayı (bütçe +
+        // defter) tutmak "biri 250k dedi, öteki 80k'da uyardı" demek olurdu.
+        val ledger = RunLedger(ceiling = budget.maxTokens)
+        var tokenStopReason = ""
         var round = 0
         var streak = 0
         var previous: ClaimMatrix? = null
@@ -167,8 +171,11 @@ class CouncilLoop(
                 stop = CouncilStop.TIME
                 break
             }
-            if (tokens >= budget.maxTokens) {
+            // F8: karar defterden. `tokens >= maxTokens` kontrolü aynı şeyi
+            // yapıyordu ama **sebep cümlesi üretmiyordu**; defter cümleyi taşır.
+            if (ledger.stopped) {
                 stop = CouncilStop.TOKENS
+                tokenStopReason = ledger.stopReason()
                 break
             }
             // [F5] "Yeter, sentezle": sentezle bitir, "konsensüs" deme.
@@ -213,7 +220,12 @@ class CouncilLoop(
                     ))
                 },
             )
-            tokens += positions.sumOf { it.tokens }
+            val roundTokens = positions.sumOf { it.tokens }
+            tokens += roundTokens
+            // F8: bu turun harcaması deftere yazılır, karar **tek** yerden
+            // okunur. Sıra önemli: önce kaydet (pozisyonlar emanet), sonra
+            // bak — tavan aşıldıysa turun cevapları yine de kayda geçer.
+            val budgetDecision = ledger.charge(RunLedger.Spend(roundTokens, by = "tur $round"))
             positions.forEach { p ->
                 p.tasks.forEach { t ->
                     val key = "${t.to.lowercase()}|${t.title.lowercase().trim()}"
@@ -222,6 +234,14 @@ class CouncilLoop(
             }
             allPositions += positions
             lastRoundPositions = positions
+            if (budgetDecision.state == RunLedger.State.WARN) {
+                emit(CouncilEvent.BudgetWarned(budgetDecision.reason))
+            }
+            if (budgetDecision.state == RunLedger.State.STOP) {
+                stop = CouncilStop.TOKENS
+                tokenStopReason = ledger.stopReason()
+                break
+            }
 
             // Nothing is in flight between rounds: every member has returned and
             // the chair has not started. Release per-round resources here.
@@ -339,6 +359,7 @@ class CouncilLoop(
             events = events,
             dissent = dissent,
             requestedTasks = requestedTasks.values.toList(),
+            stopReason = tokenStopReason,
         )
     }
 

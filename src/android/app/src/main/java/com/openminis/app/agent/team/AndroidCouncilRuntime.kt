@@ -835,6 +835,10 @@ object CouncilRunner {
                             // [F1] Tur gerekçesi: sıradaki turun **sebebi**.
                             is CouncilEvent.RoundAdvanced ->
                                 CouncilLiveRegistry.roundReason(runId, e.reason)
+                            // [F8] Bütçe uyarısı: üretiliyordu, hiçbir yere
+                            // yazılmıyordu — `.22` sınıfı. Tek satır, tek yer.
+                            is CouncilEvent.BudgetWarned ->
+                                CouncilLiveRegistry.budgetWarn(runId, e.line)
                             is CouncilEvent.Canonicalized ->
                                 CouncilLiveRegistry.phase(runId, CouncilLiveRegistry.Phase.CANONICALIZING)
                             is CouncilEvent.ConsensusReached ->
@@ -1019,6 +1023,10 @@ object CouncilRunner {
         appendLine("Stopped by: ${outcome.stoppedBy.name.lowercase()} · rounds: ${outcome.rounds} · " +
             "tokens: ${outcome.tokensUsed} (tahmini, üyeler için)")
         appendLine("Device: ${policy.label} — ${policy.reason}")
+        // [F8] Bütçeyle kesildiyse **sebep raporda**: `stoppedBy=TOKENS` tek
+        // başına "kaç jeton, ne kadar kaldı" demiyor ve kullanıcının ilk
+        // sorusu tam bu oluyor.
+        if (outcome.stopReason.isNotBlank()) appendLine("Stop reason: ${outcome.stopReason}")
         appendLine("Run: $runId")
         appendLine()
         appendLine("CONSENSUS:")
