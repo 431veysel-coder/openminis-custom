@@ -3452,6 +3452,13 @@
     <string name="council_sc_absent">%1$d rounds absent</string>
     <string name="council_sc_evidence">%1$d unsourced \"evidence\"</string>
     <string name="council_sc_evidence_unknown">sourcing not measured in this run</string>
+    <!-- [F5] Müdahale paneli. "Yeter" iki dokunuş: yanlışlıkla tur kaybetmesin. -->
+    <string name="council_steer_hint">Note to the council (goes into the next round)</string>
+    <string name="council_steer_send">Send</string>
+    <string name="council_steer_queued">%1$d note(s) queued</string>
+    <string name="council_steer_more">One more round</string>
+    <string name="council_steer_stop">Enough — synthesise</string>
+    <string name="council_steer_stop_confirm">Tap again to stop</string>
     <string name="council_tl_empty">Nothing recorded yet.</string>
     <string name="council_kind_started">started</string>
     <string name="council_kind_round_started">round started</string>

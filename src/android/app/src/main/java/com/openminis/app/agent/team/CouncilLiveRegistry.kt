@@ -114,6 +114,16 @@ object CouncilLiveRegistry {
          * büyüyen bir sızıntı olurdu.
          */
         val timeline: CouncilTimeline.State = CouncilTimeline.State(),
+        /**
+         * [F5] Kullanıcı ekseni: notlar, görüşler, durdurma isteği.
+         *
+         * Kayıt defterinde tutulur çünkü ekran (`LiveRun`'ı okur) ile koşu
+         * (`steer()` ile okur) **aynı** nesneyi görmeli. İki kopya tutmak,
+         * "ekranda yazdım ama koşuya gitmedi" sınıfını üretirdi.
+         *
+         * Matrise girmez (İ2) — `UserSteer` bu alanı yalnız prompt'a çevirir.
+         */
+        val steer: UserSteer.State = UserSteer.State(),
     ) {
         val running: Boolean get() = finished == null
     }
@@ -450,6 +460,62 @@ object CouncilLiveRegistry {
     }
 
     /** Tasks for a run, ordered open → doing → done → dropped, then oldest first. */
+    /**
+     * [F5] Kullanıcı bir not bıraktı. Sonraki turun **başında** prompt'a girer.
+     *
+     * `to` boşsa tüm üyeler görür. Sınır aşımı sessiz değil: `cappedNotes`
+     * sayar, ekran "N not gösterilmiyor" der.
+     */
+    fun steerNote(runId: String, text: String, to: String = "") {
+        val tidy = UserSteer.tidy(text)
+        if (tidy.isBlank()) return
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(
+                steer = run.steer.copy(notes = run.steer.notes + UserSteer.Note(to = to, text = tidy)),
+            ))
+        }
+    }
+
+    /** [F5] Kullanıcı görüşü. Kayda yazılır, **konsensüse girmez** (İ2). */
+    fun steerOpinion(runId: String, text: String) {
+        val tidy = UserSteer.tidy(text)
+        if (tidy.isBlank()) return
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(
+                steer = run.steer.copy(opinions = run.steer.opinions + tidy),
+            ))
+        }
+    }
+
+    /**
+     * [F5] "Yeter, sentezle". Koşu bir sonraki tur başında `USER_STOPPED` ile
+     * biter — mevcut tur iptal **edilmez**: yarıda kesilen tur, üyelerin
+     * cevaplarını çöpe atardı ve kayıt "3 tur sürdü" derken 3. turun cevabı
+     * olmazdı.
+     */
+    fun steerStop(runId: String) {
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(steer = run.steer.copy(stopRequested = true)))
+        }
+    }
+
+    /** [F5] "Bir tur daha" — paylaşılan bir sayaç, tur planına eklenir. */
+    fun steerExtraRound(runId: String) {
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(
+                steer = run.steer.copy(extraRounds = run.steer.extraRounds + 1),
+            ))
+        }
+    }
+
+    /** [F5] Koşunun okuduğu anlık görüntü. Koşu yoksa boş (varsayılan). */
+    fun steerOf(runId: String): UserSteer.State =
+        _runs.value[runId]?.steer ?: UserSteer.State()
+
     fun tasksFor(runId: String): List<TeamTask> =
         _runs.value[runId]?.tasks?.values.orEmpty().sortedWith(
             compareBy({ it.state.ordinal }, { it.createdAtMs }),

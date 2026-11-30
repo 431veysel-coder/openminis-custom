@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
@@ -21,6 +22,7 @@ import com.openminis.app.agent.team.CouncilDigest
 import com.openminis.app.agent.team.RoundReason
 import com.openminis.app.agent.team.CouncilTimeline
 import com.openminis.app.agent.team.MemberScorecard
+import com.openminis.app.agent.team.UserSteer
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
@@ -201,6 +203,11 @@ fun CouncilScreen(
                     )
                 }
             }
+
+            // [F5] Müdahale paneli: izlemekten katılmaya geçiş. Yalnız canlı
+            // koşuda çizilir — bitmiş koşuya not yazmak, gönderilmeyecek bir
+            // mesaj yazmak olurdu (vaat sınıfı).
+            SteerPanel(runId = runId, running = running, steer = live?.steer)
 
             TabStrip(selected = tab, onSelect = { tab = it })
 
@@ -461,6 +468,94 @@ private fun MemberBox(
                     modifier = Modifier.padding(top = 4.dp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * [F5 · 2026-11-30] **Kullanıcı ekseni — alt panel.**
+ *
+ * ## Neden burada, ayrı bir sekmede değil
+ *
+ * Not yazmak için sekme değiştirmek, "konuşurken not al" eylemini üç dokunuşa
+ * çıkarır. Panel koşu ekranının her odasında görünür; yazılan not bir sonraki
+ * turda üyelerin promptuna girer.
+ *
+ * ## Neden "yeter, sentezle" iki dokunuş
+ *
+ * Tek dokunuşla koşuyu bitirmek, yanlışlıkla bir turun cevaplarını çöpe atmak
+ * demek. Düğme önce "emin misin" durumuna geçer, ikinci dokunuşta gönderir —
+ * `stopAsked` deseninin aynısı.
+ *
+ * ## Ne yapmaz
+ *
+ * Konsensüse **girmez** (İ2): burası `UserSteer` durumunu yazar, matrise hiçbir
+ * şey yazmaz. Gönderilen görüş kayıtta "kullanıcı: …" satırı olarak yaşar.
+ */
+@Composable
+private fun SteerPanel(
+    runId: String,
+    running: Boolean,
+    steer: UserSteer.State?,
+) {
+    if (!running) return
+    var draft by remember(runId) { mutableStateOf("") }
+    var stopAsked by remember(runId) { mutableStateOf(false) }
+    val notes = steer?.notes.orEmpty()
+    val opinions = steer?.opinions.orEmpty()
+
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                modifier = Modifier.weight(1f),
+                placeholder = { Text(stringResource(R.string.council_steer_hint), style = MaterialTheme.typography.bodySmall) },
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodySmall,
+            )
+            TextButton(
+                enabled = draft.isNotBlank(),
+                onClick = {
+                    // Not + görüş aynı metinden: not üyelerin promptuna girer,
+                    // görüş kayda yazılır. İkisini ayrı düğme yapmak, aynı
+                    // cümleyi iki yere yazmayı gerektirirdi.
+                    CouncilLiveRegistry.steerNote(runId, draft)
+                    CouncilLiveRegistry.steerOpinion(runId, draft)
+                    draft = ""
+                },
+            ) { Text(stringResource(R.string.council_steer_send)) }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (notes.isNotEmpty() || opinions.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.council_steer_queued, notes.size),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+            TextButton(onClick = { CouncilLiveRegistry.steerExtraRound(runId) }) {
+                Text(stringResource(R.string.council_steer_more), style = MaterialTheme.typography.labelSmall)
+            }
+            TextButton(
+                onClick = {
+                    if (stopAsked) {
+                        CouncilLiveRegistry.steerStop(runId)
+                        stopAsked = false
+                    } else {
+                        stopAsked = true
+                    }
+                },
+            ) {
+                Text(
+                    stringResource(if (stopAsked) R.string.council_steer_stop_confirm else R.string.council_steer_stop),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (stopAsked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

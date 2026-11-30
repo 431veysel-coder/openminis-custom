@@ -2762,6 +2762,13 @@
     <string name="council_sc_absent">%1$d tur gelmedi</string>
     <string name="council_sc_evidence">%1$d kaynaksız \"kanıt\"</string>
     <string name="council_sc_evidence_unknown">bu koşuda kaynak ölçülmedi</string>
+    <!-- [F5] Müdahale paneli. "Yeter" iki dokunuş: yanlışlıkla tur kaybetmesin. -->
+    <string name="council_steer_hint">Konseye not (sonraki tura girer)</string>
+    <string name="council_steer_send">Gönder</string>
+    <string name="council_steer_queued">%1$d not sırada</string>
+    <string name="council_steer_more">Bir tur daha</string>
+    <string name="council_steer_stop">Yeter, sentezle</string>
+    <string name="council_steer_stop_confirm">Durdurmak için yine dokun</string>
     <string name="council_tl_empty">Henüz bir şey kaydedilmedi.</string>
     <string name="council_kind_started">başladı</string>
     <string name="council_kind_round_started">tur başladı</string>

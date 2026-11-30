@@ -720,6 +720,10 @@ object CouncilRunner {
                 // a timer guessing at boundaries.
                 com.openminis.app.agent.team.AskTeammateQuota.resetRound(runId)
             },
+            // [F5] Kullanıcı ekseni: ekran aynı kayıt defterine yazar, koşu
+            // aynı yerden okur. Tek kaynak — iki kopya "yazdım ama gitmedi"
+            // sınıfını üretirdi.
+            steer = { CouncilLiveRegistry.steerOf(runId) },
         )
 
         // [37128 · A1] Durdurma tutamağı. Kaydedilen şey `job::cancel`;

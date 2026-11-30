@@ -141,7 +141,15 @@ class CouncilLoop(
         val requestedTasks = LinkedHashMap<String, TaskRequest>()
 
         while (true) {
-            if (round >= budget.maxRounds) {
+            // [F5] Kullanıcı ekseni turun BAŞINDA bir kez okunur: aynı turun
+            // bütün üyeleri aynı notu görsün diye (tur ortasında okunursa
+            // "aynı brief, aynı tur" varsayımı bozulur).
+            val userNow = steer()
+            // "Bir tur daha" tur planını büyütür; tavan yine `budget`ın
+            // güvenlik sınırından geçer (MAX_ROUNDS_CAP).
+            val roundCap = (budget.maxRounds + userNow.extraRounds)
+                .coerceAtMost(CouncilBudget.MAX_ROUNDS_CAP)
+            if (round >= roundCap) {
                 stop = CouncilStop.ROUNDS
                 break
             }
@@ -153,9 +161,8 @@ class CouncilLoop(
                 stop = CouncilStop.TOKENS
                 break
             }
-            // [F5] Kullanıcı "yeter, sentezle" dedi: sentezle bitir, konsey
-            // anlaştı deme. Tur artırılmadan ÖNCE okunur.
-            val userNow = steer()
+            // [F5] "Yeter, sentezle": sentezle bitir, "konsensüs" deme.
+            // Tur artırılmadan ÖNCE okunur.
             if (userNow.stopRequested) {
                 stop = CouncilStop.USER_STOPPED
                 break
