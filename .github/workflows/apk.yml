@@ -416,6 +416,11 @@ jobs:
             echo "org.gradle.parallel=true"
           } >> gradle.properties
 
+      # [2026-11-30] FILTRE BIR BOSLUKTU: yalniz `ozel.*` kosuyordu, 785 test
+      # dosyasinin 23'u. `agent/team` (10 dosya, saf JVM) kapsam disiydi —
+      # F3'te `CouncilTimelineCodecTest` yazildi ve bu is "yesil" gorunurken
+      # o test HIC KOSMADI (olculdu: 46329156593). Konsey cekirdegi bu forkun
+      # kendi kodu; testi kosmuyorsa yesil bir sey kanitlamiyor.
       - name: Fork tests (blocking)
         # Our own code, our own tests. A red here is a regression in something
         # this fork added and upstream will never test.
@@ -426,7 +431,10 @@ jobs:
           mkdir -p "$(dirname "$LOG")"
           # [H-013] Bu adım .54'te 429 yüzünden kırmızı çıktı; aynı sarmalayıcı.
           bash ../../scripts/ci/gradle_retry.sh "$LOG" \
-            ./gradlew :app:testGithubDebugUnitTest --tests 'com.openminis.app.ozel.*' --stacktrace
+            ./gradlew :app:testGithubDebugUnitTest \
+              --tests 'com.openminis.app.ozel.*' \
+              --tests 'com.openminis.app.agent.team.*' \
+              --stacktrace
 
       # [37094] A red test is the case where the HTML report and the raw console
       # log matter most, so both are uploaded unconditionally.
