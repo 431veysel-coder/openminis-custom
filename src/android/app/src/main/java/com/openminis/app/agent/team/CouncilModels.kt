@@ -18,11 +18,11 @@ package com.openminis.app.agent.team
  *  - [Stance] is three values, not a score: agree / disagree / not sure. A
  *    number would invite averaging, and averaging "we should not ship this" with
  *    "we should" gives "ship it a bit".
- *  - [Position.falsifier] is mandatory because an unfalsifiable claim cannot
+ *  - `Position.falsifier` is mandatory because an unfalsifiable claim cannot
  *    lose an argument, so it would win every discussion by default.
  */
 
-/** Where a point's authority comes from. `EVIDENCE` without a source is downgraded (see [Point.hasSource]). */
+/** Where a point's authority comes from. `EVIDENCE` without a source is downgraded (see `Point.hasSource`). */
 enum class Basis(val wire: String) {
     EVIDENCE("evidence"),
     REASONING("reasoning"),
@@ -81,7 +81,7 @@ data class Change(
     val to: Stance,
     val why: String,
 ) {
-    /** A reversal with no stated reason is logged and flagged; see [Position.unstableReversals]. */
+    /** A reversal with no stated reason is logged and flagged; see `Position.unstableReversals`. */
     val explained: Boolean get() = why.isNotBlank()
 }
 
@@ -110,7 +110,7 @@ data class TaskRequest(
 
 /**
  * What a member returns for one round. This is the ONLY thing a member hands
- * back: prose in a report is welcome inside [claim] and [Point.text], but the
+ * back: prose in a report is welcome inside [claim] and `Point.text`, but the
  * machine-readable part is what gets compared.
  */
 data class Position(
@@ -268,6 +268,14 @@ enum class CouncilStop {
     TOKENS,
     NO_POSITIONS,
     CANCELLED,
+
+    /**
+     * [F5] Kullanıcı "yeter, sentezle" dedi.
+     *
+     * `CONVERGED` ile bitirmek "konsey anlaştı" demek olurdu; bu bir yalan.
+     * Kullanıcı bir üye değil (İ2), durdurma kararı da konsey kararı değil.
+     */
+    USER_STOPPED,
 }
 
 /** One run's outcome. Every field here ends up in the report or the screen. */

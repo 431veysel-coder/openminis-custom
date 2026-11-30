@@ -21,7 +21,7 @@ interface CouncilModel {
 }
 
 interface CouncilMemberRunner {
-    /** Runs [member] on [prompt]. Must not throw: failures come back as [RawReply.failure]. */
+    /** Runs [member] on [prompt]. Must not throw: failures come back as `RawReply.failure`. */
     suspend fun run(member: TeamMember, prompt: String, round: Int): RawReply
 }
 
@@ -47,7 +47,7 @@ interface CouncilMemberRunner {
  * - **No per-member retry inside a round.** A member that fails is `absent` and
  *   the round proceeds. Retrying one member while four wait is how a 2-minute
  *   round becomes a 12-minute one.
- * - **No catch of [kotlinx.coroutines.CancellationException].** Cancellation
+ * - **No catch of `kotlinx.coroutines.CancellationException`.** Cancellation
  *   propagates: the caller (the screen, or `team_run`) owns "stop and synthesise
  *   what we have", and swallowing it here would make the stop button unreliable.
  *
@@ -77,6 +77,16 @@ class CouncilLoop(
      * 37062 (sub-agent budget) the same seam.
      */
     private val onRoundEnd: suspend (round: Int) -> Unit = {},
+    /**
+     * [F5] Kullanıcı ekseni. Her turun **başında** bir kez okunur.
+     *
+     * Neden tur başında: tur ortasında okunursa aynı turun üyeleri farklı
+     * anlardaki notu görür ve "aynı brief, aynı tur" varsayımı bozulur —
+     * o zaman "anlaşamadılar" cümlesi bir şey ifade etmez.
+     *
+     * Varsayılan boş: mevcut çağrı yerleri değişmez, davranış aynı kalır.
+     */
+    private val steer: () -> UserSteer.State = { UserSteer.State() },
 ) {
 
     suspend fun run(
@@ -143,6 +153,13 @@ class CouncilLoop(
                 stop = CouncilStop.TOKENS
                 break
             }
+            // [F5] Kullanıcı "yeter, sentezle" dedi: sentezle bitir, konsey
+            // anlaştı deme. Tur artırılmadan ÖNCE okunur.
+            val userNow = steer()
+            if (userNow.stopRequested) {
+                stop = CouncilStop.USER_STOPPED
+                break
+            }
             round++
 
             // Questions asked in the previous round, addressed to each member.
@@ -162,6 +179,7 @@ class CouncilLoop(
                 questionsFor = { member ->
                     byTarget[member.name.lowercase()].orEmpty()
                 },
+                steer = userNow,
                 onPosition = { position ->
                     if (!position.absent) {
                         registerEvidence(position, round, evidence, usedEvidenceIds)
@@ -313,6 +331,7 @@ class CouncilLoop(
         evidence: List<CitationAudit.Evidence>,
         questionsFor: (TeamMember) -> List<Question>,
         onPosition: (Position) -> Unit,
+        steer: UserSteer.State = UserSteer.State(),
     ): List<Position> {
         val results = mutableListOf<Position>()
         // Computed ONCE per round, not once per member: the board cannot change
@@ -334,8 +353,12 @@ class CouncilLoop(
             val slice = wave.map { memberList[it] }
             val positions = coroutineScope {
                 slice.map { member ->
+                    // [F5] Kullanıcı notu üyeye ÖZEL eklenir; `brief` herkese
+                    // bayt-bayt aynı kalır (o kural bozulursa "anlaşamadılar"
+                    // cümlesi anlamsızlaşır). Boş not → boş metin.
+                    val userBlock = UserSteer.promptBlock(steer, member.name)
                     val prompt = if (round == 1) {
-                        CouncilPrompts.openingRound(brief)
+                        CouncilPrompts.openingRound(brief) + userBlock
                     } else {
                         CouncilPrompts.nextRound(
                             brief = brief,
@@ -348,7 +371,7 @@ class CouncilLoop(
                             // other side's next-round position, which is the
                             // queue path and needs no second channel here.
                             addressedAnswers = emptyList(),
-                        )
+                        ) + userBlock
                     }
                     async {
                         val reply = runCatching {
