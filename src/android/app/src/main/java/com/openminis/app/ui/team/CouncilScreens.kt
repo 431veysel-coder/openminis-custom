@@ -20,6 +20,7 @@ import com.openminis.app.ui.team.office.OfficeGrid
 import com.openminis.app.agent.team.CouncilDigest
 import com.openminis.app.agent.team.RoundReason
 import com.openminis.app.agent.team.CouncilTimeline
+import com.openminis.app.agent.team.MemberScorecard
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
@@ -215,6 +216,8 @@ fun CouncilScreen(
                     answer = report,
                     dissent = live?.dissent.orEmpty(),
                     recorded = recorded,
+                    // [F4] Karne: üye başına duruş sayıları. Karar vermez.
+                    scoreRows = MemberScorecard.ofLines(live?.claims.orEmpty()),
                 )
                 3 -> ComparisonRoom(live = live, recorded = recorded?.matrix)
                 // [37131] "İletişim" odası "İlişkiler"e katlandı: sorular,
@@ -469,6 +472,7 @@ private fun DecisionTab(
     answer: String?,
     dissent: List<String>,
     recorded: TeamRunStore.Header?,
+    scoreRows: List<MemberScorecard.Row> = emptyList(),
 ) {
     LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 640.dp)) {
         item {
@@ -505,9 +509,55 @@ private fun DecisionTab(
                         )
                     }
                 }
+
+                // [F4] Üye karnesi. Yalnız **sayar**: "kim kaç iddiaya dokundu,
+                // kaç kez belirsiz dedi". Karar yargısı yok — o, raporun işi.
+                // Veri yoksa satır çizilmez; "ölçülemedi" yazar (İ4).
+                if (scoreRows.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.council_sc_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(top = 16.dp),
+                    )
+                    scoreRows.forEach { row ->
+                        Text(
+                            text = scoreLine(row),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
             }
         }
     }
+}
+
+/**
+ * [F4] Bir karne satırı. Nötr dil: "12 kez belirsiz dedi" — "işe yaramaz" değil.
+ *
+ * Pozisyon verisi yoksa kanıt sütunu **uydurulmaz**, "ölçülemedi" yazar (İ4).
+ */
+@Composable
+private fun scoreLine(row: MemberScorecard.Row): String {
+    val pct = (row.uncertainRate * 100).toInt()
+    // Metinler ÖNCE hesaplanır: `stringResource` bir @Composable çağrısı,
+    // `buildString` lambası içinde bırakmak derleyiciye bağlı bir risktir.
+    val claimsText = stringResource(R.string.council_sc_claims, row.claims)
+    val uncertainText = stringResource(R.string.council_sc_uncertain, row.uncertain, pct)
+    val absentText = stringResource(R.string.council_sc_absent, row.absentRounds)
+    val evidence = row.sourcelessEvidence
+    val evidenceText = if (evidence == null) {
+        stringResource(R.string.council_sc_evidence_unknown)
+    } else {
+        stringResource(R.string.council_sc_evidence, evidence)
+    }
+    return buildString {
+        append(row.member).append(" · ").append(claimsText)
+        if (row.uncertain > 0) append(" · ").append(uncertainText)
+        if (row.absentRounds > 0) append(" · ").append(absentText)
+        append(" · ").append(evidenceText)
+    }
+}
 }
 
 /**

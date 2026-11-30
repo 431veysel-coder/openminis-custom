@@ -2755,6 +2755,13 @@
     <string name="council_tl_title">Kayıt</string>
     <string name="council_tl_truncated">En eski %1$d satır gösterilmiyor (bellek sınırlı).</string>
     <string name="council_tl_saved">Son koşu (bitmiş) — diskten okundu, canlı değil.</string>
+    <!-- [F4] Üye karnesi: yalnız sayar, karar vermez. -->
+    <string name="council_sc_title">Üye karnesi (yalnız sayar)</string>
+    <string name="council_sc_claims">%1$d iddia</string>
+    <string name="council_sc_uncertain">%1$d kez belirsiz (%%%2$d)</string>
+    <string name="council_sc_absent">%1$d tur gelmedi</string>
+    <string name="council_sc_evidence">%1$d kaynaksız \"kanıt\"</string>
+    <string name="council_sc_evidence_unknown">bu koşuda kaynak ölçülmedi</string>
     <string name="council_tl_empty">Henüz bir şey kaydedilmedi.</string>
     <string name="council_kind_started">başladı</string>
     <string name="council_kind_round_started">tur başladı</string>

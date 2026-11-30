@@ -3445,6 +3445,13 @@
     <string name="council_tl_title">Transcript</string>
     <string name="council_tl_truncated">Oldest %1$d lines are not shown (memory is bounded).</string>
     <string name="council_tl_saved">Last run (finished) — read from disk, not live.</string>
+    <!-- [F4] Üye karnesi: yalnız sayar, karar vermez. -->
+    <string name="council_sc_title">Member scorecard (counts only)</string>
+    <string name="council_sc_claims">%1$d claims</string>
+    <string name="council_sc_uncertain">%1$d× unsure (%2$d%%)</string>
+    <string name="council_sc_absent">%1$d rounds absent</string>
+    <string name="council_sc_evidence">%1$d unsourced \"evidence\"</string>
+    <string name="council_sc_evidence_unknown">sourcing not measured in this run</string>
     <string name="council_tl_empty">Nothing recorded yet.</string>
     <string name="council_kind_started">started</string>
     <string name="council_kind_round_started">round started</string>
