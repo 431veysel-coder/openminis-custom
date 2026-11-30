@@ -120,7 +120,9 @@ class MemberScorecardTest {
         val rows = MemberScorecard.ofLines(lines)
         assertEquals(listOf("Ayşe", "Bora"), rows.map { it.member })
         assertEquals(listOf(2, 2), rows.map { it.claims })
-        assertEquals(listOf(2, 0), rows.map { it.support })
+        // Ayşe: C1 destek, C2 destek -> 2 destek. Bora: C1 destek, C2 karşı -> 1/1.
+        // (İlk yazımda Bora'nın C1 desteğini atlamıştım; CI yakaladı.)
+        assertEquals(listOf(2, 1), rows.map { it.support })
         assertEquals(listOf(0, 1), rows.map { it.oppose })
         rows.forEach { assertNull("canlı yolda pozisyon verisi yok", it.sourcelessEvidence) }
     }
