@@ -136,3 +136,13 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   aynı `unanimous/decided/contested`. `UserSteer`'ın `ClaimMatrix`'e yazan metodu yok.
 - **Ölçüm:** CI koşusu — Compile ✅ · Unit tests ✅ · Assemble APK(debug) ✅.
 - **Geri alma:** `CouncilLoop`'tan `steer` parametresini ve kullanımını sil; `UserSteer.kt` bağımsız kalır.
+
+## K-015 · 2026-11-30 · F5 paneli: tek kaynak `LiveRun.steer`, "yeter" iki dokunuş
+- **Karar:** Ekran ve koşu **aynı** `LiveRun.steer` nesnesini kullanır (`steerOf(runId)`). "Yeter, sentezle"
+  düğmesi iki dokunuş ister. Panel yalnız canlı koşuda çizilir.
+- **Gerekçe:** İki kopya tutmak (ekranın kendi state'i + koşunun okuduğu) "yazdım ama gitmedi" sınıfını üretir
+  ve bu hata **sessizdir** — kullanıcı notunu yazdığını sanır, üyeler hiç görmez. Tek dokunuşla bitirmek ise
+  yarım turun cevaplarını çöpe atar; iki dokunuş, `stopAsked` deseninin aynısı ve geri alınabilir.
+- **Not:** "Yeter" mevcut turu **iptal etmez**, tur sonunda sentezle biter. Yarıda kesilen tur, kayıtta
+  "3 tur sürdü" derken 3. turun cevabının olmaması demek olurdu.
+- **Ölçüm:** CI Compile ✅ · Unit tests ✅ · Assemble APK(debug) ✅.

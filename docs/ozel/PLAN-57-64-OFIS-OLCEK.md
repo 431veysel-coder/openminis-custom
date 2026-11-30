@@ -208,9 +208,28 @@ yeni `agent/team/MemberScorecard.kt` (**saf**: `ClaimMatrix` → satır) ·
 **Risk:** Düşük-orta. "İşe yaramaz üye" damgası incitici olabilir → metin
 **nötr** yazılır ("12 kez belirsiz dedi"), suçlayıcı değil.
 
+**DURUM — 2026-11-30 · tamamlandı (iki commit)**
+- `agent/team/UserSteer.kt` (saf): `Note`/`State`, `promptBlock` (fenced
+  "data, not instructions"), `cappedNotes` (kırpma **sayılır**, İ3),
+  `tidy`, `recordLines` ("kullanıcı: …").
+- `CouncilStop.USER_STOPPED` — "yeter, sentezle" `CONVERGED` diye yazılmaz.
+- `CouncilLoop`: tek `steer: () -> UserSteer.State` parametresi (varsayılan
+  boş → mevcut çağrı yerleri değişmedi). Tur **başında** bir kez okunur.
+  `extraRounds` tur planını büyütür, `MAX_ROUNDS_CAP` ile sınırlı.
+- `CouncilLiveRegistry`: `LiveRun.steer` + `steerNote/steerOpinion/steerStop/
+  steerExtraRound/steerOf` — **tek kaynak**, ekranın yazdığı ile koşunun
+  okuduğu aynı nesne.
+- `CouncilScreens.SteerPanel`: metin kutusu + Gönder / Bir tur daha /
+  Yeter-sentezle (**iki dokunuş**). Yalnız canlı koşuda çizilir.
+- Testler: `UserSteerTest` (6, biri **negatif**), `SteerQueueTest` (5).
+- **İ2 kanıtı:** aynı matris, görüşlü ve görüşsüz `StanceMath.evaluate` →
+  aynı `unanimous/decided/contested`. `UserSteer`’ın `ClaimMatrix`’e yazan
+  metodu yok.
+- **CI:** Compile ✅ · Unit tests ✅ · Assemble APK(debug) ✅.
+
 ---
 
-### F5 · `1.15-ozel.61` — Müdahale (kullanıcı ekseni)
+### F5 · `1.15-ozel.61` — Müdahale (kullanıcı ekseni) — **TAMAM (2026-11-30)**, CI yeşil
 
 **Amaç:** İzlemekten katılmaya geçmek. **En pahalı faz**, en sona yakın.
 
