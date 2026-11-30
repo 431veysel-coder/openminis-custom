@@ -112,7 +112,12 @@ class RunLedger(
     /** Tek çağrı için ön kontrol: bu harcama yapılabilir mi? */
     fun canSpend(estimate: Int): Boolean = !stopped && spent + estimate <= ceiling
 
-    private fun stopReason(): String =
+    /**
+     * Durdurma gerekçesi — içeride `charge()` döndürürken de, dışarıda
+     * `CouncilLoop` "stop" sınırını okurken de **aynı** cümle olmalı.
+     * İki yerde iki farklı metin, aynı durum için iki farklı hikâye olurdu.
+     */
+    fun stopReason(): String =
         "Koşu bütçesi doldu: $spent / $ceiling jeton. Yeni model çağrısı başlatılmıyor. " +
             "Sonuçlar elde olduğuyla yazıldı — devam etmek için bütçeyi artırın ya da " +
             "koşuyu küçültün (daha az üye / daha az tur)."
