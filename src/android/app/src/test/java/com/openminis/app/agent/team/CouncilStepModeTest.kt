@@ -73,20 +73,36 @@ class CouncilStepModeTest {
     }
 
     @Test
-    fun duraklat_otomatigi_adima_cevirir() = runTest {
+    fun duraklat_otomotigi_adima_cevirir_ve_iz_adimi_sayar() = runTest {
         val c = StepController(CouncilMode.AUTO)
         c.pause()
         assertEquals(CouncilMode.STEP, c.mode)
         val job = async { c.gate() }
         advanceUntilIdle()
         assertTrue("duraklatıldıktan sonra beklemeli", job.isActive)
-        c.resume()
-        // `resume` izin bırakmaz; bekleyen adım ancak ▶ ya da ⏭ ile açılır.
-        advanceUntilIdle()
-        assertTrue("resume tek başına bekleyeni açmamalı", job.isActive)
+        // ▶ duraklatılmış koşuyu BİR adım ilerletir ve numaralar.
         c.next()
         advanceUntilIdle()
         assertEquals(1, job.await())
+    }
+
+    @Test
+    fun resume_bekleyeni_acmaz_sonraki_adimlari_ise_bekletmez() = runTest {
+        val c = StepController(CouncilMode.STEP)
+        val stuck = async { c.gate() }
+        advanceUntilIdle()
+        assertTrue(stuck.isActive)
+        // `resume()` yalnız modu çevirir: askıdaki adım kendi iznini bekler.
+        // Bu bilinçli: modu çevirmek, o an bekleyen işi "yaptı" saymamalı.
+        c.resume()
+        advanceUntilIdle()
+        assertTrue("resume tek başına bekleyeni açmamalı", stuck.isActive)
+        c.next()
+        advanceUntilIdle()   // otomatiğe dönmüş → numaralanmaz
+        assertNull(stuck.await())
+        // Ve sonraki adımlar hiç beklemez.
+        assertNull(c.gate())
+        assertEquals(CouncilMode.AUTO, c.mode)
     }
 
     @Test
@@ -102,5 +118,8 @@ class CouncilStepModeTest {
         val third = async { c.gate() }
         advanceUntilIdle()
         assertTrue("üçüncü adım izinsiz geçmemeli", third.isActive)
+        // runTest, bitmemiş coroutine bırakırsa hata verir (UncompletedCoroutines
+        // Error). Bekleyen adımı kapatmak testin sorumluluğu.
+        third.cancel()
     }
 }
