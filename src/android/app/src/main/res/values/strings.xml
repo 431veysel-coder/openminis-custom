@@ -3444,6 +3444,7 @@
     <string name="council_not_relations">Does not show tool output or the report.</string>
     <string name="council_tl_title">Transcript</string>
     <string name="council_tl_truncated">Oldest %1$d lines are not shown (memory is bounded).</string>
+    <string name="council_tl_saved">Last run (finished) — read from disk, not live.</string>
     <string name="council_tl_empty">Nothing recorded yet.</string>
     <string name="council_kind_started">started</string>
     <string name="council_kind_round_started">round started</string>

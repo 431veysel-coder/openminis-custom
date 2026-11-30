@@ -166,6 +166,22 @@ sınıf + test şart.
 
 **Risk:** Düşük.
 
+**DURUM — 2026-11-30 · kod yazıldı (derleme cihazda koşulamıyor, bkz. §9)**
+- `agent/team/CouncilTimelineCodec.kt` (yeni, saf): `encode`/`decode`, `VERSION = 1`,
+  `MAX_BYTES = 64 KB`, `DETAIL_LIMIT = 80`. Tavan aşılırsa **en yeni satırlar kalır**,
+  düşen sayısı `dropped`'a eklenir — kırpma sayılır, sessiz değil.
+- `TeamRunStore.saveTimeline/timeline`: `timeline.json` ayrı dosya, atomik (tmp+rename),
+  bozuk dosya `timeline.json.bad` adına **taşınır**, silinmez.
+- `AndroidCouncilRuntime`: yazma hem biten hem **iptal edilen** koşuda (`.59` dersinin devamı).
+- `CouncilScreens.TimelineRoom(live, runId)`: canlı yoksa diskten okur, etiket
+  **"son koşu (bitmiş)"** (`council_tl_saved`, en+tr).
+- **Ölçüm düzeltmesi:** plan 500 satırı ~20 KB tahmin ediyordu; kodlayıcı ölçümü
+  **~110 bayt/satır → 500 satır ≈ 55 KB**. Tavan 64 KB olduğu için 500 satır sığar;
+  900 satırlık kayıtta **507 korunur / 393 sayılır** (Python aynası ile doğrulandı).
+- **Kapı sonucu:** `kapi.py` **15/15 yeşil** (`parite` dahil).
+- **AÇIK:** `CouncilTimelineCodecTest` yazıldı ama **koşturulamadı** — PRoot'ta JVM
+  başlamıyor (`Failed to mark memory page as executable`). CI'da koşacak.
+
 ---
 
 ### F4 · `1.15-ozel.60` — Üye karnesi
@@ -545,3 +561,24 @@ panel **canlı durum göstermez**. Aynı soruya iki cevap verme riski böyle kap
 - **Cihazda sınama**: ses, TalkBack, DNS.
 - **Canlı içerik**: sanal ekranda yalnız durum karesi var.
 - **`TotalPss` ölçümü** — Shizuku kapalı; §2'deki TAHMİN satırları ölçüme çevrilecek.
+
+## 9 · Açık teknik sınır: cihazda JVM başlamıyor (2026-11-30 · ÖLÇÜLDÜ)
+
+`java`, `javac`, `gradle` cihazda **kurulu** ama hiçbiri çalışmıyor:
+
+```
+$ java -version
+Error occurred during initialization of VM
+Failed to mark memory page as executable - check if grsecurity/PaX is enabled
+$ java -Xint -version   → aynı hata
+```
+
+Sebep: PRoot sandbox'ı çalıştırılabilir bellek eşlemesine (`mmap PROT_EXEC`) izin vermiyor.
+`-Xint` bile kurtarmıyor çünkü JVM'in kendi önyükleyicisi bu izni istiyor.
+
+**Sonucu:** bu cihazda Kotlin derlemesi ve JVM testi **imkânsız**. Yerel doğrulama yalnız
+statik kapılarla (`kapi.py`) sınırlı; derleme ve test **yalnız CI'da** koşar.
+Bu, "yerel yeşil ≠ derlenir" sınıfının kalıcı sebebidir ve `KARAR-DEFTERI` K-009'da kayıtlı.
+
+**Yapılan telafi:** yeni saf algoritmalar (bu fazda `CouncilTimelineCodec`) ayrıca
+Python aynasıyla doğrulanıyor — davranış kanıtı, sözdizimi kanıtı değil.

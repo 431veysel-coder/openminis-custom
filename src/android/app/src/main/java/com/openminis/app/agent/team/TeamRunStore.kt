@@ -40,6 +40,7 @@ object TeamRunStore {
     private const val DIR = "team-runs"
     private const val HEADER = "run.json"
     private const val REPORT = "report.md"
+    private const val TIMELINE = "timeline.json"
 
     fun directory(context: Context): File = File(context.filesDir, DIR)
     private fun runDir(context: Context, runId: String): File = File(directory(context), runId)
@@ -192,6 +193,73 @@ object TeamRunStore {
 
     fun report(context: Context, runId: String): String? =
         runCatching { File(runDir(context, runId), REPORT).readText() }.getOrNull()
+
+    /**
+     * [F3 · 2026-11-30] **Zaman çizgisini diske yaz.**
+     *
+     * ## Neden `run.json`'a gömülmedi
+     *
+     * Ölçüm (plan §F3'teki tahminin düzeltmesi): 500 satır ≈ **55 KB**, tahmin
+     * 20 KB idi. `run.json`'a gömmek koşu **listesini** her açılışta 55 KB
+     * ayrıştırmaya zorlardı — liste tek ekran, kayıt ise açılınca yüklenen bir
+     * sekme. Ayrı dosya, ayrı maliyet.
+     *
+     * ## Neden kırpma sayılır
+     *
+     * `CouncilTimelineCodec.encode` tavanı aşarsa en eski satırları düşürür ve
+     * `dropped` sayacını büyütür. Sayaç dosyada yaşadığı için yeniden açılışta
+     * ekran "en eski N olay gösterilmiyor" diyebilir. Sessiz kırpma, eksik
+     * kaydı tam göstermek olurdu.
+     *
+     * Best-effort: yazılamazsa koşu yine biter, yalnız dönüş değeri `false`.
+     */
+    fun saveTimeline(context: Context, runId: String, state: CouncilTimeline.State): Boolean {
+        // Boş kayıt yazılmaz: "kayıt var ama boş" diye okunurdu.
+        if (state.lines.isEmpty()) return false
+        val dir = runDir(context, runId)
+        dir.mkdirs()
+        return runCatching {
+            val text = CouncilTimelineCodec.encode(state)
+            val tmp = File(dir, "$TIMELINE.tmp")
+            tmp.writeText(text)
+            val target = File(dir, TIMELINE)
+            if (target.exists()) target.delete()
+            val moved = tmp.renameTo(target)
+            AppLogger.info(
+                TAG,
+                "timeline $runId lines=${state.lines.size} bytes=${text.toByteArray(Charsets.UTF_8).size}" +
+                    (if (state.dropped > 0) " dropped=${state.dropped}" else "") +
+                    " ok=$moved",
+            )
+            moved
+        }.getOrElse {
+            AppLogger.info(TAG, "timeline $runId not saved: ${it.message}")
+            false
+        }
+    }
+
+    /**
+     * [F3] Son yazılmış zaman çizgisi, ya da `null`.
+     *
+     * Bozuk dosya **silinmez**: `timeline.json.bad` adına taşınır ve bir satır
+     * log düşer (`GrantStorage` kalıbı). Böylece (a) hata kaybolmaz, (b) bir
+     * bozuk kayıt koşu listesini kullanılamaz hâle getirmez.
+     */
+    fun timeline(context: Context, runId: String): CouncilTimeline.State? {
+        val file = File(runDir(context, runId), TIMELINE)
+        if (!file.exists()) return null
+        val text = runCatching { file.readText() }.getOrNull() ?: return null
+        val state = CouncilTimelineCodec.decode(text)
+        if (state == null) {
+            runCatching {
+                val bad = File(file.parentFile, "$TIMELINE.bad")
+                if (bad.exists()) bad.delete()
+                file.renameTo(bad)
+            }
+            AppLogger.info(TAG, "timeline $runId unreadable → moved to $TIMELINE.bad")
+        }
+        return state
+    }
 
     /**
      * [37061] Delete a run: its record AND the members' workspace directories.

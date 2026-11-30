@@ -62,6 +62,14 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # hepsini kırmızı yapmak kapıyı susturur. Amaç: "yazdım, bağlamadım"
     # sınıfını (brief(), needsCapture) tur içinde görmek.
     "olu-kod": ([sys.executable, "scripts/ozel/olu-kod.py", "--sadece-yeni"], False),
+    # [2026-11-29] Test kalitesi: 6 821 @Test içinde "her zaman yeşil" test
+    # sınıfı (iddiasız gövde). Uyarı kapısı: mevcut 2 tanılama testi bilinerek
+    # uyarı seviyesinde bırakıldı, yeni ihlal çıkarsa bildirir.
+    "test-kalite": ([sys.executable, "scripts/ozel/test-kalite.py"], False),
+    # [2026-11-30] Platform paritesi: aynı kural sabiti iki kod tabanında
+    # (1 733 Kotlin / 1 040 Swift) aynı değeri taşımalı. Zorunlu: sapma
+    # fark edilmeden cihaza gidiyordu.
+    "parite": ([sys.executable, "scripts/ozel/parite.py"], True),
     # [37117] Görünürlük: "anahtar açık" ile "kullanıcı görüyor" aynı şey mi?
     # Aynı sınıf dört kez tekrar etti (STATION, sağlık, sanal ekran, sağlık
     # yeniden). `integration_audit` "BAĞLI" derken doğruyu söylüyordu; eksik

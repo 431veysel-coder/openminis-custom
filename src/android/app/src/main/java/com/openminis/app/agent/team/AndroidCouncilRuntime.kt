@@ -84,7 +84,7 @@ class AndroidCouncilRuntime(
     /**
      * [37062] The run's shared sub agent budget.
      *
-     * Set by the caller before the first round; [RunSubAgentBudget.DISABLED]
+     * Set by the caller before the first round; `RunSubAgentBudget.DISABLED`
      * until then so a member that somehow runs early is throttled rather than
      * unlimited.
      */
@@ -379,7 +379,7 @@ class AndroidCouncilRuntime(
      * `existingViewModel` returns null before the first prompt has built one, and
      * a null here means `memberConfig` never gets set — the member would then run
      * with the TOP belt, which includes `team_run`. So the VM is built first,
-     * stamped, and only then prompted; [HeadlessChatRunner.prompt] finds the same
+     * stamped, and only then prompted; `HeadlessChatRunner.prompt` finds the same
      * instance through its cache and uses it.
      *
      * ## The session key
@@ -494,8 +494,8 @@ class AndroidCouncilRuntime(
     /**
      * Token estimate for a member turn.
      *
-     * [HeadlessChatRunner.PromptResult] carries no usage (`:676`), so this is an
-     * ESTIMATE and the report says so. [ContextSizeMeter.estimateTokens] is used
+     * `HeadlessChatRunner.PromptResult` carries no usage (`:676`), so this is an
+     * ESTIMATE and the report says so. `ContextSizeMeter.estimateTokens` is used
      * rather than a chars/4 rule because it is fitted per character class and
      * Turkish tokenises worse than English — a flat rule under-counts exactly the
      * text this app produces most.
@@ -814,6 +814,12 @@ object CouncilRunner {
                     team = team,
                     live = CouncilLiveRegistry.runs.value[runId],
                 )
+                // [F3] İptal edilen koşunun **kaydı** da diske yazılır: durdurulan
+                // koşu uygulama kapanınca "nasıl yarıda kaldı"yı gösterebilmeli.
+                // Boş zaman çizgisi yazılmaz (saveTimeline kendi eler).
+                CouncilLiveRegistry.runs.value[runId]?.timeline?.let { tl ->
+                    TeamRunStore.saveTimeline(context, runId, tl)
+                }
             }.onFailure {
                 // Kayıt yazılamazsa iptal yine iptaldir: burada fırlatmak,
                 // kullanıcının durdurma eylemini hataya çevirirdi.
@@ -904,6 +910,15 @@ object CouncilRunner {
         // failure: the answer is already in hand at this point.
         runCatching { TeamRunStore.record(context, runId, team, outcome, policy) }
             .onFailure { AppLogger.info("CouncilRunner", "run record not saved: ${it.message}") }
+
+        // [F3] Zaman çizgisi ayrı dosyaya (`timeline.json`): `run.json` koşu
+        // listesinde her açılışta ayrıştırılıyor, 55 KB'lık bir transkripti
+        // oraya gömmek listeyi yavaşlatırdı. Aynı best-effort kuralı geçerli.
+        runCatching {
+            CouncilLiveRegistry.runs.value[runId]?.timeline?.let { tl ->
+                TeamRunStore.saveTimeline(context, runId, tl)
+            }
+        }.onFailure { AppLogger.info("CouncilRunner", "run timeline not saved: ${it.message}") }
 
         TeamRunner.Outcome(
             ok = outcome.verified,

@@ -221,7 +221,7 @@ fun CouncilScreen(
                 // sahipsiz işler ve iddia→görev bağları tek soruya cevap
                 // veriyor. Boş kalan sekme yerine **Kayıt** geldi.
                 4 -> NeedsRoom(live = live)
-                else -> TimelineRoom(live = live)
+                else -> TimelineRoom(live = live, runId = runId)
             }
         }
     }
@@ -875,8 +875,15 @@ private fun CommsRoom(live: CouncilLiveRegistry.LiveRun?) {
  * göstermek olurdu — o satır olmadan kullanıcı kaydın bütün olduğunu sanır.
  */
 @Composable
-internal fun TimelineRoom(live: CouncilLiveRegistry.LiveRun?) {
-    val tl = live?.timeline ?: CouncilTimeline.State()
+internal fun TimelineRoom(live: CouncilLiveRegistry.LiveRun?, runId: String? = null) {
+    // [F3] Canlı koşu yoksa diskteki son kayıt okunur. Dosya okuması `remember`
+    // içinde: bu dosyada `recorded` ve `report` için de aynı kalıp kullanılıyor
+    // (ekran açılışında bir kez, koşu sırasında değişmez).
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val saved = remember(runId) {
+        runId?.let { runCatching { TeamRunStore.timeline(ctx, it) }.getOrNull() }
+    }
+    val tl = live?.timeline ?: saved ?: CouncilTimeline.State()
     var who by remember(live?.runId) { mutableStateOf<String?>(null) }
     var kind by remember(live?.runId) { mutableStateOf<String?>(null) }
 
@@ -902,10 +909,10 @@ internal fun TimelineRoom(live: CouncilLiveRegistry.LiveRun?) {
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        if (live == null) {
-            // Kayıt yalnız canlı koşuda tutuluyor. Diske yazılmıyor: 500 satırlık
-            // bir transcript her koşu için run.json'ı şişirirdi ve ofis "son
-            // koşu" odası, arşiv değil.
+        if (live == null && saved == null) {
+            // [F3] Eskiden burada "kayıt yalnız canlı koşuda tutuluyor" yazıyordu.
+            // Artık diske yazılıyor; bu dal yalnızca **hiç kaydı olmayan**
+            // (F3'ten önce bitmiş, ya da zaman çizgisi boş) koşu için kalıyor.
             SettingsSection {
                 SettingsRow(
                     title = stringResource(R.string.council_tl_empty),
@@ -914,6 +921,18 @@ internal fun TimelineRoom(live: CouncilLiveRegistry.LiveRun?) {
                 )
             }
             return@Column
+        }
+
+        if (live == null && saved != null) {
+            // [F3] Bitmiş koşu, canlı koşuyla karıştırılmaz: etiket
+            // "son koşu (bitmiş)" der. `.58`'deki "kaynaktan" etiketinin kardeşi —
+            // kullanıcı baktığı şeyin donmuş bir kayıt olduğunu bilmeli.
+            Text(
+                stringResource(R.string.council_tl_saved),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            )
         }
 
         if (tl.truncated) {
