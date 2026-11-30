@@ -58,7 +58,10 @@ class CouncilTimelineTest {
         assertEquals(25, s.dropped)
         assertTrue(s.truncated)
         // En eski dustu, en yeni duruyor.
-        assertEquals("24", s.lines.first().detail)
+        // [2026-11-30] "24" -> "25": 0..524 eklenip 25 tanesi dustugunde kalan
+        // ilk satir 25'tir. Eski sayi bir eksikti (off-by-one) ve test bu paket
+        // CI kapsamina alinana kadar hic kosmadigi icin fark edilmedi.
+        assertEquals("25", s.lines.first().detail)
     }
 
     @Test

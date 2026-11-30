@@ -38,7 +38,12 @@ class CouncilDigestTest {
         assertEquals(3, s.total)
         assertEquals(1, s.unanimous)
         assertEquals(0, s.decided)
-        assertEquals(2, s.settled)
+        // [2026-11-30] 2 bekleniyordu: `contested` bir ara "kapandi" sayiliyordu.
+        // Verdict'ten sayildiginda C1 (unanimous) kapanir, C2 (contested) ve
+        // C3 (orphan) acik kalir -> 1. Ayni testin `open` iddiasiyla da tutarli
+        // olan bu; eski beklenti test hic kosmadigi icin bayatladi.
+        assertEquals(1, s.settled)
+        assertEquals("kapali + acik = toplam", s.total, s.settled + s.open.size)
         assertTrue(s.hasOpen)
         assertEquals(listOf("C2", "C3"), s.open.map { it.id })
     }

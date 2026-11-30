@@ -60,15 +60,29 @@ object TaskLinks {
     }
 
     /**
-     * Tasks that carry no provenance (no run, no claim, no creator).
+     * Tasks that carry no provenance (no run, no claim) **and were not typed by
+     * the user**.
      *
-     * These are not an error: the user can type a task by hand. But a task the
-     * *model* opened with no provenance is a hole in the record, and the honest
-     * way to show it is to count it, not to hide it.
+     * These are not an error: the user can type a task by hand — that task has
+     * `createdBy = "user"` (`TaskHallScreen`) and is not a hole. But a task the
+     * *model* opened with no provenance (`"chair"`, `"council"`, a member name,
+     * or an old record with no creator at all) is a hole in the record, and the
+     * honest way to show it is to count it, not to hide it.
+     *
+     * ## 2026-11-30 · ölçülmüş düzeltme
+     *
+     * Önceki sürüm `createdBy.isBlank()` istiyordu — yani **ters** çalışıyordu:
+     * `"chair"`ın açtığı kaynaksız iş görünmez oluyor, kullanıcının elle
+     * eklediği (eski kayıtta `createdBy` boş olan) iş ise "delik" sayılıyordu.
+     * `TaskLinksTest.kaynaksiz_gorev_ayri_tutulur` bunu yakaladı; test bu
+     * paket CI kapsamına alınana kadar hiç koşmamıştı.
      */
     fun orphans(tasks: Collection<TeamTask>): List<TeamTask> = tasks.filter {
-        it.runId.isBlank() && it.fromClaim.isBlank() && it.createdBy.isBlank()
+        it.runId.isBlank() && it.fromClaim.isBlank() && it.createdBy != USER_CREATED
     }
+
+    /** Tek gerçek "kullanıcı elle ekledi" işareti. Boş `createdBy` eski kayıttır. */
+    const val USER_CREATED = "user"
 
     /** `C3` and `c3 ` are the same claim. Claim ids are case-insensitive upstream too. */
     private fun normalise(id: String): String = id.trim().lowercase()
