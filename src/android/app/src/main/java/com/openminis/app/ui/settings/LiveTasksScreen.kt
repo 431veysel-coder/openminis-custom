@@ -209,6 +209,28 @@ fun LiveTasksScreen(
                     }
             }
 
+        // [37123 · §4.4] Kuyruk görünürlüğü. `queueSummaryOf` zaten vardı ama
+        // yalnız **ajana** söyleniyordu (İngilizce araç sonucu); kullanıcı
+        // "2 çalışıyor, 3 sırada" satırını hiçbir yerde göremiyordu. Aynı
+        // sayılar, iki kitle, iki cümle (`AttendanceLine.queue`).
+        //
+        // Neden burada, sayfa başlığında: kullanıcı listeyi okumaya
+        // başlamadan önce "kaç iş var" bilgisini görsün; satırların arasına
+        // gömülen özet, uzun listede kaybolur.
+        val queueLine = com.openminis.app.agent.team.AttendanceLine.queue(
+            running = activeJobs.count { it.state == AgentJobState.RUNNING },
+            pending = activeJobs.count { it.state == AgentJobState.PENDING },
+            queued = 0,
+        )
+        queueLine?.let { line ->
+            Text(
+                text = line,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            )
+        }
+
         // ── Delegated runs ────────────────────────────────────────────────
         SettingsSection(
             header = stringResource(R.string.live_tasks_section_jobs, activeJobs.size),
