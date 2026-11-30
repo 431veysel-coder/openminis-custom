@@ -73,7 +73,8 @@ class SwarmPlannerTest {
     fun isci_sayisi_gorevden_bagimsiz_verilebilir() {
         val t = SwarmPlanner.plan(tasks(10), workerCount = 3)
         assertEquals(3, t.workers)
-        assertEquals(4, t.nodes.size)  // ROOT + 1 lider + 3 işçi
+        // ROOT + 1 lider (3 işçi → tek lider) + 3 işçi = 5
+        assertEquals(5, t.nodes.size)
     }
 
     @Test

@@ -53,7 +53,14 @@ object SwarmPlanner {
         val workers: Int,
         val leaders: Int,
     ) {
-        val ok: Boolean get() = warnings.none { it.startsWith("RET") }
+        /**
+         * Plan **kullanılabilir** mi: işçi var VE ret uyarısı yok.
+         *
+         * Yalnız "RET yok" demek yetmezdi: boş görev listesi de ret değil ama
+         * açılacak sürü yok. `ok` çağırana "kur" ya da "kurma" diyen tek bayrak
+         * olmalı.
+         */
+        val ok: Boolean get() = workers > 0 && warnings.none { it.startsWith("RET") }
     }
 
     /**
