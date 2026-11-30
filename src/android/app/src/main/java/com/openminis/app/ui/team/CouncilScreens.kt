@@ -21,6 +21,7 @@ import com.openminis.app.ui.team.office.OfficeGrid
 import com.openminis.app.agent.team.CouncilDigest
 import com.openminis.app.agent.team.RoundReason
 import com.openminis.app.agent.team.CouncilTimeline
+import com.openminis.app.agent.team.CouncilMode
 import com.openminis.app.agent.team.MemberScorecard
 import com.openminis.app.agent.team.UserSteer
 import androidx.compose.material3.TextButton
@@ -207,7 +208,12 @@ fun CouncilScreen(
             // [F5] Müdahale paneli: izlemekten katılmaya geçiş. Yalnız canlı
             // koşuda çizilir — bitmiş koşuya not yazmak, gönderilmeyecek bir
             // mesaj yazmak olurdu (vaat sınıfı).
-            SteerPanel(runId = runId, running = running, steer = live?.steer)
+            SteerPanel(
+                runId = runId,
+                running = running,
+                steer = live?.steer,
+                mode = live?.mode,
+            )
 
             TabStrip(selected = tab, onSelect = { tab = it })
 
@@ -499,6 +505,7 @@ private fun SteerPanel(
     runId: String,
     running: Boolean,
     steer: UserSteer.State?,
+    mode: CouncilMode? = null,
 ) {
     if (!running) return
     var draft by remember(runId) { mutableStateOf("") }
@@ -527,6 +534,31 @@ private fun SteerPanel(
                     draft = ""
                 },
             ) { Text(stringResource(R.string.council_steer_send)) }
+        }
+        // [F6] Adım şeridi: yalnız adım modunda çizilir. Otomatik modda
+        // "▶ sıradaki adım" düğmesi göstermek, basıldığında hiçbir şey
+        // yapmayan bir düğme olurdu (vaat sınıfı).
+        if (mode == CouncilMode.STEP || mode == CouncilMode.AUTO) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(
+                        if (mode == CouncilMode.STEP) R.string.council_step_mode_step
+                        else R.string.council_step_mode_auto,
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { CouncilLiveRegistry.stepPause(runId) }) {
+                    Text(stringResource(R.string.council_step_pause), style = MaterialTheme.typography.labelSmall)
+                }
+                TextButton(onClick = { CouncilLiveRegistry.stepNext(runId) }) {
+                    Text(stringResource(R.string.council_step_next), style = MaterialTheme.typography.labelSmall)
+                }
+                TextButton(onClick = { CouncilLiveRegistry.stepRunAll(runId) }) {
+                    Text(stringResource(R.string.council_step_all), style = MaterialTheme.typography.labelSmall)
+                }
+            }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (notes.isNotEmpty() || opinions.isNotEmpty()) {

@@ -2769,6 +2769,12 @@
     <string name="council_steer_more">Bir tur daha</string>
     <string name="council_steer_stop">Yeter, sentezle</string>
     <string name="council_steer_stop_confirm">Durdurmak için yine dokun</string>
+    <!-- [F6] Adım modu: zaman kontrolü (içerik kontrolü F5'te). -->
+    <string name="council_step_mode_auto">Otomatik</string>
+    <string name="council_step_mode_step">Adım modu</string>
+    <string name="council_step_pause">Duraklat</string>
+    <string name="council_step_next">Sıradaki adım</string>
+    <string name="council_step_all">Tümünü bitir</string>
     <string name="council_tl_empty">Henüz bir şey kaydedilmedi.</string>
     <string name="council_kind_started">başladı</string>
     <string name="council_kind_round_started">tur başladı</string>

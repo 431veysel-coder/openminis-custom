@@ -278,6 +278,14 @@ enum class CouncilStop {
     USER_STOPPED,
 }
 
+/**
+ * [F6] Koşu zaman kontrolü. İçerik kontrolü ayrı (`UserSteer`).
+ *
+ * `AUTO` bugünkü davranış (kendiliğinden koşar). `STEP` her adımda kullanıcı
+ * bekler — "izlemek ve yönetmek istiyorum" diyen kullanıcı için.
+ */
+enum class CouncilMode { AUTO, STEP }
+
 /** One run's outcome. Every field here ends up in the report or the screen. */
 data class CouncilOutcome(
     val answer: String,

@@ -82,7 +82,12 @@ data class Team(
     companion object {
         /** Mirrors the reference designs: below 2 there is nothing to coordinate. */
         const val MIN_MEMBERS = 2
-        const val MAX_MEMBERS = 8
+        /**
+         * [F6 · 2026-11-30] 8 → **24**. "100 ajan" hedefi iptal edildi
+         * (maliyet doğrusal, fayda 20'den sonra düz); makul tavan 24.
+         * Sınır **kotta** olmalı, niyette değil: ileride açmak tek sabit.
+         */
+        const val MAX_MEMBERS = 24
         const val MAX_NAME_CHARS = 60
         const val MAX_ROLE_CHARS = 200
     }
@@ -119,7 +124,18 @@ object TeamStore {
     fun save(context: Context, team: Team): Team {
         val normalized = team.copy(
             name = team.name.trim().take(Team.MAX_NAME_CHARS).ifBlank { "Ekip" },
-            members = team.members.take(Team.MAX_MEMBERS),
+            // [F6] Sessiz kırpma YOK: 25. üye düşürülüyorsa sebebi loglanır.
+            // `take()` tek başına kullanıcıya "ekibim küçüldü" der ve nedenini
+            // söylemezdi.
+            members = team.members.take(Team.MAX_MEMBERS).also { kept ->
+                if (kept.size < team.members.size) {
+                    AppLogger.info(
+                        TAG,
+                        "team ${team.id}: ${team.members.size} members truncated to " +
+                            "${kept.size} (cap ${Team.MAX_MEMBERS})",
+                    )
+                }
+            },
         )
         val dir = directory(context)
         if (!dir.exists()) dir.mkdirs()

@@ -3459,6 +3459,12 @@
     <string name="council_steer_more">One more round</string>
     <string name="council_steer_stop">Enough — synthesise</string>
     <string name="council_steer_stop_confirm">Tap again to stop</string>
+    <!-- [F6] Adım modu: zaman kontrolü (içerik kontrolü F5'te). -->
+    <string name="council_step_mode_auto">Auto</string>
+    <string name="council_step_mode_step">Step mode</string>
+    <string name="council_step_pause">Pause</string>
+    <string name="council_step_next">Next step</string>
+    <string name="council_step_all">Finish all</string>
     <string name="council_tl_empty">Nothing recorded yet.</string>
     <string name="council_kind_started">started</string>
     <string name="council_kind_round_started">round started</string>

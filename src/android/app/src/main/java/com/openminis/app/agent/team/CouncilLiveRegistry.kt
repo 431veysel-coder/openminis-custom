@@ -124,6 +124,8 @@ object CouncilLiveRegistry {
          * Matrise girmez (İ2) — `UserSteer` bu alanı yalnız prompt'a çevirir.
          */
         val steer: UserSteer.State = UserSteer.State(),
+        /** [F6] Zaman kontrolü. İçerik kontrolü `steer` içinde, ayrı. */
+        val mode: CouncilMode = CouncilMode.AUTO,
     ) {
         val running: Boolean get() = finished == null
     }
@@ -513,6 +515,54 @@ object CouncilLiveRegistry {
     }
 
     /** [F5] Koşunun okuduğu anlık görüntü. Koşu yoksa boş (varsayılan). */
+    // ── [F6] Adım modu ──────────────────────────────────────────────────
+
+    /**
+     * Koşu başına adım denetleyicisi. `start`'ta oluşturulur; koşu bitince
+     * `forget` ile düşer. Haritada tutulur çünkü ekran (düğmeler) ve koşu
+     * (kapı) **aynı** denetleyiciyi görmeli — ikinci bir kopya, "bastım ama
+     * ilerlemedi" hatasını üretir.
+     */
+    private val steppers = java.util.concurrent.ConcurrentHashMap<String, StepController>()
+
+    /** [F6] Koşuyu adım modunda başlatır (denetleyici STEP ile kurulur). */
+    fun startStepMode(runId: String) {
+        steppers.getOrPut(runId) { StepController(CouncilMode.STEP) }.pause()
+        _runs.update { cur ->
+            val run = cur[runId] ?: return@update cur
+            cur + (runId to run.copy(mode = CouncilMode.STEP))
+        }
+    }
+
+    /** ▶ Sıradaki adım. */
+    fun stepNext(runId: String) {
+        steppers.getOrPut(runId) { StepController(CouncilMode.STEP) }.next()
+    }
+
+    /** ⏭ Tümünü bitir: otomatiğe döner, bekleyeni uyandırır. */
+    fun stepRunAll(runId: String) {
+        steppers.getOrPut(runId) { StepController(CouncilMode.AUTO) }.runAll()
+        _runs.update { cur ->
+            val run = cur[runId] ?: return@update cur
+            cur + (runId to run.copy(mode = CouncilMode.AUTO))
+        }
+    }
+
+    /** ⏸ Duraklat: uçuştaki adım biter, sonra bekler. */
+    fun stepPause(runId: String) {
+        steppers.getOrPut(runId) { StepController(CouncilMode.STEP) }.pause()
+        _runs.update { cur ->
+            val run = cur[runId] ?: return@update cur
+            cur + (runId to run.copy(mode = CouncilMode.STEP))
+        }
+    }
+
+    /** Koşunun adım kapısı; koşu yoksa `null` (otomatik). */
+    fun stepOf(runId: String): StepController? = steppers[runId]
+
+    /** Basılmış adım sayısı (ekranda "adım 7"). */
+    fun stepsTaken(runId: String): Int = steppers[runId]?.stepsTaken ?: 0
+
     fun steerOf(runId: String): UserSteer.State =
         _runs.value[runId]?.steer ?: UserSteer.State()
 
@@ -524,10 +574,14 @@ object CouncilLiveRegistry {
     /** Drop a run from memory. Called when its record is deleted or the app restarts. */
     fun forget(runId: String) {
         _runs.update { it - runId }
+        // [F6] Denetleyici de düşer: kalmış bir izin, aynı runId ile başlayan
+        // yeni koşuyu habersiz ilerletirdi.
+        steppers.remove(runId)
     }
 
     fun clearAll() {
         _runs.value = emptyMap()
+        steppers.clear()
     }
 
     /** Runs newest first, for the list screen. */

@@ -87,6 +87,16 @@ class CouncilLoop(
      * Varsayılan boş: mevcut çağrı yerleri değişmez, davranış aynı kalır.
      */
     private val steer: () -> UserSteer.State = { UserSteer.State() },
+    /**
+     * [F6] Adım kapısı. `null` dönerse otomatik mod; sayı dönerse bu adımın
+     * numarası (kayıtta "adım 7" yazar).
+     *
+     * Varsayılan `null` döndüren lambda: mevcut çağrı yerleri hiçbir şey
+     * değiştirmeden otomatik modda kalır. Adım kapısı döngünün ORTASINDA bir
+     * `suspend` noktası olduğu için ayrı bir parametre: iptal ve süreç ölümü
+     * bu noktada doğru davranmalı (askıda kalan koşu, kayıtsız kaybolmamalı).
+     */
+    private val stepGate: suspend () -> Int? = { null },
 ) {
 
     suspend fun run(
@@ -283,6 +293,11 @@ class CouncilLoop(
         // ── Synthesis ──────────────────────────────────────────────────────
         // Runs even for a stopped run: a council that spent tokens and produced
         // no report is the worst possible outcome for the user.
+        //
+        // [F6] Sentez de bir adımdır: adım modunda kullanıcı basmadan
+        // sentezlenmez, çünkü sentez koşunun en pahalı tek çağrısıdır ve
+        // "buraya kadar yeter" demek isteyebilir.
+        stepGate()
         var report = synthesize(
             brief, consensus, evidence, dissent, language, lastRoundPositions,
             plannedMembers = memberList.size,
@@ -357,6 +372,11 @@ class CouncilLoop(
         // semaphore. Awaiting wave by wave keeps the peak memory bounded to
         // waveSize live members, which is the number the policy is sized on.
         for (wave in CouncilPolicy.waves(memberList.size, budget.waveSize)) {
+            // [F6] Adım kapısı: bir adım = bir dalga. Dalga sınırında beklemek
+            // "yarım adım" bırakmaz — üyeler ya hep cevaplamıştır ya hiç
+            // başlamamıştır. Üye başına beklemek, aynı turun üyelerine farklı
+            // anları gösterirdi.
+            stepGate()
             val slice = wave.map { memberList[it] }
             val positions = coroutineScope {
                 slice.map { member ->

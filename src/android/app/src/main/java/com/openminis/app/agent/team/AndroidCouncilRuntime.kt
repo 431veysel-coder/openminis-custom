@@ -724,6 +724,9 @@ object CouncilRunner {
             // aynı yerden okur. Tek kaynak — iki kopya "yazdım ama gitmedi"
             // sınıfını üretirdi.
             steer = { CouncilLiveRegistry.steerOf(runId) },
+            // [F6] Adım kapısı. Denetleyici yoksa `null` → otomatik davranış
+            // (mevcut koşular etkilenmez).
+            stepGate = { CouncilLiveRegistry.stepOf(runId)?.gate() },
         )
 
         // [37128 · A1] Durdurma tutamağı. Kaydedilen şey `job::cancel`;
