@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.openminis.app.MinisApp
 import com.openminis.app.R
 import com.openminis.app.data.model.ModelEntry
@@ -71,6 +72,12 @@ fun TeamEditorScreen(
     // needs a sentence of explanation — a row that says only "Council" leaves the
     // user guessing whether it costs ten times the tokens.
     var modeDialog by remember { mutableStateOf(false) }
+    // [F6 · 2026-11-30] Kadro tavanı artık **sessiz kırpmıyor**.
+    // `onConfirm` `members.take(MAX_MEMBERS)` yapıyordu: 25. üye eklenince
+    // liste sessizce 24'e düşüyor, kullanıcı "ekledim ama yok" diyordu.
+    // Reddin cümlesi `CouncilScaling.teamSizeRefusal`'dan geliyor ve o sabit
+    // artık `Team.MAX_MEMBERS`'a bağlı: "24" tek yerde yaşıyor.
+    var capNotice by remember(teamId) { mutableStateOf<String?>(null) }
     val councilEnabled = remember {
         OzelFeatures.isEnabled(context, OzelFeatures.Feature.COUNCIL)
     }
@@ -193,14 +200,30 @@ fun TeamEditorScreen(
                     showDivider = false,
                     titleColor = MaterialTheme.colorScheme.primary,
                     onClick = {
+                        // [F6] Tavan: sessiz `take()` yerine **sebep**. Cümle
+                        // `CouncilScaling`'den, sabit `Team.MAX_MEMBERS`'tan.
+                        // Yalnız TAVAN kontrolü: `teamSizeRefusal` aynı zamanda
+                        // "en az 2 üye" diyor; onu burada uygulamak ilk üyeyi
+                        // eklemeyi de engellerdi (0+1=1 → ret).
                         if (current.members.size >= Team.MAX_MEMBERS) {
+                            capNotice = com.openminis.app.agent.team.CouncilScaling
+                                .teamSizeRefusal(current.members.size + 1)
                             memberDialog = null
                         } else {
+                            capNotice = null
                             editingMemberIndex = -1
                             memberDialog = TeamMember(name = "")
                         }
                     },
                 )
+                capNotice?.let { line ->
+                    Text(
+                        text = line,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
         }
     }

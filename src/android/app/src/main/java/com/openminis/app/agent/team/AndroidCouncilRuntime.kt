@@ -571,8 +571,55 @@ class AndroidCouncilRuntime(
             val base = CouncilPolicy.forDevice(lowRam, totalMb, memberCount)
             val facts = runCatching {
                 com.openminis.app.device.AndroidDeviceProbe.facts(context)
-            }.getOrNull() ?: return base
+            }.getOrNull()
 
+            // [F6 · 2026-11-30] Ağ sinyali. `CouncilScaling.decide` bunu zaten
+            // biliyordu ama hiçbir üretim yolu çağırmıyordu — ölü kod. Burada
+            // bağlanıyor: mobil veride dalga 4'te kalır ve **tur 3'e iner**,
+            // çünkü 6 paralel istek sağlayıcıda 429 üretiyor (ölçüm: `.59`
+            // model sağlığı turunda 429'lar).
+            //
+            // Isı `NONE` geçiliyor: onu `DeviceProfile.advise` uyguluyor.
+            // Aynı sinyali iki kez uygulamak (4 → 2 → 1) sessiz yarıya indirme
+            // olurdu.
+            val scaled = CouncilScaling.tighten(
+                base = if (facts == null) base else throttledPreset(base, facts),
+                signals = CouncilScaling.Signals(
+                    isLowRamDevice = lowRam,
+                    totalRamMb = totalMb,
+                    // -1 = okunamadı → sinyal yok sayılır (varsayılan 4096).
+                    freeRamMb = facts?.availableRamMb?.takeIf { it > 0 } ?: 4096,
+                    thermal = CouncilScaling.Thermal.NONE,
+                    network = networkOf(context),
+                ),
+            )
+            return scaled
+        }
+
+        /**
+         * Taşıma tipi. VPN/ethernet `OTHER` döner ve **mobil gibi** sayılır:
+         * bilinmeyen taşımayı Wi-Fi saymak 429'u geri getirir, fazla temkinli
+         * saymak yalnız bir tur kaybettirir. Ölçüm yapılamıyorsa da `OTHER`.
+         */
+        private fun networkOf(context: Context): CouncilScaling.Network = runCatching {
+            val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE)
+                as? android.net.ConnectivityManager
+            val caps = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+            when {
+                caps == null -> CouncilScaling.Network.OTHER
+                caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) ->
+                    CouncilScaling.Network.WIFI
+                caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) ->
+                    CouncilScaling.Network.CELLULAR
+                else -> CouncilScaling.Network.OTHER
+            }
+        }.getOrDefault(CouncilScaling.Network.OTHER)
+
+        /** Cihaz sınıfı + anlık durum. Ayrı fonksiyon: `policyFor` okunur kalsın. */
+        private fun throttledPreset(
+            base: CouncilPolicy.Preset,
+            facts: com.openminis.app.device.DeviceProfile.Facts,
+        ): CouncilPolicy.Preset {
             val advice = com.openminis.app.device.DeviceProfile.advise(
                 f = facts,
                 requestedWave = base.budget.waveSize,

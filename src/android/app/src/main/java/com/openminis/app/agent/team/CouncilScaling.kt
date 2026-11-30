@@ -47,7 +47,7 @@ object CouncilScaling {
     const val FREE_RAM_FLOOR_MB = 600
 
     /** Hard ceiling on team size. "Reasonable" must be a number in code, not an intent. */
-    const val MAX_TEAM = 24
+    const val MAX_TEAM = com.openminis.app.data.team.Team.MAX_MEMBERS
 
     /** Swarm ceiling (F7): workers, not leaders. */
     const val MAX_SWARM_WORKERS = 12
@@ -131,6 +131,37 @@ object CouncilScaling {
             label = "Dengeli",
             reason = "Cihaz ${signals.totalRamMb} MB RAM, Wi-Fi → 3'erli dalga, 3 tur.",
             cappedBy = "ram:typical",
+        )
+    }
+
+    /**
+     * [F6 · 2026-11-30] **`decide` tek başına yetmiyordu: kimse çağırmıyordu.**
+     *
+     * @problem `CouncilPolicy.forDevice` → `DeviceProfile.advise` zinciri ısı ve
+     * boş RAM'e bakıyor, ama **ağ tipine bakmıyordu**: mobil veride 4 paralel
+     * model çağrısı sağlayıcıda 429 üretiyor ve kullanıcı "konsey bozuk" sanıyor.
+     * `decide` doğru kararı veriyordu; üretim yoluna bağlanmadığı için ölü koddu.
+     *
+     * Neden `min` ve neden ayrı bir fonksiyon:
+     *
+     *  - Karar **iki bağımsız kaynaktan** geliyor (cihaz sınıfı + anlık sinyaller).
+     *    Biri diğerini büyütemez: `tighten` yalnız **küçültür**. Böylece
+     *    "cihaz durumu dalgayı büyüttü" diye bir hâl olamaz.
+     *  - Isı burada **yeniden ölçülmüyor** (`thermal` çağıranda `NONE`): onu
+     *    `DeviceProfile.advise` zaten uyguluyor. Aynı sinyali iki kez uygulamak
+     *    (4 → 2 → 1) sessiz bir yarıya indirme olurdu.
+     *  - Gerekçe **eklenir**, değiştirilmez: kullanıcı hem cihaz sınıfını hem
+     *    ağ sebebini okur.
+     */
+    fun tighten(base: CouncilPolicy.Preset, signals: Signals): CouncilPolicy.Preset {
+        val decided = decide(signals)
+        val wave = minOf(base.budget.waveSize, decided.budget.waveSize)
+        val rounds = minOf(base.budget.maxRounds, decided.budget.maxRounds)
+        if (wave == base.budget.waveSize && rounds == base.budget.maxRounds) return base
+        return base.copy(
+            budget = base.budget.copy(waveSize = wave, maxRounds = rounds),
+            label = "${base.label} · ${decided.label}",
+            reason = base.reason + " · " + decided.reason,
         )
     }
 
