@@ -141,9 +141,9 @@ fun SettingsScreen(
     // OEM autostart guidance). Default no-op so older callers/tests
     // don't need to be retrofitted.
     onBackgroundClick: () -> Unit = {},
-    // Hook accepted for forward-compat with AppNavigation's About route. The
-    // About row below still has a TODO onClick in HEAD; future settings-bucket
-    // work will wire this through.
+    // Hook for AppNavigation's About route, wired end to end: the row below
+    // passes it to the About entry, AppNavigation maps it to Routes.ABOUT.
+    // The default no-op only keeps older callers and tests compiling.
     onAboutClick: () -> Unit = {},
 ) {
     val context = LocalContext.current

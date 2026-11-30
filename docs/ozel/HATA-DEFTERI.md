@@ -517,3 +517,22 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 | `TermuxDoctorTest` | H-018 |
 | `CouncilDigestTest` | H-019 |
 | `scripts/ozel/_eksik_import.py` | H-020 |
+
+## H-021 · Yorum, olmayan bir TODO'yu "hâlâ var" diye anlatıyordu
+
+- **Sürüm / tarih:** `1.15-ozel.60` öncesi, 2026-12-01
+- **Belirti:** Yok — kullanıcı hiçbir şey görmedi. Hata yalnız **ajana** görünür:
+  `SettingsScreen.kt` "About row below still has a TODO onClick in HEAD" diyordu.
+- **Kök neden:** `onAboutClick` gerçekten bağlanmıştı (satır 476 → `AppNavigation`
+  `Routes.ABOUT`); yorum kablolamadan önce yazılmış ve güncellenmemişti. Kodu okuyan
+  ajan için bu bir davettir: "bitmemiş iş var" sanıp olmayan işi araştırır.
+- **Kanıt:** `rg -n onAboutClick src/android` → 3 kullanım (tanım, satır 476, AppNavigation:933).
+- **Neden hiçbir kapı görmedi:** Kapılar derlenmiş davranışı ölçer; **yorumun doğruluğunu**
+  ölçen kapı yoktu. Yorum derlenmez, test edilmez, ama okunur.
+- **Düzeltme:** Yorum gerçeğe çevrildi (bağlı olduğu ve varsayılanın yalnız geriye dönük
+  uyumluluk için olduğu yazıldı).
+- **Kapı:** `scripts/ozel/serpinti.py` — TODO/FIXME izlerini üç kovaya ayırır (ÖLÜ / SAHİPSİZ /
+  DIŞ) ve "hâlâ var" diyen yorumları `HAYALET` diye işaretler.
+- **Kural:** Bir yorum, kodun durumu hakkında iddia kuruyorsa ya kanıtı (dosya:satır) yanında
+  olur ya da yazılmaz. "TODO var" demek, kodda TODO olmadığında da yanlış bilgidir.
+

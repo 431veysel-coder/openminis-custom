@@ -188,3 +188,18 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   açıldığında çalıştırıcı izin verirken şema aracı gizler, model "yok" sanardı — sessiz özellik kaybı.
 - **Ölçüm:** yerel `kapi.py` 15/15; `ChatViewModel.kt` değişmişken `kotlin` kapısı **yeşil** (K-016'nın
   engellediği hâl).
+
+## K-018 · 2026-12-01 · Ajan serpintisi ölçüldü, kapı uyarı seviyesinde
+
+- **Kaynak:** Google Developers Blog, "Agent Distraction" (2026-11-06). Ölçüm: kodda kalan
+  `TODO(bug/...)` izleri ajanı yanıltıyor; oturum başına +%70 adım, +%77 jeton, +%105 bekleme.
+- **Bizde ölçüm:** `src/` içinde **9** yorum izi (satıcı dizinler `deps/`, `cppjieba`, `katex` hariç):
+  0'ı bir kayda bağlı, 0'ı ölü, 9'u sahipsiz. Google'ın spesifik arıza sınıfı (kapalı bilet kovalamak)
+  bizde **yok** — çünkü hata izleyicisi değil `HATA-DEFTERI.md` kullanıyoruz ve TODO'lar bilet numarası taşımıyor.
+- **Gerçek arıza sınıfı bizde başka:** (a) sahipsiz etiket (ajan nereye gideceğini bilmiyor),
+  (b) **eski yorum** (H-021). İkincisi gerçekleşmişti.
+- **Karar:** `scripts/ozel/serpinti.py` yazıldı, `--kendini-sina` 7/7. `kapi.py`'ye **uyarı** olarak
+  bağlanacak (zorunlu değil), çünkü 9 sahipsiz izin çoğu meşru (özellik anahtarı açıklaması).
+  Zorunlu kapıya çevirmek için önce etiketlerin kayda bağlanması gerekir.
+- **Etiket kuralı:** `TODO(ad)` / `TODO [ad]` biçimindeki ad bir **konudur**, kayıt değildir.
+  Yük taşıyan TODO gerekçesini yazar (`sameSite` örneği: neden uygulanmadığı 3 satırda).
