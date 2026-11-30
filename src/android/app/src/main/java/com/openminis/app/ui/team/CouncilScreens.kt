@@ -558,7 +558,6 @@ private fun scoreLine(row: MemberScorecard.Row): String {
         append(" · ").append(evidenceText)
     }
 }
-}
 
 /**
  * [MINIS-OZEL 11.5 · 37064] Every council run the user can open.
