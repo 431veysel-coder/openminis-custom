@@ -4471,7 +4471,7 @@ class ChatViewModel(
         val oturum = currentSessionId
         if (handoffDoneForSession == oturum) return
         val kullanilan = _lastTurnContextTokens.value
-        val pencere = effectiveContextWindowTokens()
+        val pencere = effectiveContextWindowTokens() ?: 0
         if (!HandoffPlan.shouldSuggest(kullanilan, pencere, false)) return
         handoffDoneForSession = oturum
         viewModelScope.launch {
@@ -4499,7 +4499,9 @@ class ChatViewModel(
                 sessionTitle = "",
                 model = currentModel?.id.orEmpty(),
                 usedTokens = _lastTurnContextTokens.value,
-                windowTokens = effectiveContextWindowTokens(),
+                // `effectiveContextWindowTokens()` null dönebilir (model henüz
+                // çözülmedi). 0 = "bilinmiyor" → yüzde uydurulmaz, çip çizilmez.
+                windowTokens = effectiveContextWindowTokens() ?: 0,
                 turns = kullanici.size,
                 lastUserMessages = kullanici.take(6),
                 tools = emptyList(),
@@ -7205,7 +7207,9 @@ class ChatViewModel(
                 // session shows its glow on open without announcing a line.
                 val restored = ContextUsage.from(
                     usedTokens = _lastTurnContextTokens.value,
-                    windowTokens = effectiveContextWindowTokens(),
+                    // `effectiveContextWindowTokens()` null dönebilir (model henüz
+                // çözülmedi). 0 = "bilinmiyor" → yüzde uydurulmaz, çip çizilmez.
+                windowTokens = effectiveContextWindowTokens() ?: 0,
                 )
                 contextTierTracker.reset(restored?.tier ?: ContextUsage.Tier.NORMAL)
             }
@@ -7253,7 +7257,9 @@ class ChatViewModel(
                     runCatching { publishMeasuredContextUsage() }
                     val healed = ContextUsage.from(
                         usedTokens = _lastTurnContextTokens.value,
-                        windowTokens = effectiveContextWindowTokens(),
+                        // `effectiveContextWindowTokens()` null dönebilir (model henüz
+                // çözülmedi). 0 = "bilinmiyor" → yüzde uydurulmaz, çip çizilmez.
+                windowTokens = effectiveContextWindowTokens() ?: 0,
                     )
                     contextTierTracker.reset(healed?.tier ?: ContextUsage.Tier.NORMAL)
                 }
