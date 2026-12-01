@@ -91,8 +91,9 @@ android {
         // değişmez bağlam dosyaları + sohbetin sol altında bağlam ölçeri.
         // [37142 · F10] Bağlam mimarisi v2: dokuz bölümlü şablon, yapısal
         // durum (state.json), kanıt/kısıt/tanımlayıcı bölümleri, çürüme puanı.
-        versionCode = 37142
-        versionName = "1.15-ozel.62"
+        // [37143] ana dala birleştirme sürümü (F0.5→F10 tek hatta).
+        versionCode = 37143
+        versionName = "1.15-ozel.63"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
