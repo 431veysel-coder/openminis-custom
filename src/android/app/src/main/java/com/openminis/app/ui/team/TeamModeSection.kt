@@ -161,6 +161,11 @@ fun MemberBeltSection(
                     "researcher" -> stringResource(R.string.teams_member_role_chip_researcher)
                     "engineer" -> stringResource(R.string.teams_member_role_chip_engineer)
                     "reviewer" -> stringResource(R.string.teams_member_role_chip_reviewer)
+                    // [F14] Yeni roller açıkça eşlenir. `else` bırakmak, yeni
+                    // bir rolü sessizce "Critic" diye çizerdi — çipler
+                    // yanlış etiketlenir, kullanıcı yanlış kemeri seçerdi.
+                    "debugger" -> stringResource(R.string.teams_member_role_chip_debugger)
+                    "documenter" -> stringResource(R.string.teams_member_role_chip_documenter)
                     else -> stringResource(R.string.teams_member_role_chip_critic)
                 }
                 val selected = role.trim().lowercase().startsWith(known)

@@ -103,6 +103,25 @@ object MemberToolBelt {
             "memory_get", "note", "verify",
             "ask_teammate", "assign_task", "task_list",
         ),
+        // [F14 · 2026-12-02] Vizyondaki iki rol eksikti: "hata ayıklayan" ve
+        // "dokümantasyon hazırlayan". Bugün ikisi de MÜMKÜN DEĞİLDİ: hata
+        // ayıklamak `shell_execute` + `file_edit` ister, ikisi de yalnız
+        // `engineer` kemerinde; `reviewer`/`critic` hiçbir şey yazamaz.
+        //
+        // debugger: ölçmek ve düzeltmek için kabuk + yazma gerekir, ama
+        // devretmek (`subagent_task`) odak kaybıdır — dahil değil.
+        "debugger" to setOf(
+            "shell_execute", "file_read", "file_write", "file_edit", "read_image",
+            "memory_get", "note", "journal", "verify",
+            "ask_teammate", "assign_task", "task_list", "task_update",
+        ),
+        // documenter: doküman yazmak kabuk gerektirmez; `shell_execute` bu
+        // rolde "bir şeyler çalıştırma" cazibesi yaratır ve kapsam kayması olur.
+        "documenter" to setOf(
+            "file_read", "file_write", "file_edit", "read_image",
+            "memory_get", "memory_write", "note", "journal", "verify",
+            "ask_teammate", "assign_task", "task_list",
+        ),
     )
 
     /**
@@ -141,13 +160,19 @@ object MemberToolBelt {
             "yazılımcı", "yazilimci", "geliştirici", "gelistirici", "developer", "coder" -> "engineer"
             "inceleyici", "gözden geçiren", "gozden geciren", "review" -> "reviewer"
             "eleştirmen", "elestirmen", "şüpheci", "supheci" -> "critic"
+            // [F14] Vizyondaki iki rolün Türkçe/İngilizce yazımları.
+            "hata", "ayıklayıcı", "ayiklayici", "hataayiklayici", "debug", "debugger",
+            "test", "tester", "sınayıcı", "sinayici" -> "debugger"
+            "dokümantasyon", "dokumantasyon", "doküman", "dokuman",
+            "documenter", "documentation", "writer", "yazar" -> "documenter"
             else -> null
         }
         return alias?.let { ROLE_PRESETS[it] }
     }
 
     /** Roles the editor offers as one-tap chips. Order = display order. */
-    val KNOWN_ROLES: List<String> = listOf("researcher", "engineer", "reviewer", "critic")
+    val KNOWN_ROLES: List<String> =
+        listOf("researcher", "engineer", "debugger", "documenter", "reviewer", "critic")
 
     /**
      * A one-line answer to "why can this member not do X", for the refusal text.

@@ -2443,6 +2443,8 @@
     <string name="teams_member_belt_hint">Rolün varsayılanını devralmak için boş bırak. Üye hiçbir zaman team_run almaz — zaten bir ekibin içinde.</string>
     <string name="teams_member_belt_reset">Rol varsayılanına dön</string>
     <string name="teams_member_belt_role">Rol varsayılanı (%1$d araç)</string>
+    <string name="teams_member_role_chip_debugger">Hata ayıklayıcı</string>
+    <string name="teams_member_role_chip_documenter">Dokümantasyon</string>
     <string name="teams_member_role_chip_critic">Eleştirmen</string>
     <string name="teams_member_role_chip_engineer">Mühendis</string>
     <string name="teams_member_role_chip_researcher">Araştırmacı</string>

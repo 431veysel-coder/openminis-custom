@@ -192,4 +192,43 @@ class MemberToolBeltTest {
         val wires = TeamMode.entries.map { it.wire }
         assertEquals(wires.size, wires.toSet().size)
     }
+
+    // [F14 · 2026-12-02] Vizyondaki iki rol: "sadece hata ayıklayan" ve
+    // "sadece dokümantasyon hazırlayan". Önceden ikisi de imkânsızdı: hata
+    // ayıklamak kabuk + yazma ister, ikisi de yalnız `engineer` kemerindeydi.
+
+    @Test
+    fun `debugger kabuk ve yazma tasir, devretmez`() {
+        val k = MemberToolBelt.rolePreset("debugger")
+        assertTrue("debugger tanınmalı", k != null)
+        assertTrue("ölçmek için kabuk", k!!.contains("shell_execute"))
+        assertTrue("düzeltmek için yazma", k.contains("file_edit"))
+        assertFalse("odak: devretme yok", k.contains("subagent_task"))
+    }
+
+    @Test
+    fun `documenter yazar ama kabuk calistirmaz`() {
+        val k = MemberToolBelt.rolePreset("documenter")
+        assertTrue("documenter tanınmalı", k != null)
+        assertTrue("doküman yazar", k!!.contains("file_write"))
+        assertFalse("kabuk kapsam kayması olur", k.contains("shell_execute"))
+    }
+
+    @Test
+    fun `turkce yazimlar dogru kemere gider`() {
+        assertEquals(MemberToolBelt.rolePreset("debugger"), MemberToolBelt.rolePreset("hata ayıklayıcı"))
+        assertEquals(MemberToolBelt.rolePreset("documenter"), MemberToolBelt.rolePreset("dokümantasyon"))
+    }
+
+    @Test
+    fun `bilinmeyen rol generalist kalir`() {
+        assertNull(MemberToolBelt.rolePreset("astronot"))
+    }
+
+    @Test
+    fun `alti rol de editorde listelenir`() {
+        assertEquals(6, MemberToolBelt.KNOWN_ROLES.size)
+        assertTrue(MemberToolBelt.KNOWN_ROLES.contains("debugger"))
+        assertTrue(MemberToolBelt.KNOWN_ROLES.contains("documenter"))
+    }
 }

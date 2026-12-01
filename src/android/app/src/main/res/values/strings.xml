@@ -3198,6 +3198,8 @@
     <string name="teams_member_role_chip_researcher">Researcher</string>
     <string name="teams_member_role_chip_engineer">Engineer</string>
     <string name="teams_member_role_chip_reviewer">Reviewer</string>
+    <string name="teams_member_role_chip_debugger">Debugger</string>
+    <string name="teams_member_role_chip_documenter">Writer</string>
     <string name="teams_member_role_chip_critic">Critic</string>
     <string name="teams_member_belt">Tool access</string>
     <string name="teams_member_belt_hint">Leave empty to inherit the role’s default. A member never gets team_run — it is already inside a team.</string>
