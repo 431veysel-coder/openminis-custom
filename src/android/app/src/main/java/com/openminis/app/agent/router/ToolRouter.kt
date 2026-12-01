@@ -105,6 +105,36 @@ object ToolRouter {
     /** Modelin gerektiğinde geri kalanı açması için: tüm adlar, çekirdek hariç. */
     fun closedCatalog(): List<String> = HINTS.map { it.name }.filter { it !in ALWAYS }
 
+    /**
+     * [F13 · 2026-12-02] **Kümülatif yönlendirme** — önbellek sabitliği için.
+     *
+     * ## Neden: iki optimizasyon birbirini yiyordu
+     *
+     * Her mesajda niyet değişiyor → şema her turda daralıyor → araç şeması her
+     * turda değişiyor → sağlayıcının önek önbelleği **her turda** kırılıyor.
+     *
+     * ## Sayı
+     *
+     * Araç şemaları 3 662 jeton. Önbellek okuması girdi fiyatının ~%10'u:
+     * kararlı önek ~366 jeton, kararsız önek 3 662 jeton. Yönlendirmenin
+     * kazancı en fazla ~1 500 jeton → **sabitlik net kazanç**.
+     *
+     * ## Kural: yalnız BÜYÜ
+     *
+     * Yeni turda gereken araçlar birleşime eklenir, hiçbiri çıkarılmaz. Odaklı
+     * bir oturumda şema ilk 1-3 turda oturur, sonra sabit kalır.
+     *
+     * @param current önceki turların birleşimi (boş = henüz yok)
+     * @param intent bu turun kullanıcı isteği
+     * @return yeni birleşim; sıra kararlı (önce eskiler, sonra yeniler)
+     */
+    fun accumulatingAllowed(current: Set<String>, intent: String): Set<String> {
+        val yeni = candidates(intent)
+        val cikti = LinkedHashSet<String>(current)
+        cikti.addAll(yeni)
+        return cikti
+    }
+
     /** Türkçe aksanları sadeleştirir; "şifre" ile "sifre" eşleşsin. */
     private fun fold(s: String): String {
         val map = mapOf(

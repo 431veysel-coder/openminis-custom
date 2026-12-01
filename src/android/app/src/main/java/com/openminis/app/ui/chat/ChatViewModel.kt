@@ -2741,6 +2741,38 @@ class ChatViewModel(
     private val toolCatalogLoaded = mutableSetOf<String>()
 
     /**
+     * [F13 · 2026-12-02] **Yönlendirme sabitleyici** — önbellek için.
+     *
+     * ## Ölçülen çelişki
+     *
+     * `lastUserIntent` her `sendMessage`'da değişiyor → `ToolRouter` şemayı her
+     * turda yeniden daraltıyor → **araç şeması her turda değişiyor**. Sağlayıcı
+     * önbelleği önek eşleşmesiyle çalıştığı için bu, önbelleği **her turda**
+     * kırıyor.
+     *
+     * Sayı: araç şemaları 3 662 jeton. Önbellek okuması girdi fiyatının ~%10'u
+     * → kararlı önek ~366 jeton maliyetinde. Kararsız önek 3 662 jeton. Yani
+     * **sabitlik ~3 300 jeton/tur kazandırır**; yönlendirme en fazla ~1 500
+     * tasarruf eder. Sabitlik kazanır.
+     *
+     * ## Çözüm: yalnız BÜYÜ
+     *
+     * Kümülatif birleşim: bir turda gereken araçlar kalıcı olarak eklenir,
+     * hiçbiri çıkarılmaz. Odaklı bir oturumda şema 1-3 kez değişir, her turda
+     * değil. Oturum değişince küme sıfırlanır (kimlik anahtarlı).
+     */
+    private val toolRouterSticky = mutableSetOf<String>()
+    private var toolRouterStickySession: String = ""
+
+    /** [F13] Oturum değiştiyse sabitleyiciyi sıfırla. */
+    private fun refreshRouterStickySession(session: String) {
+        if (toolRouterStickySession != session) {
+            toolRouterStickySession = session
+            toolRouterSticky.clear()
+        }
+    }
+
+    /**
      * All agent tool definitions, recomputed on each read so the memory
      * toggle gate (see [_memoryEnabled]) takes effect immediately when
      * the user flips /memory mid-session without forcing a VM rebuild.
@@ -2748,7 +2780,7 @@ class ChatViewModel(
      * fixed list of definition objects, no I/O.
      */
     private val agentTools: List<AgentToolDefinition>
-        get() = agentToolsFor(currentToolRouterIntent())
+        get() = agentToolsFor("", currentToolRouterAllowed())
 
     /** [F12] Daraltılmamış liste — katalog bu listeye göre kurulur. */
     private fun agentToolsFull(): List<AgentToolDefinition> = agentToolsFor("")
@@ -2758,14 +2790,41 @@ class ChatViewModel(
      * isteği. **Tek yerde** okunur: iki yerde okunan bir ayar, biri
      * değiştiğinde sessizce ayrışır.
      */
-    private fun currentToolRouterIntent(): String =
-        if (com.openminis.app.data.OzelFeatures.isEnabled(
+    private fun currentToolRouterIntent(): String {
+        if (!com.openminis.app.data.OzelFeatures.isEnabled(
                 context,
                 com.openminis.app.data.OzelFeatures.Feature.TOOL_ROUTER,
             )
-        ) lastUserIntent else ""
+        ) return ""
+        // [F13] Önbellek için sabitlik: bu turda gereken araçlar kümülatif
+        // birleşime eklenir, hiçbiri çıkarılmaz. Neden: şema her turda
+        // değişirse sağlayıcı önbelleği hiç tutmaz (bkz. toolRouterSticky KDoc).
+        refreshRouterStickySession(activeSessionId)
+        // [F13] Kural tek yerde: ToolRouter.accumulatingAllowed (saf, testli).
+        toolRouterSticky.addAll(
+            com.openminis.app.agent.router.ToolRouter
+                .accumulatingAllowed(toolRouterSticky.toSet(), lastUserIntent),
+        )
+        // Niyet metni yerine HAZIR LİSTE geçilir: anahtar sözcük eşleşmesine
+        // dayanmaz, bu yüzden isim↔anahtar uyuşmazlığı aracı sessizce düşürmez.
+        return toolRouterSticky.joinToString(" ")
+    }
 
-    private fun agentToolsFor(intentTextValue: String): List<AgentToolDefinition> =
+    /**
+     * [F13] Bu tur için izin listesi; `null` = daraltma yok.
+     *
+     * `agentTools` ve `catalogHint` aynı kararı iki kez okur; tek fonksiyondan
+     * okumak, iki okumanın ayrışmasını (biri eski küme, biri yeni) imkânsız kılar.
+     */
+    private fun currentToolRouterAllowed(): List<String>? {
+        currentToolRouterIntent()
+        return if (toolRouterSticky.isEmpty()) null else toolRouterSticky.toList()
+    }
+
+    private fun agentToolsFor(
+        intentTextValue: String,
+        allowedOverride: List<String>? = null,
+    ): List<AgentToolDefinition> =
         AgentTools.makeAgentTools(
             intentText = intentTextValue,
             // [T-android-vision-group / GH#182] The main model's own vision
@@ -2841,6 +2900,7 @@ class ChatViewModel(
             memberPeers = memberConfig?.peers.orEmpty(),
             // [F12] Katalogdan açılmış araçlar. Boş = daraltma davranışı eski.
             catalogExtras = toolCatalogLoaded.toList(),
+            allowedOverride = allowedOverride.orEmpty(),
         )
 
     /**

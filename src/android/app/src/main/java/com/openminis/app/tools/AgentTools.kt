@@ -103,6 +103,12 @@ object AgentTools {
          * kemeri değil: bir üyenin allow-list'i yine önce uygulanır.
          */
         catalogExtras: List<String> = emptyList(),
+        /**
+         * [F13] Hazır izin listesi. Verilirse `intentText` ile yeniden
+         * daraltma **yapılmaz** — gerekçe: şema her turda değişirse sağlayıcı
+         * önbelleği tutmaz. Boş = eski davranış (niyetten daralt).
+         */
+        allowedOverride: List<String> = emptyList(),
     ): List<AgentToolDefinition> {
         val all = buildList {
             add(shellExecuteDefinition())
@@ -181,8 +187,13 @@ object AgentTools {
         // role-shaped list, and narrowing it further would hide the tools its
         // role exists to use.
         val intent = intentText?.takeIf { it.isNotBlank() } ?: return afterBelt
-        val allowed = com.openminis.app.agent.router.ToolRouter.candidates(intent).toSet() +
-            catalogExtras.toSet()
+        val allowed = (if (allowedOverride.isNotEmpty()) {
+            // [F13] Hazır liste: anahtar sözcük eşleşmesine dayanmaz, bu yüzden
+            // isim↔anahtar sözcük uyuşmazlığı bir aracı sessizce düşüremez.
+            allowedOverride.toSet()
+        } else {
+            com.openminis.app.agent.router.ToolRouter.candidates(intent).toSet()
+        }) + catalogExtras.toSet()
         val narrowed = afterBelt.filter { it.name in allowed }
         // [F12] Daraltma bir şeyi GİZLEDİYSE katalog aracı şemaya girer; hiçbir
         // şey gizlenmediyse gereksizdir (boş katalog = jeton israfı).
