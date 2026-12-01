@@ -44,6 +44,52 @@ problems: list[str] = []
 suspects: list[str] = []
 
 
+
+def _skip_template_expr(text: str, brace_at: int) -> int:
+    """`${` ... `}` ifadesini atla; içindeki dizgeleri ve karakter sabitlerini
+    de say. Döndürür: kapanış `}` den sonraki konum.
+
+    Neden gerekli: Kotlin şablonunda `${a.ifBlank { "b" }}` geçerli; tarayıcı
+    bunu "dizge bitti, sonra kod" sanırsa süslü dengesini bozar.
+    """
+    depth = 0
+    i = brace_at  # '{' konumunda
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c == "{":
+            depth += 1
+            i += 1
+        elif c == "}":
+            depth -= 1
+            i += 1
+            if depth == 0:
+                return i
+        elif c == '"':
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == '"':
+                    i += 1
+                    break
+                i += 1
+        elif c == "'":
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == "'":
+                    i += 1
+                    break
+                i += 1
+        else:
+            i += 1
+    return n
+
+
 def strip_code(text: str) -> str:
     """Yorumları ve string gövdelerini boşaltır; süslü parantez sayımı için.
 
@@ -86,6 +132,17 @@ def strip_code(text: str) -> str:
                     ch = text[i]
                     if ch == "\\":
                         i += 2  # kaçışı TÜKET: `\\"` dizgeyi bitirir
+                        continue
+                    # [H-022 · 2026-12-01] `${...}` şablon ifadesi dizgenin
+                    # İÇİNDE yaşar ve kendi tırnaklarını taşıyabilir:
+                    #   "${x.ifBlank { "yok" }}"
+                    # Eski tarayıcı içteki `"` i görüp dizgeyi kapatıyordu;
+                    # sonrası "kod" sayılıyor, `.ifBlank {` süslüsü sayaca
+                    # ekleniyordu → dosya dengesiz raporlanıyordu (4 yanlış
+                    # pozitif: HandoffPlan.kt). Doğrusu: şablon ifadesini
+                    # derinlik sayarak atla; içindeki tırnaklar da atlanır.
+                    if ch == "$" and i + 1 < n and text[i + 1] == "{":
+                        i = _skip_template_expr(text, i + 1)
                         continue
                     if ch == '"':
                         i += 1

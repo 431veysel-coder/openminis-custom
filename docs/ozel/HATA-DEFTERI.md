@@ -536,3 +536,21 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 - **Kural:** Bir yorum, kodun durumu hakkında iddia kuruyorsa ya kanıtı (dosya:satır) yanında
   olur ya da yazılmaz. "TODO var" demek, kodda TODO olmadığında da yanlış bilgidir.
 
+
+## H-022 · Süslü sayaç, dizge içindeki `${...}` şablonunda yanlış sayıyordu
+
+- **Sürüm / tarih:** `1.15-ozel.62` (F10 turu), 2026-12-01
+- **Belirti:** `HandoffPlan.kt` için dört kez "süslü dengesi +1" — dosya fiilen dengesizdi
+  ama **sebebi sayaçtı**. Kullanıcı ekran görüntüsünde de aynı teşhisi gördü.
+- **Kök neden:** `strip_code` dizge gövdesini boşaltırken `${` şablon ifadesini bilmiyordu.
+  `"... ${x.ifBlank { "yok" }}"` satırında içteki `"` dizgeyi kapatıyor, kalan `{` kod
+  sayılıp sayaca ekleniyordu.
+- **Kanıt:** `HandoffPlan.kt:111` (eski hâl). Düzeltmeden sonra tüm ağaçta dengesiz
+  dosya sayısı **0**; dört kasıtlı vaka (şablon/iç içe/gerçek fazla/gerçek eksik) geçiyor.
+- **Neden hiçbir kapı görmedi:** Kapının kendisi arızalıydı; arızasını raporladığı şeyle
+  karıştırdık. "Kesin kural" iddiası yalnız denenen vaka kümesi kadar doğru.
+- **Düzeltme:** `_skip_template_expr()` — `${` den başlayıp derinlik sayarak kapanış `}` ye
+  atlar, içteki dizge/karakter sabitlerini de atlar.
+- **Kapı:** `scripts/ozel/kotlin-hizli.py` (kendisi). Dört vaka elle doğrulandı.
+- **Kural:** Bir kapı "kesin" diyorsa, dilin **tüm** sözdizimi biçimleriyle sınanmalı —
+  özellikle şablon/dizge iç içeliği.
