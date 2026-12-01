@@ -94,8 +94,11 @@ android {
         // [37143] ana dala birleştirme sürümü (F0.5→F10 tek hatta).
         // [37144 · F11] Proaktif bağlam offload: eşiği geçen araç çıktısı
         // diske taşınır, bağlamda baş+kuyruk+yol kalır.
-        versionCode = 37144
-        versionName = "1.15-ozel.64"
+        // [37145] Dalga 1 toplu sürümü: F11 offload + F12 tool kataloğu +
+        // F13 önbellek sabitliği + F14 persona rolleri. Parti yöntemi: dört
+        // özellik, tek sürüm numarası, tek derleme.
+        versionCode = 37145
+        versionName = "1.15-ozel.65"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
