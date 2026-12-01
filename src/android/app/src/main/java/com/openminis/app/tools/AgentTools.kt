@@ -97,6 +97,12 @@ object AgentTools {
          * şey öğretmez (bkz. `team_run`'ın aynı gerekçesi).
          */
         screenEnabled: Boolean = false,
+        /**
+         * [F12] `tool_catalog.load` ile açılmış araçlar. Boş = daraltma
+         * davranışı eskisiyle aynı. Bu liste **niyet daraltmasını genişletir**,
+         * kemeri değil: bir üyenin allow-list'i yine önce uygulanır.
+         */
+        catalogExtras: List<String> = emptyList(),
     ): List<AgentToolDefinition> {
         val all = buildList {
             add(shellExecuteDefinition())
@@ -175,8 +181,13 @@ object AgentTools {
         // role-shaped list, and narrowing it further would hide the tools its
         // role exists to use.
         val intent = intentText?.takeIf { it.isNotBlank() } ?: return afterBelt
-        val allowed = com.openminis.app.agent.router.ToolRouter.candidates(intent).toSet()
-        return afterBelt.filter { it.name in allowed }
+        val allowed = com.openminis.app.agent.router.ToolRouter.candidates(intent).toSet() +
+            catalogExtras.toSet()
+        val narrowed = afterBelt.filter { it.name in allowed }
+        // [F12] Daraltma bir şeyi GİZLEDİYSE katalog aracı şemaya girer; hiçbir
+        // şey gizlenmediyse gereksizdir (boş katalog = jeton israfı).
+        val hidden = afterBelt.count { it.name !in allowed }
+        return if (hidden > 0) narrowed + catalogDefinition() else narrowed
     }
 
     /**
@@ -188,6 +199,28 @@ object AgentTools {
      * delegates of one mind versus disagreeing specialists, and one answer
      * versus several partial ones.
      */
+    /** [F12] `tool_catalog` — katalog aracının kendi şeması (kısa tutulur). */
+    fun catalogDefinition(): AgentToolDefinition = AgentToolDefinition(
+        name = com.openminis.app.agent.router.ToolCatalog.TOOL_NAME,
+        description = "List or load tools that were left out of this request's schema. " +
+            "action=\"list\" returns names with one-line descriptions; " +
+            "action=\"load\" with a \"names\" array makes them callable in this chat. " +
+            "Use it when the task needs something that is not in your tool list.",
+        parameters = mapOf(
+            "action" to AgentToolParam(
+                type = "string",
+                description = "list or load",
+                enumValues = listOf("list", "load"),
+            ),
+            "names" to AgentToolParam(
+                type = "array",
+                description = "Tool names to load (only for action=load).",
+            ),
+        ),
+        required = listOf("action"),
+        propertyOrdering = listOf("action", "names"),
+    )
+
     private fun teamRunDefinition(teamNames: List<String>): AgentToolDefinition = AgentToolDefinition(
         name = "team_run",
         description = "Run a task on a TEAM: an orchestrator plans it, hands steps to members with their own " +

@@ -2732,6 +2732,15 @@ class ChatViewModel(
     internal var lastUserIntent: String = ""
 
     /**
+     * [F12 · 2026-12-02] `tool_catalog.load` ile açılmış araçlar.
+     *
+     * Oturum kapsamlı: model bir aracı açtıysa sonraki mesajlarda da elinde
+     * olsun. Sıfırlanması için bir neden yok — "açtım, bir sonraki mesajda
+     * kayboldu" davranışı modele güvenilmez bir dünya gösterir.
+     */
+    private val toolCatalogLoaded = mutableSetOf<String>()
+
+    /**
      * All agent tool definitions, recomputed on each read so the memory
      * toggle gate (see [_memoryEnabled]) takes effect immediately when
      * the user flips /memory mid-session without forcing a VM rebuild.
@@ -2739,19 +2748,26 @@ class ChatViewModel(
      * fixed list of definition objects, no I/O.
      */
     private val agentTools: List<AgentToolDefinition>
-        get() = AgentTools.makeAgentTools(
-            // [37085] Off by default: routing changes what the model can see, and
-            // a quality change measured on nothing is a guess. When on, the
-            // intent narrows the list; a member's belt is still applied first.
-            intentText = if (com.openminis.app.data.OzelFeatures.isEnabled(
-                    context,
-                    com.openminis.app.data.OzelFeatures.Feature.TOOL_ROUTER,
-                )
-            ) {
-                lastUserIntent
-            } else {
-                null
-            },
+        get() = agentToolsFor(currentToolRouterIntent())
+
+    /** [F12] Daraltılmamış liste — katalog bu listeye göre kurulur. */
+    private fun agentToolsFull(): List<AgentToolDefinition> = agentToolsFor("")
+
+    /**
+     * [37085] Niyet: ayar kapalıysa boş (daraltma yok), açıksa son kullanıcı
+     * isteği. **Tek yerde** okunur: iki yerde okunan bir ayar, biri
+     * değiştiğinde sessizce ayrışır.
+     */
+    private fun currentToolRouterIntent(): String =
+        if (com.openminis.app.data.OzelFeatures.isEnabled(
+                context,
+                com.openminis.app.data.OzelFeatures.Feature.TOOL_ROUTER,
+            )
+        ) lastUserIntent else ""
+
+    private fun agentToolsFor(intentTextValue: String): List<AgentToolDefinition> =
+        AgentTools.makeAgentTools(
+            intentText = intentTextValue,
             // [T-android-vision-group / GH#182] The main model's own vision
             // capability. When false but a Vision Group is configured, read_image
             // is still exposed and routes through the group (see
@@ -2823,6 +2839,8 @@ class ChatViewModel(
             // name that the resolver would reject, the same rule the sub agent
             // roster follows.
             memberPeers = memberConfig?.peers.orEmpty(),
+            // [F12] Katalogdan açılmış araçlar. Boş = daraltma davranışı eski.
+            catalogExtras = toolCatalogLoaded.toList(),
         )
 
     /**
@@ -15109,6 +15127,8 @@ class ChatViewModel(
                 } else {
                     executeAskTeammate(argsJson)
                 }
+            // [F12] Plan koşullu yükleme. `list` isim+tek satır, `load` açar.
+            com.openminis.app.agent.router.ToolCatalog.TOOL_NAME -> executeToolCatalog(argsJson)
             "memory_get" -> executeMemoryGetTool(argsJson)
             // [T-port-user-ask] Card in the chat, then wait for the user.
             // [T-user-ask-exposure-guard] A run that does not offer the tool (the
@@ -17045,6 +17065,64 @@ class ChatViewModel(
         }
     }
 
+    /**
+     * [F12 · 2026-12-02] `tool_catalog` — daraltılmış şemada gizlenen araçları
+     * listeler ve açar.
+     *
+     * Neden gerekli: `ToolRouter` niyete göre şemayı daraltıyor (3 662 jeton
+     * tasarrufu) ama model kalanları **göremiyordu**; `closedCatalog()` bu iş
+     * için yazılmış ve hiç çağrılmamıştı (`.22` sınıfı). Bu araç o boşluğu
+     * kapatıyor: bilgi silinmiyor, ihtiyaç anında geliyor.
+     *
+     * Katalog, **o an tam şemaya girebilecek** araçlardan oluşur (niyet
+     * daraltması uygulanmamış hâli); aksi halde model açamayacağı bir isim
+     * görüp boşuna denerdi.
+     */
+    private fun executeToolCatalog(argsJson: String): ToolExecutionResult {
+        val o = runCatching { org.json.JSONObject(argsJson) }.getOrNull()
+            ?: return ToolExecutionResult(
+                com.openminis.app.agent.router.ToolCatalog.listText(
+                    emptyList(), emptyMap(),
+                ) + "\n(arguments were not valid JSON)",
+                false,
+                toolTitle = "tool_catalog",
+            )
+        val action = o.optString("action").lowercase()
+        val tam = agentToolsFull()
+        val oneLiner = tam.associate { it.name to it.description.take(110).replace('\n', ' ') }
+        val anlik = agentTools.map { it.name }.toSet()
+
+        return when (action) {
+            "list" -> {
+                val gizli = com.openminis.app.agent.router.ToolCatalog.hidden(
+                    anlik.toList(), tam.map { it.name },
+                )
+                ToolExecutionResult(
+                    com.openminis.app.agent.router.ToolCatalog.listText(gizli, oneLiner),
+                    true,
+                    toolTitle = "tool_catalog",
+                )
+            }
+            "load" -> {
+                val istenen = o.optJSONArray("names")?.let { a ->
+                    (0 until a.length()).map { a.optString(it) }
+                } ?: emptyList()
+                val bilinen = tam.map { it.name }
+                toolCatalogLoaded.addAll(istenen.filter { it in bilinen })
+                ToolExecutionResult(
+                    com.openminis.app.agent.router.ToolCatalog.loadText(istenen, bilinen),
+                    true,
+                    toolTitle = "tool_catalog",
+                )
+            }
+            else -> ToolExecutionResult(
+                "Unknown action. Use \"list\" or \"load\".",
+                false,
+                toolTitle = "tool_catalog",
+            )
+        }
+    }
+
     private fun executeMemoryGetTool(argsJson: String): ToolExecutionResult {
         val repo = memoryRepository ?: return ToolExecutionResult("Error: Memory not available", false)
         // [MINIS-OZEL 37074] `all` searches the project layer first, then the
@@ -17782,6 +17860,16 @@ Memory system (currently DISABLED):
         val modelUseDelegateNote = if (delegationOffered) {
             " For delegating a whole task that needs tools and multiple rounds, use the subagent_task tool instead."
         } else ""
+        // [F12 · 2026-12-02] Katalog ipucu: şema daraltıldıysa modele tek
+        // satır. Hiçbir şey gizlenmediyse boş dize — boş satır jeton israfı.
+        // `tool_catalog` şemada yoksa ipucu da yazılmaz: olmayan bir aracı
+        // önermek bir tur yakar (deponun "vaat" sınıfı).
+        val catalogNow = agentTools.map { it.name }
+        val catalogAll = agentToolsFull().map { it.name }
+        val hiddenToolCount = com.openminis.app.agent.router.ToolCatalog.hidden(catalogNow, catalogAll).size
+        val catalogHint = if (hiddenToolCount > 0 && com.openminis.app.agent.router.ToolCatalog.TOOL_NAME in catalogNow) {
+            "\n" + com.openminis.app.agent.router.ToolCatalog.promptHint(hiddenToolCount)
+        } else ""
         val browserPromptBullet = if (browserToolEnabled) """- browser_use: Web browsing (navigate, screenshot, click, type, get_text, scroll, scroll_and_collect, get_readable, get_backbone, fetch, etc.). Starts with a desktop Chrome user agent. Use screenshot to see the page.
   当 browser_use 触达 Google 登录 / OAuth 页（accounts.google.com、signin.google.com、myaccount.google.com、oauth2.googleapis.com 等）或网页返回 "disallowed_useragent" / 403 包含 "browser is not secure" 字样时，**不要重试或尝试登录** — Google 永久禁止 in-app WebView 完成登录，重试只会浪费 turn。改为告诉用户："此页面需要在系统 Chrome 完成登录" 并给出可点击的 Markdown link [在 Chrome 中打开](https://accounts.google.com/...)。点该 link 时 app 会跳出 Custom Tab；用户在 Chrome 完成操作后，请他**把所需结果（邮件正文 / 文档摘要 / 表格数据）粘贴回 chat**，你再继续帮他处理。这是 Android 平台限制，不是 bug。${toolListMemoryBullets}""" else ""
         // [T-port-user-ask] The only user_ask text in the system prompt, and
@@ -17804,7 +17892,7 @@ Available tools:
 - file_read: Read file contents (faster than cat).
 - file_write: Create new files or overwrite existing files (faster than echo/tee).
 - file_edit: Edit existing files with exact string replacement (old_string → new_string). Preferred over file_write for modifications — always file_read first.
-${browserPromptBullet}${userAskPromptLine}
+${browserPromptBullet}${userAskPromptLine}${catalogHint}
 
 Shared directory /var/minis/ (bidirectional read/write between shell and app):
   /var/minis/attachments/ — Media files (images, audio, video). Display inline with ![desc](minis://attachments/filename).
