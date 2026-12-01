@@ -3211,6 +3211,9 @@
     <!-- [MINIS-OZEL 11.5 · 37064] Council run screen. -->
     <string name="council_title">Council</string>
     <string name="council_section_running">Running now</string>
+    <string name="council_section_interrupted">Interrupted runs</string>
+    <string name="council_interrupted_line">stopped at round %1$d/%2$d · %3$d tokens · last write %4$s</string>
+    <string name="council_interrupted_note">The app was closed before this run produced a result. Nothing was lost but the last round: what is shown is the last state written to disk.</string>
     <string name="council_section_past">Finished runs</string>
     <string name="council_empty_title">No council runs yet</string>
     <string name="council_empty_hint">Set a team to council mode, then run it with team_run.</string>

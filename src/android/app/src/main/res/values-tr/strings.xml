@@ -2366,6 +2366,9 @@
     <string name="council_row_member_session">Canlı oturumu aç</string>
     <string name="council_run_gone">Bu koşu artık bellekte değil</string>
     <string name="council_run_gone_hint">Başka bir oturumda daha önce bitti ya da uygulama yeniden başlatıldı.</string>
+    <string name="council_section_interrupted">Yarıda kalan koşular</string>
+    <string name="council_interrupted_line">tur %1$d/%2$d \u0027te kesildi · %3$d jeton · son yazım %4$s</string>
+    <string name="council_interrupted_note">Uygulama bu koşu sonuç üretmeden kapatıldı. Son turdan başkası kaybolmadı: gösterilen, diske yazılmış son durum.</string>
     <string name="council_section_past">Bitmiş koşular</string>
     <string name="council_section_running">Şu anda çalışan</string>
     <string name="council_tab_agenda">Gündem</string>

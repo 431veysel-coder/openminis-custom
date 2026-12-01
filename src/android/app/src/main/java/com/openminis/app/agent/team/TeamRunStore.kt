@@ -42,7 +42,11 @@ object TeamRunStore {
     private const val REPORT = "report.md"
     private const val TIMELINE = "timeline.json"
 
+    /** [F8] Yarım kalan koşuların izleri — koşu klasörlerinin yanında, kendi dizininde. */
+    private const val JOURNAL_DIR = "journal"
+
     fun directory(context: Context): File = File(context.filesDir, DIR)
+    private fun journalDir(context: Context): File = File(directory(context), JOURNAL_DIR)
     private fun runDir(context: Context, runId: String): File = File(directory(context), runId)
 
     fun record(
@@ -181,7 +185,8 @@ object TeamRunStore {
     /** Newest first. A corrupt header is skipped with a log line, never thrown. */
     fun list(context: Context): List<Header> {
         val dir = directory(context)
-        val dirs = dir.listFiles { f -> f.isDirectory } ?: return emptyList()
+        val dirs = dir.listFiles { f -> f.isDirectory && f.name != JOURNAL_DIR }
+            ?: return emptyList()
         return dirs.mapNotNull { d ->
             val file = File(d, HEADER)
             if (!file.exists()) return@mapNotNull null
@@ -189,6 +194,51 @@ object TeamRunStore {
                 .onFailure { AppLogger.info(TAG, "skip unreadable run ${d.name}: ${it.message}") }
                 .getOrNull()
         }.sortedByDescending { it.createdAt }
+    }
+
+
+    // ---------------------------------------------------------------- F8 journal
+
+    /**
+     * [F8 · 2026-12-01] Koşunun **şu anki** durumunu tek dosyaya yaz.
+     *
+     * Her turun sonunda çağrılır; önceki yazımın üzerine geçer (koşu başına bir
+     * dosya, ~200 bayt). Süreç bu satırdan sonra ölürse geriye "son bilinen
+     * durum" kalır — `run.json` gibi "bitmiş koşu" izlenimi vermez.
+     */
+    fun saveJournal(context: Context, entry: RunJournal.Entry): Boolean = runCatching {
+        val dir = journalDir(context)
+        if (!dir.exists() && !dir.mkdirs()) return false
+        File(dir, entry.runId + ".json").writeText(RunJournal.encode(entry))
+        true
+    }.onFailure { AppLogger.info(TAG, "journal not saved: ${it.message}") }.getOrDefault(false)
+
+    /**
+     * Disk üzerindeki izler. `run.json`'ı olan koşular **dışarıda bırakılır**:
+     * kayıt yazıldıysa koşu bitmiştir, iz kalmışsa yalnız silinmemiş demektir.
+     * Bayat izler (7 gün) burada okunmaz ve silinir.
+     */
+    fun journals(context: Context, nowMs: Long = System.currentTimeMillis()): List<RunJournal.Entry> {
+        val dir = journalDir(context)
+        val files = dir.listFiles { f -> f.isFile && f.name.endsWith(".json") } ?: return emptyList()
+        val finished = list(context).map { it.runId }.toSet()
+        return files.mapNotNull { f ->
+            val e = RunJournal.decode(runCatching { f.readText() }.getOrNull())
+            if (e == null) {
+                runCatching { f.delete() }
+                return@mapNotNull null
+            }
+            if (e.isStale(nowMs) || e.runId in finished) {
+                runCatching { f.delete() }
+                return@mapNotNull null
+            }
+            e
+        }.sortedByDescending { it.atMs }
+    }
+
+    /** Koşu bitti (kayıt yazıldı) — iz silinir, yoksa listede hayalet kalır. */
+    fun clearJournal(context: Context, runId: String) {
+        runCatching { File(journalDir(context), runId + ".json").delete() }
     }
 
     fun report(context: Context, runId: String): String? =

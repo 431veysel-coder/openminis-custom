@@ -760,8 +760,31 @@ object CouncilRunner {
             // blocking bridge): the loop already runs inside the run's coroutine,
             // so closing tabs must suspend there rather than block a dispatcher
             // thread with `runBlocking`.
-            onRoundEnd = {
+            onRoundEnd = { round ->
                 runtime.evictMemberTabs()
+                // [F8] **Yarım kalma izi.** Tur bitti, sonuç henüz yok. Süreç bu
+                // satırdan sonra ölürse (Android bellek baskısı, kullanıcı
+                // uygulamayı kapatması, çökme) `run.json` yazılmaz — yani koşu
+                // hiç var olmamış gibi kaybolurdu. Tek satırlık iz, sonraki
+                // açılışta "tur 3/5'te kesildi" cümlesini mümkün kılıyor.
+                runCatching {
+                    val live = CouncilLiveRegistry.runs.value[runId] ?: return@runCatching
+                    TeamRunStore.saveJournal(
+                        context,
+                        RunJournal.Entry(
+                            runId = runId,
+                            teamId = team.id,
+                            teamName = live.teamName.ifBlank { team.name },
+                            round = round,
+                            roundsPlanned = live.roundsPlanned,
+                            tokensUsed = live.tokensUsed,
+                            atMs = System.currentTimeMillis(),
+                            phase = live.phase.name,
+                        ),
+                    )
+                }.onFailure {
+                    AppLogger.info("CouncilRunner", "journal write failed: ${it.message}")
+                }
                 // [37065] A new round is a fresh question allowance. Done HERE
                 // because this is the only place that knows a round ended without
                 // a timer guessing at boundaries.
@@ -968,6 +991,10 @@ object CouncilRunner {
         // failure: the answer is already in hand at this point.
         runCatching { TeamRunStore.record(context, runId, team, outcome, policy) }
             .onFailure { AppLogger.info("CouncilRunner", "run record not saved: ${it.message}") }
+
+        // [F8] Koşu bitti: yarım kalma izi silinir. `record` başarısız olduysa da
+        // silinir — koşu gerçekten bitti; izi bırakmak "hâlâ sürüyor" yalanı olur.
+        TeamRunStore.clearJournal(context, runId)
 
         // [F3] Zaman çizgisi ayrı dosyaya (`timeline.json`): `run.json` koşu
         // listesinde her açılışta ayrıştırılıyor, 55 KB'lık bir transkripti

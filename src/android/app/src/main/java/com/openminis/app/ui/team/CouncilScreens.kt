@@ -742,6 +742,13 @@ fun CouncilRunsScreen(
     val recorded = remember(live.size) {
         runCatching { TeamRunStore.list(context) }.getOrDefault(emptyList())
     }
+    // [F8] Yarım kalan koşular: `run.json` yazılmadan süreç öldüyse geriye
+    // yalnız `journal/<runId>.json` kalır. Ayrı bölümde gösterilir çünkü
+    // "bitmiş koşu" ile "kesilmiş koşu" aynı listede aynı şeymiş gibi
+    // görünürse kullanıcı olmayan bir sonucu arar.
+    val interrupted = remember(live.size) {
+        runCatching { TeamRunStore.journals(context) }.getOrDefault(emptyList())
+    }
     val liveRuns = live.values.sortedByDescending { it.startedAtMs }
     val liveIds = liveRuns.map { it.runId }.toSet()
 
@@ -758,6 +765,30 @@ fun CouncilRunsScreen(
                             subtitle = "${phaseLabel(run.phase)} · tur ${run.round}/${run.roundsPlanned}",
                             showDivider = i < liveRuns.lastIndex,
                             onClick = { onOpenRun(run.runId) },
+                        )
+                    }
+                }
+            }
+            if (interrupted.isNotEmpty()) {
+                SettingsSection(
+                    header = stringResource(R.string.council_section_interrupted),
+                    footer = stringResource(R.string.council_interrupted_note),
+                ) {
+                    interrupted.forEachIndexed { i, e ->
+                        // Açılabilir bir satır **değil**: koşunun sonucu yok,
+                        // açılacak oda yok. Tıklanabilir göstermek "sonuç var"
+                        // vaadi olurdu (bu depoda kınanan sınıf).
+                        SettingsRow(
+                            title = e.teamName.ifBlank { e.teamId },
+                            subtitle = stringResource(
+                                R.string.council_interrupted_line,
+                                e.round,
+                                e.roundsPlanned,
+                                e.tokensUsed,
+                                relativeAgo(e.atMs),
+                            ),
+                            showDivider = i < interrupted.lastIndex,
+                            onClick = null,
                         )
                     }
                 }
@@ -1410,4 +1441,21 @@ internal fun RoundReasonLine(reason: RoundReason.Next, modifier: Modifier = Modi
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
     )
+}
+/**
+ * [F8] "ne zaman kesildi" — **dil bilmez** kuralın sınırında: sayı ve birim
+ * harfi burada üretilir, cümlenin tamamı `strings.xml`'de. Ayrı bir
+ * `DateUtils.getRelativeTimeSpanString` çağrısı yerel ayara bağlı cümle
+ * kuruyor; çekirdeğin dil bilmemesi kuralı (`.28`'de ihlal edilmişti) burada
+ * da geçerli.
+ */
+private fun relativeAgo(atMs: Long, nowMs: Long = System.currentTimeMillis()): String {
+    if (atMs <= 0L) return "—"
+    val dk = ((nowMs - atMs) / 60_000L).coerceAtLeast(0L)
+    return when {
+        dk < 1 -> "<1dk"
+        dk < 60 -> "${dk}dk"
+        dk < 60 * 24 -> "${dk / 60}sa"
+        else -> "${dk / (60 * 24)}g"
+    }
 }
