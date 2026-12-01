@@ -87,8 +87,10 @@ android {
         // sonrası "nerede kaldım" izi) + ajan serpintisi kapısı. Ayrı kod:
         // `.59` yayınlandı ve kurulu cihazlarda; üzerine yazmak geri dönüşü
         // olmayan bir karışıklık olurdu.
-        versionCode = 37140
-        versionName = "1.15-ozel.60"
+        // [37141 · F9] Bağlam devri: sıkıştırmanın üstünde, numaralı ve
+        // değişmez bağlam dosyaları + sohbetin sol altında bağlam ölçeri.
+        versionCode = 37141
+        versionName = "1.15-ozel.61"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

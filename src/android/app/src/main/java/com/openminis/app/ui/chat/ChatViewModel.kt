@@ -55,6 +55,8 @@ import com.openminis.app.provider.effectiveMaxThinkingLevel
 import com.openminis.app.agent.shell.BashismDetector
 import com.openminis.app.agent.shell.BashismReminder
 import com.openminis.app.agent.shell.OnDemandBash
+import com.openminis.app.agent.handoff.HandoffPlan
+import com.openminis.app.agent.handoff.HandoffStore
 import com.openminis.app.sandbox.ExecutionCoordinator
 import com.openminis.app.sandbox.FsSpace
 import com.openminis.app.sandbox.ShellExitCode
@@ -4429,6 +4431,88 @@ class ChatViewModel(
      * If the id can't be resolved to an agentHistory entry, this falls
      * back to compactAll() behaviour so the user's gesture isn't lost.
      */
+    /**
+     * [F9 · 2026-12-01] **Bağlamı devret.**
+     *
+     * Sıkıştırmanın alternatifi değil, üstü: geçmişi özetlemek yerine seçilmiş
+     * bir brifingi `shared/bolumler/sohbet/gNN-baglam/` altına yazar. Numaralı
+     * klasör **değişmez**; yeni bilgi yeni numara demektir.
+     *
+     * ## Neden `shared`
+     *
+     * `/var/minis/workspace` oturumluktur (2026-12-01'de kanıtlandı: yeni
+     * sohbette boşaldı). Devir dosyası oraya yazılsaydı, devrettiğimiz bağlam
+     * tam ihtiyaç anında kaybolurdu.
+     *
+     * ## Neden yalnız kullanıcı istekleri
+     *
+     * Araç çıktıları ve asistan cevapları ölçülüp kırpılabilir; kullanıcının
+     * kendi cümlesi ise **niyetin** tek kaydıdır ve kırpılmadan taşınır.
+     *
+     * Bu bir IO işi: ağırlığı diskte, ana iş parçacığında değil. Hata sohbeti
+     * düşürmez — çağıran `null` alır ve "yazılamadı" der.
+     */
+    /** [F9] Oturum başına bir kez devredildi — tekrar tekrar klasör açılmasın. */
+    private var handoffDoneForSession: String? = null
+
+    /**
+     * [F9] Eşik geçildiğinde **kendiliğinden** devret.
+     *
+     * Neden otomatik: kullanıcı bağlamın dolduğunu ancak iş yarıda kaldığında
+     * fark ediyor. Devir kararı, kaybın başladığı andan **önce** verilmeli.
+     *
+     * Neden bir kez: her turda yeni numara açmak hem klasör enflasyonu hem de
+     * "hangi dosya güncel" belirsizliği üretir. Bir oturum = bir devir.
+     *
+     * Neden eşik %70: `HandoffPlan.SUGGEST_FRACTION`. Pencere tamamen dolduktan
+     * sonra devretmek, "önce kaybet sonra yedekle" demek olurdu.
+     */
+    private fun maybeAutoHandoff() {
+        val oturum = currentSessionId
+        if (handoffDoneForSession == oturum) return
+        val kullanilan = _lastTurnContextTokens.value
+        val pencere = effectiveContextWindowTokens()
+        if (!HandoffPlan.shouldSuggest(kullanilan, pencere, false)) return
+        handoffDoneForSession = oturum
+        viewModelScope.launch {
+            val yol = exportHandoff()
+            appendSystemInfo(
+                text = if (yol != null) {
+                    "Bağlam devredildi: $yol — yeni bir sohbette bu dosyayı açarak " +
+                        "kaldığı yerden devam edebilirsin."
+                } else {
+                    "Bağlam devri yazılamadı (yetki ya da disk). Sıkıştırma yedek yol olarak duruyor."
+                },
+                iconKind = "compact",
+            )
+        }
+    }
+
+    suspend fun exportHandoff(): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val kullanici = agentHistory
+                .filter { it.role == LLMMessage.Role.USER }
+                .map { it.content.trim() }
+                .filter { it.isNotEmpty() }
+                .asReversed()
+            val girdi = HandoffPlan.Input(
+                sessionTitle = "",
+                model = currentModel?.id.orEmpty(),
+                usedTokens = _lastTurnContextTokens.value,
+                windowTokens = effectiveContextWindowTokens(),
+                turns = kullanici.size,
+                lastUserMessages = kullanici.take(6),
+                tools = emptyList(),
+                filesTouched = emptyList(),
+                openEnds = emptyList(),
+            )
+            HandoffStore.write(HandoffStore.SECTION_CHAT, girdi, System.currentTimeMillis())
+                ?.absolutePath
+        }.onFailure {
+            AppLogger.warning(TAG, "[Handoff] export failed: ${it.message}")
+        }.getOrNull()
+    }
+
     fun compactBefore(dbMessageId: String, includesBoundary: Boolean = false) {
         AppLogger.info(
             TAG,
@@ -6333,6 +6417,10 @@ class ChatViewModel(
                     return@collect
                 }
                 publishContextUsage(crossingOnly = false)
+                // [F9] Eşik geçildiyse bağlamı **otomatik** devret. Oturumda
+                // bir kez: her turda yeni klasör açmak, devri gürültüye
+                // çevirir ve "değişmez bağlam" kuralını anlamsızlaştırır.
+                maybeAutoHandoff()
             }
         }
         // [T-android-thinking-row-follows-run] Same edge, for the thinking

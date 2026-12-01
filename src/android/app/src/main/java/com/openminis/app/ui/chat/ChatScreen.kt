@@ -5819,6 +5819,23 @@ fun ChatScreen(
                     .padding(horizontal = 12.dp)
                     .padding(top = 2.dp, bottom = 8.dp),
             ) {
+                // [F9 · 2026-12-01] Bağlam ölçeri. Besteci kutusunun ilk çocuğu:
+                // sol alt köşede, giriş alanının hemen üstünde durur. Geçici
+                // değil — yer tutucu satırı yazmaya başlayınca kayboluyordu,
+                // kullanıcı "ne kadar doluyum" sorusunu tam karar anında
+                // cevaplayamıyordu. Dokununca sayılar + devir eylemi açılır.
+                contextUsage?.let { u ->
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        ContextMeterChip(
+                            usage = u,
+                            onExport = { viewModel.exportHandoff() },
+                            modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
+                        )
+                    }
+                }
+
                 // T13 banner moved INSIDE the LazyColumn so it renders at the
                 // visual end of the message list (mirrors iOS — see the
                 // banner item before items() in the LazyColumn block above).

@@ -1,0 +1,163 @@
+package com.openminis.app.ui.chat
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
+
+/**
+ * [F9 · 2026-12-01] **Bağlam ölçeri** — sohbetin sol altında küçük çip.
+ *
+ * ## Neden bu var
+ *
+ * Bağlam baskısını gösteren iki yüzey vardı (besteci yer tutucusu ve iç ışıma)
+ * ama ikisi de **geçici**: yazmaya başlayınca kaybolurlar. Kullanıcı "şu an ne
+ * kadar doluyum" sorusunu, karar vermesi gereken anda cevaplayamıyordu.
+ *
+ * Bu çip kalıcıdır ve sakindir: oranı iki haneli yüzde + ince bir çubukla verir.
+ * Dokununca sayılar ve **devir** eylemi açılır.
+ *
+ * ## Neden renk tek başına değil
+ *
+ * Renk körlüğü ve gri tonlamalı ekran için oran **sayıyla** da yazılır; renk
+ * yalnızca pekiştirir (depodaki ContextUsageColors kuralının devamı).
+ *
+ * Eksik ölçümde çip **çizilmez**: sayı uydurmak, olmayan ölçümü raporlamaktır.
+ * Devir hedefi verilmemişse düğme çizilmez — hedefi olmayan düğme "vaat"tir.
+ */
+@Composable
+internal fun ContextMeterChip(
+    usage: ContextUsage?,
+    onExport: (suspend () -> String?)? = null,
+    modifier: Modifier = Modifier,
+) {
+    if (usage == null || usage.windowTokens <= 0) return
+
+    var showSheet by remember { mutableStateOf(false) }
+    var written by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val tint = when (usage.tier) {
+        ContextUsage.Tier.CRITICAL -> MaterialTheme.colorScheme.error
+        ContextUsage.Tier.WARNING -> MaterialTheme.colorScheme.tertiary
+        ContextUsage.Tier.NORMAL -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val label = "Bağlam %${usage.percent} dolu"
+
+    Row(
+        modifier = modifier
+            .semantics { contentDescription = label }
+            .clip(RoundedCornerShape(50))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+            .clickable { showSheet = true }
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(28.dp)
+                .height(4.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(tint.copy(alpha = 0.22f)),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(usage.fraction.coerceIn(0.0, 1.0).toFloat())
+                    .fillMaxHeight()
+                    .background(tint),
+            )
+        }
+        Text(
+            text = "${usage.percent}%",
+            fontSize = 10.sp,
+            color = tint,
+            style = MaterialTheme.typography.labelSmall,
+        )
+    }
+
+    if (showSheet) {
+        AlertDialog(
+            onDismissRequest = { showSheet = false },
+            title = { Text("Bağlam %${usage.percent}") },
+            text = {
+                Column {
+                    Text(
+                        "${kisaSayi(usage.usedTokens)} / ${kisaSayi(usage.windowTokens)} jeton",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        "Kalan: ${kisaSayi((usage.windowTokens - usage.usedTokens).coerceAtLeast(0))} jeton",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (usage.tier != ContextUsage.Tier.NORMAL) {
+                        Text(
+                            "Doluluk yükseldi. Sıkıştırma geçmişi özetler ve ayrıntı kaybolur; " +
+                                "devir bağlamı numaralı bir dosyaya yazıp temiz başlar.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = tint,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
+                    written?.let {
+                        Text(
+                            "Yazıldı: $it",
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                if (onExport != null) {
+                    TextButton(
+                        enabled = written == null,
+                        onClick = {
+                            scope.launch {
+                                written = onExport() ?: "yazılamadı (yetki ya da disk)"
+                            }
+                        },
+                    ) { Text(if (written == null) "Bağlamı devret" else "Yazıldı") }
+                } else {
+                    TextButton(onClick = { showSheet = false }) { Text("Kapat") }
+                }
+            },
+            dismissButton = if (onExport != null) {
+                { TextButton(onClick = { showSheet = false }) { Text("Kapat") } }
+            } else null,
+        )
+    }
+}
+
+/** "124k", "1.2M" — yüzde zaten var; jetonda tam sayı gürültü. */
+private fun kisaSayi(n: Int): String = when {
+    n >= 1_000_000 -> String.format("%.1fM", n / 1_000_000.0)
+    n >= 1_000 -> String.format("%.0fk", n / 1_000.0)
+    else -> n.toString()
+}
