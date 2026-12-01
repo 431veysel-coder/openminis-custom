@@ -33,6 +33,7 @@ import com.openminis.app.data.db.CompactMarkerEntity
 import com.openminis.app.data.model.AgentContentPart
 import com.openminis.app.data.model.AgentToolDefinition
 import com.openminis.app.data.model.LLMError
+import com.openminis.app.data.ToolResultOffload
 import com.openminis.app.data.model.LLMMessage
 import com.openminis.app.data.model.LLMModel
 import com.openminis.app.data.model.LLMStreamChunk
@@ -14428,7 +14429,36 @@ class ChatViewModel(
                             outputForLLM
                         }
 
-                        resultParts.add(ToolResultWrap.part(id, name, outputForLLMWithNote, result))
+                        // [F11 · 2026-12-02] Proaktif bağlam offload. Bugüne kadar
+                        // büyük çıktı TAM boyutuyla bağlama giriyor, yalnız istek
+                        // taştıktan sonra (OverflowSelfHeal) kurtarılıyordu — yani
+                        // zarar oluştuktan sonra. Eşiği geçen çıktı diske yazılır,
+                        // bağlamda baş+kuyruk+yol kalır; model `file_read` ile tam
+                        // metni geri okuyabilir (bilgi atılmıyor, taşınıyor).
+                        val outputForContext = if (ToolResultOffload.shouldOffload(outputForLLMWithNote)) {
+                            val lp = runCatching {
+                                ContextOffload.offloadContent(
+                                    context = context,
+                                    sessionId = activeSessionId,
+                                    content = outputForLLMWithNote,
+                                    toolId = id,
+                                    toolName = name,
+                                )
+                            }.getOrDefault("")
+                            if (lp.isBlank()) {
+                                outputForLLMWithNote   // yazılamadı: tam metni koru
+                            } else {
+                                AppLogger.info(
+                                    TAG,
+                                    "[F11 offload] $name ${outputForLLMWithNote.length}B → $lp",
+                                )
+                                ToolResultOffload.preview(outputForLLMWithNote, lp)
+                            }
+                        } else {
+                            outputForLLMWithNote
+                        }
+
+                        resultParts.add(ToolResultWrap.part(id, name, outputForContext, result))
                             } finally {
                                 SessionActivityTracker.toolFinished()
                             }

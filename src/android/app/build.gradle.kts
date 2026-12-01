@@ -92,8 +92,10 @@ android {
         // [37142 · F10] Bağlam mimarisi v2: dokuz bölümlü şablon, yapısal
         // durum (state.json), kanıt/kısıt/tanımlayıcı bölümleri, çürüme puanı.
         // [37143] ana dala birleştirme sürümü (F0.5→F10 tek hatta).
-        versionCode = 37143
-        versionName = "1.15-ozel.63"
+        // [37144 · F11] Proaktif bağlam offload: eşiği geçen araç çıktısı
+        // diske taşınır, bağlamda baş+kuyruk+yol kalır.
+        versionCode = 37144
+        versionName = "1.15-ozel.64"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

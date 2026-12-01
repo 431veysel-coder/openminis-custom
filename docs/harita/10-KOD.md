@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Kod ağacı — 933 dosya, 329459 satır
+# Kod ağacı — 934 dosya, 329582 satır
 
 | Paket | Dosya | Satır |
 |---|---|---|
@@ -12,7 +12,7 @@
 | `budget/` | 1 | 183 |
 | `config/` | 28 | 8707 |
 | `crash/` | 6 | 1703 |
-| `data/` | 96 | 24725 |
+| `data/` | 97 | 24818 |
 | `debug/` | 17 | 7460 |
 | `deeplink/` | 2 | 327 |
 | `device/` | 3 | 418 |
@@ -41,7 +41,7 @@
 | `speech/` | 42 | 11096 |
 | `terminal/` | 2 | 126 |
 | `tools/` | 16 | 3361 |
-| `ui/` | 321 | 154108 |
+| `ui/` | 321 | 154138 |
 | `usage/` | 6 | 805 |
 | `util/` | 2 | 266 |
 | `webapp/` | 5 | 1316 |
