@@ -74,6 +74,18 @@ object HandoffPlan {
         val filesTouched: List<String>,
         /** Bitmeyen işler, kullanıcı/ajan tarafından bilinen. Boş olabilir. */
         val openEnds: List<String>,
+        /** [v2] Bitmiş işler — kanıtıyla. */
+        val done: List<String> = emptyList(),
+        /** [v2] Devam eden işler — kaldığı yeriyle. */
+        val doing: List<String> = emptyList(),
+        /** [v2] Kısıtlar/yükümlülükler. **Zorunlu**: boşsa "bilinen kısıt yok". */
+        val constraints: List<String> = emptyList(),
+        /** [v2] Tanımlayıcılar: sürüm, commit, dal, koşu. Aynen yazılır. */
+        val identifiers: Map<String, String> = emptyMap(),
+        /** [v2] İşaretçiler: `yol#Lnn "çapa metin"`. */
+        val pointers: List<String> = emptyList(),
+        /** [v2] Kanıtlar: iddia → kaynak → tür. */
+        val evidence: List<Triple<String, String, String>> = emptyList(),
     )
 
     private fun sayi(n: Int): String = when {
@@ -83,19 +95,28 @@ object HandoffPlan {
     }
 
     /**
-     * Devir belgesi. **Beş bölüm**, fazlası yok: uzun bir devir dosyası, özetin
-     * ta kendisi olur ve aynı sorunu geri getirir.
+     * Devir belgesi — **v2, dokuz bölüm**.
+     *
+     * Neden bu bölümler: literatürdeki dört ayrı kayıp sınıfını kapatıyor —
+     * kimlik kaybı (§6), gerekçe kaybı (§4), kanıt kaybı (§8) ve sınır
+     * kaybı (§5). Sonuncusu en tehlikelisi: "cüzdan anahtarı isteme" gibi bir
+     * kısıt unutulursa zarar gerçek olur.
+     *
+     * Hedef boyut ≤ 2.5 KB: daha uzunu devir dosyasını özetin kendisi yapar.
      */
     fun render(input: Input, number: Int, atMs: Long, dateText: String): String = buildString {
         val yuzde = if (input.windowTokens > 0) {
             Math.round(input.usedTokens * 100.0 / input.windowTokens).toInt()
         } else 0
-        appendLine("# Bağlam ${number.toString().padStart(2, '0')} — ${input.sessionTitle.ifBlank { "(başlıksız oturum)" }}")
+        val noText = number.toString().padStart(2, '0')
+        val ad = if (input.sessionTitle.isBlank()) "(başlıksız oturum)" else input.sessionTitle
+        appendLine("# Bağlam $noText — $ad")
         appendLine()
-        appendLine("> Açıldı: $dateText · Kaynak: otomatik devir (F9) · **Bu dosya değişmez.**")
+        appendLine("> Açıldı: $dateText · Kaynak: otomatik devir (F9) · Şablon v2 · **Bu dosya değişmez.**")
         appendLine("> Yeni bilgi → yeni bağlam. Bu dosyayı düzenlemek, geçmişi yeniden yazmaktır.")
         appendLine()
-        appendLine("## Amaç")
+
+        appendLine("## 1. Amaç")
         appendLine()
         if (input.lastUserMessages.isEmpty()) {
             appendLine("_(son kullanıcı isteği kaydedilmedi)_")
@@ -103,33 +124,86 @@ object HandoffPlan {
             appendLine("Son istek: ${input.lastUserMessages.first().take(400)}")
             if (input.lastUserMessages.size > 1) {
                 appendLine()
-                appendLine("Önceki istekler (en yeniden eskiye):")
-                input.lastUserMessages.drop(1).take(5).forEach { appendLine("- ${it.take(200)}") }
+                input.lastUserMessages.drop(1).take(5).forEach { m -> appendLine("- " + m.take(200)) }
             }
         }
         appendLine()
-        appendLine("## Kararlar ve gerekçe")
+
+        appendLine("## 2. Devam (kaldığı yer)")
         appendLine()
-        appendLine("_Bu oturumda alınan kararlar otomatik çıkarılamaz — devralan ajan `notlar/` altına ekler._")
-        appendLine()
-        appendLine("## Açık uçlar")
-        appendLine()
-        if (input.openEnds.isEmpty()) {
-            appendLine("_(kayıtlı açık uç yok — devralan ajan önce son isteği okur)_")
+        if (input.pointers.isEmpty()) {
+            appendLine("_(işaretçi yok — devralan ajan önce son isteği okur)_")
         } else {
-            input.openEnds.forEach { appendLine("- $it") }
+            input.pointers.forEach { appendLine("- $it") }
         }
         appendLine()
-        appendLine("## Ölçümler")
+
+        appendLine("## 3. Bitti / Devam eden / Kalan")
+        appendLine()
+        appendLine("### Bitti")
+        if (input.done.isEmpty()) appendLine("_(henüz yok)_") else
+            input.done.forEach { appendLine("- $it") }
+        appendLine()
+        appendLine("### Devam eden")
+        if (input.doing.isEmpty()) appendLine("_(yok)_") else
+            input.doing.forEach { appendLine("- $it") }
+        appendLine()
+        appendLine("### Kalan")
+        if (input.openEnds.isEmpty()) appendLine("_(yok)_") else
+            input.openEnds.forEach { appendLine("- $it") }
+        appendLine()
+
+        appendLine("## 4. Alınmış kararlar")
+        appendLine()
+        appendLine("_(bu oturumda alınan kararlar otomatik çıkarılamaz — devralan ajan `notlar/` altına ekler)_")
+        appendLine()
+
+        appendLine("## 5. Kısıtlamalar ve yükümlülükler")
+        appendLine()
+        appendLine("> Zorunlu bölüm: kaybolması zarar veren tek bilgi türü.")
+        appendLine()
+        if (input.constraints.isEmpty()) {
+            appendLine("- bilinen kısıt yok")
+        } else {
+            input.constraints.forEach { appendLine("- $it") }
+        }
+        appendLine()
+
+        appendLine("## 6. Tanımlayıcılar")
+        appendLine()
+        appendLine("| Tür | Değer |")
+        appendLine("|---|---|")
+        if (input.identifiers.isEmpty()) {
+            appendLine("| Sürüm | — |")
+            appendLine("| Commit | — |")
+        } else {
+            input.identifiers.forEach { (k, v) -> appendLine("| $k | $v |") }
+        }
+        appendLine()
+
+        appendLine("## 7. Ölçümler")
         appendLine()
         appendLine("| Ne | Değer |")
         appendLine("|---|---|")
         appendLine("| Bağlam | ${sayi(input.usedTokens)} / ${sayi(input.windowTokens)} jeton (%$yuzde) |")
         appendLine("| Tur | ${input.turns} |")
-        appendLine("| Model | ${input.model.ifBlank { "bilinmiyor" }} |")
+        val modelText = if (input.model.isBlank()) "bilinmiyor" else input.model
+        appendLine("| Model | $modelText |")
         appendLine("| Devir anı | $atMs |")
         appendLine()
-        appendLine("## Yanlış varsayımlar (denendi, olmadı)")
+
+        appendLine("## 8. Destekleyici kanıtlar")
+        appendLine()
+        appendLine("| İddia | Kaynak | Tür |")
+        appendLine("|---|---|---|")
+        if (input.evidence.isEmpty()) {
+            appendLine("| — | — | — |")
+        } else {
+            input.evidence.forEach { (i, k, t) -> appendLine("| $i | $k | $t |") }
+        }
+        appendLine()
+
+        appendLine("## 9. Yanlış varsayımlar (denendi, olmadı)")
         appendLine()
         appendLine("_(boş bırakmak serbest; uydurmak yasak)_")
         if (input.tools.isNotEmpty()) {
@@ -137,7 +211,7 @@ object HandoffPlan {
             appendLine("## Kullanılan araçlar")
             appendLine()
             input.tools.sortedByDescending { it.second }.take(12).forEach {
-                appendLine("- ${it.first} × ${it.second}")
+                appendLine("- " + it.first + " × " + it.second)
             }
         }
         if (input.filesTouched.isNotEmpty()) {
@@ -148,5 +222,5 @@ object HandoffPlan {
             appendLine()
             input.filesTouched.distinct().take(40).forEach { appendLine("- `$it`") }
         }
-    }
+    }.trimEnd() + "\n"
 }

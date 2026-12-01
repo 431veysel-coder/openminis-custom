@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Testler — 6949 birim testi
+# Testler — 6955 birim testi
 
 | | |
 |---|---|
 | Birim test dosyası | 811 |
-| Birim `@Test` | 6949 |
+| Birim `@Test` | 6955 |
 | Cihaz testi dosyası | 12 |
 | Cihaz `@Test` | 124 |
 

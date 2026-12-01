@@ -89,8 +89,10 @@ android {
         // olmayan bir karışıklık olurdu.
         // [37141 · F9] Bağlam devri: sıkıştırmanın üstünde, numaralı ve
         // değişmez bağlam dosyaları + sohbetin sol altında bağlam ölçeri.
-        versionCode = 37141
-        versionName = "1.15-ozel.61"
+        // [37142 · F10] Bağlam mimarisi v2: dokuz bölümlü şablon, yapısal
+        // durum (state.json), kanıt/kısıt/tanımlayıcı bölümleri, çürüme puanı.
+        versionCode = 37142
+        versionName = "1.15-ozel.62"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

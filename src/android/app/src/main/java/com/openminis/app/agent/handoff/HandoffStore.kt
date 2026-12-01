@@ -70,6 +70,10 @@ object HandoffStore {
                 "| Yol | Ne | Neden önemli |\n|---|---|---|\n",
         )
 
+        // [v2] Yapısal eş: makine doğrular, insan okumaz. Markdown'da eksik
+        // bölüm sessizce geçer; JSON'da geçmez. `denetle` ikisini karşılaştırır.
+        runCatching { File(hedef, "state.json").writeText(stateJson(input, no, atMs)) }
+
         runCatching { yenileIndex(section) }
         AppLogger.info(TAG, "handoff written: ${ozet.absolutePath}")
         ozet
@@ -109,6 +113,39 @@ object HandoffStore {
         File(dizin, "INDEX.md").writeText(satirlar.joinToString("\n") + "\n")
         true
     }.getOrDefault(false)
+
+
+    /** [v2] `state.json` — şema sürümlü, alanları tipli. */
+    fun stateJson(input: HandoffPlan.Input, number: Int, atMs: Long): String =
+        org.json.JSONObject().apply {
+            put("schema_version", 2)
+            put("number", number)
+            put("opened_at", atMs)
+            put("turns", input.turns)
+            put("tokens_used", input.usedTokens)
+            put("tokens_window", input.windowTokens)
+            put("model", input.model)
+            put("done", org.json.JSONArray(input.done))
+            put("doing", org.json.JSONArray(input.doing))
+            put("todo", org.json.JSONArray(input.openEnds))
+            put("constraints", org.json.JSONArray(input.constraints))
+            put("pointers", org.json.JSONArray(input.pointers))
+            put("identifiers", org.json.JSONObject().apply {
+                input.identifiers.forEach { (k, v) -> put(k, v) }
+            })
+            put("evidence", org.json.JSONArray().apply {
+                input.evidence.forEach { p3 ->
+                    val i = p3.first
+                    val k = p3.second
+                    val t = p3.third
+                    val o = org.json.JSONObject()
+                    o.put("claim", i)
+                    o.put("source", k)
+                    o.put("kind", t)
+                    put(o)
+                }
+            })
+        }.toString(2)
 
     /** İndekste en fazla bu kadar satır: 60 sınırından başlıklar düşüldükten sonra kalan. */
     private const val MAX_INDEX_ROWS = 50

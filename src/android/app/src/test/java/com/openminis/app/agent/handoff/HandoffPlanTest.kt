@@ -73,11 +73,15 @@ class HandoffPlanTest {
     @Test
     fun `belge bes bolumu tasir`() {
         val metin = HandoffPlan.render(girdi(), 2, 1_700_000_000_000L, "2026-12-01")
-        listOf("## Amaç", "## Kararlar ve gerekçe", "## Açık uçlar",
-               "## Ölçümler", "## Yanlış varsayımlar").forEach {
+        // v2: dokuz bölüm. Kısıtlamalar zorunlu (kaybolması zarar veren tek tür).
+        listOf("## 1. Amaç", "## 2. Devam", "## 3. Bitti / Devam eden / Kalan",
+               "## 4. Alınmış kararlar", "## 5. Kısıtlamalar ve yükümlülükler",
+               "## 6. Tanımlayıcılar", "## 7. Ölçümler",
+               "## 8. Destekleyici kanıtlar", "## 9. Yanlış varsayımlar").forEach {
             assertTrue("eksik bölüm: $it", metin.contains(it))
         }
         assertTrue("başlık numarası", metin.startsWith("# Bağlam 02"))
+        assertTrue("v2 damgası", metin.contains("Şablon v2"))
         assertTrue("değişmezlik notu", metin.contains("Bu dosya değişmez"))
     }
 
@@ -113,5 +117,50 @@ class HandoffPlanTest {
         // ilk 400 karakter taşınır, tamamı taşınmaz (devir dosyası özet olmasın)
         assertTrue("ilk 400 karakter kalır", metin.contains("a".repeat(400)))
         assertFalse("401 karakterlik dizi yok", metin.contains("a".repeat(401)))
+    }
+
+    @Test
+    fun `kisit yoksa uydurmaz, acikca yazar`() {
+        val metin = HandoffPlan.render(girdi(), 1, 0L, "2026-12-01")
+        assertTrue("boş kısıt bölümü kabul edilmez", metin.contains("bilinen kısıt yok"))
+    }
+
+    @Test
+    fun `kisitlar aynen yazilir`() {
+        val i = girdi().copy(constraints = listOf("cüzdan anahtarı isteme", "kripto salt-okuma"))
+        val metin = HandoffPlan.render(i, 1, 0L, "2026-12-01")
+        assertTrue(metin.contains("cüzdan anahtarı isteme"))
+        assertTrue(metin.contains("kripto salt-okuma"))
+    }
+
+    @Test
+    fun `tanimlayicilar tabloda aynen`() {
+        val i = girdi().copy(identifiers = mapOf("Sürüm" to "1.15-ozel.61", "Commit" to "8c53d2b"))
+        val metin = HandoffPlan.render(i, 1, 0L, "2026-12-01")
+        assertTrue(metin.contains("| Sürüm | 1.15-ozel.61 |"))
+        assertTrue(metin.contains("| Commit | 8c53d2b |"))
+    }
+
+    @Test
+    fun `kanit yoksa sahte kanit yazmaz`() {
+        val metin = HandoffPlan.render(girdi(), 1, 0L, "2026-12-01")
+        assertTrue("boş kanıt satırı", metin.contains("| — | — | — |"))
+    }
+
+    @Test
+    fun `isaretci varsa devam bolumune yazilir`() {
+        val i = girdi().copy(pointers = listOf("ChatScreen.kt#L5820 \"T13 banner\""))
+        val metin = HandoffPlan.render(i, 1, 0L, "2026-12-01")
+        assertTrue(metin.contains("ChatScreen.kt#L5820"))
+    }
+
+    @Test
+    fun `bitti devam eden kalan uc ayri liste`() {
+        val i = girdi().copy(done = listOf("motor"), doing = listOf("çip"), openEnds = listOf("INDEX"))
+        val metin = HandoffPlan.render(i, 1, 0L, "2026-12-01")
+        val bitti = metin.substringAfter("### Bitti").substringBefore("### Devam eden")
+        val devam = metin.substringAfter("### Devam eden").substringBefore("### Kalan")
+        assertTrue(bitti.contains("motor") && !bitti.contains("çip"))
+        assertTrue(devam.contains("çip") && !devam.contains("INDEX"))
     }
 }

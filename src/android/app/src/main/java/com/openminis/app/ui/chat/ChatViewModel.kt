@@ -4507,6 +4507,13 @@ class ChatViewModel(
                 tools = emptyList(),
                 filesTouched = emptyList(),
                 openEnds = emptyList(),
+                // [v2] Tanımlayıcılar: özet kimlik kaybederse devralan ajan
+                // yanlış sürüme bakar. Sürüm kodu aynen taşınır.
+                identifiers = mapOf(
+                    "Sürüm" to com.openminis.app.BuildConfig.VERSION_NAME,
+                    "Kod" to com.openminis.app.BuildConfig.VERSION_CODE.toString(),
+                    "Oturum" to currentSessionId,
+                ),
             )
             HandoffStore.write(HandoffStore.SECTION_CHAT, girdi, System.currentTimeMillis())
                 ?.absolutePath
