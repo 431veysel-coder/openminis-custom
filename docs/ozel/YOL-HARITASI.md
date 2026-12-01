@@ -1,6 +1,6 @@
 # YOL HARİTASI — Minis X
 
-> **Damga:** 2026-11-30 · zemin sürüm `1.15-ozel.59` / 37139
+> **Damga:** 2026-12-01 · zemin sürüm `1.15-ozel.60` / 37140
 > Etiketler: `ÖLÇÜLDÜ` (komutla doğrulandı) · `HESAP` (ölçümden türetildi) · `TAHMİN`.
 > Bu belge **plan**; `PLAN-57-64-OFIS-OLCEK.md` onun **bir dilimi** (ürün/faz tarafı).
 > Sıra bağlayıcıdır: bir faz, kabul kriteri ölçülmeden "bitti" sayılmaz (K-001…K-005 dersi).
@@ -11,7 +11,7 @@
 
 | Alan | Değer | Etiket |
 |---|---|---|
-| Android sürüm | `1.15-ozel.59` / 37139 | ÖLÇÜLDÜ |
+| Android sürüm | `1.15-ozel.60` / 37140 | ÖLÇÜLDÜ |
 | Kotlin/KTS dosya | 1 733 | ÖLÇÜLDÜ |
 | Android test | 784 `src/test` + 11 `src/androidTest` · 6 821 `@Test` | ÖLÇÜLDÜ |
 | **iOS** | **1 040 Swift dosya · 377 test dosyası** | ÖLÇÜLDÜ |

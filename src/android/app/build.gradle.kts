@@ -83,8 +83,12 @@ android {
         // bellek sızıntısı, Termux kararı). Yeni bir versionCode, yayınlanmış
         // herhangi bir sürümün üzerine yazma riskini sıfırlıyor: 37098 hiç
         // dağıtılmadı ama "dağıtılmadı" varsayımı bir gün yanlış olabilir.
-        versionCode = 37139
-        versionName = "1.15-ozel.59"
+        // [37140 · F8] `.59`'da kalan tek F8 maddesi kapandı (süreç ölümü
+        // sonrası "nerede kaldım" izi) + ajan serpintisi kapısı. Ayrı kod:
+        // `.59` yayınlandı ve kurulu cihazlarda; üzerine yazmak geri dönüşü
+        // olmayan bir karışıklık olurdu.
+        versionCode = 37140
+        versionName = "1.15-ozel.60"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
