@@ -163,8 +163,10 @@ class CouncilDebateDefectsTest {
     }
 
     @Test
-    fun `karsit oy varsa cekisme gercektir - tahmin kurali girmez`() {
-        // 2 destek (tahmin) + 1 karşıt: bu çekişmedir, "kimse bilmiyor" değil.
+    fun `tahmin cogunlugu kanitli itirazi ezemez`() {
+        // 2 destek (tahmin) + 1 karşıt (kanıtlı): çoğunluk sayıca var ama
+        // dayanağı yok. Doğru etiket CONTESTED — "anlaştılar" değil, çünkü
+        // dayanaklı bir itiraz var; "kimse bilmiyor" da değil.
         val m = ClaimMatrix(
             claims = listOf(
                 Claim(

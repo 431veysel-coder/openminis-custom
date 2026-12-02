@@ -81,10 +81,14 @@ object StanceMath {
         // beşi de tahmin ederse "anlaştılar" demek, kendinden emin bir yanlış
         // üretir. Payda küçültülmüyor (o tuzağı bu dosya zaten yasaklıyor),
         // yalnız kararın dayanağı aranıyor.
-        // Yalnız **karşıt oy yokken** uygulanır: karşıt oy varsa çekişme
-        // gerçektir, dayanağı ne olursa olsun (CONTESTED doğru etiket).
-        if (claim.oppose == 0 && claim.support >= majority && !claim.hasGroundedSupport) {
-            return Verdict.UNRESOLVED
+        // [F19] Kazanan taraf **tamamen tahminden** oluşuyorsa karar değildir.
+        // İki ayrı sonuç, çünkü iki ayrı durum:
+        //   • karşıt oy yok  → "kimse bilmiyor"  (UNRESOLVED)
+        //   • karşıt oy var  → "dayanaklı bir itiraz var" (CONTESTED)
+        // Önceki hâlde tahmin çoğunluğu, kanıtlı bir itirazı **ezebiliyordu**;
+        // bu, münazaranın varlık sebebine aykırı.
+        if (claim.support >= majority && !claim.hasGroundedSupport) {
+            return if (claim.oppose > 0) Verdict.CONTESTED else Verdict.UNRESOLVED
         }
         if (claim.support > 0 && claim.oppose > 0) {
             return if (claim.support >= majority || claim.oppose >= majority) {
