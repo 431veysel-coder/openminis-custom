@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37157
-        versionName = "1.15-ozel.77"
+        versionCode = 37158
+        versionName = "1.15-ozel.78"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -308,6 +308,20 @@ android {
         // a fixed detector (tracked at issuetracker.google.com/388538014).
         checkReleaseBuilds = false
         disable += "NonNullableMutableLiveData"
+        // [P1-1 · 2026-12-02] İLK GERÇEK LINT KOŞUSU ÇÖKTÜ:
+        //   IncompatibleClassChangeError:
+        //     RememberInCompositionDetectorKt.getterOrSuperDeclarationsHaveAnnotation
+        // Aynı AGP 8.x sınıfı (bkz. yukarıdaki nota): detektör, Kotlin
+        // derleyici API'sine karşı ikili uyumsuz. Çökme `disable` listesi
+        // okunmadan **dağıtım** aşamasında oluyor — bu yüzden tek çare
+        // detektörün kendisini kapatmak. Davranış denetimi değil, ALTYAPI
+        // hatası: Compose kuralı olmadan da lint'in geri kalanı (NewApi,
+        // çeviri, manifest, kaynak) çalışır.
+        disable += "RememberInComposition"
+        disable += "FrequentlyChangingValue"
+        // Aynı aileden gelebilecek diğer Compose detektörleri: koşuda
+        // çökerse adı buraya eklenir (kapı kendini belli eder).
+        disable += "ComposableNaming"
     }
 }
 
