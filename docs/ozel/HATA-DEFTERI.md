@@ -662,3 +662,71 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 2 400+ "KESİN sorun", neredeyse tamamı bu yüzden yanlış pozitif.
 Düzeltme: karşılaştırma artık **sınıf gövdesi** kapsamında (tür bildirimi
 kendi kapsamını açar). `PrefsFields.kt` temizlendi.
+
+## H-028 · Ad tabanlı argüman denetimi denendi ve REDDEDİLDİ (ölçümle)
+
+- **Sürüm / tarih:** `1.15-ozel.70` sonrası, 2026-12-02
+- **Belirti:** Yerelde görünmeyen hata: `CouncilRoomsTest` `claim = …` yazıyordu,
+  imza `answers` olmuştu; 13 dakikalık CI turu yandı.
+- **Amaç:** `matchAnswers(…, claim = …)` (imzası `answers`) sınıfını **yerelde**
+  yakalamak. `check_calls_for` bunu görmüyor; `check_named_args` zaten boş stub.
+- **Denenen:** `scripts/ozel/cagri-denetimi.py` — ağaçtaki tüm `fun X(…)` ve
+  `class X(…)` parametrelerini toplar; bir çağrıda yazılan ad **hiçbir** tanımda
+  yoksa ihlal der. Teori: ad çakışması kümeyi büyütür, kural daha çok susar,
+  yani yanlış pozitif olmaz.
+- **ÖLÇÜM (teori yanlış):**
+
+  | Aşama | İhlal |
+  |---|---|
+  | ilk hâli | **5 730** |
+  | `@ColumnInfo(name = …)` annotasyonu silindikten sonra | **5 274** |
+  | ad **tek** tanımlıysa konuş kısıtı | **177** |
+
+  Kalan 177 de yanlış: `number(page = …)`, `ex(params = …)`, `request(url = …)`
+  gibi **kütüphane / yerel lambda / yansıma** çağrıları bizim ağaçta aynı adlı
+  bir fonksiyona denk geliyor.
+- **Kanıt:** üç ölçüm (5 730 → 5 274 → 177) ve kalan örneklerin hepsi
+  kütüphane/lambda çağrısı: `number(page=)`, `ex(params=)`, `request(url=)`,
+  `sig(exit=)`, `voices(raw=)`.
+- **Kök neden:** ad çözümlemesi (hangi `request`?) **tip bilgisi** ister.
+  Tipli çözümleme olmadan bu kural yanlış pozitif üretir; yanlış pozitif üreten
+  kapı geliştirici tarafından kapatılır — o zaman hiçbir şey yakalamaz
+  (koddaki eski yorum bunu zaten söylüyordu, ben tekrar öğrendim).
+- **Karar:** kapı **yazılmadı**, dosya silindi. `--all` sayısı 177 olsaydı bile
+  %100'ü yanlış pozitif olduğu için kırmızı yapılamazdı.
+- **Kapı:** YOK — bu kayıt `KAPSIZ`. Telafi: `matchAnswers` gibi **imza
+  değiştiren** bir düzenlemede `rg '<eskiParametre>' src/android/app/src/test`
+  ile testleri tara (10 saniye, bugünün 13 dakikasını önlerdi).
+- **Kural:** Ad tabanlı denetim, tip çözümlemesi olmadan **kapı olamaz**.
+  Bu sınıf için tek gerçek çözüm `kotlinc`. Ve `kotlinc` bu cihazda çalışmıyor
+  (H-029).
+
+## H-029 · `kotlinc` bu cihazda çalışmıyor: yerel tip denetimi İMKÂNSIZ
+
+- **Sürüm / tarih:** `1.15-ozel.70` sonrası, 2026-12-02
+- **Belirti:** `java -version` bile çalışmıyor:
+  `Failed to mark memory page as executable - check if grsecurity/PaX is enabled`
+- **Ölçüm (tahmin değil):**
+
+  | Deneme | Sonuç |
+  |---|---|
+  | `java -version` | ❌ aynı hata |
+  | `java -Xint -version` | ❌ |
+  | `-XX:+UseSerialGC` / `-XX:-UseCompressedOops` / `-XX:TieredStopAtLevel=1` / `-Xms16m` | ❌ hepsi |
+  | Python'da `mmap(PROT_EXEC)` | ✅ **çalışıyor** |
+
+  Yani kısıt Python'un `mmap`'inde değil; JVM'in kendi bellek yönetiminde
+  (kod önbelleğini W^X geçişiyle `mprotect` etmesi PRoot altında düşüyor).
+- **Kök neden:** JVM kod önbelleğini `mprotect(PROT_EXEC)` ile açıyor; PRoot
+  bu geçişi düşürüyor (başlangıç mesajı PaX/grsecurity'ye işaret ediyor).
+  Python'un `mmap`'i aynı bayrağı başarabiliyor — yani kısıt JVM'e özgü.
+- **Kanıt:** üstteki 4 satırlık ölçüm tablosu; `java` `/usr/bin/java`
+  (java-21-openjdk) ve `/opt/kotlinc` mevcut ama hiçbiri başlamıyor.
+- **Sonuç:** `/opt/kotlinc` **var** ama ölü. `kotlinc`'e dayanan **hiçbir** plan
+  bu cihazda yürütülemez. `06-TAM-DENETIM.md` §11'deki **1. madde** (*"kotlinc
+  ile yerel tip denetimi"*) bu yüzden **geçersiz** — belge düzeltildi.
+- **Kapı:** YOK — bu kayıt `KAPSIZ`. Telafi: tip hataları **yalnız** CI'da
+  görünür; bu yüzden CI turu = 13 dk. Azaltmanın tek yolu yerel değil,
+  **commit öncesi `rg` ile imza kontrolü** (H-028 telafisi).
+- **Kural:** "Yerel derleme yok" (K-009) bir tercih değil, **ölçülmüş bir
+  zorunluluk**. K-009'un gerekçesi artık kanıtlı: JVM çalışmıyor.
