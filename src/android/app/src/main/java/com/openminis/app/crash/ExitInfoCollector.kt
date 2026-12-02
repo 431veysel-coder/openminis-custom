@@ -201,6 +201,9 @@ object ExitInfoCollector {
      * `/data/tombstones/`, delivered through a channel the app is allowed to
      * read.
      */
+    // [P1-1] Lint NewApi: `traceInputStream` API 30. Çağıran SDK kapısının
+    // arkasında; sözleşme yazılıyor.
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     private fun readTrace(info: ApplicationExitInfo): TombstoneSummary.Result? = try {
         // [GH #453] The whole stream is read once for the summary; only its
         // first MAX_TRACE_BYTES are kept for the raw section, as before.

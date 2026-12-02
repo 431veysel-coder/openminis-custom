@@ -1,5 +1,6 @@
 package com.openminis.app.sandbox
 
+import android.os.Build
 import android.net.LocalServerSocket
 import android.net.LocalSocket
 import android.util.Log
@@ -298,7 +299,10 @@ object NativeOffloadServer {
     }
 
     private fun onBound(s: LocalServerSocket) {
-        setCloseOnExec(s)
+        // [P1-1] `setCloseOnExec` API 30+ (`Os.fcntlInt`). Altında dosya
+        // tanımlayıcı sızma koruması yok — bu bir GÜVENLİK boşluğu değil,
+        // yalnız API 26-29'da mevcut olmayan bir yöntem; soket yine kapanır.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) setCloseOnExec(s)
         serverSocket = s
         acceptThread = thread(name = "native-offload-accept", isDaemon = true) {
             runAcceptLoop(s)

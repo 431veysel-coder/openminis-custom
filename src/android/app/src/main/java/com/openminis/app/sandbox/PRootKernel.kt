@@ -394,7 +394,8 @@ object PRootKernel {
         Log.i(
             TAG,
             "applyMountedFoldersSnapshot: entries=$entryCount active=${desired.size} removed=${stale.size} " +
-                storageAccessDiag(context),
+                // [P1-1] `storageAccessDiag` API 30+ alanlarına dokunuyor.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) storageAccessDiag(context) else "",
         )
         if (entryCount > desired.size) {
             Log.w(
