@@ -730,3 +730,61 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
   **commit öncesi `rg` ile imza kontrolü** (H-028 telafisi).
 - **Kural:** "Yerel derleme yok" (K-009) bir tercih değil, **ölçülmüş bir
   zorunluluk**. K-009'un gerekçesi artık kanıtlı: JVM çalışmıyor.
+
+## H-030 · CI önbelleği: 10 GB boşa akıyordu (ölçüm 4 koşu)
+
+- **Sürüm / tarih:** `1.15-ozel.72`→`.75`, 2026-12-02
+- **Belirti:** GitHub Actions önbelleği **9,97 GB / 10 GB** — tavanın %99,7'si.
+  14 önbelleğin 11'i Gradle'dı, hiçbiri bir diğeriyle eşleşmiyordu.
+- **Kök neden (tek satır):** `key: gradle-${{ hashFiles('src/android/**/*.gradle.kts', …) }}`
+  `**` her build dosyasını hashler; `app/build.gradle.kts` içindeki `versionCode`
+  her sürümde değişir → **her commit yeni 1 GB'lık klasör**. `restore-keys: gradle-`
+  zaten eşleştiği için geri yükleme çalışıyordu: yalnız **yazma** boşa gidiyordu.
+- **Kendi hatam:** `apk.yml`'de **üç** `actions/cache` adımı var (Compile/Unit/APK);
+  yalnız birini düzelttim → 3 farklı formül → 3 ayrı kopya. Tam olarak
+  düzeltmeye çalıştığım hatayı yeniden ürettim.
+- **Ölçüm (dört koşu, aynı runner sınıfı):**
+
+  | Deney | Önbellek | Compile | Unit | APK | Toplam |
+  |---|---|---|---|---|---|
+  | A · eski anahtar 3 formülde, `build/` her işte | 10,0 GB | 2,5 | 3,0 | 8,5 | 15,0 dk |
+  | B · yeni anahtar, `build/` yalnız APK | 3,6–5,1 GB | 3,6 | 2,4 | 10,7 | 18,1 dk |
+  | C · yeni anahtar, `build/` yalnız APK (2.) | 5,1 GB | 3,5 | 4,7 | 10,5 | 19,9 dk |
+  | **D · anahtar TEK, `build/` her işte** | **5,1 GB** | **2,3** | **2,7** | **6,5** | **~11,5 dk** |
+
+- **Ders:** disk tasarrufu **anahtar formülünden** gelir, `build/`i dışlamaktan
+  değil. Dışlamanın bedeli 5 dakikaydı. Anahtar aynı olunca üç iş **aynı**
+  önbelleği okur → tek kopya, hem hız hem tasarruf.
+- **Düzeltme:** üç anahtar tek formüle eşitlendi; `build/` her işte;
+  `org.gradle.caching=true` repo `gradle.properties`'e taşındı (CI'da 3 kopyaydı);
+  Xmx 2048→4096; audit/ozel-guard/slice-gate'e `paths-ignore` (security.yml'e
+  **eklenmedi**: dokümana yapıştırılmış anahtar gerçek sızıntı).
+- **Yeni kapı:** `ci-saglik.py` §3b — aynı önekli önbellek anahtarları **farklı
+  formülde** ise uyarır. Kasıtlı bozuk girdiyle (`git show 26f98c9`) sınandı.
+- **Kanıt:** 14 önbellek silindi (9,97 → 0,00 GB), ardından 4 ölçüm koşusu.
+- **Kapı:** `scripts/ozel/` dışında: `/var/minis/shared/araclar/ci-saglik.py`
+- **Kural:** Önbellek anahtarı yalnız **bağımlılıkla** dönmeli, sürüm numarasıyla
+  değil. Ve aynı iş akışındaki tüm cache adımları **tek** formül kullanmalı —
+  aksi hâlde her formül ayrı bir 1 GB kopya üretir.
+
+## H-031 · Kısmi akış düşmesinde sohbet yarım kalıyordu (otomatik devam yok)
+
+- **Sürüm / tarih:** `1.15-ozel.71` (37151), 2026-12-02
+- **Belirti:** *"arada bir stream closed hatası"* — yanıtın bir kısmı geldikten
+  sonra soket düşüyor, sohbet yarım kalıyor. Kullanıcı ekranda değilse bunu
+  ancak çok sonra fark ediyor.
+- **Ölçüm (tahmin değil):** sağlayıcı katmanı **iyi**: aynı sağlayıcıda
+  1/2/4 sn tekrar (`AUTO_RETRY_DELAYS_SEC`), hesap soğuma (`ProviderPool`),
+  grup yedeği (`buildFallbackProviders`), ve kısmi düşme `canResume` bırakıyor.
+  Eksik olan tek şey: **kendiliğinden devam**. Yalnızca "Devam et" düğmesi vardı.
+- **Kök neden:** `canResume` üç ayrı durumda `true` olur — (1) kısmi düşme,
+  (2) kullanıcı Durdur, (3) tur tavanı. Otomatik devam **yalnız** (1)'de
+  doğrudur ama kod "hangi durum" bilgisini tutmuyordu, yalnız "devam edilebilir
+  mi" bayrağını tutuyordu.
+- **Düzeltme:** `agent/PartialDropResume.kt` (saf çekirdek, 7 test) +
+  `ChatViewModel._lastRunExit` + `maybeAutoResumePartialDrop()` — bir kez dener,
+  1,5 sn bekler (sağlayıcı tekrar merdiveniyle aynı mantık).
+- **Kanıt:** `PartialDropResumeTest` 7/7; CI Compile ✅ Unit ✅ APK ✅.
+- **Kapı:** `src/android/app/src/test/java/com/openminis/app/agent/PartialDropResumeTest.kt`
+- **Kural:** Bir bayrak birden çok nedenden `true` oluyorsa, karar bayrağa değil
+  **nedene** bakmalı. `canResume` tek başına yetmez.
