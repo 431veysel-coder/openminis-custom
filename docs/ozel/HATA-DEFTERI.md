@@ -571,7 +571,7 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
   bütün puanları `guess` ise işaretlenir) + kural: **karşıt oy yokken** çoğunluk
   tamamen tahminden oluşuyorsa karar sayılmaz → `UNRESOLVED`. Payda **küçültülmez**
   (1 kanıtlı oy çoğunluk olmasın diye).
-- **Kapı:** `CouncilDebateDefectsTest` (5 vaka: hepsi tahmin, tek zeminli oy,
+- **Kapı:** ``src/android/app/src/test/java/com/openminis/app/agent/team/CouncilDebateDefectsTest.kt` (5 vaka: hepsi tahmin, tek zeminli oy,
   muhakeme zeminlidir, puan yoksa cezalandırma, karşıt oy varsa çekişme).
 - **Kural:** Bir alan toplanıyorsa, o alanın **neyi temsil ettiği** de karara girmeli.
   Ayrıştırılan ama karar verirken okunmayan alan, süs verisidir.
@@ -589,7 +589,7 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
   değil. İki farklı soru tek alanla cevaplanmaya çalışıldı.
 - **Düzeltme:** `Consensus.dropped` eklendi, `StanceMath` taşıyor, `converged`/`settled`
   boş olmasını şart koşuyor.
-- **Kapı:** `CouncilDebateDefectsTest` (3 vaka).
+- **Kapı:** ``src/android/app/src/test/java/com/openminis/app/agent/team/CouncilDebateDefectsTest.kt` (3 vaka).
 - **Kural:** Bir şey "kayboldu" diye işaretleniyorsa, o işaret **kararı** da etkilemeli;
   yoksa kayıp sadece rapor süsüdür.
 
@@ -609,7 +609,7 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
   şemaya `answers` + istem satırı; `PositionParser.parseAnswers` (üç alan zorunlu);
   olay zinciri `Position.answers → Positioned.answers → matchAnswers(..., answers)`.
   Eşleşme yoksa cevap **boş kalır**.
-- **Kapı:** `CouncilAnswersTest` (10 vaka).
+- **Kapı:** ``src/android/app/src/test/java/com/openminis/app/agent/team/CouncilAnswersTest.kt` (10 vaka).
 - **Kural:** Bir alanı sistem **tahmin ederek** doldurabiliyorsa, o alan bir kanal
   değil bir süs. Kanal, kaynağın kendi beyanıdır.
 
