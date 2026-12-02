@@ -2741,6 +2741,16 @@ class ChatViewModel(
     private val toolCatalogLoaded = mutableSetOf<String>()
 
     /**
+     * [F15 · 2026-12-02] Hesap havuzu sağlığı: giriş kimliği → soğuma.
+     *
+     * Neden: yedek zinciri vardı ama sırası **sabitti** — limiti dolmuş hesap
+     * her turda yeniden birinci deneniyor, 429 alınıyor, sonra yedeğe
+     * geçiliyordu. Yani her mesaj bir başarısız çağrı + gecikme ödüyordu.
+     * Soğuk hesap sıranın sonuna düşer (atılmaz — bkz. ProviderPool.order).
+     */
+    private val providerHealth = mutableMapOf<String, com.openminis.app.provider.ProviderPool.Health>()
+
+    /**
      * [F13 · 2026-12-02] **Yönlendirme sabitleyici** — önbellek için.
      *
      * ## Ölçülen çelişki
@@ -4860,6 +4870,20 @@ class ChatViewModel(
                                 ).firstOrNull { it.entryId !in tried }
                             }
                             if (next == null) throw e
+                            // [F15] Başarısız girişi soğut: bir sonraki turda
+                            // önce o denenmesin. Sınıf eşlemesi tek yerde.
+                            _activeEntryId.value?.let { failedEntry ->
+                                val kind = when (actual) {
+                                    is com.openminis.app.data.model.LLMError.RateLimited ->
+                                        com.openminis.app.provider.ProviderPool.Kind.RATE_LIMIT
+                                    is com.openminis.app.data.model.LLMError.InvalidApiKey ->
+                                        com.openminis.app.provider.ProviderPool.Kind.AUTH
+                                    else -> com.openminis.app.provider.ProviderPool.Kind.TRANSIENT
+                                }
+                                com.openminis.app.provider.ProviderPool
+                                    .afterFailure(kind, System.currentTimeMillis())
+                                    ?.let { providerHealth[failedEntry] = it }
+                            }
                             tried.add(next.entryId)
                             val from = currentModel?.displayName ?: "?"
                             withContext(Dispatchers.Main) {
@@ -6466,19 +6490,28 @@ class ChatViewModel(
      * Recording the failure lets the pick skip A while a healthy member exists,
      * and fall back to today's behaviour when every member has failed.
      *
-     * [T-android-recentlyfailed-init-order] Declared HERE, above `init`, and
-     * not beside the fallback code it belongs to — same rule as `isDraft`
-     * above, for the same reason. `init { loadSession() }` launches on
-     * `Dispatchers.Main.immediate`, which runs synchronously up to the first
-     * suspend point, and that stretch reaches `resolveProviderFromGroup`. A
-     * declaration further down the class has not been initialised by then, so
-     * the read returns the JVM default `null` and `it.id !in
-     * recentlyFailedEntryIds` throws NullPointerException inside the
-     * constructor — the ViewModel never finishes building and the app crashes
-     * on launch, every launch, for any user whose session opens on a model
-     * group (crash reports 2026-09-13, HUAWEI MNA-AL00 / Android 12, 1.14(26)).
+     * [T-android-recentlyfailed-init-order] Bu **okuma yolu** `init` içinden
+     * erişilebiliyor: `init { loadSession() }` `Dispatchers.Main.immediate`'ta
+     * çalışıyor ve ilk suspend noktasına kadar `resolveProviderFromGroup`'a
+     * ulaşıyor. Bu yüzden dayandığı [providerHealth] alanı **`init` ÜSTÜNDE**
+     * (satır ~2751) bildirilmek zorunda. Aşağıda bildirilirse JVM varsayılanı
+     * `null` okunur ve inşaat ortasında NullPointerException olur — uygulama
+     * her açılışta çöker (çökme kaydı 2026-09-13, HUAWEI MNA-AL00 / Android 12,
+     * 1.14(26)).
+     *
+     * [F15 · 2026-12-02] Not: eskiden bu bir `Set` alanıydı; artık soğuma
+     * kaydından **türetilen bir fonksiyon**. Fonksiyon olması başlatma sırası
+     * riskini kaldırmaz — riski taşıyan şey okuduğu ALAN.
      */
-    private val recentlyFailedEntryIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+    /**
+     * [F15] "Az önce başarısız oldu" artık **ayrı bir set değil**: soğuma
+     * kaydından türetilir. İki yapı tutmak, birinin diğerinden habersiz
+     * kalması demekti (biri kalıcı, biri süreli).
+     */
+    private fun recentlyFailedEntryIds(): Set<String> {
+        val simdi = System.currentTimeMillis()
+        return providerHealth.filterValues { it.untilMs > simdi }.keys
+    }
 
     init {
         loadSession()
@@ -7832,7 +7865,7 @@ class ChatViewModel(
                 // marked, so a fully-degraded group still resolves rather than
                 // refusing to pick at all.
                 RoutingStrategy.fallback ->
-                    available.firstOrNull { it.id !in recentlyFailedEntryIds }
+                    available.firstOrNull { it.id !in recentlyFailedEntryIds() }
                         ?: available.first()
             }
 
@@ -8194,7 +8227,7 @@ class ChatViewModel(
         currentModel = entry.model
         // An explicit user pick is a statement that this model should be tried
         // again — clear any failure mark so the group pick stops avoiding it.
-        recentlyFailedEntryIds.remove(entry.id)
+        providerHealth.remove(entry.id)
         _modelName.value = entry.model.displayName
         _providerName.value = instance.label.ifEmpty { entry.model.provider }
         _selectedGroupId.value = null
@@ -8350,7 +8383,15 @@ class ChatViewModel(
             } catch (_: Exception) { continue }
             result.add(FallbackCandidate(provider = p, entryId = entry.id))
         }
-        return result
+        // [F15] Soğuk hesapları sona at. Kimse atılmaz: hepsi soğuksa yine
+        // denenecek bir aday kalmalı, yoksa "model yok" görünür.
+        val sira = com.openminis.app.provider.ProviderPool.order(
+            result.map { it.entryId },
+            providerHealth,
+            System.currentTimeMillis(),
+        )
+        val byId = result.associateBy { it.entryId }
+        return sira.mapNotNull { byId[it] }
     }
 
     /**
@@ -8453,12 +8494,18 @@ class ChatViewModel(
      * `persistBinding`) so both paths leave the session in the same shape.
      */
     internal fun noteEntryFailed(entryId: String?) {
-        if (!entryId.isNullOrEmpty()) recentlyFailedEntryIds.add(entryId)
+        if (!entryId.isNullOrEmpty()) {
+            // [F15] Kalıcı işaret yerine kısa soğuma: bir kez düşen hesap
+            // oturum boyunca dışlanmasın, sadece sırayı kaybetsin.
+            com.openminis.app.provider.ProviderPool
+                .afterFailure(com.openminis.app.provider.ProviderPool.Kind.TRANSIENT, System.currentTimeMillis())
+                ?.let { providerHealth[entryId] = it }
+        }
     }
 
     private fun adoptFallbackCandidate(candidate: FallbackCandidate) {
         noteEntryFailed(_activeEntryId.value)
-        recentlyFailedEntryIds.remove(candidate.entryId)
+        providerHealth.remove(candidate.entryId)
         currentProvider = candidate.provider
         _modelName.value = candidate.provider.model.displayName
         val newEntry = providerRepository.config.value.modelEntries
