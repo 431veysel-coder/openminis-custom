@@ -100,8 +100,10 @@ android {
         // [37146] Dalga 2: F15 hesap havuzu soğuması + F16 sağlayıcı paneli.
         // [37147] Dalga 3: F17 izole pencerede birebir konuşma.
         // [37148] F20 akış sırasında önek-önek düşünce çevirisi.
-        versionCode = 37148
-        versionName = "1.15-ozel.68"
+        // [37149] F19/F21: münazara denetimi — tahmin oyu, düşen iddia,
+        // soru-cevap kanalı, sentez raporu, tur sınırı.
+        versionCode = 37149
+        versionName = "1.15-ozel.69"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
