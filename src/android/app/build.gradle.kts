@@ -98,8 +98,9 @@ android {
         // F13 önbellek sabitliği + F14 persona rolleri. Parti yöntemi: dört
         // özellik, tek sürüm numarası, tek derleme.
         // [37146] Dalga 2: F15 hesap havuzu soğuması + F16 sağlayıcı paneli.
-        versionCode = 37146
-        versionName = "1.15-ozel.66"
+        // [37147] Dalga 3: F17 izole pencerede birebir konuşma.
+        versionCode = 37147
+        versionName = "1.15-ozel.67"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
