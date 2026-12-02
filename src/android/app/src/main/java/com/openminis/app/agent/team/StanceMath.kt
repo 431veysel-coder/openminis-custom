@@ -61,6 +61,9 @@ object StanceMath {
             cellsChanged = changed,
             stableStreak = streak,
             attendees = n,
+            // [F19] Başkanın yerleştiremediği argümanlar karara taşınır: yoksa
+            // "anlaştılar" yalanı, tartışmalı iddia düşürülerek üretilebilirdi.
+            dropped = matrix.dropped,
         )
     }
 
@@ -74,6 +77,15 @@ object StanceMath {
         // which would read as a live disagreement and invite another round for
         // no reason.
         if (claim.uncertain >= unsureLimit) return Verdict.UNRESOLVED
+        // [F19] Çoğunluk tamamen tahminden oluşuyorsa karar DEĞİL: beş modelin
+        // beşi de tahmin ederse "anlaştılar" demek, kendinden emin bir yanlış
+        // üretir. Payda küçültülmüyor (o tuzağı bu dosya zaten yasaklıyor),
+        // yalnız kararın dayanağı aranıyor.
+        // Yalnız **karşıt oy yokken** uygulanır: karşıt oy varsa çekişme
+        // gerçektir, dayanağı ne olursa olsun (CONTESTED doğru etiket).
+        if (claim.oppose == 0 && claim.support >= majority && !claim.hasGroundedSupport) {
+            return Verdict.UNRESOLVED
+        }
         if (claim.support > 0 && claim.oppose > 0) {
             return if (claim.support >= majority || claim.oppose >= majority) {
                 Verdict.DECIDED
@@ -106,6 +118,32 @@ object StanceMath {
      * movement every round purely from renumbering — a council that would then
      * never look stable, and never stop.
      */
+    /**
+     * [F19 · 2026-12-02] Tahmine dayanan duruşları işaretle.
+     *
+     * Başkan matrisi kurarken `basis` bilgisini taşımıyor (o üyenin kendi
+     * pozisyonunda). Bu fonksiyon, üyenin o iddia için verdiği **puanların
+     * hepsi** tahmin ise onu `guessVoters`'a yazar. "Hepsi" şartı bilinçli:
+     * bir üyenin kaynaklı bir argümanı varsa duruşu zeminlidir, diğer puanları
+     * tahmin olsa da.
+     */
+    fun markGuesses(matrix: ClaimMatrix, positions: List<Position>): ClaimMatrix {
+        if (positions.isEmpty()) return matrix
+        return matrix.copy(
+            claims = matrix.claims.map { claim ->
+                val tahminler = positions.filter { p ->
+                    val durus = claim.stances[p.member] ?: return@filter false
+                    if (durus == Stance.UNCERTAIN) return@filter false
+                    val puanlar = p.points.filter { it.stance == durus }
+                    // Puan yoksa yargıya varmıyoruz: cezalandırmak için kanıt
+                    // gerekir, yoksa "ölçmediğimiz şeyi cezalandırma" olurdu.
+                    puanlar.isNotEmpty() && puanlar.all { it.basis == Basis.GUESS }
+                }.map { it.member }.toSet()
+                if (tahminler.isEmpty()) claim else claim.copy(guessVoters = tahminler)
+            },
+        )
+    }
+
     fun cellsChanged(previous: ClaimMatrix, current: ClaimMatrix): Int {
         val before = previous.claims.associate { normalise(it.text) to it.stances }
         var changed = 0

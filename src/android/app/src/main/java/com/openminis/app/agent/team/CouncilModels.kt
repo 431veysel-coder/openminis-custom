@@ -159,7 +159,30 @@ data class Claim(
      * one-line lookup.
      */
     val needsTask: Boolean = false,
+    /**
+     * [F19 · 2026-12-02] Duruşu **tahmine** dayanan üyeler.
+     *
+     * ## Ölçülen kusur
+     *
+     * Şema her üyeden `basis: evidence|reasoning|guess` ve `falsifier` istiyor;
+     * `Basis` ayrıştırılıyor ve **karneye** giriyor — ama **oya hiç girmiyordu**.
+     * Yani "tahmin" diyen üye, kaynak gösteren üyeyle birebir aynı ağırlıkla
+     * sayılıyordu. Bu, "münazara doğruluğu artırsın" hedefinin tam tersi:
+     * beş modelin beşi de tahmin ederse konsey kendinden emin bir yanlış üretir.
+     *
+     * ## Neden payda küçültülmüyor
+     *
+     * Tahminleri paydadan çıkarmak, 3 kişilik konseyde 1 kanıtlı oyu çoğunluk
+     * yapardı ("denominator shrink" tuzağı — `StanceMath` bunu zaten
+     * yasaklıyor). Bu yüzden kural farklı: **çoğunluk tamamen tahminden
+     * oluşuyorsa karar sayılmaz**, `UNRESOLVED` olur.
+     */
+    val guessVoters: Set<String> = emptySet(),
 ) {
+    /** Çoğunluğu taşıyan tarafta en az bir **tahmin olmayan** oy var mı? */
+    val hasGroundedSupport: Boolean
+        get() = stances.any { (m, st) -> st == Stance.SUPPORT && m !in guessVoters }
+
     val support: Int get() = stances.values.count { it == Stance.SUPPORT }
     val oppose: Int get() = stances.values.count { it == Stance.OPPOSE }
     val uncertain: Int get() = stances.values.count { it == Stance.UNCERTAIN }
@@ -213,6 +236,21 @@ data class Consensus(
     /** Consecutive rounds at or below the stability threshold, ending with this one. */
     val stableStreak: Int = 0,
     val attendees: Int = 0,
+    /**
+     * [F19 · 2026-12-02] Başkanın **yerleştiremediği** argümanlar.
+     *
+     * ## Neden burada
+     *
+     * `ClaimMatrix.dropped` vardı ve rapora yazılıyordu, ama **karar
+     * mekanizması onu hiç okumuyordu**. Sonuç: başkan tartışmalı iddiayı
+     * düşürdüğünde oyda "contested" kalmıyor, `converged` true dönüyor ve
+     * koşu **yanlış bir anlaşmayla** duruyordu. Üyeler bir konuda
+     * anlaşamıyorken ekran "anlaştılar" diyordu.
+     *
+     * Kural: yerleştirilmemiş bir argüman, anlaşmanın **kanıtı değil**
+     * eksiğidir.
+     */
+    val dropped: List<String> = emptyList(),
 ) {
     fun of(verdict: Verdict): List<ClaimVerdict> = verdicts.filter { it.verdict == verdict }
 
@@ -221,14 +259,20 @@ data class Consensus(
     val contested: List<ClaimVerdict> get() = of(Verdict.CONTESTED)
     val unresolved: List<ClaimVerdict> get() = of(Verdict.UNRESOLVED)
 
-    /** Full agreement: nothing contested, nothing unsure. */
+    /**
+     * Full agreement: nothing contested, nothing unsure, **and nothing dropped**.
+     *
+     * [F19] `dropped` eklendi: başkanın yerleştiremediği bir argüman varsa
+     * tartışma bitmemiştir, yalnız görünmez olmuştur.
+     */
     val converged: Boolean
         get() = verdicts.isNotEmpty() && contested.isEmpty() && unresolved.isEmpty() &&
-            verdicts.none { it.verdict == Verdict.ORPHAN }
+            dropped.isEmpty() && verdicts.none { it.verdict == Verdict.ORPHAN }
 
     /** Nothing left to argue about, but not everything is unanimous. */
     val settled: Boolean
-        get() = verdicts.isNotEmpty() && contested.isEmpty() && unresolved.isEmpty()
+        get() = verdicts.isNotEmpty() && contested.isEmpty() && unresolved.isEmpty() &&
+            dropped.isEmpty()
 }
 
 /**

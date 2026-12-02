@@ -554,3 +554,41 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 - **Kapı:** `scripts/ozel/kotlin-hizli.py` (kendisi). Dört vaka elle doğrulandı.
 - **Kural:** Bir kapı "kesin" diyorsa, dilin **tüm** sözdizimi biçimleriyle sınanmalı —
   özellikle şablon/dizge iç içeliği.
+
+## H-023 · Münazara: tahmin kanıtla eşit oy taşıyordu
+
+- **Sürüm / tarih:** `1.15-ozel.68` sonrası (F19 turu), 2026-12-02
+- **Belirti:** Konsey "anlaştı" diyor, ama anlaşma beş modelin **tahmininden** çıkıyor.
+- **Kök neden:** Şema her üyeden `basis: evidence|reasoning|guess` ve `falsifier`
+  istiyor; `Basis` ayrıştırılıyor (`PositionParser`) ve **karneye** giriyor
+  (`MemberScorecard`) — ama `Claim.stances` yalnız duruş taşıdığı için **oy sayımına
+  hiç girmiyordu**. "Tahmin" diyen üye, URL gösteren üyeyle birebir aynı ağırlıktaydı.
+- **Kanıt:** `StanceMath.verdictOf` yalnız `support/oppose/uncertain` sayıyordu;
+  `CouncilModels.kt` `Claim` alanlarında `basis` yok.
+- **Neden hiçbir kapı görmedi:** Toplamı doğru hesaplıyordu. Kapılar sayının
+  **doğruluğunu** ölçer, **neyi saydığını** değil.
+- **Düzeltme:** `Claim.guessVoters` + `StanceMath.markGuesses` (üyenin o iddiadaki
+  bütün puanları `guess` ise işaretlenir) + kural: **karşıt oy yokken** çoğunluk
+  tamamen tahminden oluşuyorsa karar sayılmaz → `UNRESOLVED`. Payda **küçültülmez**
+  (1 kanıtlı oy çoğunluk olmasın diye).
+- **Kapı:** `CouncilDebateDefectsTest` (5 vaka: hepsi tahmin, tek zeminli oy,
+  muhakeme zeminlidir, puan yoksa cezalandırma, karşıt oy varsa çekişme).
+- **Kural:** Bir alan toplanıyorsa, o alanın **neyi temsil ettiği** de karara girmeli.
+  Ayrıştırılan ama karar verirken okunmayan alan, süs verisidir.
+
+## H-024 · Başkanın düşürdüğü iddia "anlaşma" sayılıyordu
+
+- **Sürüm / tarih:** aynı tur, 2026-12-02
+- **Belirti:** Konsey bir konuda anlaşamıyorken ekran "anlaştılar" diyor ve koşu erken duruyor.
+- **Kök neden:** `ClaimMatrix.dropped` (başkanın yerleştiremediği argümanlar) vardı ve
+  rapora yazılıyordu; ama `Consensus.converged` onu **okumuyordu**. Tartışmalı iddia
+  düşürülünce `contested` boşalıyor, koşu yakınsamış sayılıyordu.
+- **Kanıt:** `Consensus.converged` = verdicts + contested + unresolved + ORPHAN kontrolü;
+  `dropped` yoktu. `StanceMath.evaluate` matrix.dropped'ı Consensus'a taşımıyordu.
+- **Neden hiçbir kapı görmedi:** `dropped` "görünürlük" için eklenmişti, "karar" için
+  değil. İki farklı soru tek alanla cevaplanmaya çalışıldı.
+- **Düzeltme:** `Consensus.dropped` eklendi, `StanceMath` taşıyor, `converged`/`settled`
+  boş olmasını şart koşuyor.
+- **Kapı:** `CouncilDebateDefectsTest` (3 vaka).
+- **Kural:** Bir şey "kayboldu" diye işaretleniyorsa, o işaret **kararı** da etkilemeli;
+  yoksa kayıp sadece rapor süsüdür.

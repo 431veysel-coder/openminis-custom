@@ -276,7 +276,10 @@ class CouncilLoop(
             }
 
             consensus = StanceMath.evaluate(
-                matrix = matrix,
+                // [F19] Tahmine dayanan duruşlar işaretlenir: şema `basis`
+                // istiyordu, karne okuyordu, ama **oy saymıyordu**. Bir üyenin
+                // o iddiadaki bütün puanları tahminse duruşu zeminli değildir.
+                matrix = StanceMath.markGuesses(matrix, positions),
                 previous = previous,
                 attendees = answered,
                 stableStreak = streak,
