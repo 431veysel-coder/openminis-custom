@@ -91,6 +91,10 @@ object PinyinNormalizer : PhoneticNormalizer {
     override fun normalize(text: String): String {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return ""
+        // [P1-1] `transliterator` yalnız API 29+ üretiliyor (yukarıdaki kapı),
+        // yani burada SDKnın 29+ olduğu zaten garanti. Lint bunu göremiyor;
+        // açık kapı ekliyoruz — nesnenin var olması tek başına sözleşme değil.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return ""
         val t = transliterator ?: return ""
         val latin = runCatching { t.transliterate(trimmed) }.getOrNull() ?: return ""
         // Collapse the whitespace ICU inserts between syllables so "zhang san"

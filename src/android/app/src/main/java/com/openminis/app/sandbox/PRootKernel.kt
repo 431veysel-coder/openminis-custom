@@ -553,8 +553,18 @@ object PRootKernel {
     // [P1-1 · 2026-12-02] Lint NewApi: gövdedeki çağrılar API 29/30.
     // Kapı ÇAĞIRANDA var (bkz. aynı dosyadaki SDK_INT kontrolü); lint
     // fonksiyonlar arası analiz yapmadığı için burada da yazılıyor.
+    // [P1-1] Dış sarmalayıcı: SDK kapısı burada, anotasyon içeride.
+    private fun storageAccessDiag(context: Context): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) storageAccessDiagInner(context) else ""
+
+    // [P1-1] `@RequiresApi` çağrı yerine yayılmasın diye iç fonksiyonda.
+    // Gövde zaten `sdk >= R` diye bakıyor,
+    // yani aşağıdaki `isExternalStorageManager` dalı çalışma anında korumalı.
+    // Lint fonksiyon içi dal analizi yapmadığı için anotasyon istiyordu; ama
+    // anotasyon çağrı yerine yayılıp 3 yeni bulgu üretti. Doğru yer burada:
+    // kural, çağrılan fonksiyonun kendisi zaten güvenli olduğunu göstersin.
     @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
-    private fun storageAccessDiag(context: Context): String {
+    private fun storageAccessDiagInner(context: Context): String {
         val sdk = Build.VERSION.SDK_INT
         return when {
             sdk >= Build.VERSION_CODES.R ->
