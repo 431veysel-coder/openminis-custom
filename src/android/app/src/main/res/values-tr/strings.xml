@@ -2640,6 +2640,9 @@
     <string name="chat_stop_confirm_stop">Durdur</string>
     <string name="copilot_disclaimer_cancel">Vazgeç</string>
     <string name="helper_close">Kapat</string>
+    <string name="member_composer_hint">Bu üyeye doğrudan yaz</string>
+    <string name="member_send">Gönder</string>
+    <string name="member_send_wait">Üye hâlâ çalışıyor — bitmesini bekle.</string>
     <string name="helper_label">Ajan</string>
     <string name="helper_start">Başlat</string>
     <string name="helper_status_completed">Bitti</string>

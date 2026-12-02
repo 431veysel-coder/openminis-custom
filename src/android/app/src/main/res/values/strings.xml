@@ -2382,6 +2382,9 @@
     <string name="compact_progress_split">Compacting… %1$d s · summarizing in segments (%2$d/%3$d)</string>
     <!-- [T-p1-delegate-task] helper capsule / sheet -->
     <string name="helper_label">Agent</string>
+    <string name="member_composer_hint">Message this member directly</string>
+    <string name="member_send">Send</string>
+    <string name="member_send_wait">This member is still working — wait for it to finish.</string>
     <string name="helper_stop">Stop agent</string>
     <string name="helper_close">Close</string>
     <string name="helper_status_running">running</string>

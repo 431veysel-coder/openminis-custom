@@ -1489,6 +1489,16 @@ fun AgentTranscriptScreen(sessionId: String, onBack: () -> Unit) {
                 onOpenDetail = { vm.openToolDetail(it) },
                 onOpenCallback = { callbackDetailBlock = it.syntheticBlock() },
             )
+            // [F17 · 2026-12-02] Birebir konuşma. Drill-down zaten vardı ama
+            // ekran salt-okumaydı; vizyon "doğrudan o modelle konuşabilir"
+            // diyor. Mesaj ÜYENİN kendi oturumuna gider — ana sohbete yazılsa
+            // üye görmezdi ve izolasyon bozulurdu.
+            MemberComposer(
+                hint = stringResource(R.string.member_composer_hint),
+                enabled = !isStreaming,
+                onSend = { metin -> vm.sendMessage(metin) },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
         }
 
         // [T-android-transcript-tool-sheet] The sheet the tapped capsule opens.
