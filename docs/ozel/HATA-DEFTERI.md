@@ -630,3 +630,35 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
   dokunmadan önce `rg 'data class <Ad>' -A10` ile **oku**.
 - **Kural:** Alan adını çağrı yerinden tahmin etme. Veri sınıfı bir kez okunur,
   sonra yazılır. 13 dakikalık CI turu, 10 saniyelik bir `rg` ile önlenirdi.
+
+## H-027 · Kapıyı denetleyen kapı yoktu: ölü stub + 6 yinelenen yardımcı
+
+- **Sürüm / tarih:** `1.15-ozel.69` turu, 2026-12-02 (H-027)
+- **Belirti:** Yok — bu yüzden tehlikeli. `kotlin-hizli.py` **930 → 772 satır**
+  indi ve tek bir davranış değişmedi: silinen her şey ölü koddu.
+- **Kök neden:** `check_named_args` **iki kez** tanımlıydı (satır 367 ve 503);
+  her ikisinin gövdesi de yalnız `return`. Gerçek denetim `check_calls_for`'da
+  yaşıyor ve o da **bilerek** uyarı seviyesinde (veri sınıfı alanları ağaç
+  genelinde birleştiği için yanlış pozitif üretiyor). Ayrıca 6 yardımcı
+  (`_split_top_level`, `_param_list`, `collect_*`) iki kopya hâlinde duruyordu;
+  Python'da ikinci kopya kazanır, birinci sessizce ölür.
+- **Kanıt:** `python3 scripts/ozel/cift-tanim.py` → 6 çift tanım. Silme sonrası
+  `cift-tanim: temiz`; `kapi.py kotlin yapisal test-kalite` yeşil.
+- **Neden hiçbir kapı görmedi:** `check_duplicate_members` yalnız **Kotlin**
+  dosyalarına bakıyor. `scripts/` dizinini denetleyen hiçbir araç yoktu —
+  kapıyı denetleyen kapı.
+- **Düzeltme:** Ölü iki stub + 6 yinelenen kopya silindi. Yeni kapı:
+  `scripts/ozel/cift-tanim.py` (AST ile `scripts/**/*.py` içinde çift tanım arar,
+  `_` ve `__dunder__` hariç). `kapi.py`'ye **zorunlu** kapı olarak bağlandı.
+- **Kapı:** `scripts/ozel/cift-tanim.py`
+- **Kural:** Bir kapı "kesin kural" diyorsa o kapının **gövdesi** de sınanmalı.
+  Boş gövde (`return` ile başlayan fonksiyon) bir kapı değil, bir vaattir.
+
+### Yan düzeltme — aynı turda bulunan gerçek kusur
+
+`check_duplicate_members` **dosya** kapsamlıydı: aynı dosyadaki iki ayrı sınıfın
+`prefs`/`key`/`defaultValue` alanları "yeniden tanımlama" sanılıyordu
+(`PrefsFields.kt`: `PrefsIntField` + `PrefsLongField`). Ölçüm: `--all` modunda
+2 400+ "KESİN sorun", neredeyse tamamı bu yüzden yanlış pozitif.
+Düzeltme: karşılaştırma artık **sınıf gövdesi** kapsamında (tür bildirimi
+kendi kapsamını açar). `PrefsFields.kt` temizlendi.

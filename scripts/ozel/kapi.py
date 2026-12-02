@@ -41,6 +41,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # ad -> (komut, zorunlu mu)
 #  "zorunlu" False ise kırmızı olsa da genel sonucu düşürmez (uyarı kapısı).
 GATES: dict[str, tuple[list[str], bool]] = {
+    # [H-026 · 2026-12-02] Aynı adlı fonksiyon iki kez tanımlıysa Python
+    # ikincisini kullanır ve birincisi SESSİZCE ölür. `kotlin-hizli.py`'de
+    # `check_named_args` iki kez tanımlıydı (ikisi de boş stub) + 6 yardımcı
+    # iki kopyaydı. Kapıyı denetleyen kapı yoktu.
+    "cift-tanim": ([sys.executable, "scripts/ozel/cift-tanim.py"], True),
     "korpus": ([sys.executable, "scripts/ozel/risk-corpus.py", "--fail-on-mismatch"], True),
     "yapisal": ([sys.executable, "scripts/ozel/kotlin-denetim.py", "--no-warn"], True),
     "ceviri": ([sys.executable, "scripts/ozel/ceviri-denetim.py", "--fail-on-new"], True),
