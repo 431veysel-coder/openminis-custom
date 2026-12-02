@@ -264,7 +264,33 @@ jobs:
 
       - name: Lint (debug variant)
         working-directory: src/android
-        run: ./gradlew :app:lintGithubDebug --console=plain -Dorg.gradle.jvmargs=-Xmx3g
+        # `--continue`: bir varyantın analizi çökse de diğerleri koşsun.
+        # Gradle tarafında `abortOnError=false` — karar aşağıdaki adımda.
+        run: ./gradlew :app:lintGithubDebug --console=plain --continue -Dorg.gradle.jvmargs=-Xmx3g
+
+      - name: Lint kapısı
+        # [P1-1] KARAR BURADA. Ölçülen gerçek: AGP 8.x'in
+        # NonNullableMutableLiveDataDetector'ı Kotlin kaynağında
+        # IncompatibleClassChangeError atıyor ve `disable` listesi okunmadan
+        # çöküyor — yani "kuralı sustur" mümkün değil. Bu yüzden Gradle
+        # durdurulmuyor, biz raporu okuyup karar veriyoruz:
+        #   HATA (severity=Error) → kırmızı
+        #   UYARI                  → yalnız özet
+        run: |
+          R=src/android/app/build/reports/lint-results-githubDebug.txt
+          if [ ! -f "$R" ]; then
+            echo "::error::lint raporu üretilmedi ($R) — adım sessizce geçmesin"
+            exit 1
+          fi
+          # Severity sütunu 'Error' olan satırlar: "path:line: Error: mesaj [Id]"
+          ERRS=$(grep -E ': Error: ' "$R" | wc -l)
+          WARNS=$(grep -E ': Warning: ' "$R" | wc -l)
+          echo "lint: $ERRS hata · $WARNS uyarı"
+          grep -E ': Error: ' "$R" | head -30 || true
+          if [ "$ERRS" -gt 0 ]; then
+            echo "::error::$ERRS lint hatası — yukarıdaki satırlar"
+            exit 1
+          fi
 
       - name: Lint özeti
         if: always()

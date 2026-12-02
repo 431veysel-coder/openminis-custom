@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37158
-        versionName = "1.15-ozel.78"
+        versionCode = 37159
+        versionName = "1.15-ozel.79"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -307,6 +307,19 @@ android {
         // debug-build lint coverage is unaffected. Re-enable once AGP ships
         // a fixed detector (tracked at issuetracker.google.com/388538014).
         checkReleaseBuilds = false
+        // [P1-1 · 2026-12-02] ÖLÇÜM: `disable += "NonNullableMutableLiveData"`
+        // İŞE YARAMIYOR — üçüncü koşuda aynı detektör yine çöktü. Sebep
+        // yukarıdaki notta yazılı: çökme `disable` listesi okunmadan
+        // **dağıtım** aşamasında oluyor. Yani kuralı susturmak mümkün değil,
+        // çünkü kural hiç çalışmıyor — detektörün KENDİSİ patlıyor.
+        //
+        // Bu yüzden karar tersine çevrildi:
+        //   • Gradle'a "hata varsa işi düşürme" dedik (abortOnError=false),
+        //     böylece bir detektörün çökmesi TÜM lint'i öldürmüyor.
+        //   • Hangi bulgunun kırmızı olacağına **CI adımı** karar veriyor
+        //     (aşağıdaki "Lint kapısı": yalnız `Error:` satırları).
+        // Böylece altyapı çökmesi ile gerçek kod hatası ayrışıyor.
+        abortOnError = false
         disable += "NonNullableMutableLiveData"
         // [P1-1 · 2026-12-02] İLK GERÇEK LINT KOŞUSU ÇÖKTÜ:
         //   IncompatibleClassChangeError:
