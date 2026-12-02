@@ -56,6 +56,8 @@ object PositionParser {
             points = points,
             changes = parseChanges(obj.optJSONArray("changes")),
             questions = parseQuestions(obj.optJSONArray("questions")),
+            // [F21] Açık cevap kanalı. Yoksa cevap tahmin edilirdi.
+            answers = parseAnswers(obj.optJSONArray("answers")),
             tasks = parseTasks(obj.optJSONArray("tasks")),
             falsifier = falsifier,
         )
@@ -112,6 +114,25 @@ object PositionParser {
             val q = obj.optString("q").trim().take(MAX_TEXT)
             if (to.isEmpty() || q.isEmpty()) return@mapNotNull null
             Question(to, q)
+        }.take(MAX_QUESTIONS)
+    }
+
+    /**
+     * [F21 · 2026-12-02] Meslektaş sorularına verilen cevaplar.
+     *
+     * Üç alan da zorunlu: hedefsiz, sorusuz ya da metinsiz bir satır
+     * **düşürülür**. Uydurulmuş bir cevap, cevapsızlıktan daha tehlikelidir —
+     * arayüzde "cevaplandı" görünür ve tartışma kapandı sanılır.
+     */
+    private fun parseAnswers(arr: JSONArray?): List<Answer> {
+        if (arr == null) return emptyList()
+        return (0 until arr.length()).mapNotNull { i ->
+            val obj = arr.optJSONObject(i) ?: return@mapNotNull null
+            val to = obj.optString("to").trim().take(60)
+            val q = obj.optString("q").trim().take(MAX_TEXT)
+            val text = obj.optString("a").trim().take(MAX_TEXT)
+            if (to.isEmpty() || q.isEmpty() || text.isEmpty()) return@mapNotNull null
+            Answer(to = to, q = q, a = text)
         }.take(MAX_QUESTIONS)
     }
 

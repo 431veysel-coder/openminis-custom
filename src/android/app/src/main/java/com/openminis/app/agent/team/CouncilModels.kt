@@ -89,6 +89,34 @@ data class Change(
 data class Question(val to: String, val q: String)
 
 /**
+ * [F21 · 2026-12-02] **Bir meslektaşın sorusuna verilen cevap.**
+ *
+ * ## Neden ayrı alan
+ *
+ * Şemada `questions` vardı ama `answers` **yoktu**. Sistem, cevabı tahmin
+ * ediyordu: o turda soru sorulmuş bir üyenin **genel iddiasını** "cevap" diye
+ * kaydediyordu (`CouncilLiveRegistry.matchAnswers`). Üye soruyu hiç ele
+ * almamış olsa bile arayüzde "cevaplandı" görünüyordu — yanlış atıf.
+ *
+ * ## Neden `q` değil `ref`
+ *
+ * Soru metni iki tarafta birebir aynı olmayabilir (model kısaltır). Bu yüzden
+ * eşleştirme, sorunun **ilk 40 karakteri** üzerinden yapılır (`matches`);
+ * model cevabı yanlış soruya bağlarsa **hiç bağlanmaz** — uydurmaktansa boş
+ * kalsın.
+ */
+data class Answer(val to: String, val q: String, val a: String) {
+    /** Bu cevap [soru]ya mı ait? Kısa metinlerde birebir, uzunlarda önek. */
+    fun matches(question: String): Boolean {
+        val s = question.trim().lowercase()
+        val c = q.trim().lowercase()
+        if (s.isEmpty() || c.isEmpty()) return false
+        if (s.length <= 40 || c.length <= 40) return s == c || s.startsWith(c) || c.startsWith(s)
+        return s.take(40) == c.take(40)
+    }
+}
+
+/**
  * [MINIS-OZEL 11.5 · 37051] A task a member asks a colleague to pick up.
  *
  * This is the FREE path: it rides in the position JSON, so it costs no extra call
@@ -122,6 +150,8 @@ data class Position(
     /** [37051] Work this member wants a colleague to pick up. */
     val tasks: List<TaskRequest> = emptyList(),
     val falsifier: String = "",
+    /** [F21] Bu turda meslektaşların sorularına verilen **açık** cevaplar. */
+    val answers: List<Answer> = emptyList(),
     /** True when the member produced nothing usable this round. Never fabricated. */
     val absent: Boolean = false,
     val absentWhy: String = "",
@@ -410,6 +440,8 @@ sealed class CouncilEvent {
         val questions: List<Question> = emptyList(),
         val tasks: List<TaskRequest> = emptyList(),
         val round: Int = 0,
+        /** [F21] Üyenin açık cevapları — tahmin edilmiş cevap yok. */
+        val answers: List<Answer> = emptyList(),
     ) : CouncilEvent()
     /**
      * [F1 · .57] **Sıradaki tura neden geçiliyor.**

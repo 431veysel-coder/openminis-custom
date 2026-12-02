@@ -217,6 +217,9 @@ class CouncilLoop(
                         questions = position.questions,
                         tasks = position.tasks,
                         round = round,
+                        // [F21] Açık cevaplar olayla taşınır; yoksa eşleştirme
+                        // yine tahmine düşerdi.
+                        answers = position.answers,
                     ))
                 },
             )

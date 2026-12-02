@@ -592,3 +592,23 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 - **Kapı:** `CouncilDebateDefectsTest` (3 vaka).
 - **Kural:** Bir şey "kayboldu" diye işaretleniyorsa, o işaret **kararı** da etkilemeli;
   yoksa kayıp sadece rapor süsüdür.
+
+## H-025 · Soru-cevap: cevap tahmin ediliyordu, kanal yoktu
+
+- **Sürüm / tarih:** `1.15-ozel.68` sonrası (F19/F21 turu), 2026-12-02
+- **Belirti:** "İletişim" odasında bir soru "cevaplandı" görünüyor, ama üye o soruya
+  hiç değinmemiş. Tartışma kapanmış sanılıyor.
+- **Kök neden:** Şemada `questions` vardı, `answers` **yoktu**. Sistem cevabı
+  uyduruyordu: `matchAnswers(runId, round, member, claim)` — imzası bile `claim` alıyor;
+  o turda soru sorulmuş her üyenin **genel iddiası** cevap diye yazılıyordu. Eşleşme
+  soru metnine hiç bakmıyordu (`q.to == member && q.round < round` yeterliydi).
+- **Kanıt:** `CouncilLiveRegistry.matchAnswers` eski gövdesi; `positionSchema()` eski hâli.
+- **Neden hiçbir kapı görmedi:** `question.answer` alanı **doluydu**. Doluluk ölçüldü,
+  doğruluk değil.
+- **Düzeltme:** `Answer(to,q,a)` + `Answer.matches` (uzun metinde ilk 40 karakter);
+  şemaya `answers` + istem satırı; `PositionParser.parseAnswers` (üç alan zorunlu);
+  olay zinciri `Position.answers → Positioned.answers → matchAnswers(..., answers)`.
+  Eşleşme yoksa cevap **boş kalır**.
+- **Kapı:** `CouncilAnswersTest` (10 vaka).
+- **Kural:** Bir alanı sistem **tahmin ederek** doldurabiliyorsa, o alan bir kanal
+  değil bir süs. Kanal, kaynağın kendi beyanıdır.

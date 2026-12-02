@@ -852,7 +852,7 @@ object CouncilRunner {
                                     runId = runId,
                                     round = e.round,
                                     member = e.member,
-                                    claim = e.claim,
+                                    answers = e.answers,
                                 )
                             }
                             // [F1] Tur gerekçesi: sıradaki turun **sebebi**.

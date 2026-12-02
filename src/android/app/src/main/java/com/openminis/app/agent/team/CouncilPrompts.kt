@@ -137,9 +137,14 @@ object CouncilPrompts {
                 """"basis":"evidence|reasoning|guess","evidence":["E1","https://..."]}],""" +
                 """"changes":[{"ref":"C2","from":"oppose","to":"support","why":"..."}],""" +
                 """"questions":[{"to":"member name","q":"one closed question"}],""" +
+                // [F21] Cevap kanalı. Bu alan yokken sistem, üyenin GENEL
+                // iddiasını "cevap" sayıyordu; üye soruyu hiç ele almasa bile
+                // arayüzde "cevaplandı" görünüyordu.
+                """"answers":[{"to":"member name","q":"the question asked","a":"your answer"}],""" +
                 """"falsifier":"what would prove me wrong"}""",
         )
         appendLine("Fields: `claim` is required. `falsifier` is required. `points` needs at least one.")
+        appendLine("If someone asked you a question, answer it in `answers` — do not leave it implicit.")
         appendLine("`basis:\"evidence\"` without a source in `evidence` is recorded as unsourced.")
     }
 
@@ -257,6 +262,19 @@ object CouncilPrompts {
         ledger.verdicts.forEach { v ->
             appendLine("- ${v.claim.id} [${v.verdict.name.lowercase()}] ${v.claim.text}")
             appendLine("   support=${v.claim.support} oppose=${v.claim.oppose} unsure=${v.claim.uncertain}")
+            // [F19/D1] Çoğunluk tamamen tahmine dayanıyorsa yazılır: aksi hâlde
+            // sentez, zeminli bir anlaşma sanıp kesin dille yazar.
+            val kararMi = v.verdict == Verdict.UNANIMOUS || v.verdict == Verdict.DECIDED
+            if (kararMi && !v.claim.hasGroundedSupport) {
+                appendLine("   [based on guesses only — say so plainly]")
+            }
+        }
+        // [F19/D2] Başkanın yerleştiremediği argümanlar: raporda görünmeli,
+        // yoksa "her şey ele alındı" izlenimi doğar.
+        if (ledger.dropped.isNotEmpty()) {
+            appendLine()
+            appendLine("ARGUMENTS THE CHAIR COULD NOT PLACE (unresolved — mention them as open):")
+            ledger.dropped.take(8).forEach { appendLine("- ${it.take(200)}") }
         }
         if (evidence.isNotEmpty()) {
             appendLine()

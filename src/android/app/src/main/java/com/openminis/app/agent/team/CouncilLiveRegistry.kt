@@ -359,20 +359,34 @@ object CouncilLiveRegistry {
      * verebilir. Metin, eşleşmenin ne olduğunu söyler ("hedefin sonraki
      * pozisyonu"), böylece kullanıcı bunu kesin bir cevap sanmaz.
      */
-    fun matchAnswers(runId: String, round: Int, member: String, claim: String) {
-        if (claim.isBlank()) return
+    /**
+     * [F21 · 2026-12-02] **Açık cevapları** sorularla eşleştir.
+     *
+     * ## Önceki hâl yanlış atıf üretiyordu
+     *
+     * Eski imza `(runId, round, member, claim)` idi ve o turda soru sorulmuş
+     * her üyenin **genel iddiasını** cevap diye kaydediyordu. Üye soruyu hiç
+     * ele almasa bile arayüzde "cevaplandı" görünüyor, tartışma kapanmış
+     * sanılıyordu.
+     *
+     * ## Yeni kural
+     *
+     * Cevap yalnız üyenin **kendi beyanıysa** (`Answer`) kaydedilir ve
+     * eşleşme soru metni üzerinden yapılır. Eşleşme yoksa **boş kalır**:
+     * uydurulmuş cevap, cevapsızlıktan kötüdür.
+     */
+    fun matchAnswers(runId: String, round: Int, member: String, answers: List<Answer>) {
+        if (answers.isEmpty()) return
         _runs.update { current ->
             val run = current[runId] ?: return@update current
             var changed = false
             val updated = run.questions.map { q ->
-                if (q.answer.isBlank() && q.answeredRound == 0 &&
-                    q.to.equals(member, ignoreCase = true) && q.round < round
-                ) {
-                    changed = true
-                    q.copy(answer = claim.take(400), answeredRound = round)
-                } else {
-                    q
-                }
+                if (q.answer.isNotBlank() || q.answeredRound != 0) return@map q
+                if (!q.to.equals(member, ignoreCase = true) || q.round >= round) return@map q
+                // [F21] Yalnız AÇIK cevap; soru metniyle eşleşen ilk cevap.
+                val cevap = answers.firstOrNull { it.matches(q.q) } ?: return@map q
+                changed = true
+                q.copy(answer = cevap.a.take(400), answeredRound = round)
             }
             if (!changed) current else current + (runId to run.copy(questions = updated))
         }
@@ -528,8 +542,12 @@ object CouncilLiveRegistry {
     fun steerExtraRound(runId: String) {
         _runs.update { current ->
             val run = current[runId] ?: return@update current
+            // [F19/D6] Planlanan tur sayısı da artar: yoksa ekran "tur 2/4"
+            // yazarken koşu 6. tura çıkabiliyordu. İki sayı iki yerden
+            // okunduğunda kullanıcı hangisine inanacağını bilemiyor.
             current + (runId to run.copy(
                 steer = run.steer.copy(extraRounds = run.steer.extraRounds + 1),
+                roundsPlanned = run.roundsPlanned + 1,
             ))
         }
     }
