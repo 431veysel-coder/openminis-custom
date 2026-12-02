@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import json
 import os
 import sys
 import time
@@ -53,6 +54,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # kaçınılmaz olarak bir adım bayatlar; kırmızı yapmak kapıyı susturur.
     # Yol yoksa (CI / başka makine) sessizce atlanır.
     "devir": ([sys.executable, "/var/minis/shared/araclar/devret.py", "denetle"], False),
+    # [H-033] Plan dosyası 30 sürüm geride kaldı ve kimse fark etmedi.
+    # "Ne yapılacak" diye açan yanlış cevap alıyordu.
+    "yapilacaklar": ([sys.executable, "scripts/ozel/yapilacaklar.py"], False),
+    # [P1-4] iOS/Android ortak varlıkları sapabilir: 20 MB iki kopya, biri
+    # güncellenmezse iki platform farklı model listesi gösterir.
+    "varlik-parite": ([sys.executable, "scripts/ozel/varlik-parite.py"], True),
     "korpus": ([sys.executable, "scripts/ozel/risk-corpus.py", "--fail-on-mismatch"], True),
     "yapisal": ([sys.executable, "scripts/ozel/kotlin-denetim.py", "--no-warn"], True),
     "ceviri": ([sys.executable, "scripts/ozel/ceviri-denetim.py", "--fail-on-new"], True),
@@ -131,11 +138,67 @@ def tail(text: str, n: int = 12) -> str:
     return "\n".join(lines[-n:])
 
 
+# [P1-2 · 2026-12-02] "AĞAÇ SAĞLIĞI" — kapıların SÖYLEMEDİĞİ.
+#
+# Ölçülen sorun: 18 kapı var, hepsi "bu DEĞİŞİKLİK yeni bir şey bozdu mu?"
+# diye soruyor. Hiçbiri "bu DEPO sağlıklı mı?" diye sormuyor. Bu yüzden
+# 22 017 satırlık tek sınıf, 20 MB kopya veri ve sıfır lint yıllarca görünmedi.
+#
+# Bu bölüm kırmızı üretmez; **kapsam dışını yazar**. Dürüst bir "18/18 yeşil"
+# cümlesi, neyi ölçmediğini de söylemek zorunda.
+def kapsam_raporu(files_kotlin: int) -> None:
+    print()
+    print("─" * 66)
+    print("KAPSAM DIŞI — bu koşuda ÖLÇÜLMEYENLER")
+    print("─" * 66)
+    satirlar = []
+
+    # 1 · tip denetimi
+    satirlar.append("tip denetimi            YOK — JVM bu cihazda başlamıyor (H-029)")
+    # 2 · android lint
+    lint_var = False
+    for wf in ("apk.yml", "audit.yml"):
+        yol = ROOT / ".github/workflows" / wf
+        if yol.exists():
+            t = yol.read_text(errors="ignore")
+            # `./gradlew :app:lintGithubDebug` gibi varyant adları da sayılır.
+            if "lint" in t and "gradlew" in t:
+                lint_var = True
+    satirlar.append("Android lint            %s" % ("var" if lint_var else "YOK — hiç koşmuyor (P1-1)"))
+    # 3 · UI testi
+    at = list((ROOT / "src/android/app/src/androidTest").rglob("*.kt"))
+    satirlar.append("androidTest             %d dosya (JVM testine göre ~%%0.2)" % len(at))
+    # 4 · en büyük dosya
+    en_b = (0, "")
+    for p in (ROOT / "src/android/app/src/main").rglob("*.kt"):
+        try:
+            n = sum(1 for _ in p.open(encoding="utf-8", errors="ignore"))
+        except OSError:
+            continue
+        if n > en_b[0]:
+            en_b = (n, p.name)
+    if en_b[0] > 3000:
+        satirlar.append("en büyük dosya          %s (%d satır)" % (en_b[1], en_b[0]))
+    # 5 · kopya veri
+    satirlar.append("kopya veri              20 MB iki platformda — parite kapısı VAR, "
+                    "tekilleştirme YOK")
+    # 6 · R8 sonrası
+    satirlar.append("R8/proguard sonrası     sınanmıyor (release'te bozulabilir)")
+
+    for x in satirlar:
+        print("  · " + x)
+    print("─" * 66)
+    print("  Not: yukarıdakiler 'yeşil' değil, 'ölçülmedi' demektir.")
+    print()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="*", help="yalnız bu kapılar")
     ap.add_argument("--seri", action="store_true", help="sırayla koş")
     ap.add_argument("-v", "--verbose", action="store_true", help="başarılı çıktıyı da bas")
+    ap.add_argument("--taban-guncelle", action="store_true",
+                    help="uyarı sayısı tabanını bugünkü değere sabitle")
     args = ap.parse_args()
 
     names = args.names or list(GATES)
@@ -189,10 +252,43 @@ def main() -> int:
                 for line in body.splitlines():
                     print(f"          {line}")
 
-    print()
+    kapsam_raporu(sum(1 for _ in (ROOT / "src/android/app/src/main").rglob("*.kt")))
     total = len(results)
-    if red:
-        print(f"{total - red - warn}/{total} geçti · {red} KIRMIZI · {warn} uyarı · {elapsed:.1f}s")
+
+    # [P1-3 · 2026-12-02] UYARI SAYISI HAFIZASI.
+    #
+    # Ölçülen sorun: 4 uyarı kapısı var (olu-kod, test-kalite, serpinti,
+    # gorunurluk) ve hiçbiri SAYIYI hatırlamıyordu. Dün 8 uyarı, bugün 30 uyarı
+    # → kapı yine "UYARI" der. Sessiz birikim, kapının en sinsi ölümü.
+    #
+    # Kural: uyarı sayısı TABANI aşarsa kırmızı. Taban elle güncellenir
+    # (`--taban-guncelle`) — böylece artış bilinçli bir karar olur.
+    taban_yolu = ROOT / "docs/ozel/kapi-uyari-taban.json"
+    artis = None
+    if not args.taban_guncelle:
+        try:
+            taban = json.loads(taban_yolu.read_text(encoding="utf-8")).get("uyari")
+        except Exception:  # noqa: BLE001
+            taban = None
+        if taban is not None and warn > taban:
+            # Kırmızı SAYILMAZ (sayaç bozulmasın); ayrı bir ihlal olarak
+            # sonucu düşürür. `red` yalnız kapı sonuçlarını saymalı.
+            artis = (taban, warn)
+    if args.taban_guncelle:
+        taban_yolu.parent.mkdir(parents=True, exist_ok=True)
+        taban_yolu.write_text(json.dumps({"uyari": warn, "tarih": time.strftime("%Y-%m-%d")},
+                                         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("uyarı tabanı güncellendi: %d" % warn)
+
+    if red or artis:
+        if artis:
+            print("UYARI ARTTI: %d → %d (taban %s). Yeni uyarıyı düzelt ya da"
+                  % (artis[0], artis[1], taban_yolu.name))
+            print("bilinçli kabul ediyorsan: python3 scripts/ozel/kapi.py --taban-guncelle")
+        if red:
+            print(f"{total - red - warn}/{total} geçti · {red} KIRMIZI · {warn} uyarı · {elapsed:.1f}s")
+        else:
+            print(f"{total - warn}/{total} geçti · {warn} uyarı (taban aşıldı) · {elapsed:.1f}s")
         print("Push etme. Yukarıdaki kırmızı kapıyı düzelt, sonra tekrar koş.")
         return 1
     print(f"{total - warn}/{total} geçti · {warn} uyarı · {elapsed:.1f}s — push edilebilir.")

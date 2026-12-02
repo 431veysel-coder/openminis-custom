@@ -87,8 +87,55 @@ jobs:
             echo "main ile hedef arasında gerçek çatallanma var."
           fi
 
+      # [H-032 · 2026-12-02] DERLEME KANITI.
+      #
+      # ÖLÇÜM: `ozel-guard.yml` TÜM dallarda koşuyor (`branches: ['**']`) ve
+      # bu iş yalnız onun yeşil olmasıyla tetikleniyordu. Guard ~30 sn süren
+      # bir *denetim*, derleme değil. Sonuç: `feat/*` commit'leri main'e indi
+      # ve `Build APK` o kod için HİÇ koşmadı (F12/F13/F14 — üç commit).
+      # `main`in anlamı "yayınlanabilir" olmalı; guard yeşili bunu kanıtlamaz.
+      #
+      # Yeni kural:
+      #   • commit doküman dışında bir şey değiştiriyorsa  → DERLEME ŞART
+      #   • derleme yoksa                                    → main İLERLEMEZ;
+      #     derlemeyi tetikler, o yeşil bitince bu iş yeniden koşar (zincir
+      #     kendini onarır; main yine de yalnız kanıtla ilerler)
+      #   • yalnız docs/*.md değişiyorsa                     → derleme beklenmez
+      #     (apk.yml `paths-ignore` ile bu commit'te hiç koşmaz — H-008'in
+      #     çözmek istediği "main sonsuza kadar geride" durumu)
+      - name: Derleme kanıtı var mı
+        id: kanit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA="${{ steps.hedef.outputs.sha }}"
+          # Derleme gerektiren dosya var mı? (docs/ ve *.md dışı)
+          KOD=$(git diff-tree --no-commit-id --name-only -r "$SHA" \
+                | grep -vE '^(docs/|.*\.md$)' | wc -l)
+          echo "kod_dosyasi=$KOD"
+          if [ "$KOD" -eq 0 ]; then
+            echo "karar=dokuman" >> "$GITHUB_OUTPUT"
+            echo "Yalnız doküman değişikliği — derleme beklenmez."
+            exit 0
+          fi
+          YESIL=$(gh run list --commit "$SHA" --workflow "apk.yml" --limit 20 \
+            --json status,conclusion \
+            --jq '[.[] | select(.status=="completed" and .conclusion=="success")] | length')
+          echo "yesil_kosu=$YESIL"
+          if [ "${YESIL:-0}" -gt 0 ]; then
+            echo "karar=derlendi" >> "$GITHUB_OUTPUT"
+            echo "Bu commit için yeşil Build APK var."
+          else
+            echo "karar=bekliyor" >> "$GITHUB_OUTPUT"
+            echo "Bu commit DERLENMEDİ — main ilerlemeyecek, derleme tetikleniyor."
+            gh workflow run apk.yml --ref "${{ steps.hedef.outputs.dal }}" \
+              -f build_type=release || echo "::warning::derleme tetiklenemedi"
+          fi
+
       - name: main'i ilerlet
-        if: steps.kontrol.outputs.durum == 'ileri'
+        if: >
+          steps.kontrol.outputs.durum == 'ileri' &&
+          (steps.kanit.outputs.karar == 'derlendi' || steps.kanit.outputs.karar == 'dokuman')
         run: |
           SHA="${{ steps.hedef.outputs.sha }}"
           git config user.name "main-sync[bot]"
@@ -118,5 +165,9 @@ jobs:
           {
             echo "### main senkron"
             echo "- hedef: \`${{ steps.hedef.outputs.sha }}\` (\`${{ steps.hedef.outputs.dal }}\`)"
-            echo "- karar: **${{ steps.kontrol.outputs.durum }}**"
+            echo "- hızlı ileri: **${{ steps.kontrol.outputs.durum }}**"
+            echo "- derleme kanıtı: **${{ steps.kanit.outputs.karar }}**"
+            if [ "${{ steps.kanit.outputs.karar }}" = "bekliyor" ]; then
+              echo "- ⏳ derleme tetiklendi; yeşil bitince bu iş yeniden koşacak"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

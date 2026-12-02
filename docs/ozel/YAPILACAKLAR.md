@@ -1,7 +1,11 @@
 # YAPILACAKLAR — geniş kapsamlı, kategori kategori
 
-> **Durum:** 2026-11-26 · sürüm `1.15-ozel.45` / 37125)
+> **Durum:** 2026-12-02 · sürüm `1.15-ozel.75` / 37155
 > Tur planı: [`PLAN-35-45.md`](PLAN-35-45.md)
+>
+> ⚠ **30 sürüm atlandı** (`.45` → `.75`). §0'daki kayıt o turun; aşağıdaki
+> bölümlerdeki maddelerin bir kısmı bu arada kapandı. **Güncel açık liste
+> §12'de** — tek bakışta oradan oku, bu dosyanın geri kalanı tarihsel.
 > Bu dosya **plan**dır, ölçüm değil. Ölçüm için `HARITA.md` ve `harita/`.
 > Her madde: ne · neden · nerede · nasıl anlaşılır (kabul ölçütü).
 > Sıra: **P0** = kullanıcıyı bugün engelliyor, **P1** = sürüm hedefi,
@@ -360,3 +364,52 @@ hepsini kırmızı yapmak kapıyı susturur, o yüzden kapsam dar tutuldu.
 | Derlemesiz geliştirme | cihazda JVM yok | `kotlin-hizli` + CI compile adımı |
 | Çeviri kapsamı | 521 devralınmış eksik | sürüm başına N eritme, taban ratchet |
 | Sanal ekran beklentisi | "ekran" kelimesi görsel yüzey vaat ediyor | istemde ve ekranda sınır yazılı |
+
+---
+
+## 12 · GÜNCEL AÇIK LİSTE (2026-12-02 · `.75` / 37155)
+
+> Bu bölüm **canlıdır**; yukarısı tarihsel kayıt. Ölçüm: `envanter.py`,
+> `ci-saglik.py`, `kapi.py`, `hata-defteri.py`.
+
+### P0 — risk / kırık (bugün kapatılmalı)
+
+| # | İş | Ölçüm | Kabul ölçütü |
+|---|---|---|---|
+| P0-1 | **Günlük yedek görevi kapalıydı** | `enabled=false` | ✅ açıldı (58b28aeb) — yarın 09:10 ilk koşu |
+| P0-2 | `main-sync` derlemesiz kodu main'e taşıyordu | F12/F13/F14 | ✅ derleme kanıtı zorunlu + kendini onaran tetik |
+| P0-3 | `YAPILACAKLAR.md` 30 sürüm bayat | `.45` damgası | ✅ tazelendi + bu bölüm |
+| P0-4 | Kripto görevi kapalı, kodu kayıp | `workspace/kripto` yok | kapalı **doğru**; yeniden yazım P3 |
+
+### P1 — kalite / görünürlük
+
+| # | İş | Ölçüm | Kabul ölçütü |
+|---|---|---|---|
+| P1-1 | Android lint CI'da **hiç koşmuyor** | 0 referans | `./gradlew lint` yeşil, `NewApi` dahil |
+| P1-2 | "Ağaç sağlığı" raporu yok | tüm kapılar delta | `kapi.py` kapsam **dışını** yazar |
+| P1-3 | Uyarı sayısı hafızası yok | 2 uyarı sabit görünüyor | sayı artarsa kırmızı |
+| P1-4 | 20 MB kopya veri (iki platformda aynı md5) | `models-dev-api.json`, `jieba.dict` | tek kaynak ya da parite kapısı |
+| P1-5 | `/tmp` 238 MB · mükerrer 81 MB | `envanter.py` | temizlik + döndürme |
+
+### P2 — mimari (büyük, ayrı parti)
+
+| # | İş | Ölçüm |
+|---|---|---|
+| P2-1 | `ChatViewModel.kt` tek sınıf | **22 017 satır** |
+| P2-2 | `androidTest` neredeyse yok | **12 dosya** / 7 026 JVM testi |
+
+### P3 — özellik / fikir
+
+| # | İş | Not |
+|---|---|---|
+| P3-1 | F18 "odaya çağır" (koşu sırasında üye ekleme) | kod izi **yok** — hiç başlanmamış |
+| P3-2 | Kripto sistemi yeniden yazımı | 2 545 satır kayıp, belgeler sağlam |
+| P3-3 | 29 `TODO/FIXME` izi, 3'ü sahipsiz | `serpinti.py` |
+
+### Ölçülmüş ama iş açılmayanlar (`KAPSIZ` — telafi notlu)
+
+| Kayıt | Neden kapı yazılamadı |
+|---|---|
+| H-026 | `.alan` erişimi tip çözümlemesi ister |
+| H-028 | ad tabanlı denetim: 5 730 → 177, hepsi yanlış pozitif |
+| H-029 | `kotlinc` bu cihazda çalışmıyor (JVM başlamıyor) |
