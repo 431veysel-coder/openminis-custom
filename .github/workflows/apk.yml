@@ -238,7 +238,10 @@ jobs:
   # Paralel koşar; derlemeyi geciktirmez. Hata kırmızı, uyarı raporda.
   lint:
     name: Android lint
-    needs: [preflight]
+    # `needs: native` — rclone.aar bir Gradle bağımlılığı (`flatDir app/libs`).
+    # Ölçüldü (ilk koşu): onsuz `checkGithubDebugAarMetadata` düşüyor:
+    # "Could not find :rclone:." — lint hiç başlamıyor.
+    needs: [preflight, native]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -252,6 +255,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Restore native deps
+        uses: actions/download-artifact@v4
+        with:
+          name: native-deps
+          path: src/android/app
 
       - name: Lint (debug variant)
         working-directory: src/android
