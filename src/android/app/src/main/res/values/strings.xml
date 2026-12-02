@@ -3303,6 +3303,8 @@
     <string name="termux_diag_ok_installed">Termux layer ready</string>
     <string name="termux_diag_ok_not_installed">Device is ready; the layer is not installed yet</string>
     <string name="model_health_title">Model health</string>
+    <string name="provider_health_header">Provider status</string>
+    <string name="provider_health_footer">Entries that recently failed and are cooling down. They are tried last, not removed: if every member is cooling the app still picks one.</string>
     <string name="model_health_summary">Measured state</string>
     <string name="model_health_footer">First the free catalogue check, then one token per model. A model missing from the provider\'s own list is reported dead without spending a token.</string>
     <string name="model_health_counts">%1$d alive · %2$d dead · %3$d not usable now · %4$d not probed</string>

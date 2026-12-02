@@ -2533,6 +2533,8 @@
     <string name="termux_diag_ok_installed">Termux katmanı hazır</string>
     <string name="termux_diag_ok_not_installed">Cihaz hazır; katman henüz kurulmamış</string>
     <string name="model_health_title">Model sağlığı</string>
+    <string name="provider_health_header">Sağlayıcı durumu</string>
+    <string name="provider_health_footer">Yakında hata verip soğuyan girişler. Sıranın sonuna düşerler, atılmazlar: hepsi beklemedeyse uygulama yine birini seçer.</string>
     <string name="model_health_summary">Ölçülen durum</string>
     <string name="model_health_footer">Önce bedava katalog kontrolü, sonra model başına tek token. Sağlayıcının kendi listesinde görünmeyen model, token harcanmadan ölü sayılır.</string>
     <string name="model_health_counts">%1$d yaşıyor · %2$d ölü · %3$d şu an kullanılamıyor · %4$d denenmedi</string>

@@ -199,6 +199,43 @@ fun ModelHealthScreen(
                 .padding(padding)
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
+            // [F16 · 2026-12-02] **Sağlayıcı durumu** — "kim beklemede, neden".
+            // Yoklama (bu ekranın geri kalanı) *canlılığı* ölçer; bu bölüm
+            // *yakın geçmişte ne oldu*yu gösterir. İkisi farklı sorular:
+            // model yaşıyor olabilir ama dakikalık limiti dolmuş olabilir.
+            item("provider-health") {
+                val health by com.openminis.app.provider.ProviderHealthRegistry.health.collectAsState()
+                val simdi = remember(health) { System.currentTimeMillis() }
+                val soguk = com.openminis.app.provider.ProviderPool
+                    .order(config.modelEntries.map { it.id }, health, simdi)
+                    .filter { id ->
+                        (health[id]?.untilMs ?: 0L) > simdi
+                    }
+                if (soguk.isNotEmpty()) {
+                    SettingsSection(
+                        header = stringResource(R.string.provider_health_header),
+                        footer = stringResource(R.string.provider_health_footer),
+                    ) {
+                        soguk.forEachIndexed { i, entryId ->
+                            val entry = config.modelEntries.find { it.id == entryId }
+                            val inst = entry?.let { e ->
+                                config.instances.find { it.id == e.providerInstanceId }
+                            }
+                            val ad = listOfNotNull(
+                                inst?.label?.ifEmpty { null },
+                                entry?.model?.displayName,
+                            ).joinToString(" · ").ifBlank { entryId.take(8) }
+                            val durum = com.openminis.app.provider.ProviderPool
+                                .describe(entryId, health, simdi).orEmpty()
+                            SettingsRow(
+                                title = ad,
+                                subtitle = durum,
+                                showDivider = i < soguk.lastIndex,
+                            )
+                        }
+                    }
+                }
+            }
             item("summary") {
                 SettingsSection(
                     header = stringResource(R.string.model_health_summary),
