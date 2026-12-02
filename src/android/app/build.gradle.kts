@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37160
-        versionName = "1.15-ozel.80"
+        versionCode = 37161
+        versionName = "1.15-ozel.81"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -320,6 +320,24 @@ android {
         //     (aşağıdaki "Lint kapısı": yalnız `Error:` satırları).
         // Böylece altyapı çökmesi ile gerçek kod hatası ayrışıyor.
         abortOnError = false
+        // [P1-1 · 2026-12-02] DÖRDÜNCÜ DENEME — ve çözüm bu.
+        //
+        // Üç koşu üç kez çöktü: `disable += "…"` işe yaramıyor, çünkü
+        // NonNullableMutableLiveDataDetector **dağıtım** aşamasında patlıyor
+        // (AGP 8.7.3 / lint 31.7.3 + Kotlin 2.1.0 ikili uyumsuzluğu).
+        // `abortOnError=false` yalnız BULGULAR için; çökme görevi yine düşürüyor.
+        //
+        // Çözüm: `checkOnly` — lint **yalnız** listelenen detektörleri koşar.
+        // Çöken Compose/MutableLiveData detektörleri hiç başlamaz; buna
+        // karşılık en değerli sınıf (API düzeyi, çeviri, kaynak) çalışır.
+        // Liste bilinçli olarak KÜÇÜK: geniş listeyi çöken detektörle
+        // birlikte almak, hiç almamakla aynı sonucu veriyordu.
+        checkOnly += listOf(
+            "NewApi",                 // düşük API'de çöken çağrı — en değerli
+            "MissingTranslation",     // eksik çeviri
+            "MissingDefaultResource", // varsayılan kaynak eksik
+            "UnsafeProtectedBroadcastReceiver",
+        )
         disable += "NonNullableMutableLiveData"
         // [P1-1 · 2026-12-02] İLK GERÇEK LINT KOŞUSU ÇÖKTÜ:
         //   IncompatibleClassChangeError:
