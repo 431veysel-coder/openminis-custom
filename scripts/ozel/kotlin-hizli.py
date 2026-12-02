@@ -321,6 +321,17 @@ def check_balance(path: Path, text: str) -> None:
 
 
 def check_foreign(path: Path, text: str, only: set[int] | None = None) -> None:
+    # [H-035 · 2026-12-03] HAM NUL BAYTI. Kaynakta gerçek bir '\x00' karakteri
+    # (kaçış dizisi değil) Kotlin'de derlenir ama dosyayı "metin" sayan her araç
+    # için zehir: `grep` "binary file matches" der ve içeriği göstermez, `sed`
+    # ve `patch` satırı bozabilir, editörler dosyayı çöp sayabilir.
+    # Ölçüm: iki dosyada vardı (`MountedFoldersStore`, `MarkdownClipboard`);
+    # ikisi de yer tutucu ayırıcı olarak kullanıyordu — `\u0000` kaçışı aynı
+    # değeri verir ve dosya metin kalır.
+    if "\x00" in text:
+        ilk = text[:text.index("\x00")].count("\n") + 1
+        problems.append(f"{_rel(path)}:{ilk}: kaynakta HAM NUL baytı — `\\u0000` kaçışı kullan")
+        return
     for i, line in enumerate(text.splitlines(), 1):
         if only is not None and only and i not in only:
             continue

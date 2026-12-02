@@ -135,7 +135,10 @@ class MountedFoldersStore(private val context: Context) {
         onChange?.invoke()
         AppLogger.info(
             TAG,
-            "add: name=$name host=$resolvedHostPath writable=$probedWritable ${storageDiag(context)}",
+            "add: name=$name host=$resolvedHostPath writable=$probedWritable " +
+                // [P1-1] `storageDiag` API 30+ alanlarına dokunuyor; altında
+                // boş ek (log satırı bozulmaz).
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) storageDiag(context) else "",
         )
         entry
     }
@@ -351,7 +354,7 @@ class MountedFoldersStore(private val context: Context) {
     private fun sanitizeName(raw: String): String {
         val trimmed = raw.trim()
         if (trimmed == "." || trimmed == "..") return ""
-        if (trimmed.contains('/') || trimmed.contains(' ')) return ""
+        if (trimmed.contains('/') || trimmed.contains('\u0000')) return ""
         return trimmed.take(64)
     }
 

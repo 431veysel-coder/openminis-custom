@@ -810,3 +810,23 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Kural:** Kapsamlı bir kural yazarken "aynı ad iki kez geçebilir mi?"
   sorusu **her iki eksende** sorulur: hangi kapsamda (dosya/sınıf) ve hangi
   ad (alıcı tipi mi, üye adı mı).
+
+## H-035 · Kaynak dosyada HAM NUL baytı (2 dosya)
+
+- **Sürüm / tarih:** `1.15-ozel.83` (37163), 2026-12-03
+- **Belirti:** Yok — bu yüzden tehlikeli. `grep` bu dosyalar için
+  "binary file matches" diyor ve **içeriği hiç göstermiyordu**; iki dosya
+  aramalarda görünmez kalıyordu (`MountedFoldersStore.kt`, `MarkdownClipboard.kt`).
+- **Ölçüm:** `src/` altında 2 dosya, toplam 3 ham `\x00` baytı.
+- **Kök neden:** Yer tutucu/ayırıcı olarak string içine gerçek NUL yazılmış
+  (`"\x00CODE\x00"`, `trimmed.contains('\x00')`). Kotlin derliyor, ama dosya
+  artık "metin" değil: `sed`/`patch` satırı bozabilir, editör çöp sayabilir.
+- **Kanıt:** `python3 -c` ile `src/` taraması: 2 dosya / 3 bayt; düzeltme
+  sonrası 0 dosya. Kasıtlı NUL'lu `probe/N.kt` kapıyı kırmızıya çevirdi.
+- **Düzeltme:** `\u0000` kaçışı — **çalışma anındaki değer aynı**, dosya metin
+  kalıyor.
+- **Yeni kapı:** `kotlin-hizli.check_foreign` ham NUL'u yakalar (kasıtlı
+  bozuk dosyayla sınandı).
+- **Kapı:** `scripts/ozel/kotlin-hizli.py`
+- **Kural:** Kaynak dosya her zaman düz metin olmalı. İkili yer tutucu
+  gerekiyorsa kaçış dizisiyle yaz.

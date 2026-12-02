@@ -183,6 +183,9 @@ object ExitInfoCollector {
      * per name. A process killed by thread or mapping exhaustion cannot write
      * anything at the end, so this is the nearest reading before the death.
      */
+    // [P1-1] Lint NewApi: `ApplicationExitInfo` alanları API 30. Çağıran
+    // zaten SDK kapısının arkasında (bkz. collect()); sözleşme yazılıyor.
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     internal fun lastResourceSample(context: Context, info: ApplicationExitInfo): String {
         val (text, modifiedMs) = com.openminis.app.diagnostics.ResourceWatermark.readWatermark(context.filesDir, info.pid)
             ?: return "Last resource sample: (none for pid ${info.pid})"
