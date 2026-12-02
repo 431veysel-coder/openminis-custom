@@ -384,7 +384,7 @@ object CouncilLiveRegistry {
                 if (q.answer.isNotBlank() || q.answeredRound != 0) return@map q
                 if (!q.to.equals(member, ignoreCase = true) || q.round >= round) return@map q
                 // [F21] Yalnız AÇIK cevap; soru metniyle eşleşen ilk cevap.
-                val cevap = answers.firstOrNull { it.matches(q.q) } ?: return@map q
+                val cevap = answers.firstOrNull { it.matches(q.question) } ?: return@map q
                 changed = true
                 q.copy(answer = cevap.a.take(400), answeredRound = round)
             }

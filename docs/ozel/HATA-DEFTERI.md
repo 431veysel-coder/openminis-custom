@@ -612,3 +612,21 @@ Hedef: **`main` her zaman son yayınlanan sürüme eşit.**
 - **Kapı:** `CouncilAnswersTest` (10 vaka).
 - **Kural:** Bir alanı sistem **tahmin ederek** doldurabiliyorsa, o alan bir kanal
   değil bir süs. Kanal, kaynağın kendi beyanıdır.
+
+## H-026 · Alan adı hafızadan yazıldı: `q.q` yerine `q.question`
+
+- **Sürüm / tarih:** `1.15-ozel.69` derlemesi, 2026-12-02
+- **Belirti:** CI Compile kırmızı: `CouncilLiveRegistry.kt:387:64 Unresolved reference 'q'`.
+- **Kök neden:** `QuestionLine` alanı `question`; ben `q.q` yazdım. Veri sınıfını
+  açıp okumadan, çağrı yerlerinden **tahminle** alan adı yazdım.
+- **Kanıt:** `QuestionLine(round, from, to, question, answer, answeredRound)`.
+- **Neden hiçbir kapı görmedi:** `kotlin` kapısı **tip denetimi yapmıyor**
+  (K-009: bu cihazda Gradle/JVM yok). `check_calls_for` yalnız **kurucu**
+  argümanlarını denetliyor, üye erişimini (`.alan`) değil. Üye erişimi için
+  güvenilir bir kural, `it`/lambda alıcısının tipini çözmeyi gerektirir; o
+  çözüm olmadan yazılacak kural yanlış-pozitif üretir ve kapıyı susturur.
+- **Düzeltme:** `q.question`.
+- **Kapı:** YOK — bu kayıt `KAPSIZ`. Telafi: yeni bir veri sınıfının alanına
+  dokunmadan önce `rg 'data class <Ad>' -A10` ile **oku**.
+- **Kural:** Alan adını çağrı yerinden tahmin etme. Veri sınıfı bir kez okunur,
+  sonra yazılır. 13 dakikalık CI turu, 10 saniyelik bir `rg` ile önlenirdi.
