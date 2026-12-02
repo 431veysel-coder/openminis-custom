@@ -102,8 +102,10 @@ android {
         // [37148] F20 akış sırasında önek-önek düşünce çevirisi.
         // [37149] F19/F21: münazara denetimi — tahmin oyu, düşen iddia,
         // soru-cevap kanalı, sentez raporu, tur sınırı.
-        versionCode = 37149
-        versionName = "1.15-ozel.69"
+        // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
+        // cift uye denetimi, 158 satir olu kod temizliği.
+        versionCode = 37150
+        versionName = "1.15-ozel.70"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
