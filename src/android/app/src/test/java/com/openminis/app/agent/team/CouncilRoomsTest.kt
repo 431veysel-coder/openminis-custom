@@ -123,8 +123,12 @@ class CouncilRoomsTest {
             runId = "ans", round = 1, from = "Ayşe",
             questions = listOf(Question("Mehmet", "Hangi sürüm?")), tasks = emptyList(),
         )
-        // Tur 2: Mehmet pozisyon verir — cevap bu metinden gelir.
-        CouncilLiveRegistry.matchAnswers("ans", round = 2, member = "Mehmet", claim = "Android 16, SDK 36")
+        // Tur 2: Mehmet AÇIK cevap verir (F21). Eskiden genel iddiası cevap
+        // sayılıyordu; artık yalnız kendi beyanı bağlanır.
+        CouncilLiveRegistry.matchAnswers(
+            "ans", round = 2, member = "Mehmet",
+            answers = listOf(Answer("Ayşe", "Hangi sürüm?", "Android 16, SDK 36")),
+        )
         val q = CouncilLiveRegistry.runs.value["ans"]!!.questions.single()
         assertEquals("Android 16, SDK 36", q.answer)
         assertEquals(2, q.answeredRound)
@@ -139,7 +143,10 @@ class CouncilRoomsTest {
             questions = listOf(Question("Mehmet", "Soru")), tasks = emptyList(),
         )
         // q.round < round koşulu: aynı turda sorulan soruya aynı turda cevap olmaz.
-        CouncilLiveRegistry.matchAnswers("same", round = 2, member = "Mehmet", claim = "erken cevap")
+        CouncilLiveRegistry.matchAnswers(
+            "same", round = 2, member = "Mehmet",
+            answers = listOf(Answer("Ayşe", "Soru", "erken cevap")),
+        )
         assertTrue(CouncilLiveRegistry.runs.value["same"]!!.questions.single().answer.isEmpty())
         CouncilLiveRegistry.forget("same")
     }
@@ -151,8 +158,12 @@ class CouncilRoomsTest {
             runId = "once", round = 1, from = "Ayşe",
             questions = listOf(Question("Mehmet", "Soru")), tasks = emptyList(),
         )
-        CouncilLiveRegistry.matchAnswers("once", 2, "Mehmet", "ilk cevap")
-        CouncilLiveRegistry.matchAnswers("once", 3, "Mehmet", "ikinci cevap")
+        CouncilLiveRegistry.matchAnswers(
+            "once", 2, "Mehmet", listOf(Answer("Ayşe", "Soru", "ilk cevap")),
+        )
+        CouncilLiveRegistry.matchAnswers(
+            "once", 3, "Mehmet", listOf(Answer("Ayşe", "Soru", "ikinci cevap")),
+        )
         // Kullanıcının okuduğu satır sonradan değişirse hat "kayan" olur.
         assertEquals("ilk cevap", CouncilLiveRegistry.runs.value["once"]!!.questions.single().answer)
         CouncilLiveRegistry.forget("once")
@@ -165,7 +176,9 @@ class CouncilRoomsTest {
             runId = "wrong", round = 1, from = "Ayşe",
             questions = listOf(Question("Mehmet", "Soru")), tasks = emptyList(),
         )
-        CouncilLiveRegistry.matchAnswers("wrong", 2, "Ayşe", "kendi kendine cevap")
+        CouncilLiveRegistry.matchAnswers(
+            "wrong", 2, "Ayşe", listOf(Answer("Mehmet", "Soru", "kendi kendine cevap")),
+        )
         assertTrue(CouncilLiveRegistry.runs.value["wrong"]!!.questions.single().answer.isEmpty())
         CouncilLiveRegistry.forget("wrong")
     }
