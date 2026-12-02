@@ -97,8 +97,9 @@ android {
         // [37145] Dalga 1 toplu sürümü: F11 offload + F12 tool kataloğu +
         // F13 önbellek sabitliği + F14 persona rolleri. Parti yöntemi: dört
         // özellik, tek sürüm numarası, tek derleme.
-        versionCode = 37145
-        versionName = "1.15-ozel.65"
+        // [37146] Dalga 2: F15 hesap havuzu soğuması + F16 sağlayıcı paneli.
+        versionCode = 37146
+        versionName = "1.15-ozel.66"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
