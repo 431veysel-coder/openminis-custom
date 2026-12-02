@@ -273,9 +273,11 @@ jobs:
       # Yeni anahtar yalnız BAĞIMLILIK değişince döner: versionCode bir
       # bağımlılık değil.
       #
-      # `src/android/app/build` kaldırıldı: derleme ÇIKTISINI önbellekten
-      # taşımak sahte isabet üretir (bayat .class/.dex) ve 1 GB'ın büyük
-      # kısmı oydu. Gradle artımlı derlemeyi `caches/` ile kendi kurar.
+      # `src/android/app/build` YALNIZ APK işinde önbelleklenir (derleme
+      # çıktısını oraya taşımak Assemble'ı 8,5 yerine 10,7 dk yapıyordu —
+      # ölçüldü). Compile/Unit işlerinde yok: orada aynı çıktıyı taşımak
+      # gereksiz yer kaplar ve Gradle'ın içerik doğrulamasına güvenmek
+      # yeterli.
       - name: Gradle cache
         uses: actions/cache@v4
         with:
@@ -409,8 +411,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             src/android/.gradle
-            src/android/app/build
-          key: gradle-${{ hashFiles('src/android/**/*.gradle.kts', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/**/*.toml') }}
+          key: gradle-${{ hashFiles('src/android/**/*.toml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/settings.gradle.kts') }}
           # `restore-keys` still matches the old names, so the first run after
           # this change warms up instead of starting cold.
           restore-keys: |
@@ -770,12 +771,17 @@ jobs:
         # doing the work a second time.
         uses: actions/cache@v4
         with:
+          # [ÖLÇÜM 2026-12-02] APK işi `build/` olmadan 8,5 -> 10,7 dk'ya çıktı.
+          # Geri verildi: Gradle görev girdilerini içerikle karşılaştırır, bu
+          # yüzden bayat .class sessizce kullanılmaz (değişen görev yeniden koşar).
+          # DİKKAT: yalnız bu işte — derleme çıktısını başka işlere taşımak
+          # gereksiz ve riskli.
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
             src/android/.gradle
             src/android/app/build
-          key: gradle-${{ hashFiles('src/android/**/*.gradle.kts', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/**/*.toml') }}
+          key: gradle-${{ hashFiles('src/android/**/*.toml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/settings.gradle.kts') }}
           restore-keys: |
             gradle-tests-
             gradle-
