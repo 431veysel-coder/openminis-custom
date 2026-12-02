@@ -273,11 +273,14 @@ jobs:
       # Yeni anahtar yalnız BAĞIMLILIK değişince döner: versionCode bir
       # bağımlılık değil.
       #
-      # `src/android/app/build` YALNIZ APK işinde önbelleklenir (derleme
-      # çıktısını oraya taşımak Assemble'ı 8,5 yerine 10,7 dk yapıyordu —
-      # ölçüldü). Compile/Unit işlerinde yok: orada aynı çıktıyı taşımak
-      # gereksiz yer kaplar ve Gradle'ın içerik doğrulamasına güvenmek
-      # yeterli.
+      # [ÖLÇÜM 2026-12-02 — 4 koşu]
+      #   app/build HER işte, anahtar 3 AYRI formülde : 15,0 dk / 10,0 GB  (tavanın %99'u)
+      #   app/build yalnız APK'da, anahtar TEK        : 19,9 dk /  5,1 GB
+      #   app/build HER işte, anahtar TEK (bu satır)  : ölçülüyor...
+      #
+      # Sebep: anahtar aynıysa üç iş AYNI önbelleği okur/yazar -> tek kopya.
+      # Disk tasarrufu anahtar formülünden gelir, `app/build`i dışlamaktan değil.
+      # `app/build`i dışlamanın bedeli 5 dakikaydı.
       - name: Gradle cache
         uses: actions/cache@v4
         with:
@@ -285,6 +288,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             src/android/.gradle
+            src/android/app/build
           key: gradle-${{ hashFiles('src/android/**/*.toml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/settings.gradle.kts') }}
           restore-keys: |
             gradle-tests-
@@ -411,6 +415,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             src/android/.gradle
+            src/android/app/build
           key: gradle-${{ hashFiles('src/android/**/*.toml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/settings.gradle.kts') }}
           # `restore-keys` still matches the old names, so the first run after
           # this change warms up instead of starting cold.
