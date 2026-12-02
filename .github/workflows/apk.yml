@@ -286,7 +286,8 @@ jobs:
           ERRS=$(grep -E ': Error: ' "$R" | wc -l)
           WARNS=$(grep -E ': Warning: ' "$R" | wc -l)
           echo "lint: $ERRS hata · $WARNS uyarı"
-          grep -E ': Error: ' "$R" | head -30 || true
+          grep -E ': Error: ' "$R" > /tmp/lint-err.txt || true
+          sed -n '1,30p' /tmp/lint-err.txt
           if [ "$ERRS" -gt 0 ]; then
             echo "::error::$ERRS lint hatası — yukarıdaki satırlar"
             exit 1
@@ -299,7 +300,7 @@ jobs:
           if [ -f "$R" ]; then
             echo "### Android lint" >> "$GITHUB_STEP_SUMMARY"
             sed -n '1,25p' "$R" >> "$GITHUB_STEP_SUMMARY"
-            head -25 "$R"
+            sed -n '1,25p' "$R"
           fi
 
   compile:
