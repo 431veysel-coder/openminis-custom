@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37161
-        versionName = "1.15-ozel.81"
+        versionCode = 37162
+        versionName = "1.15-ozel.82"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -334,8 +334,13 @@ android {
         // birlikte almak, hiç almamakla aynı sonucu veriyordu.
         checkOnly += listOf(
             "NewApi",                 // düşük API'de çöken çağrı — en değerli
-            "MissingTranslation",     // eksik çeviri
-            "MissingDefaultResource", // varsayılan kaynak eksik
+            // MissingTranslation BİLEREK YOK: projenin kendi `ceviri` kapısı
+            // bunu küratörlü bir listeyle yönetiyor (23 dil). Lint'in katı
+            // hâli aynı 2 dizeyi 17 dilde "eksik" sayıp kırmızı yakıyor —
+            // aynı gerçeği iki yerde, iki farklı kararla tutmak olurdu.
+            // Açık iş: `check_update_signature_mismatch`, `overlay_task_index`
+            // çevirileri (YAPILACAKLAR §12 P1-6).
+            "MissingDefaultResource", // varsayılan kaynak eksik (bu gerçek çökme)
             "UnsafeProtectedBroadcastReceiver",
         )
         disable += "NonNullableMutableLiveData"

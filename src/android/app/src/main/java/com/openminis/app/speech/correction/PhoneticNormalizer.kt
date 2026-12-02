@@ -1,5 +1,7 @@
 package com.openminis.app.speech.correction
 
+import android.os.Build
+
 /**
  * [T-android-voice-correction] Maps a term to a phonetic key so homophone
  * confusions collapse to one lookup key. Port of iOS
@@ -73,6 +75,10 @@ object PinyinNormalizer : PhoneticNormalizer {
      * thread-safe for `transliterate` on a shared instance.
      */
     private val transliterator: android.icu.text.Transliterator? by lazy {
+        // [P1-1 · 2026-12-02] Lint: `Transliterator.getInstance` API 29.
+        // Davranış aynı (altında fonetik anahtar kapalı), ama artık kapı AÇIK
+        // yazılı — runCatching'in NoSuchClassError'ı "normal" sayması yerine.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@lazy null
         runCatching {
             android.icu.text.Transliterator.getInstance(
                 "Han-Latin; nfd; [:nonspacing mark:] remove",

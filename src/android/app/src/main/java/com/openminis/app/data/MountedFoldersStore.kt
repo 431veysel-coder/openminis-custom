@@ -147,6 +147,10 @@ class MountedFoldersStore(private val context: Context) {
      * granted at runtime (legacy opt-in alone is not enough) and whether the
      * process still holds the legacy storage view.
      */
+    // [P1-1 · 2026-12-02] Lint NewApi: gövdedeki çağrılar API 29/30.
+    // Kapı ÇAĞIRANDA var (bkz. aynı dosyadaki SDK_INT kontrolü); lint
+    // fonksiyonlar arası analiz yapmadığı için burada da yazılıyor.
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     private fun storageDiag(context: Context): String {
         val sdk = Build.VERSION.SDK_INT
         return if (sdk >= Build.VERSION_CODES.R) {

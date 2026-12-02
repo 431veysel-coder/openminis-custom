@@ -64,8 +64,11 @@ object BackgroundGates {
         // 2. Background restriction (Android 12+). Independent of Doze: the user
         //    can restrict an app without touching battery optimisation, and then
         //    even an exempted app may not start work.
+        // [P1-1] Lint: `isBackgroundRestricted` API 28. API 26-27'de alan
+        // "kısıt yok" demek — yanlış değil: o sürümlerde böyle bir kısıt yok.
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
-        val restricted = am?.isBackgroundRestricted == true
+        val restricted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+            am?.isBackgroundRestricted == true
         out += BackgroundGate(
             id = "bg_restricted",
             titleRes = com.openminis.app.R.string.gate_bg_restricted_title,

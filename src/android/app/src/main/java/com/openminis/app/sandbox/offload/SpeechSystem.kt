@@ -372,7 +372,11 @@ internal class AndroidSpeechSystem(private val context: Context) : SpeechSystem 
 
         mainHandler.post {
             val recognizer = try {
-                if (onDevice) {
+                // [P1-1] Lint: `createOnDeviceSpeechRecognizer` API 31.
+                // `catch (Throwable)` zaten yakalıyordu ama açık kapı daha iyi:
+                // API < 31'de "on-device" isteği sessizce genel tanıyıcıya düşer
+                // — NoSuchMethodError'ı beklenen akış yapmadan.
+                if (onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     try {
                         SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
                     } catch (_: Throwable) {

@@ -413,3 +413,5 @@ hepsini kırmızı yapmak kapıyı susturur, o yüzden kapsam dar tutuldu.
 | H-026 | `.alan` erişimi tip çözümlemesi ister |
 | H-028 | ad tabanlı denetim: 5 730 → 177, hepsi yanlış pozitif |
 | H-029 | `kotlinc` bu cihazda çalışmıyor (JVM başlamıyor) |
+
+| P1-6 | 2 dize 17 dilde eksik: `check_update_signature_mismatch`, `overlay_task_index` | lint catch | `ceviri` kapısı yeşil, lint katı |

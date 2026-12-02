@@ -567,6 +567,14 @@ def check_calls_for(
                 suspects.append(where + f" ({type_counts.get(type_name)} aynı adlı tip)")
 
 
+def _rel(path: Path) -> str:
+    """Repo-göreli yol; repo dışındaysa tam yol (çökmek yerine)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def check_duplicate_members(path: Path, problems: list[str]) -> None:
     """[37133] `object`/`class` içinde aynı üye adı iki kez.
 
@@ -583,36 +591,58 @@ def check_duplicate_members(path: Path, problems: list[str]) -> None:
     yanlış pozitif üretirdi.
     """
     text = strip_code(path.read_text(errors="ignore"))
-    seen: dict[str, int] = {}
+    # [H-034 · 2026-12-02] İKİ KUSUR BİRDEN, ikisi de yanlış kırmızı üretiyordu.
+    #
+    # 1) KAPSAM. Eski hâl DOSYA kapsamlıydı: aynı dosyadaki iki ayrı sınıfın
+    #    `prefs`/`key` alanları "yeniden tanımlama" sanılıyordu
+    #    (`PrefsFields.kt`: PrefsIntField + PrefsLongField). Ölçüm: `--all`
+    #    modunda 2 400+ "KESİN sorun", neredeyse tamamı bu yüzden.
+    #    Artık her tür bildirimi kendi kapsamını açar.
+    #
+    # 2) UZANTI FONKSİYONU. `private fun DataInputStream.readLEInt()` satırında
+    #    ad `DataInputStream` sanılıyordu (alıcı tipi), gerçek ad `readLEInt`.
+    #    `NativeOffload.kt`'de dört uzantı fonksiyonu bu yüzden "çakışma"
+    #    görünüyordu — dosya CI'da sorunsuz derleniyor. Ad artık `(` öncesindeki
+    #    SON tanımlayıcıdır; alıcı tipi anahtara katılmaz (Kotlin'de alıcı
+    #    türü imzanın parçası değildir, ama aynı alıcıda aynı ad yine hatadır).
+    scopes: list[tuple[int, dict[str, int]]] = []
+    depth = 0
     offset = 0
+    tur_re = re.compile(r"\b(class|object|interface)\s+\w+")
+    uye_re = re.compile(
+        r"\s+(?:private|internal)\s+(?:val|var|fun|suspend\s+fun)\s+"
+        r"(?:<[^>]*>\s*)?(?:[\w.]+\.)?(\w+)\s*\("
+    )
+    alan_re = re.compile(r"\s+(?:private|internal)\s+(?:val|var)\s+(\w+)")
     for i, line in enumerate(text.splitlines(keepends=True), start=1):
         line_start = offset
-        offset += len(line)  # her yolda ilerlet: erken `continue` ofseti bozmaz
-        m = re.match(r"\s+(?:private|internal)\s+(?:val|var|fun|suspend fun)\s+(\w+)", line)
-        if not m:
-            continue
-        name = m.group(1)
-        # [K-016 · 2026-11-30] AŞIRI YÜKLEME ≠ yeniden tanımlama.
-        # Eski hâli yalnız adı anahtarlıyordu: `private fun f(parts, meta)` ile
-        # `private fun f(parts)` "çakışma" sanılıyordu. ChatViewModel'de tam bu
-        # ikisi var ve CI ağacı yeşil derledi — kapı sahibi olmadığı bir borcu
-        # ödetiyordu. Anahtar artık **ad + parametre listesi**; aşırı yükleme
-        # meşru, aynı imza iki kez hata.
-        params = ""
-        if "fun" in m.group(0):
-            # Konum DOSYA içinde olmalı: `m.start()` satır içindeki ofsettir ve
-            # dosyanın ilk `(` işaretini bulup iki farklı imzayı aynı sanardı
-            # (kasıtlı vakayla yakalandı: `f(a, b)` vs `f(a)` "çakışma" dedi).
-            params = _signature_params(text, line_start + m.start())
-        key = name + params
-        if key in seen:
-            problems.append(
-                f"{path.relative_to(ROOT)}:{i}: `{name}{params}` bu dosyada zaten "
-                f"tanimli (satir {seen[key]}) — yeniden tanimlama derleme hatasi"
-            )
-        else:
-            seen[key] = i
-
+        offset += len(line)
+        acilan = line.count("{")
+        kapanan = line.count("}")
+        while scopes and depth - kapanan < scopes[-1][0]:
+            scopes.pop()
+        seen = scopes[-1][1] if scopes else None
+        if seen is not None and tur_re.search(line) is None:
+            mf = uye_re.match(line)
+            mv = alan_re.match(line) if not mf else None
+            if mf or mv:
+                if mf:
+                    name = mf.group(1)
+                    params = _signature_params(text, line_start + mf.start(1))
+                else:
+                    name = mv.group(1)
+                    params = ""
+                key = name + params
+                if key in seen:
+                    problems.append(
+                        f"{_rel(path)}:{i}: `{name}{params}` bu sinifta zaten "
+                        f"tanimli (satir {seen[key]}) — yeniden tanimlama derleme hatasi"
+                    )
+                else:
+                    seen[key] = i
+        if tur_re.search(line) and "{" in line:
+            scopes.append((depth + acilan, {}))
+        depth += acilan - kapanan
 
 def _signature_params(text: str, start: int) -> str:
     """İmzanın parametre listesi, boşlukları normalize edilmiş.

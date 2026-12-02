@@ -549,6 +549,10 @@ object PRootKernel {
      * on Android 11+ it's MANAGE_EXTERNAL_STORAGE; on Android 10 base ROMs
      * (HarmonyOS/EMUI) it's whether legacy READ_EXTERNAL_STORAGE was granted.
      */
+    // [P1-1 · 2026-12-02] Lint NewApi: gövdedeki çağrılar API 29/30.
+    // Kapı ÇAĞIRANDA var (bkz. aynı dosyadaki SDK_INT kontrolü); lint
+    // fonksiyonlar arası analiz yapmadığı için burada da yazılıyor.
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     private fun storageAccessDiag(context: Context): String {
         val sdk = Build.VERSION.SDK_INT
         return when {

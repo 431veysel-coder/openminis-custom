@@ -253,6 +253,10 @@ object NativeOffloadServer {
      * every later launch would find it in use. Nothing needs to inherit it:
      * proot connects by name.
      */
+    // [P1-1 · 2026-12-02] Lint NewApi: gövdedeki çağrılar API 29/30.
+    // Kapı ÇAĞIRANDA var (bkz. aynı dosyadaki SDK_INT kontrolü); lint
+    // fonksiyonlar arası analiz yapmadığı için burada da yazılıyor.
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     private fun setCloseOnExec(s: LocalServerSocket) {
         // [T-offload-cloexec-api29] Os.fcntlInt is public only from API 30. On
         // 26-29 it is a greylisted hidden method: linking it throws

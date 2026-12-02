@@ -443,9 +443,13 @@ class DebugRPCHandler(private val context: Context) {
         val limit = params.optInt("limit", 524_288)
         val forceBase64 = params.optBoolean("base64", false)
 
+        // [P1-1] Lint: `readNBytes` API 33. `readBytes()` + kesme API 1'den
+        // beri var ve davranış aynı: en fazla `limit` bayt, dosya kısaysa
+        // kalanı. (readNBytes tam olarak bunu yapıyor.)
         val bytes = hostFile.inputStream().use { stream ->
             if (offset > 0) stream.skip(offset)
-            stream.readNBytes(limit)
+            val raw = stream.readBytes()
+            if (raw.size > limit) raw.copyOf(limit) else raw
         }
 
         val isText = !forceBase64 && bytes.all {

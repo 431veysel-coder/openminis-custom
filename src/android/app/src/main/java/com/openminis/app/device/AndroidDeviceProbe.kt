@@ -48,10 +48,17 @@ object AndroidDeviceProbe {
             maps = s.maps
         }
 
+        // [P1-1 · 2026-12-02] ANDROID LINT'IN İLK BULGUSU.
+        // `PowerManager.currentThermalStatus` API 29. `runCatching` zaten
+        // yakalıyordu ama NoSuchMethodError'ı *beklenen akış* yapmak kırılgan:
+        // hangi alanın neden boş kaldığı görünmüyor. Açık kapı hem lint'e hem
+        // okuyana aynı şeyi söyler.
         var thermal = -1
-        runCatching {
-            val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            thermal = pm?.currentThermalStatus ?: -1
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            runCatching {
+                val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+                thermal = pm?.currentThermalStatus ?: -1
+            }
         }
 
         var battery = -1
@@ -74,8 +81,13 @@ object AndroidDeviceProbe {
             mapCount = maps,
             cpuCores = Runtime.getRuntime().availableProcessors(),
             cpuClustersKhz = cpuClustersKhz(),
-            socModel = runCatching { Build.SOC_MODEL }.getOrDefault(""),
-            socManufacturer = runCatching { Build.SOC_MANUFACTURER }.getOrDefault(""),
+            // API 31. Altında boş dize — alan zaten "bilinmiyor" anlamında "".
+            socModel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                runCatching { Build.SOC_MODEL }.getOrDefault("")
+            } else "",
+            socManufacturer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                runCatching { Build.SOC_MANUFACTURER }.getOrDefault("")
+            } else "",
             abis = runCatching { Build.SUPPORTED_ABIS.toList() }.getOrDefault(emptyList()),
             gpuRenderer = gpuRenderer(),
             thermalStatus = thermal,

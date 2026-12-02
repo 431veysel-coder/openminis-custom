@@ -788,3 +788,25 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Kapı:** `src/android/app/src/test/java/com/openminis/app/agent/PartialDropResumeTest.kt`
 - **Kural:** Bir bayrak birden çok nedenden `true` oluyorsa, karar bayrağa değil
   **nedene** bakmalı. `canResume` tek başına yetmez.
+
+## H-034 · `check_duplicate_members`: kapsam + uzantı fonksiyonu yanlış pozitifi
+
+- **Sürüm / tarih:** `1.15-ozel.82` (37162), 2026-12-03
+- **Belirti:** `NativeOffload.kt` "temiz" derlenirken kapı KIRMIZI:
+  `` `DataInputStream()` bu dosyada zaten tanimli ``. Dosyada öyle bir üye yok —
+  dört **uzantı fonksiyonu** var (`private fun DataInputStream.readLEInt()`).
+- **Kök neden (iki kusur):**
+  1. **Uzantı fonksiyonu:** regex `fun` sonrası ilk tanımlayıcıyı ad sanıyordu;
+     `fun DataInputStream.readLEInt()` satırında ad `DataInputStream` çıkıyordu.
+     Dört uzantı aynı "ad"a düştüğü için birbirini eziyordu.
+  2. **Kapsam:** karşılaştırma **dosya** kapsamlıydı; aynı dosyadaki iki ayrı
+     sınıfın aynı adlı alanları çakışma sayılıyordu (`PrefsFields.kt`).
+- **Kanıt:** sentetik vaka (`probe/T1.kt`): aynı sınıfta `fun foo()` iki kez →
+  yakalandı; iki ayrı sınıfta `foo` → yakalanmadı (doğru); iki uzantı
+  fonksiyonu → yakalanmadı (doğru). Düzeltme öncesi üçü de yanlıştı.
+- **Düzeltme:** ad `(` öncesindeki **son** tanımlayıcı; kapsam sınıf gövdesi
+  (tür bildirimi kendi kapsamını açar). `_rel()` ile repo dışı yol çökmüyor.
+- **Kapı:** `scripts/ozel/kotlin-hizli.py` (`check_duplicate_members`)
+- **Kural:** Kapsamlı bir kural yazarken "aynı ad iki kez geçebilir mi?"
+  sorusu **her iki eksende** sorulur: hangi kapsamda (dosya/sınıf) ve hangi
+  ad (alıcı tipi mi, üye adı mı).
