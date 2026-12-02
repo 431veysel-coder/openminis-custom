@@ -291,13 +291,13 @@ jobs:
       - name: Raise JVM heap for the runner
         working-directory: src/android
         run: |
+          # [CI-PERF-1] Yalnız ÇALIŞTIRICIYA özgü değerler burada kalır.
+          # `org.gradle.caching/parallel` artık repo'nun gradle.properties
+          # dosyasında: yerelde ve kapılarda da geçerli, tek kaynak.
           {
             echo ""
-            echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
             echo "kotlin.daemon.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"
             echo "org.gradle.workers.max=4"
-            echo "org.gradle.caching=true"
-            echo "org.gradle.parallel=true"
           } >> gradle.properties
 
       - name: Compile only
@@ -420,13 +420,13 @@ jobs:
       - name: Raise JVM heap for the runner
         working-directory: src/android
         run: |
+          # [CI-PERF-1] Yalnız ÇALIŞTIRICIYA özgü değerler burada kalır.
+          # `org.gradle.caching/parallel` artık repo'nun gradle.properties
+          # dosyasında: yerelde ve kapılarda da geçerli, tek kaynak.
           {
             echo ""
-            echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
             echo "kotlin.daemon.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"
             echo "org.gradle.workers.max=4"
-            echo "org.gradle.caching=true"
-            echo "org.gradle.parallel=true"
           } >> gradle.properties
 
       # [2026-11-30] FILTRE BIR BOSLUKTU: yalniz `ozel.*` kosuyordu, 785 test
@@ -786,15 +786,10 @@ jobs:
           {
             echo ""
             echo "# --- CI only: the hosted runner has 16 GB, the repo default 2 GB OOMs ---"
-            echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+            echo "# [CI-PERF-1] caching/parallel artık repo gradle.properties'te:"
+            echo "# 3 kopya burada duruyordu ve biri diğerinden ayrışmıştı."
             echo "kotlin.daemon.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"
             echo "org.gradle.workers.max=4"
-            echo "# [MINIS-OZEL] Reuse task outputs across builds and run modules in"
-            echo "# parallel. Without the build cache every CI run recompiles the same"
-            echo "# 776 Kotlin files from scratch. Gradle's local build cache lives"
-            echo "# under ~/.gradle/caches/build-cache-1, which the cache step above"
-            echo "# already persists, so no extra path is needed."
-            echo "org.gradle.caching=true"
             echo "org.gradle.parallel=true"
             echo "kotlin.incremental=true"
             echo "ksp.incremental=true"
