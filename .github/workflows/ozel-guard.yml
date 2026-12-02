@@ -27,6 +27,7 @@ name: Ozel Guard
 
 on:
   push:
+    paths-ignore: ['**.md', 'docs/**']
     branches: ['**']
   pull_request:
   workflow_dispatch:

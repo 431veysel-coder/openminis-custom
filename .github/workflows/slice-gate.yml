@@ -23,6 +23,7 @@ name: Slice Gate
 
 on:
   push:
+    paths-ignore: ['**.md', 'docs/**']
     branches: ['**']
     paths:
       - 'src/android/app/src/main/java/com/openminis/app/policy/**'

@@ -262,6 +262,20 @@ jobs:
           name: native-deps
           path: src/android/app
 
+      # [CI-CACHE-1 · 2026-12-02] ÖLÇÜM: 14 önbelleğin 11'i Gradle'dı ve
+      # toplam 9,97 GB tutuyordu (10 GB tavanın %99,7'si). Sebep anahtardı:
+      # `hashFiles('src/android/**/*.gradle.kts')` HER build dosyasını hashler;
+      # `app/build.gradle.kts` içinde versionCode her sürümde değişiyor, yani
+      # HER COMMIT yeni anahtar = yeni 1 GB'lık klasör. Üstelik `restore-keys`
+      # zaten `gradle-` ile eşleşiyordu: geri yükleme çalışıyordu, yalnız
+      # YAZMA boşa gidiyordu.
+      #
+      # Yeni anahtar yalnız BAĞIMLILIK değişince döner: versionCode bir
+      # bağımlılık değil.
+      #
+      # `src/android/app/build` kaldırıldı: derleme ÇIKTISINI önbellekten
+      # taşımak sahte isabet üretir (bayat .class/.dex) ve 1 GB'ın büyük
+      # kısmı oydu. Gradle artımlı derlemeyi `caches/` ile kendi kurar.
       - name: Gradle cache
         uses: actions/cache@v4
         with:
@@ -269,8 +283,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             src/android/.gradle
-            src/android/app/build
-          key: gradle-${{ hashFiles('src/android/**/*.gradle.kts', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/**/*.toml') }}
+          key: gradle-${{ hashFiles('src/android/**/*.toml', 'src/android/gradle/wrapper/gradle-wrapper.properties', 'src/android/settings.gradle.kts') }}
           restore-keys: |
             gradle-tests-
             gradle-
