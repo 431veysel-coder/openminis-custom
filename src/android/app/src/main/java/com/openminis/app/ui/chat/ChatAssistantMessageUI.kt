@@ -1151,6 +1151,24 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
     var translateProgress by remember(block.id) { mutableStateOf(0 to 0) }
     val translateScope = rememberCoroutineScope()
     val canTranslate = translatePrefsOn && !isStreaming && charCount > 0
+    // [F20] Akış sırasında çeviriyi AÇMA düğmesi. Varsayılan kapalı: her
+    // parça bir istek faturalar, kullanıcı bunu seçmeli.
+    val canStreamTranslate = translatePrefsOn && isStreaming && charCount > 0 && translated == null
+
+    // [F20 · 2026-12-02] **Akış sırasında önek-önek çeviri.**
+    //
+    // Bugüne kadar akışta çeviri yoktu ve gerekçesi doğruydu: her jeton için
+    // tam istek faturalanır. Çözüm faturalamayı jeton başına değil **parça
+    // başına** yapmak: `StreamingTranslation.next` yalnız yeni parçayı verir,
+    // eskisi birleştirilir. İstek sayısı = parça sayısı (≈ metin/240 karakter).
+    //
+    // Neden varsayılan KAPALI (kullanıcı açar): arka planda yapılan her çağrı
+    // para harcar ve kullanıcı bunu bir düğmeye basarak kabul etmeli.
+    var streamTranslated by remember(block.id) { mutableStateOf("") }
+    var streamConsumed by remember(block.id) { mutableIntStateOf(0) }
+    var streamOn by remember(block.id) { mutableStateOf(false) }
+    var streamTranslating by remember(block.id) { mutableStateOf(false) }
+    if (!isStreaming && streamOn) streamOn = false  // akış bitince mekanizma durur
     // [37099] Kısmi çeviri artık "tam" gibi gösterilmiyor: düğme "3/7" yazar ve
     // alt satır "kısmi" der. Önceki hâlde 7 parçanın 3'ü gelince metin tam
     // sanılıyor, kullanıcı cümlenin ortada neden bittiğini anlamıyordu.
@@ -1197,6 +1215,47 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
                     if (result == null || result.text.isBlank()) translateFailed = true else translated = result
                 }
             }
+        }
+    }
+
+    // [F20] Akış sürerken parça parça çevir. `block.content` her jetonla
+    // değiştiği için anahtar odur; eşik dolmadıkça `next` null döner ve hiçbir
+    // istek atılmaz.
+    LaunchedEffect(block.content, streamOn) {
+        if (!streamOn || streamTranslating) return@LaunchedEffect
+        val adim = com.openminis.app.ui.chat.StreamingTranslation
+            .next(block.content, streamConsumed, atEnd = !isStreaming) ?: return@LaunchedEffect
+        streamTranslating = true
+        try {
+            val app = context.applicationContext as? com.openminis.app.MinisApp
+            val repo = app?.providerRepositoryOrNull
+            if (repo != null) {
+                val gorunur = repo.config.value.modelEntries.filter {
+                    !it.isHidden && !it.isUnavailableFromProvider &&
+                        (it.baseModel.effectiveOutputModalities == null ||
+                            it.baseModel.effectiveOutputModalities!!.contains("text"))
+                }
+                val parca = com.openminis.app.ui.chat.ThinkingTranslator.translate(
+                    repo = repo,
+                    context = context,
+                    text = adim.chunkToTranslate,
+                    targetLanguage = com.openminis.app.data.TranslationPrefs
+                        .resolvedTargetLanguage(context),
+                    modelEntryId = com.openminis.app.data.TranslationPrefs
+                        .effectiveModelEntryId(
+                            context,
+                            available = gorunur.map { it.id },
+                            loopEntries = repo.config.value.agentLoopModelEntryIds,
+                        ),
+                    sessionId = null,
+                )
+                if (parca != null && parca.text.isNotBlank()) {
+                    streamTranslated += parca.text
+                    streamConsumed = adim.consumedChars
+                }
+            }
+        } finally {
+            streamTranslating = false
         }
     }
 
@@ -1280,8 +1339,9 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
             )
             Spacer(modifier = Modifier.weight(1f))
             // [MINIS-OZEL] Translate action, left of the character count.
-            if (canTranslate || translating) {
-                val active = translated != null
+            // [F20] Akış sırasında da görünür; o durumda AÇ/KAPA düğmesidir.
+            if (canTranslate || translating || canStreamTranslate || streamOn) {
+                val active = translated != null || streamOn
                 Box(
                     modifier = Modifier
                         .size(24.dp)
@@ -1289,7 +1349,20 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
                         .background(
                             if (active) thinkingBlue.copy(alpha = 0.14f) else Color.Transparent,
                         )
-                        .clickable(enabled = !translating) { onToggleTranslation() },
+                        .clickable(enabled = !translating) {
+                            // [F20] Akış sürerken: aç/kapa. Akış bitmişse eski
+                            // davranış (tam çeviri) — iki yol tek düğmede,
+                            // çünkü kullanıcı için tek kavram: "çevir".
+                            if (isStreaming) {
+                                streamOn = !streamOn
+                                if (!streamOn) {
+                                    streamTranslated = ""
+                                    streamConsumed = 0
+                                }
+                            } else {
+                                onToggleTranslation()
+                            }
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (translating) {
@@ -1388,7 +1461,15 @@ internal fun ThinkingBlock(block: AssistantBlock, isStreaming: Boolean, isLast: 
             // over the TRANSLATED text instead: the translation is what the
             // user is reading, and it is usually shorter than the source, so a
             // window computed on the source would show the wrong tail.
-            val bodySource = translated?.text ?: block.content
+            // [F20] Akış çevirisi açıksa ve bir şey çevrildiyse, çevrilmiş
+            // önek + henüz çevrilmemiş kuyruk birlikte gösterilir. Yalnız
+            // çevrilmiş kısmı göstermek, metni ortada kesilmiş gibi gösterirdi
+            // (37099'da tam bu yanlış anlaşılma yaşandı).
+            val bodySource = when {
+                translated != null -> translated!!.text
+                streamTranslated.isNotEmpty() -> streamTranslated + block.content.drop(streamConsumed)
+                else -> block.content
+            }
             val bodyLength = bodySource.length
             val isTranslatedView = translated != null
             val isTruncated = bodyLength > thinkingWindowSize
