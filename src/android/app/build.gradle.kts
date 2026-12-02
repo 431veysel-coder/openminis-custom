@@ -99,8 +99,9 @@ android {
         // özellik, tek sürüm numarası, tek derleme.
         // [37146] Dalga 2: F15 hesap havuzu soğuması + F16 sağlayıcı paneli.
         // [37147] Dalga 3: F17 izole pencerede birebir konuşma.
-        versionCode = 37147
-        versionName = "1.15-ozel.67"
+        // [37148] F20 akış sırasında önek-önek düşünce çevirisi.
+        versionCode = 37148
+        versionName = "1.15-ozel.68"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
