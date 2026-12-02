@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -46,6 +47,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # `check_named_args` iki kez tanımlıydı (ikisi de boş stub) + 6 yardımcı
     # iki kopyaydı. Kapıyı denetleyen kapı yoktu.
     "cift-tanim": ([sys.executable, "scripts/ozel/cift-tanim.py"], True),
+    # [H-030] Bağlam devri tazeliği. Sohbet sıkıştırıldı çünkü devir
+    # ÇALIŞMADI: state.json `.68`'de kalmışken gerçek `.70`'ti ve `denetle`
+    # "temiz" diyordu. Uyarı seviyesinde — çünkü her commit'te bağlam
+    # kaçınılmaz olarak bir adım bayatlar; kırmızı yapmak kapıyı susturur.
+    # Yol yoksa (CI / başka makine) sessizce atlanır.
+    "devir": ([sys.executable, "/var/minis/shared/araclar/devret.py", "denetle"], False),
     "korpus": ([sys.executable, "scripts/ozel/risk-corpus.py", "--fail-on-mismatch"], True),
     "yapisal": ([sys.executable, "scripts/ozel/kotlin-denetim.py", "--no-warn"], True),
     "ceviri": ([sys.executable, "scripts/ozel/ceviri-denetim.py", "--fail-on-new"], True),
@@ -104,6 +111,11 @@ GATE_TIMEOUT_S = 600
 def run_one(name: str) -> tuple[str, int, float, str]:
     cmd, _required = GATES[name]
     started = time.time()
+    # [H-030] Betiği bu makinede yoksa (CI / başka ortam) ATLA, kırmızı yapma.
+    # Kapı, sahibi olmadığı borcu ödetmemeli (.23 dersi) — ve `devir` kapısı
+    # /var/minis/shared altında yaşıyor, repo dışında.
+    if cmd[0] == sys.executable and cmd[1].startswith("/") and not os.path.exists(cmd[1]):
+        return name, 0, time.time() - started, "atlandı: betik bu ortamda yok"
     try:
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=GATE_TIMEOUT_S)
         out = (p.stdout or "") + (p.stderr or "")

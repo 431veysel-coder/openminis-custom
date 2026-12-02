@@ -1267,6 +1267,21 @@ class ChatViewModel(
     val canResume: StateFlow<Boolean> = _canResume.asStateFlow()
 
     /**
+     * [H-031] Son koşunun bitiş nedeni (`stream-dropped-partial`, `turn-cap`, …).
+     *
+     * Neden gerekli: kısmi akış düşmesinde yanıtın yarısı ekranda kalır ve
+     * kullanıcıya "Devam et" düğmesi sunulur — ama gerçek bir ağ kesintisinde
+     * kullanıcı genelde orada değildir; sohbet yarım kalır ve bunu ancak sonra
+     * fark eder. Otomatik devam bu yüzden var. Ancak **yalnız** kısmi düşmede:
+     * iptal (kullanıcı durdurdu) ve tur tavanı (kaçak koşu) da devam edilebilir
+     * görünür; o ikisinde kendiliğinden devam etmek kullanıcıyı hiçe sayar.
+     */
+    private val _lastRunExit = MutableStateFlow<String?>(null)
+
+    /** Bu kesinti için otomatik devam bir kez denendi mi. */
+    private var autoResumeTriedForExit = false
+
+    /**
      * [T-android-group-pause-badge-restamp] Marks the ONE `_canResume = true`
      * assignment that is a RE-DETECTION of an interruption that already
      * happened (loadSession finding a still-unfinished DB tail, possibly days
@@ -4558,6 +4573,41 @@ class ChatViewModel(
      * Neden eşik %70: `HandoffPlan.SUGGEST_FRACTION`. Pencere tamamen dolduktan
      * sonra devretmek, "önce kaybet sonra yedekle" demek olurdu.
      */
+    /**
+     * [H-031] Kısmi akış düşmesinden sonra **bir kez** kendiliğinden devam et.
+     *
+     * Neden bir kez: ağ sürekli düşüyorsa her seferinde yeniden denemek sonsuz
+     * döngü ve jeton israfı olur. İkinci düşmede kullanıcıya "Devam et" kalır.
+     *
+     * Neden 1,2 sn bekliyor: düşme anında yeniden bağlanmak çoğu zaman aynı
+     * kopmuş bağlantıya düşer; kısa bekleme DNS/bağlantı havuzunun tazelenmesine
+     * izin verir (sağlayıcı katmanındaki 1/2/4 sn tekrar merdiveniyle aynı mantık).
+     *
+     * Neden yalnız `stream-dropped-partial`: iptal ve tur tavanı da `_canResume`
+     * bırakır; orada otomatik devam kullanıcıyı hiçe sayar.
+     */
+    private fun maybeAutoResumePartialDrop() {
+        // Karar saf çekirdekte ([PartialDropResume]): "canResume tek başına
+        // yetmez" kuralı orada sınanıyor.
+        val devam = com.openminis.app.agent.PartialDropResume.shouldResume(
+            exitReason = _lastRunExit.value,
+            canResume = _canResume.value,
+            alreadyTried = autoResumeTriedForExit,
+        )
+        if (!devam) {
+            if (_lastRunExit.value != com.openminis.app.agent.PartialDropResume.EXIT_REASON) {
+                autoResumeTriedForExit = false
+            }
+            return
+        }
+        autoResumeTriedForExit = true
+        AppLogger.info(TAG, "[H-031] partial stream drop — auto-resuming once")
+        viewModelScope.launch {
+            kotlinx.coroutines.delay(1_500)
+            if (!_isStreaming.value && _canResume.value) resume()
+        }
+    }
+
     private fun maybeAutoHandoff() {
         val oturum = currentSessionId
         if (handoffDoneForSession == oturum) return
@@ -6544,6 +6594,7 @@ class ChatViewModel(
                 // bir kez: her turda yeni klasör açmak, devri gürültüye
                 // çevirir ve "değişmez bağlam" kuralını anlamsızlaştırır.
                 maybeAutoHandoff()
+                maybeAutoResumePartialDrop()
             }
         }
         // [T-android-thinking-row-follows-run] Same edge, for the thinking
@@ -14806,6 +14857,11 @@ class ChatViewModel(
         // (a) must NOT be touched or every normal completion gets a fake "hit
         // MAX_AGENT_TURNS" sticker (the bug user hit at v1.4.0-dev tip).
         // [stop-diag] One labelled line per loop end.
+        // [H-031] Çıkış nedeni sınıf alanına taşınıyor: kısmi stream düşmesinden
+        // sonra OTOMATİK devam kararı, ancak "neden bitti" bilinirse verilebilir.
+        // `_canResume` tek başına yetmez: iptal ve tur tavanı da onu true yapar
+        // ve o ikisinde otomatik devam YANLIŞ olur (kullanıcı durdurdu / kaçak koşu).
+        _lastRunExit.value = if (loopExitedNormally) stopDiagExit else "turn-cap"
         AppLogger.info(
             TAG_STREAM,
             "[stop-diag] runAgentLoop EXIT reason=${if (loopExitedNormally) stopDiagExit else "turn-cap"} " +
