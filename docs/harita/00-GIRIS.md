@@ -40,5 +40,5 @@ python3 scripts/ozel/harita.py --check  # bayat mı?
 | Özellik anahtarı | 25 (açık 21) |
 | İzin | 27 Android + 2 özel |
 | Test | 7 033 birim (819 dosya) + 124 cihaz |
-| Çeviri | en 3210 · tr 2769 · eksik 441 (yeni 0) |
+| Çeviri | en 3210 · tr 2770 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |

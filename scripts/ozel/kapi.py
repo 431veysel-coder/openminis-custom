@@ -60,6 +60,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [P1-4] iOS/Android ortak varlıkları sapabilir: 20 MB iki kopya, biri
     # güncellenmezse iki platform farklı model listesi gösterir.
     "varlik-parite": ([sys.executable, "scripts/ozel/varlik-parite.py"], True),
+    # [H-036] Yorum silici gerçek kodu yiyordu (337 → 239). Bu sınav, aynı
+    # sınıfın geri gelmesini engeller: dizge içindeki `/*`, satır yorumu
+    # içindeki `/*`, iç içe blok yorumu, satır sayısı sadakati.
+    "olu-kod-sina": ([sys.executable, "scripts/ozel/olu-kod.py", "--kendini-sina"], True),
     "korpus": ([sys.executable, "scripts/ozel/risk-corpus.py", "--fail-on-mismatch"], True),
     "yapisal": ([sys.executable, "scripts/ozel/kotlin-denetim.py", "--no-warn"], True),
     "ceviri": ([sys.executable, "scripts/ozel/ceviri-denetim.py", "--fail-on-new"], True),

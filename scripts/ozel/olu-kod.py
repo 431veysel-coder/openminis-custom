@@ -203,7 +203,47 @@ def new_in_last_commit(files: list[Path]) -> list[Path]:
     return keep or files
 
 
+def kendini_sina() -> int:
+    """[H-036] strip_comments GERCEK KODU silmemeli.
+
+    Kasitli vakalar — hepsi gecmiste bir kez yanlis sayi uretti:
+      · dizge icinde blok-yorum acilisi
+      · satir yorumu icinde blok-yorum acilisi
+      · ic ice blok yorumu
+      · satir sayisi korunmali (tanim satir numaralari kaymasin)
+    """
+    acilis = "/" + "*"
+    kapanis = "*" + "/"
+    vakalar = [
+        # GERÇEK vaka (H-036): `/*` DİZGE içinde, arada çağrı, `*/` ise ÇOK
+        # SONRA gerçek bir yorumda. Naif regex aradaki her şeyi siler.
+        (
+            'val a = "${prefix}' + acilis + ')"' + chr(10)
+            + "sonra()" + chr(10)
+            + acilis + " gercek yorum " + kapanis + chr(10),
+            "dizge icindeki acilis sonraki kapanisa kadar siliyor",
+        ),
+        ("val a = 1 // " + acilis + " sahte" + chr(10) + "sonra()", "satir yorumu icinde acilis"),
+        (acilis + " dis " + acilis + " ic " + kapanis + " hala " + kapanis + chr(10) + "sonra()", "ic ice blok"),
+        ('val s = "' + acilis * 3 + ' uc tirnak ' + kapanis + '"' + chr(10) + "sonra()", "uc tirnakli dizge"),
+    ]
+    hata = 0
+    for girdi, ad in vakalar:
+        if "sonra" not in strip_comments(girdi):
+            print("  x %s: kod silindi" % ad)
+            hata += 1
+    d = "a" + chr(10) + "b" + chr(10) + acilis + " x" + chr(10) + "y " + kapanis + chr(10) + "c" + chr(10)
+    if strip_comments(d).count(chr(10)) != d.count(chr(10)):
+        print("  x satir sayisi degisti")
+        hata += 1
+    toplam = len(vakalar) + 1
+    print("olu-kod kendini-sina: %d/%d" % (toplam - hata, toplam))
+    return 0 if hata == 0 else 1
+
+
 def main() -> int:
+    if "--kendini-sina" in sys.argv:
+        return kendini_sina()
     files = new_in_last_commit(production_files()) if "--sadece-yeni" in sys.argv else production_files()
     rows = scan(files)
     if not rows:
