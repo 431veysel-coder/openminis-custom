@@ -2215,4 +2215,5 @@
     <string name="mcp_signin_not_signed_in">Niste prijavljeni</string>
     <string name="mcp_signin_sign_in">Prijava</string>
     <string name="mcp_signin_reset_confirm">Poništi</string>
+    <string name="overlay_task_index">%1$d / %2$d</string>
 </resources>

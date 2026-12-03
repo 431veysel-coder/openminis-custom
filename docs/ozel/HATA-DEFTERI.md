@@ -830,3 +830,32 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Kapı:** `scripts/ozel/kotlin-hizli.py`
 - **Kural:** Kaynak dosya her zaman düz metin olmalı. İkili yer tutucu
   gerekiyorsa kaçış dizisiyle yaz.
+
+## H-036 · Ölü kod kapısı 337 dedi, gerçek 239 — yorum silici kodu yiyordu
+
+- **Sürüm / tarih:** `1.15-ozel.88` (37168), 2026-12-03
+- **Belirti:** `olu-kod.py` "337 fonksiyonun üretimde çağrısı yok" dedi.
+  İlk örneği elle açtım: `PRootKernel.installMountWriteGuards` — **satır 391'de
+  çağrılıyor**. Kapı yanlış söylüyordu.
+- **Ölçüm:** `PRootKernel.kt` 1 188 satır; `strip_comments` sonrası **809**.
+  Yani **379 satır gerçek kod** yorum sanılıp silinmiş.
+- **Kök neden:** iki regex:
+  ```python
+  re.sub(r"/\*.*?\*/", " ", text, flags=re.S)   # blok yorum
+  re.sub(r"//[^\n]*", " ", text)                # satır yorum
+  ```
+  `/*` bir **dizge** içinde de geçebilir (`"${'$'}prefix"/*)` — bir shell `case`
+  kalıbı) ya da bir **satır yorumunun içinde** (`// /* keys not in desired`).
+  Regex bunu ayırt edemez; bir sonraki `*/`e kadar her şeyi siler — dosyada
+  120 satırlık bir blok dahil.
+  Silinen kod içindeki **çağrılar** kayboldu → fonksiyonlar "ölü" göründü.
+- **Kanıt:** düzeltme sonrası `strip_comments` satır sayısını **birebir** koruyor
+  (`1188 → 1188`, `22073 → 22073`); 337 → **239**'a düştü; üç sandbox kurulum
+  fonksiyonu listeden çıktı.
+- **Düzeltme:** tek geçişli **durum makinesi** — dizge (`"` / `'` / `"""`),
+  satır yorumu, iç içe blok yorumu ayrı izlenir; blok yorumu satır sayısını
+  koruyacak şekilde `\n` ile değiştirilir.
+- **Kapı:** `scripts/ozel/olu-kod.py` (bilgi kapısı — kırmızı yapmaz)
+- **Kural:** Metin işleyen her araç **dizgeyi ve yorumu** ayırt etmek zorunda.
+  H-022 (Kotlin `${}` sayacı) ile aynı sınıf; bu ikinci kez. Regex ile "yorum
+  sil" yazmak, en sık tekrarlanan kendi hatamız.

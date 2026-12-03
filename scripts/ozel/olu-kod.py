@@ -54,13 +54,79 @@ PRIVATE_RE = re.compile(r"^[ \t]*private\s", re.M)
 
 
 def strip_comments(text: str) -> str:
-    """Yorumları siler.
+    """Yorumları siler — DİZGELERE VE KARAKTER SABİTLERİNE DOKUNMADAN.
 
-    Neden: `// previewOrphanCleanup eski hâli` gibi bir yorum, çağrısı olmayan
-    fonksiyonu "kullanılıyor" gösteriyordu. Kullanım yorum değildir.
+    [H-036 · 2026-12-03] ESKİ HÂLİ GERÇEK KODU SİLİYORDU.
+
+    Ölçüm (`PRootKernel.kt`): eski iki regex 1 188 satırlık dosyadan **379
+    satır** yok etti. Sebep: `/*` bir DİZGE içinde de geçebilir
+    (`"${'$'}prefix"/*)` bir shell case kalıbı) ya da bir satır yorumunun
+    içinde (`// /* keys not in desired`). Regex bunu göremez, bir sonraki
+    `*/`e kadar her şeyi siler — 120 satırlık gerçek kod dahil.
+
+    Sonuç: o kod içindeki ÇAĞRILAR kayboldu, fonksiyonlar "ölü" göründü.
+    Kapı 337 "ölü fonksiyon" diyordu; bir kısmı bu yüzden yanlış pozitifti
+    (`installMountWriteGuards` gerçekte satır 391'de çağrılıyor).
+
+    Bu, H-022'nin kardeşi: sayacı bozan şey yine bir DİZGE. Aynı ders — metin
+    işleyen her araç, dizgeyi ve yorumu ayırt etmek zorunda.
+
+    Artık tek geçişli durum makinesi: dizge/karakter sabiti/satır yorumu/blok
+    yorumu ayrı ayrı izlenir.
     """
-    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
-    return re.sub(r"//[^\n]*", " ", text)
+    cikti: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        # --- dizge: üç tırnak ve tek tırnak ---
+        if text.startswith('"""', i):
+            j = text.find('"""', i + 3)
+            j = n if j < 0 else j + 3
+            cikti.append(text[i:j])
+            i = j
+            continue
+        if c == '"' or c == "'":
+            tirnak = c
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == tirnak:
+                    j += 1
+                    break
+                if text[j] == "\n":  # kapanmamış: satırda kes
+                    break
+                j += 1
+            cikti.append(text[i:j])
+            i = j
+            continue
+        # --- satır yorumu ---
+        if text.startswith("//", i):
+            # Satır sonuna kadar atla; `\n`in kendisi normal akışta eklenir
+            # (burada da eklersek satır sayısı iki katına çıkar).
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        # --- blok yorumu (iç içe destekli: Kotlin buna izin verir) ---
+        if text.startswith("/*", i):
+            derinlik, j = 1, i + 2
+            while j < n and derinlik:
+                if text.startswith("/*", j):
+                    derinlik += 1
+                    j += 2
+                elif text.startswith("*/", j):
+                    derinlik -= 1
+                    j += 2
+                else:
+                    j += 1
+            # Satır sayısını koru: tanım satır numaraları kaymasın.
+            cikti.append("\n" * text.count("\n", i, j))
+            i = j
+            continue
+        cikti.append(c)
+        i += 1
+    return "".join(cikti)
 
 
 def production_files() -> list[Path]:

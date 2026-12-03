@@ -1957,4 +1957,5 @@
     <string name="mcp_signin_not_signed_in">Belum log masuk</string>
     <string name="mcp_signin_sign_in">Log Masuk</string>
     <string name="mcp_signin_reset_confirm">Tetap Semula</string>
+    <string name="overlay_task_index">%1$d / %2$d</string>
 </resources>
