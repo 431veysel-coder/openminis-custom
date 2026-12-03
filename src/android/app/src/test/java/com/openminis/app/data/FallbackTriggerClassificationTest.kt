@@ -445,8 +445,9 @@ class FallbackTriggerClassificationTest {
         val walk = vmSrc.substringAfter("private fun buildFallbackProviders(").substringBefore("private fun unavailableGroupMembers(")
         assertTrue(walk.contains("if (!instance.isEnabled) continue"))
         assertTrue(walk.contains("if (!providerRepository.hasAnyCredential(instance)) continue"))
-        val single = vmSrc.substringAfter("private fun resolveNextFallbackProvider(").substringBefore("return null\n    }")
-        assertTrue("the single-step chain had the same bug once; keep it filtered", single.contains("if (!instance.isEnabled) continue"))
+        // [H-038] `resolveNextFallbackProvider` 2026-12-03'te silindi (çağıranı
+        // yoktu: tek adımlı zincir hiçbir yol tarafından kullanılmıyordu). Onu
+        // sabitleyen kaynak-metni iddiası da kalktı; kalan yol yukarıda.
         val unavailable = vmSrc.substringAfter("private fun unavailableGroupMembers(").substringBefore("private fun directEntryFallbackCandidates(")
         assertTrue(unavailable.contains("!instance.isEnabled -> \"Disabled\""))
     }

@@ -859,3 +859,39 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Kural:** Metin işleyen her araç **dizgeyi ve yorumu** ayırt etmek zorunda.
   H-022 (Kotlin `${}` sayacı) ile aynı sınıf; bu ikinci kez. Regex ile "yorum
   sil" yazmak, en sık tekrarlanan kendi hatamız.
+
+## H-038 · "Ölü fonksiyon silindi" derken gövdesi kaldı — `main` derlenemez oldu
+
+- **Sürüm / tarih:** `1.15-ozel.90` (37170), 2026-12-03
+- **Belirti:** `main` ve `entegrasyon/urun-v2` CI'da **Compile kırmızı**:
+  `ChatViewModel.kt:5570:13 Expecting member declaration` × 8,
+  `:app:kspGithubDebugKotlin` düştü. Android lint de aynı dosyada çöktü.
+  Yayın adımı hiç koşmadı → `.90` yayınlanamadı.
+- **Kök neden:** `295fbb9` ("7 ölü private fonksiyon silindi") içinde
+  `private fun effectiveAgentHistory(): List<LLMMessage> =` **tanım satırı**
+  silindi, **gövde satırı** (`RequestContextBuilder.outbound(...)`) kaldı.
+  Kalan satır sınıf gövdesinde çıplak ifade oldu.
+- **İkinci kök neden:** fonksiyon "çağıransız" değildi — `CtxInvarianceTest`
+  onu **yansımayla** çağırıyor (`F.callPrivate(vm, "effectiveAgentHistory")`).
+  Ölü-kod taraması metinde arama yaptığı için yansıma çağrısını göremedi.
+  Fonksiyon silinseydi test de düşerdi.
+- **Neden hiçbir yerel kapı görmedi:** parantez/süslü dengesi bozulmadı
+  (`kotlin` kapısı yeşil), `kapi.py` **19/21** dedi. Bu sınıfı yakalayan tek
+  şey gerçek derleme — o da yalnız CI'da.
+- **Düzeltme:** fonksiyon, "ölçüm kancası, üretim yolu değil" notuyla geri
+  kondu; `FallbackTriggerClassificationTest`'te silinen `resolveNextFallbackProvider`
+  metnini sabitleyen iddia kaldırıldı (o fonksiyonun gerçekten çağıranı yoktu).
+- **Denenip vazgeçilen kapı:** yetim gövde denetimi (sınıf gövdesinde çıplak nitelikli
+  çağrı). 943 dosyada sıfıra indirilemedi: önce 19 474, sonra 213, 164, 6, 2 —
+  her tur yeni bir dilbilgisi biçimi (çok satırlı `class X(` başlığı, `= if (...)`
+  devamı, `X::class` literali, `CancellationException("...")` sonrası üye).
+  **Yanlış pozitif üreten kapı kapatılır** kuralı gereği eklenmedi.
+- **Kanıt:** CI koşusu 47102535717 — Compile işi `144240304919` 8 hata satırı
+  (`ChatViewModel.kt:5570`), lint işi `144240304812` aynı dosyada düştü, Unit
+  tests ve APK adımları `skipped`. Düzeltmeden sonra yerel `kapi.py` 19/21 ve
+  `harita` blokları yeniden üretildi; gerçek derleme kanıtı CI'da.
+- **Kural:** (1) Yansımayla çağrılan üyeler ölü-kod taramasında "çağıransız"
+  görünür — silmeden önce `callPrivate`/`getDeclaredMethod` ara.
+  (2) "Tanım satırını sil" elle yapılan bir işlemse gözle doğrula; yerel kapı
+  bunu görmez, CI derlemesi görür. (3) Yeşil `kapi.py` derleme demek değil.
+- **Kapı:** yeni kapı yok (bilinçli, yanlış pozitif oranı yüksek). Yakalayan mevcut kapı: `.github/workflows/apk.yml` → `:app:kspGithubDebugKotlin`.

@@ -5567,7 +5567,21 @@ class ChatViewModel(
         )
     }
 
-            RequestContextBuilder.outbound(requestContextInput())
+    /**
+     * [T-anda-orphan-toolcall / H-038] The outgoing history with tool
+     * call/result pairing repaired — **ölçüm kancası, üretim yolu değil.**
+     *
+     * Üretim isteği [RequestContextBuilder.build] üzerinden gider (bkz.
+     * `requestContextInput`). Bu fonksiyon, `CtxInvarianceTest` onu **yansımayla**
+     * (`F.callPrivate(vm, "effectiveAgentHistory")`) çağırdığı için duruyor:
+     * ölçüm, üretim yolunun ürettiği listeyi bayt bayt karşılaştırıyor.
+     *
+     * 2026-12-03'te "yalnız tanım, çağıran yok" diye silindi — yansıma metinde
+     * görünmediği için ölü-kod taraması onu göremedi; silinince hem derleme
+     * kırıldı (gövde satırı sınıf gövdesinde yetim kaldı) hem de test düşerdi.
+     */
+    private fun effectiveAgentHistory(): List<LLMMessage> =
+        RequestContextBuilder.outbound(requestContextInput())
 
     /**
      * [T-ctx-builder] This ViewModel's state as [RequestContextBuilder] input.
