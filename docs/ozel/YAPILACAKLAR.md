@@ -415,3 +415,19 @@ hepsini kırmızı yapmak kapıyı susturur, o yüzden kapsam dar tutuldu.
 | H-029 | `kotlinc` bu cihazda çalışmıyor (JVM başlamıyor) |
 
 | P1-6 | 2 dize 17 dilde eksik: `check_update_signature_mismatch`, `overlay_task_index` | lint catch | `ceviri` kapısı yeşil, lint katı |
+
+### Kapananlar (2026-12-03 · `.87`)
+
+| # | İş | Kanıt |
+|---|---|---|
+| P1-1 | **Android lint** CI'da koşuyor | 11,1 dk · **yeşil** · 28 NewApi bulgusu düzeltildi |
+| P1-2 | "Ağaç sağlığı" raporu | `kapi.py` KAPSAM DIŞI bölümü |
+| P1-3 | Uyarı sayısı hafızası | `kapi-uyari-taban.json`, artışta kırmızı |
+| P1-4 | Kopya veri paritesi | `varlik-parite.py` (sapma yakalıyor) |
+| P1-5 | `/tmp` + snapshot + mükerrer | 249→18 MB · 367 MB snapshot · shared 843→478 MB |
+| P0-1 | Günlük yedek görevi | açıldı (58b28aeb) |
+| P0-2 | `main-sync` derleme kanıtı | yalnız yeşil Build APK sonrası ilerler |
+| P0-3 | Plan damgası | 30 sürüm sonra tazelendi + kapı |
+
+**Ek bulgu (H-034/H-035):** `check_duplicate_members` uzantı fonksiyonu +
+kapsam kusuru; kaynakta **ham NUL baytı** 2 dosyada (grep içeriği göstermiyordu).
