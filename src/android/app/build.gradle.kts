@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37165
-        versionName = "1.15-ozel.85"
+        versionCode = 37166
+        versionName = "1.15-ozel.86"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -320,6 +320,11 @@ android {
         //     (aşağıdaki "Lint kapısı": yalnız `Error:` satırları).
         // Böylece altyapı çökmesi ile gerçek kod hatası ayrışıyor.
         abortOnError = false
+        // [P1-1 · 2026-12-03] ÖLÇÜM: Gradle "BUILD SUCCESSFUL" dedi, lint
+        // çalıştı, ama yalnız HTML rapor yazıldı — CI adımı `.txt` arayıp
+        // "rapor üretilmedi" dedi. AGP 8.7 metin raporunu varsayılan kapatmış.
+        // Konsolda okunabilir rapor istiyoruz: karar veren adım metni okuyor.
+        textReport = true
         // [P1-1 · 2026-12-02] DÖRDÜNCÜ DENEME — ve çözüm bu.
         //
         // Üç koşu üç kez çöktü: `disable += "…"` işe yaramıyor, çünkü
