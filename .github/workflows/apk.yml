@@ -269,27 +269,25 @@ jobs:
         run: ./gradlew :app:lintGithubDebug --console=plain --continue -Dorg.gradle.jvmargs=-Xmx3g
 
       - name: Lint kapısı
-        # [P1-1] KARAR BURADA. Ölçülen gerçek: AGP 8.x'in
-        # NonNullableMutableLiveDataDetector'ı Kotlin kaynağında
-        # IncompatibleClassChangeError atıyor ve `disable` listesi okunmadan
-        # çöküyor — yani "kuralı sustur" mümkün değil. Bu yüzden Gradle
-        # durdurulmuyor, biz raporu okuyup karar veriyoruz:
-        #   HATA (severity=Error) → kırmızı
-        #   UYARI                  → yalnız özet
+        # [P1-1] KARAR BURADA. Ölçülen gerçek (3 koşu):
+        #  · AGP 8.7 `disable += "…"` listesini çökme yolunda okumuyor
+        #  · `textReport = true` etkisiz — yalnız .html ve .xml yazılıyor
+        #  · .txt arayan adım "rapor üretilmedi" deyip kırmızı yakıyordu
+        #    (Gradle "BUILD SUCCESSFUL" derken).
+        # Bu yüzden XML okunur: `severity="Error"` sayısı kırmızı ölçütü.
         run: |
-          R=src/android/app/build/reports/lint-results-githubDebug.txt
+          R=src/android/app/build/reports/lint-results-githubDebug.xml
           if [ ! -f "$R" ]; then
-            echo "::error::lint raporu üretilmedi ($R) — adım sessizce geçmesin"
+            echo "::error::lint raporu üretilmedi ($R)"
+            ls -la src/android/app/build/reports/ 2>/dev/null || true
             exit 1
           fi
-          # Severity sütunu 'Error' olan satırlar: "path:line: Error: mesaj [Id]"
-          ERRS=$(grep -E ': Error: ' "$R" | wc -l)
-          WARNS=$(grep -E ': Warning: ' "$R" | wc -l)
-          echo "lint: $ERRS hata · $WARNS uyarı"
-          grep -E ': Error: ' "$R" > /tmp/lint-err.txt || true
-          sed -n '1,30p' /tmp/lint-err.txt
-          if [ "$ERRS" -gt 0 ]; then
-            echo "::error::$ERRS lint hatası — yukarıdaki satırlar"
+          ERRS=$(grep -c 'severity="Error"' "$R" || true)
+          WARNS=$(grep -c 'severity="Warning"' "$R" || true)
+          echo "lint: ${ERRS} hata · ${WARNS} uyarı"
+          if [ "${ERRS}" -gt 0 ]; then
+            python3 -c "import sys,xml.etree.ElementTree as E; k=E.parse(sys.argv[1]).getroot(); [print('%s:%s: %s [%s]' % ((i.find('location').get('file') if i.find('location') is not None else '?'), (i.find('location').get('line') if i.find('location') is not None else '?'), i.get('message','')[:120], i.get('id'))) for i in k.iter('issue') if i.get('severity')=='Error']" "$R"
+            echo "::error::${ERRS} lint hatası — yukarıdaki satırlar"
             exit 1
           fi
 

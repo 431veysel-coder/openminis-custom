@@ -104,8 +104,8 @@ android {
         // soru-cevap kanalı, sentez raporu, tur sınırı.
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
-        versionCode = 37166
-        versionName = "1.15-ozel.86"
+        versionCode = 37167
+        versionName = "1.15-ozel.87"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
