@@ -5567,14 +5567,7 @@ class ChatViewModel(
         )
     }
 
-    /**
-     * [T-android-compact-orphan-toolcall] The outgoing history, with tool
-     * call/result pairing repaired. Every request goes through here — see
-     * [dropOrphanedToolParts] for why the sweep exists and what it can and
-     * cannot fix.
-     */
-    private fun effectiveAgentHistory(): List<LLMMessage> =
-        RequestContextBuilder.outbound(requestContextInput())
+            RequestContextBuilder.outbound(requestContextInput())
 
     /**
      * [T-ctx-builder] This ViewModel's state as [RequestContextBuilder] input.
@@ -8576,41 +8569,6 @@ class ChatViewModel(
         _fallbackTrigger.value++
     }
 
-    private fun resolveNextFallbackProvider(): LLMProvider? {
-        val groupId = _selectedGroupId.value ?: return null
-        val group = providerRepository.group(groupId) ?: return null
-        val currentEntryId = _activeEntryId.value ?: return null
-        val currentIdx = group.memberEntryIds.indexOf(currentEntryId)
-        if (currentIdx < 0) return null
-
-        val config = providerRepository.config.value
-        // Try next entries in the group
-        for (i in 1 until group.memberEntryIds.size) {
-            val nextIdx = (currentIdx + i) % group.memberEntryIds.size
-            val entryId = group.memberEntryIds[nextIdx]
-            val entry = config.modelEntries.find { it.id == entryId } ?: continue
-            val instance = providerRepository.instance(entry.providerInstanceId) ?: continue
-            // [T-disabled-provider-via-group-android] Skip disabled
-            // providers when walking the group's fallback chain so a
-            // disabled provider sitting after the current entry doesn't
-            // get picked up. buildFallbackProviders already does this; the
-            // single-step variant here had the same bug.
-            if (!instance.isEnabled) continue
-            // [T-android-group-resolve-skip-uncredentialed] Same credential
-            // notion as buildFallbackProviders — OAuth members belong in the
-            // single-step chain too.
-            if (!providerRepository.hasAnyCredential(instance)) continue
-            val apiKey = providerRepository.usableApiKey(instance) ?: ""
-
-            currentModel = entry.model
-            _modelName.value = entry.model.displayName
-            _activeEntryId.value = entry.id
-            val provider = ProviderFactory.create(instance, apiKey, entry.model, context, sessionId = activeSessionId, overrides = entry.overrides)
-            currentProvider = provider
-            return provider
-        }
-        return null
-    }
 
     // [T-android-split-chat] addAttachment / removeAttachment / clearAttachments
     // moved to ChatViewModelUiStateExt.kt (extension functions).
@@ -17811,50 +17769,6 @@ class ChatViewModel(
     }
 
     @Deprecated("Use persistAssistantTurn(parts, ...) for per-turn delta persistence")
-    private suspend fun persistAssistantMessage(
-        text: String,
-        usage: LLMUsage?,
-        toolBlocks: List<AssistantBlock>? = null,
-        toolCallInputs: Map<String, String> = emptyMap()
-        ,
-        reasoningContent: String? = null,
-    ) {
-        if (text.isEmpty() && (toolBlocks == null || toolBlocks.isEmpty())) return
-
-        val partsJson = buildString {
-            append("[")
-            var first = true
-            if (text.isNotEmpty()) {
-                append("""{"type":"text","value":${escapeJson(text)}}""")
-                first = false
-            }
-            toolBlocks?.forEach { block ->
-                // Only persist real tool-use blocks. text / thinking / info blocks are
-                // either represented via the `text` parameter (accumulatedText) or
-                // reconstructed from thinking metadata; persisting them as `toolUse`
-                // produces empty-name records that Anthropic rejects with
-                // "messages.N.content.M.tool_use.name: String should have at least 1 character".
-                if (block.kind != "tool_use") return@forEach
-                if (block.toolName.isBlank()) return@forEach  // extra safety
-                if (!first) append(",")
-                first = false
-                val inputJson = toolCallInputs[block.id]?.let { escapeJson(it) } ?: "\"\""
-                val pUrl = block.browserURL ?: ""
-                val iPath = block.imageFilePath ?: ""
-                append("""{"type":"toolUse","value":{"toolUseId":${escapeJson(block.id)},"name":${escapeJson(block.toolName)},"input":$inputJson,"description":${escapeJson(block.toolTitle)},"pageURL":${escapeJson(pUrl)},"imageFilePath":${escapeJson(iPath)},"thoughtSignature":null}}""")
-            }
-            append("]")
-        }
-        val tokenJson = usage?.let {
-            """{"inputTokens":${it.inputTokens},"outputTokens":${it.outputTokens},"cacheCreationTokens":${it.cacheCreationInputTokens ?: 0},"cacheReadTokens":${it.cacheReadInputTokens ?: 0},"latestContextTokens":${it.latestContextTokens}${com.openminis.app.usage.StoredUsageJson.extraFields(it)}${calibrationJsonFields()}}"""
-        }
-        chatRepository.appendMessage(
-            realSessionId.ifEmpty { sessionId }, "assistant", partsJson, tokenJson,
-            reasoningContent = reasoningContent,
-            modelSnapshot = currentModelSnapshot(),
-        )
-    }
-
     /**
      * Persist tool results as a user-role message (mirrors iOS behavior).
      * [durationsMs] by tool_use id: written as iOS's `snapshot.duration`

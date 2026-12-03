@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -24,8 +25,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,10 +43,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.ChatBubble
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
@@ -58,7 +54,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import com.openminis.app.ui.components.DialogTextField
@@ -86,7 +81,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
@@ -581,19 +575,6 @@ private fun SkillImportSheet(
     }
 }
 
-private fun downloadSkillFromUrl(url: String): String? {
-    val rawUrl = if (url.contains("github.com") && url.contains("/blob/")) {
-        url.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/")
-    } else if (url.contains("github.com") && !url.contains("raw.githubusercontent.com")) {
-        val withFile = if (!url.endsWith("SKILL.md")) "$url/SKILL.md" else url
-        withFile.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/").replace("/tree/", "/")
-    } else url
-
-    // [FEAT-261021-16] Follows the default route in Settings > Network.
-    return com.openminis.app.network.NetworkUrlRequest.open(
-        com.openminis.app.network.NetworkHttp.DEFAULT_TAG, rawUrl, connectTimeoutMs = 15_000, readTimeoutMs = 15_000,
-    ).use { r -> if (r.code == 200) r.text() else null }
-}
 
 // ─── Skill Detail Sheet ─────────────────────────────────────────────────────
 
@@ -1254,9 +1235,18 @@ fun SkillFileViewerScreen(
                 textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
             )
         } else {
+            // [H-037 · 2026-12-03] İÇ İÇE DİKEY KAYDIRMA. Bu ekran
+            // `SettingsScaffold` içinde; scaffold zaten kaydırılabilir. İçeride
+            // `fillMaxSize()` bir `LazyColumn` = sınırsız yükseklik ölçümü →
+            // Compose "Vertically scrollable component was measured with an
+            // infinity maximum height" ile ÇÖKER. Daha önce `TaskHallScreen`
+            // tam bu yüzden çöktü.
+            // Düzeltme: yüksekliği sınırla (kapının önerdiği yol); dış kaydırma
+            // zaten çalışıyor.
             LazyColumn(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
+                    .heightIn(max = 560.dp)
                     .padding(padding)
                     .padding(horizontal = 16.dp),
             ) {

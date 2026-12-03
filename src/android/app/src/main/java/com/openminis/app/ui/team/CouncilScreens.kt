@@ -54,8 +54,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -1038,12 +1036,6 @@ private fun ComparisonRoom(
     }
 }
 
-/** Duruşu tek karaktere indirir; renk yanında taşındığı için okunur kalır. */
-private fun stanceMark(wire: String): String = when (wire) {
-    "support" -> "✓"
-    "oppose" -> "✗"
-    else -> "?"
-}
 
 /**
  * [37099c] **İletişim hattı** — üyeden üyeye sorular.
