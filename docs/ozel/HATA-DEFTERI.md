@@ -762,7 +762,7 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Yeni kapı:** `ci-saglik.py` §3b — aynı önekli önbellek anahtarları **farklı
   formülde** ise uyarır. Kasıtlı bozuk girdiyle (`git show 26f98c9`) sınandı.
 - **Kanıt:** 14 önbellek silindi (9,97 → 0,00 GB), ardından 4 ölçüm koşusu.
-- **Kapı:** `scripts/ozel/` dışında: `/var/minis/shared/araclar/ci-saglik.py`
+- **Kapı:** ölçüm betiği cihazda (`/var/minis/shared/araclar/ci-saglik.py`), ama kuralın kendisi depoda: `.github/workflows/apk.yml` (önbellek anahtarları). 2026-12-03: atıf yalnız cihaz yolunu gösterdiği için CI'da `scripts/ozel/hata-defteri.py` kırmızı yandı — kapı yolu **depo içinde** olmak zorunda.
 - **Kural:** Önbellek anahtarı yalnız **bağımlılıkla** dönmeli, sürüm numarasıyla
   değil. Ve aynı iş akışındaki tüm cache adımları **tek** formül kullanmalı —
   aksi hâlde her formül ayrı bir 1 GB kopya üretir.

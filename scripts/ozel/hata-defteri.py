@@ -87,6 +87,10 @@ for i in range(1, len(bloklar), 2):
                 hatalar.append(f"{no}: kapı yolu yok: {y}")
         elif (ROOT / y).exists():
             bulunan += 1
+        elif y.startswith("/"):
+            # [2026-12-03] Cihaza özel mutlak yol: CI'da hiç yok. Mesajı
+            # "silinmiş betik" demek yanıltıyordu (H-030 bu yüzden kırmızı yandı).
+            hatalar.append(f"{no}: depo dışı yol, CI'da görünmez: {y} — depo içi bir yol ver")
         else:
             hatalar.append(f"{no}: kapı yolu yok: {y} (silinmiş betik → kayıt kapısız)")
     if bulunan == 0 and yollar:
