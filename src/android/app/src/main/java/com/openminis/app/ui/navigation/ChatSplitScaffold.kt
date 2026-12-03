@@ -994,6 +994,10 @@ fun ChatSplitScaffoldRoute(
                 onOpenOffice = { runId ->
                     navController.safeNavigate(Routes.office(runId))
                 },
+                // [Ekip girişi · 2026-12-04] Besteci satırındaki Ekip düğmesi.
+                // Oturum listesinin üst çubuğundaki girişle aynı rota: sohbetin
+                // içinden ekip kurmak için iki adım geri gitmek gerekmiyor.
+                onOpenTeams = { navController.safeNavigate(Routes.TEAMS) },
                 onOpenTerminalWithCommand = { command ->
                     navController.safeNavigate(
                         Routes.terminal(initCommand = command, sessionId = sessionId),

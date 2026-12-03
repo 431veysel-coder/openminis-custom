@@ -582,6 +582,15 @@ fun ChatScreen(
     /** [T-android-picker-provider-edit] Open one provider instance's settings —
      *  wired to the edit button on each provider section of the model picker. */
     onEditProviderClick: (instanceId: String) -> Unit = {},
+    /**
+     * [Ekip girişi · 2026-12-04] Besteci satırındaki **Ekip** düğmesi.
+     *
+     * `null` = düğme çizilmez. Hedefsiz bir gezinme vaat etmemek için varsayılan
+     * `null`: çağrı yerini bağlamayan bir önizleme, boş düğme göstermesin.
+     * Bağlıyken sohbetin içinden Ekip ekranına (rota `teams`) gider — o ekran
+     * oturum listesinin üst çubuğundan da açılıyor, burası ikinci giriş.
+     */
+    onOpenTeams: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -5824,13 +5833,27 @@ fun ChatScreen(
                 // değil — yer tutucu satırı yazmaya başlayınca kayboluyordu,
                 // kullanıcı "ne kadar doluyum" sorusunu tam karar anında
                 // cevaplayamıyordu. Dokununca sayılar + devir eylemi açılır.
-                contextUsage?.let { u ->
-                    androidx.compose.foundation.layout.Row(
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
+                //
+                // [Ekip girişi · 2026-12-04] Satır artık **her zaman** çizilir:
+                // sağında Ekip düğmesi var ve o düğme ölçümden bağımsız. Ölçüm
+                // yoksa yalnız çip düşer, düğme yerinde kalır (ölçümü olmayan
+                // kullanıcıya ekibi gizlemek için bir sebep yok).
+                androidx.compose.foundation.layout.Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    contextUsage?.let { u ->
                         ContextMeterChip(
                             usage = u,
                             onExport = { viewModel.exportHandoff() },
+                            modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
+                        )
+                    }
+                    val openTeams = onOpenTeams
+                    if (openTeams != null) {
+                        TeamEntryChip(
+                            onClick = openTeams,
                             modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
                         )
                     }

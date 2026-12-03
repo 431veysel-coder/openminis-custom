@@ -10,9 +10,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,10 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.R
 import kotlinx.coroutines.launch
 
 /**
@@ -160,4 +167,54 @@ private fun kisaSayi(n: Int): String = when {
     n >= 1_000_000 -> String.format("%.1fM", n / 1_000_000.0)
     n >= 1_000 -> String.format("%.0fk", n / 1_000.0)
     else -> n.toString()
+}
+
+/**
+ * [Ekip girişi · 2026-12-04] **Ekip düğmesi** — besteci satırında, bağlam
+ * ölçerinin hemen sağında.
+ *
+ * ## Neden burada
+ *
+ * Ekip ekranı yalnız **oturum listesinin** üst çubuğundan açılıyordu
+ * (`onTeamsClick`). Sohbetin içindeyken ekip kurmak isteyen kullanıcının iki
+ * adım geri gitmesi gerekiyordu; oysa ekip kararı sohbetin içinde veriliyor
+ * ("bunu üç ajana bölsek"). Ölçer çipi de aynı satırda ve aynı sıklıkta
+ * okunuyor, o yüzden giriş oraya kondu.
+ *
+ * ## Neden küçük ve sessiz
+ *
+ * Satır besteci kutusunun en üstünde; burada büyük bir düğme yazı alanını
+ * aşağı iter. Ölçerle aynı yükseklikte, aynı köşe yarıçapında bir çip
+ * kullanılıyor — iki kontrol tek bir "durum şeridi" gibi okunuyor.
+ *
+ * Etiket `strings.xml`'den gelir ([R.string.teams_title]); gömülü metin
+ * olmadığı için dil değişince kendiliğinden çevrilir.
+ */
+@Composable
+internal fun TeamEntryChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.teams_title)
+    val tint = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label }
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Groups,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(12.dp),
+        )
+        Text(
+            text = label,
+            fontSize = 10.sp,
+            color = tint,
+            style = MaterialTheme.typography.labelSmall,
+        )
+    }
 }
