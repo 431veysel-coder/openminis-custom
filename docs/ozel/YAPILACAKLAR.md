@@ -431,3 +431,20 @@ hepsini kırmızı yapmak kapıyı susturur, o yüzden kapsam dar tutuldu.
 
 **Ek bulgu (H-034/H-035):** `check_duplicate_members` uzantı fonksiyonu +
 kapsam kusuru; kaynakta **ham NUL baytı** 2 dosyada (grep içeriği göstermiyordu).
+
+### P2-3 · CI kritik yolu — ölçüldü (2026-12-03, `.89`)
+
+```
+Native      +0.0 → +1.3   (1.3)
+Compile     +1.3 → +4.1   (2.8)   ← native'i bekliyor (rclone.aar)
+Unit tests  +4.2 → +6.8   (2.6)   ← compile'ı bekliyor
+APK         +6.8 → +14.4  (7.5)   ← TESTLERİ bekliyor
+Android lint +1.3 → +10.1 (8.8)   PARALEL — kritik yolda DEĞİL
+```
+**Toplam 14,4 dk.** Lint'in maliyeti duvar saatinde **sıfır**.
+
+**Tek ölçülmüş kazanç:** APK işi testleri beklemek zorunda değil — *derleme*
+bekleyebilir, *yayınlama* beklemeli. Bölünürse:
+`1.3 + 2.8 + max(2.6, 7.5) = 11.6 dk` → **~%20 kazanç**.
+Yöntem: `assemble` işi (paralel) + `publish` işi (`needs: [assemble, tests]`).
+Risk: düşerse bozuk APK yayınlanır — bu yüzden yayın adımı ayrı işte kalmalı.
