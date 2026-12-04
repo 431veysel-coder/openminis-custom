@@ -16,10 +16,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -173,21 +170,6 @@ fun roleLabel(role: String): String {
         // Serbest metin: olduğu gibi.
         else -> role.trim()
     }
-}
-
-/**
- * Kullanıcının yazdığı metni rol anahtarına çevir — [roleLabel]'in tersi.
- *
- * "Eleştirmen" yazan bir kullanıcı `critic` almalı; yoksa kemer çözülemez ve
- * üye sessizce GENEL sete düşer (tam olarak düzeltmeye çalıştığımız sınıf).
- * Eşleşme yoksa metin olduğu gibi anahtar olur (serbest rol cümlesi).
- */
-@Composable
-fun roleKeyFrom(text: String): String {
-    // Etiketler composable'dan geliyor; eşlemenin kendisi saf ve testli
-    // ([MemberToolBelt.roleKeyFromText]).
-    val labels = MemberToolBelt.KNOWN_ROLES.associateWith { roleLabel(it) }
-    return MemberToolBelt.roleKeyFromText(text, labels)
 }
 
 @OptIn(ExperimentalLayoutApi::class)

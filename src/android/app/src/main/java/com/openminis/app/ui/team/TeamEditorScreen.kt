@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openminis.app.MinisApp
+import com.openminis.app.agent.team.MemberToolBelt
 import com.openminis.app.R
 import com.openminis.app.data.model.ModelEntry
 import com.openminis.app.data.OzelFeatures
@@ -383,11 +384,17 @@ private fun MemberDialog(
                 // anahtarı değil ("critic"). Yazılan metin geri anahtara çevrilir:
                 // kullanıcı "Eleştirmen" yazarsa kemer yine çözülür, serbest
                 // cümle yazarsa olduğu gibi rol olur.
+                //
+                // Eşleme burada, **composable gövdesinde** kurulur: `onValueChange`
+                // saklanan bir lambda olduğu için içinde `roleLabel` çağrılamaz
+                // (CI: "invocations can only happen from the context of a
+                // @Composable function"). Harita bir kez kurulur, lambda okur.
+                val roleLabels = MemberToolBelt.KNOWN_ROLES.associateWith { roleLabel(it) }
                 OutlinedTextField(
                     value = roleDisplay,
                     onValueChange = { typed ->
-                        val next = roleKeyFrom(typed)
-                        role = next.take(Team.MAX_ROLE_CHARS)
+                        role = MemberToolBelt.roleKeyFromText(typed, roleLabels)
+                            .take(Team.MAX_ROLE_CHARS)
                     },
                     label = { Text(stringResource(R.string.teams_member_role)) },
                     modifier = Modifier
