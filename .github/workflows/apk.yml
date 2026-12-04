@@ -506,6 +506,29 @@ jobs:
             echo "org.gradle.workers.max=4"
           } >> gradle.properties
 
+      # [Smoke · 2026-12-04] **Engelleyici duman testi.**
+      #
+      # Neden ayrı adım: `Fork tests` 239 ekip testini koşuyor ve hepsi tek bir
+      # parçayı sınıyor. Parçalar yeşilken zincir kopuk olabiliyordu — cihazda
+      # bulunan iki ekip kusuru (rol etiketi, panonun çıkmaz sokak olması) tam
+      # olarak bu boşlukta yaşıyordu. Bu adım yolu uçtan uca yürür: görev aç →
+      # ata → kanıtsız kapatma reddedilir → kanıtla kapanır; konsey yakınsar,
+      # itiraz varken yakınsamaz, bütçe tavanında durur, sessizlikte asılı kalmaz.
+      #
+      # Neden `needs`-siz değil: yine de rclone.aar ve derleme çıktısı gerekiyor,
+      # bu yüzden aynı işin içinde, tam testlerden ÖNCE koşuyor. Kırık bir ekip
+      # akışı beş dakikalık kuyruğun sonunda değil, ilk dakikada kırmızı olsun.
+      - name: Smoke (blocking, fast)
+        working-directory: src/android
+        run: |
+          chmod +x gradlew
+          LOG="$GITHUB_WORKSPACE/build/logs/smoke.log"
+          mkdir -p "$(dirname "$LOG")"
+          bash ../../scripts/ci/gradle_retry.sh "$LOG" \
+            ./gradlew :app:testGithubDebugUnitTest \
+              --tests '*SmokeTest' \
+              --stacktrace
+
       # [2026-11-30] FILTRE BIR BOSLUKTU: yalniz `ozel.*` kosuyordu, 785 test
       # dosyasinin 23'u. `agent/team` (10 dosya, saf JVM) kapsam disiydi —
       # F3'te `CouncilTimelineCodecTest` yazildi ve bu is "yesil" gorunurken

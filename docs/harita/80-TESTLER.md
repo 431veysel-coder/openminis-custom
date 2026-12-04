@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Testler — 7040 birim testi
+# Testler — 7046 birim testi
 
 | | |
 |---|---|
-| Birim test dosyası | 820 |
-| Birim `@Test` | 7040 |
+| Birim test dosyası | 821 |
+| Birim `@Test` | 7046 |
 | Cihaz testi dosyası | 12 |
 | Cihaz `@Test` | 124 |
 
@@ -18,7 +18,7 @@
 | `backup` | 53 |
 | `sandbox` | 45 |
 | `speech` | 31 |
-| `ozel` | 23 |
+| `ozel` | 24 |
 | `service` | 23 |
 | `scheduled` | 15 |
 | `auth` | 14 |

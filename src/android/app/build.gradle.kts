@@ -107,8 +107,9 @@ android {
         // [37171] Sohbet besteci satırına Ekip giriş düğmesi (ContextMeterChip yanı).
         // [37172] Rol etiketi: çip "Eleştirmen" derken alan "critic" yazıyordu.
         // [37173] Rol çipi ✓'si yalnız geçerliyken; görev satırı koşuya götürür.
-        versionCode = 37173
-        versionName = "1.15-ozel.93"
+        // [37174] Ekip uçtan uca duman testi + CI'da engelleyici smoke adımı.
+        versionCode = 37174
+        versionName = "1.15-ozel.94"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
