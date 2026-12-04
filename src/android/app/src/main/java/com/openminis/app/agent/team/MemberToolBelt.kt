@@ -98,6 +98,47 @@ object MemberToolBelt {
             "memory_write", "memory_get", "note", "journal", "verify",
             "ask_teammate", "assign_task", "task_list", "task_update",
         ),
+        // [2026-12-05] Katalogdaki yeni roller. Kemer tanımlamayan rol
+        // **sessizce generalist kemere** düşer; bu yüzden her yeni anahtar
+        // burada. Kural: dar rol = dar kemer.
+        "fact_checker" to setOf(
+            "browser_use", "file_read", "memory_get", "note", "verify", "ask_teammate",
+        ),
+        "synthesizer" to setOf(
+            "file_read", "memory_get", "note", "memory_write", "verify", "ask_teammate",
+            "task_update",
+        ),
+        "tester" to setOf(
+            "shell_execute", "file_read", "file_write", "memory_get", "note",
+            "verify", "ask_teammate", "task_list", "task_update",
+        ),
+        "ux_designer" to setOf(
+            "browser_use", "file_read", "read_image", "note", "ask_teammate", "verify",
+        ),
+        "accessibility" to setOf(
+            "file_read", "read_image", "note", "verify", "ask_teammate",
+        ),
+        "analyst" to setOf(
+            "shell_execute", "file_read", "memory_get", "memory_write", "note",
+            "verify", "ask_teammate",
+        ),
+        "data_engineer" to setOf(
+            "shell_execute", "file_read", "file_write", "file_edit", "note",
+            "verify", "ask_teammate",
+        ),
+        "security" to setOf(
+            "shell_execute", "file_read", "browser_use", "note", "verify", "ask_teammate",
+        ),
+        "privacy" to setOf(
+            "file_read", "browser_use", "note", "verify", "ask_teammate",
+        ),
+        "product" to setOf(
+            "file_read", "memory_get", "note", "verify", "ask_teammate",
+            "assign_task", "task_list",
+        ),
+        "editor" to setOf(
+            "file_read", "file_write", "file_edit", "note", "ask_teammate",
+        ),
         "critic" to setOf(
             "browser_use", "file_read", "read_image",
             "memory_get", "note", "verify",

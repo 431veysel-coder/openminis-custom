@@ -166,6 +166,44 @@ object CouncilScaling {
     }
 
     /**
+     * [2026-12-05] **Kullanıcı dalgası — cihazın kararını EZEBİLİR.**
+     *
+     * ## Neden `tighten` yetmiyor
+     *
+     * `tighten` yalnız **küçültür** (cihaz + ağ sinyali). Kullanıcı Wi-Fi'ta
+     * 4 yerine 6 istiyorsa ölçüm ona engel olmamalı — ölçüm bir *öneri*,
+     * yasak değil. "3 üye tek çalışıyor, sayıyı yükselteceğiz" isteği tam
+     * olarak bunu istiyor.
+     *
+     * ## Neden sessizce kırpılmıyor
+     *
+     * Sert tavan [TeamRoles.HARD_MAX_PARALLEL] = akış yuvası sayısı. İstenen
+     * değer tavanın üstündeyse `reason` bunu **yazar**; sessiz kırpma,
+     * "8 seçtim ama 6 çalışıyor" sorusunun cevapsız kalması demektir.
+     *
+     * `null` = kullanıcı karar vermedi → cihaz kararı aynen korunur.
+     */
+    fun applyUserWave(base: CouncilPolicy.Preset, requested: Int?): CouncilPolicy.Preset {
+        val (wave, why) = TeamRoles.clampWave(requested)
+        if (wave == null) return base
+        if (wave == base.budget.waveSize && why.isEmpty()) return base
+        val extra = buildString {
+            if (why.isNotEmpty()) append(why).append(' ')
+            append("Kullanıcı seçimi: $wave üye aynı anda")
+            if (wave > base.budget.waveSize) {
+                append(" (cihaz önerisi ${base.budget.waveSize} idi; yükseltildi — ")
+                append("sağlayıcı 429 verirse koşu yavaşlar, bozulmaz).")
+            } else {
+                append(" (cihaz önerisi ${base.budget.waveSize} idi; düşürüldü).")
+            }
+        }
+        return base.copy(
+            budget = base.budget.copy(waveSize = wave),
+            reason = base.reason + " · " + extra,
+        )
+    }
+
+    /**
      * Team size check. Returns `null` when acceptable, otherwise the sentence
      * explaining the refusal — **refusal, not silent truncation**.
      *

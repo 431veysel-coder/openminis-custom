@@ -65,7 +65,11 @@ object FanoutRunner {
         // them.
         runCatching { TeamRunStore.sweepOrphanSpaces(context) }
 
-        val policy = AndroidCouncilRuntime.policyFor(context, team.members.size)
+        val policy = AndroidCouncilRuntime.policyFor(
+            context, team.members.size,
+            // [2026-12-05] Ekip sayfasındaki sayı; null = cihaz karar verir.
+            teamWave = team.waveSize,
+        )
         val runId = "run_" + UUID.randomUUID().toString().replace("-", "").take(8)
         val runtime = AndroidCouncilRuntime(context, team, sessionId, runId)
         runtime.subAgentBudget = AndroidCouncilRuntime.subAgentBudgetFor(context)

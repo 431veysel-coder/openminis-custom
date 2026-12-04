@@ -4,6 +4,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -24,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -32,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openminis.app.MinisApp
 import com.openminis.app.agent.team.MemberToolBelt
+import com.openminis.app.agent.team.TeamRoles
 import com.openminis.app.R
 import com.openminis.app.data.model.ModelEntry
 import com.openminis.app.data.OzelFeatures
@@ -73,6 +78,10 @@ fun TeamEditorScreen(
     // needs a sentence of explanation — a row that says only "Council" leaves the
     // user guessing whether it costs ten times the tokens.
     var modeDialog by remember { mutableStateOf(false) }
+    var parallelDialog by remember { mutableStateOf(false) }
+    // [CONCURRENCY] Dalga boyutu ve max tur diyalogları
+    var waveSizeDialog by remember { mutableStateOf(false) }
+    var maxRoundsDialog by remember { mutableStateOf(false) }
     // [F6 · 2026-11-30] Kadro tavanı artık **sessiz kırpmıyor**.
     // `onConfirm` `members.take(MAX_MEMBERS)` yapıyordu: 25. üye eklenince
     // liste sessizce 24'e düşüyor, kullanıcı "ekledim ama yok" diyordu.
@@ -123,6 +132,38 @@ fun TeamEditorScreen(
                 )
             }
 
+            // [2026-12-05] **Eşzamanlılık + kurallar.**
+            //
+            // Neden mod bölümünün hemen altında: "kaç üye aynı anda konuşacak"
+            // sorusu, "kaç üye var" sorusunun devamı; ikisi ayrı ekranlara
+            // düşerse kullanıcı sayıyı ararken ekibin tanımını kaybediyor.
+            SettingsSection(
+                header = stringResource(R.string.teams_section_parallel),
+                footer = stringResource(
+                    R.string.teams_parallel_footer,
+                    TeamRoles.HARD_MAX_PARALLEL,
+                ),
+            ) {
+                SettingsRow(
+                    title = stringResource(R.string.teams_parallel_label),
+                    subtitle = current.waveSize?.let {
+                        stringResource(R.string.teams_parallel_value, it)
+                    } ?: stringResource(R.string.teams_parallel_auto),
+                    showDivider = false,
+                    onClick = { parallelDialog = true },
+                )
+            }
+
+            SettingsSection(
+                header = stringResource(R.string.teams_section_rules),
+                footer = stringResource(R.string.teams_rules_footer),
+            ) {
+                RulesEditor(
+                    rules = current.rules,
+                    onChange = { persist(current.copy(rules = it)) },
+                )
+            }
+
             // [37060] The mode is the most expensive decision on this screen, so
             // it sits above the roster: a user who picks "council" and five
             // members should meet the cost question before the roster, not after.
@@ -143,6 +184,33 @@ fun TeamEditorScreen(
                     },
                     showDivider = false,
                     onClick = { modeDialog = true },
+                )
+            }
+
+            // [CONCURRENCY] Eşzamanlılık ayarları — ekip başına dalga boyutu ve tur.
+            // Cihaz politikası (RAM, ağ, ısı) varsayılan verir; ekip ayarlarsa üstüne yazar.
+            // Tavan: Team.MAX_WAVE_SIZE (5) ve süreç-genel MAX_CONCURRENT (6, bir tane rezerve).
+            SettingsSection(
+                header = stringResource(R.string.teams_section_concurrency),
+                footer = stringResource(R.string.teams_concurrency_footer),
+            ) {
+                // Wave size: kaç üye aynı anda konuşur
+                SettingsRow(
+                    title = stringResource(R.string.teams_wave_size_label),
+                    subtitle = current.waveSize?.let {
+                        stringResource(R.string.teams_wave_size_value, it)
+                    } ?: stringResource(R.string.teams_wave_size_auto),
+                    showDivider = true,
+                    onClick = { waveSizeDialog = true },
+                )
+                // Max rounds: en fazla kaç tur
+                SettingsRow(
+                    title = stringResource(R.string.teams_max_rounds_label),
+                    subtitle = current.maxRounds?.let {
+                        stringResource(R.string.teams_max_rounds_value, it)
+                    } ?: stringResource(R.string.teams_max_rounds_auto),
+                    showDivider = false,
+                    onClick = { maxRoundsDialog = true },
                 )
             }
 
@@ -238,6 +306,17 @@ fun TeamEditorScreen(
             onPick = { mode ->
                 persist(current.copy(mode = mode))
                 modeDialog = false
+            },
+        )
+    }
+
+    if (parallelDialog) {
+        ParallelDialog(
+            current = current.waveSize,
+            onDismiss = { parallelDialog = false },
+            onPick = { picked ->
+                persist(current.copy(waveSize = picked))
+                parallelDialog = false
             },
         )
     }
@@ -527,5 +606,234 @@ private fun MemberDialog(
                 TextButton(onClick = { picking = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
+    }
+}
+
+// [CONCURRENCY] Dalga boyutu (eşzamanlı üye) seçici
+@Composable
+private fun WaveSizeDialog(
+    currentValue: Int?,
+    onDismiss: () -> Unit,
+    onConfirm: (Int?) -> Unit,
+) {
+    val context = LocalContext.current
+    var selected by remember { mutableStateOf(currentValue) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.teams_wave_size_label)) },
+        text = {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    stringResource(R.string.teams_wave_size_dialog_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+                // Auto option
+                androidx.compose.material3.RadioButton(
+                    selected = selected == null,
+                    onClick = { selected = null },
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                ) {
+                    Text(stringResource(R.string.teams_wave_size_auto))
+                }
+                // 1-5 options (capped by Team.MAX_WAVE_SIZE)
+                (1..Team.MAX_WAVE_SIZE).forEach { i ->
+                    androidx.compose.material3.RadioButton(
+                        selected = selected == i,
+                        onClick = { selected = i },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    ) {
+                        Text(stringResource(R.string.teams_wave_size_value, i))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(selected); onDismiss() }) {
+                Text(stringResource(R.string.teams_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { onDismiss() }) { Text(stringResource(R.string.cancel)) }
+        },
+    )
+}
+
+// [CONCURRENCY] Maksimum tur sayısı seçici
+@Composable
+private fun MaxRoundsDialog(
+    currentValue: Int?,
+    onDismiss: () -> Unit,
+    onConfirm: (Int?) -> Unit,
+) {
+    val context = LocalContext.current
+    var selected by remember { mutableStateOf(currentValue) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.teams_max_rounds_label)) },
+        text = {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    stringResource(R.string.teams_max_rounds_dialog_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+                // Auto option
+                androidx.compose.material3.RadioButton(
+                    selected = selected == null,
+                    onClick = { selected = null },
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                ) {
+                    Text(stringResource(R.string.teams_max_rounds_auto))
+                }
+                // 2-20 options
+                listOf(2, 3, 4, 5, 6, 8, 10, 12, 15, 20).forEach { i ->
+                    androidx.compose.material3.RadioButton(
+                        selected = selected == i,
+                        onClick = { selected = i },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    ) {
+                        Text(stringResource(R.string.teams_max_rounds_value, i))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(selected); onDismiss() }) {
+                Text(stringResource(R.string.teams_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { onDismiss() }) { Text(stringResource(R.string.cancel)) }
+        },
+    )
+}
+
+// [CONCURRENCY] Diyalogları render et
+if (waveSizeDialog) {
+    WaveSizeDialog(
+        currentValue = current.waveSize,
+        onDismiss = { waveSizeDialog = false },
+        onConfirm = { value -> persist(current.copy(waveSize = value)) },
+    )
+}
+if (maxRoundsDialog) {
+    MaxRoundsDialog(
+        currentValue = current.maxRounds,
+        onDismiss = { maxRoundsDialog = false },
+        onConfirm = { value -> persist(current.copy(maxRounds = value)) },
+    )
+}
+
+
+/**
+ * [2026-12-05] **Eşzamanlı üye seçimi.**
+ *
+ * Seçenekler 1..[TeamRoles.HARD_MAX_PARALLEL] ve bir de "Otomatik".
+ * Neden otomatik varsayılan: ekip tanımları bu alandan önce yazıldı; hepsine
+ * birden bir sayı uydurmak, ölçülmemiş bir kararı kayda geçirmek olurdu.
+ *
+ * Neden 6'dan fazlası yok: akış yuvası havuzu 6 (`SessionConcurrencyManager`).
+ * 8 seçtirmek, "8 yaptım ama 6 çalışıyor" sorusunu üretirdi — sayıyı
+ * seçtirmek, tutamayacağımız bir söz vermek demek.
+ */
+@Composable
+private fun ParallelDialog(
+    current: Int?,
+    onDismiss: () -> Unit,
+    onPick: (Int?) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.teams_parallel_label)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Text(
+                    stringResource(R.string.teams_parallel_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
+                TextButton(onClick = { onPick(null) }) {
+                    Text(
+                        if (current == null) "✓ " + stringResource(R.string.teams_parallel_auto)
+                        else stringResource(R.string.teams_parallel_auto),
+                    )
+                }
+                for (n in TeamRoles.MIN_PARALLEL..TeamRoles.HARD_MAX_PARALLEL) {
+                    TextButton(onClick = { onPick(n) }) {
+                        Text(
+                            (if (current == n) "✓ " else "") +
+                                stringResource(R.string.teams_parallel_value, n),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        },
+    )
+}
+
+/**
+ * [2026-12-05] **Ekip kuralları — madde madde, silinebilir.**
+ *
+ * Neden serbest metin değil: kural, modelin uyup uymadığının okunabildiği tek
+ * biçim. Tek paragrafta hem modelin hangi cümleye uyduğu belirsizleşir hem
+ * kullanıcı ne yazdığını hatırlayamaz.
+ *
+ * Boş liste = [Team.defaultRules] (Türkçe kuralı dahil) uygulanır; ekranda bu
+ * **görünür**, çünkü görünmeyen varsayılan "kuralım yok" sanılır.
+ */
+@Composable
+private fun RulesEditor(rules: List<String>, onChange: (List<String>) -> Unit) {
+    val effective = rules.ifEmpty { Team.defaultRules }
+    var draft by remember { mutableStateOf("") }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        effective.forEachIndexed { i, rule ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "• $rule",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                // Varsayılan kurallar silinemez gösterilmez: silmek isteyen
+                // önce kendi listesini yazmalı (bkz. alttaki düğme).
+                if (rules.isNotEmpty()) {
+                    TextButton(onClick = { onChange(rules.filterIndexed { j, _ -> j != i }) }) {
+                        Text(stringResource(R.string.cancel), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
+        if (rules.isEmpty()) {
+            Text(
+                stringResource(R.string.teams_rules_default_note),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 4.dp),
+            )
+        }
+        OutlinedTextField(
+            value = draft,
+            onValueChange = { draft = it.take(200) },
+            singleLine = true,
+            label = { Text(stringResource(R.string.teams_rules_add)) },
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        )
+        TextButton(
+            enabled = draft.isNotBlank(),
+            onClick = {
+                onChange(effective + draft.trim())
+                draft = ""
+            },
+        ) { Text(stringResource(R.string.teams_rules_add_button)) }
     }
 }

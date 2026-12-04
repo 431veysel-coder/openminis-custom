@@ -3198,6 +3198,18 @@
     <string name="teams_mode_current">%1$s</string>
     <string name="teams_council_off">Council mode is switched off in Settings › Minis X, so a council run will be refused.</string>
 
+    <!-- [CONCURRENCY] Eşzamanlılık ayarları -->
+    <string name="teams_section_concurrency">Concurrency (concurrent members per round)</string>
+    <string name="teams_concurrency_footer">Device policy sets defaults based on RAM, network and thermal state. Team settings override but are capped by process-wide streaming slots (6 total, 1 reserved). Max wave size is %1$d.</string>
+    <string name="teams_wave_size_label">Wave size (concurrent members)</string>
+    <string name="teams_wave_size_value">%1$d members at once</string>
+    <string name="teams_wave_size_auto">Auto (device policy)</string>
+    <string name="teams_wave_size_dialog_hint">How many members answer simultaneously in one wave. More waves = more members total, but slower rounds.</string>
+    <string name="teams_max_rounds_label">Max rounds</string>
+    <string name="teams_max_rounds_value">%1$d rounds</string>
+    <string name="teams_max_rounds_auto">Auto (device policy)</string>
+    <string name="teams_max_rounds_dialog_hint">Maximum debate rounds. Higher = deeper discussion but more tokens.</string>
+
     <string name="teams_member_role_chip_researcher">Researcher</string>
     <string name="teams_member_role_chip_engineer">Engineer</string>
     <string name="teams_member_role_chip_reviewer">Reviewer</string>
@@ -3521,4 +3533,16 @@
     <string name="dev_res_leak_warn">A single reading cannot show a leak; a steady climb can. If this persists, send the log with Settings › Logs.</string>
     <string name="dev_res_refresh">Measure again</string>
     <string name="dev_res_title">Device resources</string>
+    <!-- [2026-12-05] Ekip: eşzamanlılık + kurallar -->
+    <string name="teams_section_parallel">Eşzamanlı çalışma</string>
+    <string name="teams_parallel_label">Aynı anda konuşan üye</string>
+    <string name="teams_parallel_auto">Otomatik (cihaz karar verir)</string>
+    <string name="teams_parallel_value">%1$d üye aynı anda</string>
+    <string name="teams_parallel_hint">Kaç üye aynı anda yanıt üretsin. Yüksek sayı hızlandırır ama sağlayıcı sınırına (429) takılabilir.</string>
+    <string name="teams_parallel_footer">Sert tavan %1$d (akış yuvası sayısı). Üstü istenirse kırpılır ve koşu raporunda söylenir.</string>
+    <string name="teams_section_rules">Ekip kuralları</string>
+    <string name="teams_rules_footer">Bu maddeler her üyeye aynen verilir. Dil kuralı varsayılan olarak Türkçe\'dir.</string>
+    <string name="teams_rules_default_note">Kayıtlı kural yok — varsayılanlar geçerli. Kendi kuralını eklersen yalnız eklediklerin uygulanır.</string>
+    <string name="teams_rules_add">Yeni kural</string>
+    <string name="teams_rules_add_button">Ekle</string>
 </resources>

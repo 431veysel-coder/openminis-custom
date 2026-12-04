@@ -107,6 +107,8 @@ class CouncilLoop(
         constraints: String = "",
         successCriteria: String = "",
         language: String? = null,
+        /** [2026-12-05] Ekip tanımındaki kurallar; istemde aynen gider. */
+        teamRules: List<String> = emptyList(),
         onEvent: (CouncilEvent) -> Unit = {},
     ): CouncilOutcome {
         val events = mutableListOf<CouncilEvent>()
@@ -130,7 +132,9 @@ class CouncilLoop(
             )
         }
 
-        val brief = CouncilPrompts.brief(task, deliverable, constraints, successCriteria, language)
+        val brief = CouncilPrompts.brief(
+            task, deliverable, constraints, successCriteria, language, teamRules,
+        )
         val evidence = initialEvidence.toMutableList()
         val usedEvidenceIds = mutableSetOf<String>().apply {
             addAll(initialEvidence.map { it.id })

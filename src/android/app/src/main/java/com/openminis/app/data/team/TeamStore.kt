@@ -63,6 +63,20 @@ enum class TeamMode(val wire: String) {
     }
 }
 
+/**
+ * Role assignment for a specific topic/category.
+ * Allows the same role (e.g. "researcher") to be assigned to multiple members
+ * for different topics.
+ */
+data class RoleAssignment(
+    /** Topic/category this role applies to (e.g. "code", "research", "review", "general"). */
+    val topic: String,
+    /** Role key (e.g. "researcher", "critic", "implementer", "architect"). */
+    val role: String,
+    /** Member names assigned this role for this topic. */
+    val members: List<String> = emptyList(),
+)
+
 data class Team(
     val id: String,
     val name: String,
@@ -78,8 +92,58 @@ data class Team(
      * report nobody can read, so this is a team property, not per member.
      */
     val language: String? = null,
+    /**
+     * [2026-12-05] **Eşzamanlı üye sayısı** — `null` = cihaz karar verir
+     * (mevcut davranış, hiçbir ekibi bozmaz).
+     *
+     * Neden ekip özelliği: kaç modelin aynı anda konuşacağı, "bu ekip ne kadar
+     * hızlı yürür" sorusunun cevabı. Bugün `CouncilPolicy` bunu cihaz RAM'ine,
+     * ağ tipine ve ısıya göre seçiyor; kullanıcı Wi-Fi'ta 4 yerine 3 görünce
+     * "ekip bozuk" sanıyordu. Değer **kullanıcı kararı** olarak saklanır ama
+     * sessizce büyümez: sert tavan [TeamRoles.HARD_MAX_PARALLEL] (akış yuvası
+     * sayısı) ve aşılırsa koşu ön uyarısı bunu söyler.
+     */
+    val waveSize: Int? = null,
+    /**
+     * [2026-12-05] **Maksimum tur sayısı** — `null` = cihaz karar verir.
+     * Ekip başına ayarlanır; cihaz politikası (ör. 3 tur) varsayılan kalır.
+     */
+    val maxRounds: Int? = null,
+    /**
+     * [2026-12-05] **Ekip kuralları** — ekibin her üyesine aynen verilen maddeler.
+     *
+     * Neden serbest metin değil de madde listesi: kural, modelin uyup
+     * uymadığının okunabildiği tek biçimdir. Tek paragraf yazınca hem modelin
+     * hangi cümleye uyduğu belirsizleşir hem de kullanıcı ne yazdığını
+     * hatırlayamaz. İlk kural her zaman dil kuralıdır (bkz. [defaultRules]).
+     */
+    val rules: List<String> = emptyList(),
+    /**
+     * [2026-12-05] **Rol atamaları konu/kategori başına**.
+     * Aynı rol (ör. "researcher") birden çok üyeye farklı konularda verilebilir.
+     * Boş = eski tek rol/üyeye (`TeamMember.role`) geriye dönük uyumluluk.
+     */
+    val roleAssignments: List<RoleAssignment> = emptyList(),
 ) {
+    /** Kayıtlı kural yoksa uygulanacak varsayılanlar. */
+    fun effectiveRules(): List<String> =
+        if (rules.isNotEmpty()) rules else defaultRules
+
     companion object {
+        /**
+         * [2026-12-05] **Dil kuralı koda gömülü, ayara bırakılmadı.**
+         *
+         * Ölçülen sorun: "Türkçe konuştuğumuz için Türkçe cevap verecek" bir
+         * *rica* olarak istemde geçiyordu; altı modelin altısı da kendi
+         * dilinde yazabiliyordu ve rapor okunamaz hâle geliyordu. Kural artık
+         * ekip tanımının parçası ve istemde **ilk madde** olarak gidiyor.
+         */
+        val defaultRules: List<String> = listOf(
+            "Türkçe konuş ve Türkçe yaz. Diğer üyelerle iletişim de Türkçe olur.",
+            "Bulgunu dosya:satır ile kanıtla; kanıtlayamadığını \"ölçülemedi\" diye yaz.",
+            "Kod değiştirme; yalnız oku ve raporla.",
+        )
+
         /** Mirrors the reference designs: below 2 there is nothing to coordinate. */
         const val MIN_MEMBERS = 2
         /**
@@ -90,6 +154,9 @@ data class Team(
         const val MAX_MEMBERS = 24
         const val MAX_NAME_CHARS = 60
         const val MAX_ROLE_CHARS = 200
+        /** Team-specific wave size cap (process-wide MAX_CONCURRENT is 6, one reserved). */
+        const val MAX_WAVE_SIZE = 5
+        const val MAX_ROUNDS = 20
     }
 }
 
@@ -170,6 +237,16 @@ object TeamStore {
                 },
             )
         }
+        val roles = JSONArray()
+        team.roleAssignments.forEach { ra ->
+            roles.put(
+                JSONObject().apply {
+                    put("topic", ra.topic)
+                    put("role", ra.role)
+                    put("members", JSONArray(ra.members))
+                },
+            )
+        }
         return JSONObject().apply {
             put("id", team.id)
             put("name", team.name)
@@ -182,6 +259,14 @@ object TeamStore {
             // something. That keeps diffs and backups readable.
             if (team.mode != TeamMode.HANDOFF) put("mode", team.mode.wire)
             team.language?.takeIf { it.isNotBlank() }?.let { put("language", it) }
+            team.waveSize?.let { put("waveSize", it) }
+            team.maxRounds?.let { put("maxRounds", it) }
+            if (team.rules.isNotEmpty()) {
+                put("rules", org.json.JSONArray(team.rules))
+            }
+            if (team.roleAssignments.isNotEmpty()) {
+                put("roleAssignments", roles)
+            }
         }.toString(2)
     }
 
@@ -201,6 +286,17 @@ object TeamStore {
                 )
             }
         }.filter { it.name.isNotBlank() }
+        val rolesJson = o.optJSONArray("roleAssignments") ?: JSONArray()
+        val roleAssignments = (0 until rolesJson.length()).mapNotNull { i ->
+            rolesJson.optJSONObject(i)?.let { ra ->
+                val membersArr = ra.optJSONArray("members") ?: JSONArray()
+                RoleAssignment(
+                    topic = ra.optString("topic").orEmpty(),
+                    role = ra.optString("role").orEmpty(),
+                    members = (0 until membersArr.length()).map { membersArr.optString(it) },
+                )
+            }
+        }.filter { it.topic.isNotBlank() && it.role.isNotBlank() }
         return Team(
             id = o.getString("id"),
             name = o.optString("name").ifBlank { "Ekip" },
@@ -210,6 +306,12 @@ object TeamStore {
             createdAt = o.optLong("createdAt", System.currentTimeMillis()),
             mode = TeamMode.parse(o.optString("mode").ifBlank { null }),
             language = o.optString("language").ifBlank { null },
+            waveSize = o.optInt("waveSize", 0).takeIf { it > 0 },
+            maxRounds = o.optInt("maxRounds", 0).takeIf { it > 0 },
+            rules = o.optJSONArray("rules")?.let { arr ->
+                (0 until arr.length()).mapNotNull { arr.optString(it).takeIf { r -> r.isNotBlank() } }
+            }.orEmpty(),
+            roleAssignments = roleAssignments,
         )
     }
 }

@@ -566,7 +566,12 @@ class AndroidCouncilRuntime(
          * ölçüm var. `waveSize` **küçültüldüyse** bunun sebebi koşunun ön
          * uyarısına yazılır — sessiz küçültme "konsey bozuk" dedirtir.
          */
-        fun policyFor(context: Context, memberCount: Int? = null): CouncilPolicy.Preset {
+        fun policyFor(
+            context: Context,
+            memberCount: Int? = null,
+            /** [2026-12-05] Ekip tanımındaki eşzamanlı üye sayısı; null = cihaz kararı. */
+            teamWave: Int? = null,
+        ): CouncilPolicy.Preset {
             val (lowRam, totalMb) = deviceClass(context)
             val base = CouncilPolicy.forDevice(lowRam, totalMb, memberCount)
             val facts = runCatching {
@@ -593,7 +598,10 @@ class AndroidCouncilRuntime(
                     network = networkOf(context),
                 ),
             )
-            return scaled
+            // [2026-12-05] Kullanıcı seçimi cihazın kararını EZER. Sıra önemli:
+            // önce cihaz+ağ (tighten), sonra kullanıcı. Ters sıra, cihazın
+            // kullanıcıyı tekrar kısması demekti — istenen tam olarak buydu.
+            return CouncilScaling.applyUserWave(scaled, teamWave)
         }
 
         /**
@@ -720,8 +728,16 @@ object CouncilRunner {
             )
         }
 
-        val policy = AndroidCouncilRuntime.policyFor(context, team.members.size)
-        val effective = budget ?: policy.budget
+        val policy = AndroidCouncilRuntime.policyFor(
+            context, team.members.size,
+            teamWave = team.waveSize,
+        )
+        val effective = budget ?: policy.budget.copy(
+            // [CONCURRENCY] Team-configured overrides (if set). Still capped by
+            // CouncilBudget.MAX_WAVE (5) and process-wide MAX_CONCURRENT (6).
+            waveSize = team.waveSize?.coerceIn(1, CouncilBudget.MAX_WAVE) ?: policy.budget.waveSize,
+            maxRounds = team.maxRounds?.coerceIn(CouncilBudget.MAX_ROUNDS_CAP) ?: policy.budget.maxRounds,
+        )
         val runId = "run_" + UUID.randomUUID().toString().replace("-", "").take(8)
         val runtime = AndroidCouncilRuntime(context, team, sessionId, runId)
         // [37062] The run's shared sub agent budget, sized by device class, and
@@ -738,8 +754,8 @@ object CouncilRunner {
             teamName = team.name,
             task = task,
             memberNames = team.members.map { it.name to it.role },
-            roundsPlanned = policy.budget.maxRounds,
-            waveSize = policy.budget.waveSize,
+            roundsPlanned = effective.maxRounds,
+            waveSize = effective.waveSize,
         )
         // Kayıt kurulduktan SONRA yazılır: `start` yeni bir LiveRun üretiyor,
         // öncesinde yazmak onu ezerdi.
@@ -816,7 +832,11 @@ object CouncilRunner {
                 deliverable = deliverable,
                 constraints = constraints,
                 successCriteria = successCriteria,
-                language = team.language,
+                // [2026-12-05] Dil verilmemişse **Türkçe**: kullanıcının kuralı
+                // ("Türkçe konuştuğumuz için Türkçe cevap verecek") artık bir
+                // rica değil, varsayılan. Ekip tanımında dil varsa o kazanır.
+                language = team.language?.takeIf { it.isNotBlank() } ?: "Türkçe",
+                teamRules = team.effectiveRules(),
                 onEvent = { e ->
                     // Two consumers, one source: the caller's callback (a screen
                     // that is showing this run) and the process-level registry

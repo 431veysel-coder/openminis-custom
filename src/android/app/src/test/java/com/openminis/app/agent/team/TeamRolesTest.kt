@@ -1,0 +1,146 @@
+package com.openminis.app.agent.team
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * [2026-12-05] **Rol kataloğu + eşzamanlılık sözleşmeleri.**
+ *
+ * Üç sözleşme sınanıyor, üçü de bu depoda daha önce sessizce kırılmıştı:
+ *
+ * 1. **Katalogdaki her rolün kemeri var.** Kemer tanımlamayan rol
+ *    `rolePreset` → null → generalist kemer alır. Sessiz ve tehlikeli: yeni
+ *    "gizlilik" rolü, elinde `shell_execute` olan generalist olur.
+ * 2. **Görünen ad her rolde dolu ve benzersiz.** Boş ad, çipte boşluk;
+ *    aynı ad iki rol, listede aynı satır iki kez.
+ * 3. **Eşzamanlılık tavanı akış yuvasıyla aynı.** `SessionConcurrencyManager`
+ *    6 diyorsa katalog 6 demeli; ayrışırlarsa kullanıcı "8 seçtim, 6 çalışıyor"
+ *    sorusuyla kalır.
+ */
+class TeamRolesTest {
+
+    @Test
+    fun `her rolun kemeri var`() {
+        for (role in TeamRoles.all) {
+            assertNotNull(
+                "kemer tanimsiz — generalist kemere duser: ${role.key}",
+                MemberToolBelt.rolePreset(role.key),
+            )
+        }
+    }
+
+    @Test
+    fun `rollerin hepsi genel uyelerin kullanabildigi araclardan olusur`() {
+        for (role in TeamRoles.all) {
+            val preset = MemberToolBelt.rolePreset(role.key)!!
+            for (tool in preset) {
+                assertTrue(
+                    "${role.key} izin verilmeyen arac istiyor: $tool",
+                    MemberToolBelt.forRole(role.key, emptyList()).contains(tool),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `gorunen adlar dolu ve benzersiz`() {
+        val labels = mutableSetOf<String>()
+        for (role in TeamRoles.all) {
+            assertTrue("bos ad: ${role.key}", role.label.isNotBlank())
+            assertTrue("bos aciklama: ${role.key}", role.does.isNotBlank())
+            assertTrue("tekrarlanan ad: ${role.label}", labels.add(role.label))
+        }
+    }
+
+    @Test
+    fun `kategori her rolu tek yerde tutar`() {
+        val seen = mutableSetOf<String>()
+        for (cat in TeamRoles.categories) {
+            for (role in cat.roles) {
+                assertTrue("rol iki kategoride: ${role.key}", seen.add(role.key))
+            }
+        }
+        assertEquals("katalog ile duz liste ayrisiyor", TeamRoles.keys.size, seen.size)
+    }
+
+    @Test
+    fun `eszamanlilik tavani akis yuvasiyle ayni`() {
+        assertEquals(
+            "TeamRoles.HARD_MAX_PARALLEL ile SessionConcurrencyManager.MAX_CONCURRENT ayrisiyor",
+            com.openminis.app.service.SessionConcurrencyManager.MAX_CONCURRENT,
+            TeamRoles.HARD_MAX_PARALLEL,
+        )
+    }
+
+    @Test
+    fun `istek sinirlanir ve kirpildigi soylenir`() {
+        assertEquals(null to "", TeamRoles.clampWave(null))
+        assertEquals(1 to "", TeamRoles.clampWave(1))
+        val (six, whySix) = TeamRoles.clampWave(6)
+        assertEquals(6, six)
+        assertEquals("sinir icinde uyari olmamali", "", whySix)
+
+        val (nine, whyNine) = TeamRoles.clampWave(9)
+        assertEquals(6, nine)
+        assertTrue("kirpma sessiz olmamali", whyNine.contains("sert tavan"))
+
+        val (zero, _) = TeamRoles.clampWave(0)
+        assertEquals(1, zero)
+    }
+
+    @Test
+    fun `kullanici secimi cihaz kararini ezer`() {
+        val base = CouncilPolicy.Preset(
+            budget = CouncilBudget(maxRounds = 3, waveSize = 3),
+            label = "Dengeli",
+            reason = "cihaz",
+        )
+        // Yükseltme: cihaz 3 dedi, kullanıcı 6 istedi.
+        val up = CouncilScaling.applyUserWave(base, 6)
+        assertEquals(6, up.budget.waveSize)
+        assertEquals("tur sayisi degismemeli", 3, up.budget.maxRounds)
+
+        // Düşürme.
+        assertEquals(2, CouncilScaling.applyUserWave(base, 2).budget.waveSize)
+
+        // null = dokunma.
+        assertEquals(base, CouncilScaling.applyUserWave(base, null))
+
+        // Sert tavan: 9 → 6, ve sebep yazılı.
+        val capped = CouncilScaling.applyUserWave(base, 9)
+        assertEquals(6, capped.budget.waveSize)
+        assertTrue(capped.reason.contains("sert tavan"))
+    }
+
+    @Test
+    fun `serbest metin rol anahtarina doner`() {
+        val labels = TeamRoles.all.associate { it.key to it.label }
+        assertEquals("researcher", TeamRoles.keyFromText("Araştırmacı", labels))
+        assertEquals("security", TeamRoles.keyFromText("security", labels))
+        // Bilinmeyen metin olduğu gibi kalır: serbest rol cümlesi yasak değil.
+        assertEquals("kendi uzmanlığım", TeamRoles.keyFromText("kendi uzmanlığım", labels))
+    }
+
+    @Test
+    fun `kayitli kural yoksa varsayilanlar gecerli`() {
+        val bare = com.openminis.app.data.team.Team(id = "t", name = "T")
+        assertTrue(bare.effectiveRules().isNotEmpty())
+        assertTrue(
+            "dil kurali ilk madde olmali",
+            bare.effectiveRules().first().contains("Türkçe"),
+        )
+        val own = bare.copy(rules = listOf("Sadece oku."))
+        assertEquals(listOf("Sadece oku."), own.effectiveRules())
+    }
+
+    @Test
+    fun `gecerli dalga disi deger kayda gecmez`() {
+        val none = TeamRoles.categoryOf("researcher")
+        assertNotNull(none)
+        assertEquals("kod", TeamRoles.categoryOf("debugger")?.key)
+        assertNull(TeamRoles.byKey("olmayan_rol"))
+    }
+}

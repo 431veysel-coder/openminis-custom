@@ -111,8 +111,9 @@ android {
         // [37175] APK boyut kapısı artefaktı ölçer + izometrik ofis görünümü.
         // [37176] Koşular ekranı: "şu anda çalışan" bitmiş koşuyu da listeliyordu.
         // [37177] Üye metni tur içinde aranır — araçla biten tur "boş cevap" sayılmaz.
-        versionCode = 37177
-        versionName = "1.15-ozel.97"
+        // [37178] Ekip: eşzamanlılık ayarı + rol kataloğu + kurallar.
+        versionCode = 37178
+        versionName = "1.15-ozel.98"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -159,17 +160,12 @@ private fun ModeRow(
 @Composable
 fun roleLabel(role: String): String {
     val key = role.trim().lowercase()
-    return when {
-        key.isEmpty() -> ""
-        key.startsWith("researcher") -> stringResource(R.string.teams_member_role_chip_researcher)
-        key.startsWith("engineer") -> stringResource(R.string.teams_member_role_chip_engineer)
-        key.startsWith("reviewer") -> stringResource(R.string.teams_member_role_chip_reviewer)
-        key.startsWith("debugger") -> stringResource(R.string.teams_member_role_chip_debugger)
-        key.startsWith("documenter") -> stringResource(R.string.teams_member_role_chip_documenter)
-        key.startsWith("critic") -> stringResource(R.string.teams_member_role_chip_critic)
-        // Serbest metin: olduğu gibi.
-        else -> role.trim()
-    }
+    if (key.isEmpty()) return ""
+    // [2026-12-05] Ad artık **katalogdan**: 20 rolün 14'ü yeni ve her birine
+    // ayrı `when` dalı yazmak, ikinci bir doğruluk kaynağı olurdu.
+    com.openminis.app.agent.team.TeamRoles.byKey(key)?.let { return it.label }
+    // Serbest metin (kullanıcının kendi rol cümlesi): olduğu gibi.
+    return role.trim()
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -191,19 +187,48 @@ fun MemberBeltSection(
             style = MaterialTheme.typography.labelLarge,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            MemberToolBelt.KNOWN_ROLES.forEach { known ->
-                // [Rol etiketi] Etiket tek yerde: `roleLabel`. Önce burada
-                // `when` ile kopyalanıyordu; gösteren üç yer ondan habersiz
-                // kalınca aynı rol üç farklı adla okunuyordu.
-                val label = roleLabel(known)
-                // [2026-12-04] ✓ **yalnız rol gerçekten geçerliyse**. Önce
-                // yalnız `role` metnine bakıyordu: elle araç seçilmiş bir üyede
-                // çip ✓ görünüp altında "Rol yok sayılıyor" yazıyordu — aynı
-                // ekranda iki zıt cümle. ✓ "bu rol kemeri belirliyor" demek.
-                val selected = tools.isEmpty() && role.trim().lowercase().startsWith(known)
-                TextButton(onClick = { onRoleChange(known) }) {
-                    Text(if (selected) "✓ $label" else label)
+            // [2026-12-05] **Kategori kategori roller.** Düz 6'lı liste yalnız
+            // yazılım işine ait rollerdi; hukuk metni okuturken "mühendis"
+            // anlamsız. Katalog `TeamRoles`'ta ve saf.
+            var openCategory by remember(role) {
+                mutableStateOf(com.openminis.app.agent.team.TeamRoles.categoryOf(role)?.key
+                    ?: com.openminis.app.agent.team.TeamRoles.categories.first().key)
+            }
+            androidx.compose.foundation.lazy.LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                items(com.openminis.app.agent.team.TeamRoles.categories.size) { i ->
+                    val cat = com.openminis.app.agent.team.TeamRoles.categories[i]
+                    val active = cat.key == openCategory
+                    TextButton(onClick = { openCategory = cat.key }) {
+                        Text(
+                            categoryLabel(cat.key),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (active) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
+            }
+            val shown = com.openminis.app.agent.team.TeamRoles.category(openCategory)
+                ?: com.openminis.app.agent.team.TeamRoles.categories.first()
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                shown.roles.forEach { r ->
+                    val label = roleLabel(r.key)
+                    val selected = tools.isEmpty() &&
+                        role.trim().lowercase().startsWith(r.key)
+                    TextButton(onClick = { onRoleChange(r.key) }) {
+                        Text(if (selected) "✓ $label" else label)
+                    }
+                }
+            }
+            // Seçili rolün ne yaptığı: açıklamasız rol, seçimi tahmine çevirir.
+            shown.roles.firstOrNull { role.trim().lowercase().startsWith(it.key) }?.let { r ->
+                Text(
+                    r.does,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
 
@@ -264,4 +289,21 @@ fun MemberBeltSection(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+
+/**
+ * [2026-12-05] Kategori görünen adı. `TeamRoles.Category.key` dil bilmez;
+ * cümle kaynaktan gelir (depo kuralı: çekirdek anahtar döndürür, ekran çevirir).
+ */
+@Composable
+private fun categoryLabel(key: String): String = when (key) {
+    "arastirma" -> "Araştırma"
+    "kod" -> "Kod"
+    "tasarim" -> "Tasarım"
+    "veri" -> "Veri"
+    "guvenlik" -> "Güvenlik"
+    "urun" -> "Ürün"
+    "yazi" -> "Yazı"
+    else -> key
 }

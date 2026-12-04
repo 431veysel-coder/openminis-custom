@@ -38,6 +38,16 @@ object CouncilPrompts {
         constraints: String,
         successCriteria: String,
         language: String?,
+        /**
+         * [2026-12-05] **Ekip kuralları — isteme AYNEN girer.**
+         *
+         * Neden `language` ayrı duruyor: dil kuralı ekip tanımının birinci
+         * maddesi ([Team.defaultRules]); burası ise kullanıcının yazdığı
+         * maddeler. İkisi de aynı blokta gidiyor ki model "kural listesi"
+         * diye tek bir şey görsün — iki ayrı "RULES" bloğu, ikincisinin
+         * okunmaması riskidir.
+         */
+        teamRules: List<String> = emptyList(),
     ): String = buildString {
         appendLine("You are a member of a council of independent experts. You will be asked for")
         appendLine("your position on one question, then to reconsider it as your colleagues' positions")
@@ -69,6 +79,11 @@ object CouncilPrompts {
         appendLine("- State what would prove you WRONG. A claim that nothing could falsify is not an answer.")
         if (!language.isNullOrBlank()) {
             appendLine("- Write in $language.")
+        }
+        if (teamRules.isNotEmpty()) {
+            appendLine()
+            appendLine("TEAM RULES (from the team's own definition — these outrank your defaults):")
+            teamRules.forEach { appendLine("- ${it.trim()}") }
         }
     }
 
