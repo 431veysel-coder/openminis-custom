@@ -21,9 +21,16 @@ name: Slice Gate
 # Doküman düzeltmesi 4 dakikalık derlemeyi tetiklemesin. `paths` filtresi
 # bunu yapıyor; `workflow_dispatch` her zaman elle koşmaya izin veriyor.
 
+# [2026-12-05] OLCULDU: bu is 18 kosuda 18 kez KIRMIZI yandi ve HIC CALISMADI.
+# Sebep: `on.push` altinda hem `paths` hem `paths-ignore` vardi. GitHub ikisini
+# ayni olayda kabul etmiyor -> is HIC olusturulmuyor, run "failure" olarak
+# gorunuyor ve 0 job cikiyor. Yani 11 dilim kapisi aylardir dekoratif.
+#
+# Neden `paths-ignore` silindi, `paths` kaldi: `paths` zaten yalniz listedeki
+# dizinlere bakiyor; `.md`/`docs/` o listede yok, dolayisiyla her ikisini
+# birden tutmak gereksizdi.
 on:
   push:
-    paths-ignore: ['**.md', 'docs/**']
     branches: ['**']
     paths:
       - 'src/android/app/src/main/java/com/openminis/app/policy/**'
