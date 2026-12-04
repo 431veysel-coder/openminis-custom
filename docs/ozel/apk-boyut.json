@@ -1,11 +1,26 @@
 {
   "_aciklama": "APK boyut kaydı. Kapı (scripts/ozel/apk-butce.py) bu dosyayı okur: her sürümün GERÇEK APK bayt sayısı + varsa artışın sebebi. +1 MB üstü artış sebep yazılmadan kırmızıdır. Toplam boyut dondurulmaz; yalnız sessiz sıçrama engellenir.",
   "surumler": {
-    "1.15-ozel.90": { "bytes": 45773903 },
-    "1.15-ozel.91": { "bytes": 45774719 },
-    "1.15-ozel.92": { "bytes": 45773995 },
-    "1.15-ozel.93": { "bytes": 45778099 },
-    "1.15-ozel.94": { "bytes": 45778103 }
+    "1.15-ozel.90": {
+      "bytes": 45773903
+    },
+    "1.15-ozel.91": {
+      "bytes": 45774719
+    },
+    "1.15-ozel.92": {
+      "bytes": 45773995
+    },
+    "1.15-ozel.93": {
+      "bytes": 45778099
+    },
+    "1.15-ozel.94": {
+      "bytes": 45778103
+    },
+    "1.15-ozel.95": {
+      "bytes": 45786915,
+      "delta": 8812,
+      "delta_neden": "izometrik ofis görünümü (+ yeni sekme/strings) + 9 test vakası; ölçülen fark 8.6 KB"
+    }
   },
   "gomulu_izinli": [
     "alpine-minirootfs"
