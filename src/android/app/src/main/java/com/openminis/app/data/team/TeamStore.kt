@@ -155,7 +155,12 @@ data class Team(
         const val MAX_NAME_CHARS = 60
         const val MAX_ROLE_CHARS = 200
         /** Team-specific wave size cap (process-wide MAX_CONCURRENT is 6, one reserved). */
-        const val MAX_WAVE_SIZE = 5
+        /**
+         * [2026-12-05] Eşzamanlı üye tavanı — **tek kaynak**
+         * [com.openminis.app.agent.team.TeamRoles.HARD_MAX_PARALLEL].
+         * Burada ikinci bir sabit yazmak, iki cevap üretir.
+         */
+        const val MAX_WAVE_SIZE = com.openminis.app.agent.team.TeamRoles.HARD_MAX_PARALLEL
         const val MAX_ROUNDS = 20
     }
 }

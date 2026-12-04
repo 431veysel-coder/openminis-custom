@@ -78,7 +78,6 @@ fun TeamEditorScreen(
     // needs a sentence of explanation — a row that says only "Council" leaves the
     // user guessing whether it costs ten times the tokens.
     var modeDialog by remember { mutableStateOf(false) }
-    var parallelDialog by remember { mutableStateOf(false) }
     // [CONCURRENCY] Dalga boyutu ve max tur diyalogları
     var waveSizeDialog by remember { mutableStateOf(false) }
     var maxRoundsDialog by remember { mutableStateOf(false) }
@@ -129,28 +128,6 @@ fun TeamEditorScreen(
                     value = current.name,
                     label = stringResource(R.string.teams_name_label),
                     onValueChange = { persist(current.copy(name = it.take(Team.MAX_NAME_CHARS))) },
-                )
-            }
-
-            // [2026-12-05] **Eşzamanlılık + kurallar.**
-            //
-            // Neden mod bölümünün hemen altında: "kaç üye aynı anda konuşacak"
-            // sorusu, "kaç üye var" sorusunun devamı; ikisi ayrı ekranlara
-            // düşerse kullanıcı sayıyı ararken ekibin tanımını kaybediyor.
-            SettingsSection(
-                header = stringResource(R.string.teams_section_parallel),
-                footer = stringResource(
-                    R.string.teams_parallel_footer,
-                    TeamRoles.HARD_MAX_PARALLEL,
-                ),
-            ) {
-                SettingsRow(
-                    title = stringResource(R.string.teams_parallel_label),
-                    subtitle = current.waveSize?.let {
-                        stringResource(R.string.teams_parallel_value, it)
-                    } ?: stringResource(R.string.teams_parallel_auto),
-                    showDivider = false,
-                    onClick = { parallelDialog = true },
                 )
             }
 
@@ -310,13 +287,27 @@ fun TeamEditorScreen(
         )
     }
 
-    if (parallelDialog) {
-        ParallelDialog(
-            current = current.waveSize,
-            onDismiss = { parallelDialog = false },
-            onPick = { picked ->
-                persist(current.copy(waveSize = picked))
-                parallelDialog = false
+    // [CONCURRENCY] Diyalogları render et — composable gövdesinde olmalı.
+    // (Önce dosya sonunda top-level duruyordu: CI Compile "Expecting a top
+    // level declaration" ile kırmızı; yerel kapi.py tip denetimi yapmadığı
+    // için göremedi — H-029 sınıfı.)
+    if (waveSizeDialog) {
+        WaveSizeDialog(
+            currentValue = current.waveSize,
+            onDismiss = { waveSizeDialog = false },
+            onConfirm = { value ->
+                persist(current.copy(waveSize = value))
+                waveSizeDialog = false
+            },
+        )
+    }
+    if (maxRoundsDialog) {
+        MaxRoundsDialog(
+            currentValue = current.maxRounds,
+            onDismiss = { maxRoundsDialog = false },
+            onConfirm = { value ->
+                persist(current.copy(maxRounds = value))
+                maxRoundsDialog = false
             },
         )
     }
@@ -711,72 +702,7 @@ private fun MaxRoundsDialog(
     )
 }
 
-// [CONCURRENCY] Diyalogları render et
-if (waveSizeDialog) {
-    WaveSizeDialog(
-        currentValue = current.waveSize,
-        onDismiss = { waveSizeDialog = false },
-        onConfirm = { value -> persist(current.copy(waveSize = value)) },
-    )
-}
-if (maxRoundsDialog) {
-    MaxRoundsDialog(
-        currentValue = current.maxRounds,
-        onDismiss = { maxRoundsDialog = false },
-        onConfirm = { value -> persist(current.copy(maxRounds = value)) },
-    )
-}
 
-
-/**
- * [2026-12-05] **Eşzamanlı üye seçimi.**
- *
- * Seçenekler 1..[TeamRoles.HARD_MAX_PARALLEL] ve bir de "Otomatik".
- * Neden otomatik varsayılan: ekip tanımları bu alandan önce yazıldı; hepsine
- * birden bir sayı uydurmak, ölçülmemiş bir kararı kayda geçirmek olurdu.
- *
- * Neden 6'dan fazlası yok: akış yuvası havuzu 6 (`SessionConcurrencyManager`).
- * 8 seçtirmek, "8 yaptım ama 6 çalışıyor" sorusunu üretirdi — sayıyı
- * seçtirmek, tutamayacağımız bir söz vermek demek.
- */
-@Composable
-private fun ParallelDialog(
-    current: Int?,
-    onDismiss: () -> Unit,
-    onPick: (Int?) -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.teams_parallel_label)) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(
-                    stringResource(R.string.teams_parallel_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.height(8.dp))
-                TextButton(onClick = { onPick(null) }) {
-                    Text(
-                        if (current == null) "✓ " + stringResource(R.string.teams_parallel_auto)
-                        else stringResource(R.string.teams_parallel_auto),
-                    )
-                }
-                for (n in TeamRoles.MIN_PARALLEL..TeamRoles.HARD_MAX_PARALLEL) {
-                    TextButton(onClick = { onPick(n) }) {
-                        Text(
-                            (if (current == n) "✓ " else "") +
-                                stringResource(R.string.teams_parallel_value, n),
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-        },
-    )
-}
 
 /**
  * [2026-12-05] **Ekip kuralları — madde madde, silinebilir.**

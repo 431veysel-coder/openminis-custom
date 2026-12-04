@@ -139,17 +139,18 @@ object TeamRoles {
         categories.firstOrNull { c -> c.roles.any { it.key.equals(key, ignoreCase = true) } }
 
     /**
-     * **Sert eşzamanlılık tavanı.**
+     * **Sert eşzamanlılık tavanı — TEK KAYNAK.**
      *
-     * `SessionConcurrencyManager.MAX_CONCURRENT` = 6 akış yuvası. Konsey
-     * üyeleri aynı havuzdan yuva alıyor; 6'nın üstünü istemek, istekleri
-     * sıraya sokmaktan başka bir şey yapmaz — kullanıcı "8 yaptım ama yine 6
-     * çalışıyor" der. Sayı bu yüzden burada, tek yerde.
+     * Akış havuzu 6 yuva (`SessionConcurrencyManager.MAX_CONCURRENT`) ve bir
+     * yuva **uygulamanın kendisi için** ayrılıyor: ekip altısını da alırsa
+     * kullanıcının açık sohbeti kilitlenir. Bu yüzden 5.
      *
-     * Değeri `SessionConcurrencyManager`'dan okumuyoruz (agent katmanı servise
-     * bağımlı olmasın); test ikisinin eşit olduğunu doğrular.
+     * Neden burada duruyor: bir ara iki ayrı sabit vardı (`MAX_WAVE_SIZE = 5`
+     * ve burada 6). İki kaynak = iki cevap; "6 seçtim ama 5 çalışıyor"
+     * sorusu tam olarak bu çelişkiden doğar. `Team.MAX_WAVE_SIZE` artık buna
+     * işaret eder, test ikisini ve havuz sayısını birlikte doğrular.
      */
-    const val HARD_MAX_PARALLEL = 6
+    const val HARD_MAX_PARALLEL = 5
 
     /** Kullanıcının seçebileceği en küçük dalga. */
     const val MIN_PARALLEL = 1

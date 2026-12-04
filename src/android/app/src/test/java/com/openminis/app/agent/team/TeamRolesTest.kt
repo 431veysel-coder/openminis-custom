@@ -67,11 +67,19 @@ class TeamRolesTest {
     }
 
     @Test
-    fun `eszamanlilik tavani akis yuvasiyle ayni`() {
+    fun `eszamanlilik tavani havuzun BIR EKSIGI ve tek kaynak`() {
+        // Havuz 6, tavan 5: bir yuva uygulamanın kendisi için ayrılır; ekip
+        // hepsini alırsa kullanıcının açık sohbeti kilitlenir.
         assertEquals(
-            "TeamRoles.HARD_MAX_PARALLEL ile SessionConcurrencyManager.MAX_CONCURRENT ayrisiyor",
-            com.openminis.app.service.SessionConcurrencyManager.MAX_CONCURRENT,
+            "tavan havuzun bir eksiği olmalı",
+            com.openminis.app.service.SessionConcurrencyManager.MAX_CONCURRENT - 1,
             TeamRoles.HARD_MAX_PARALLEL,
+        )
+        // İkinci sabit aynı sayıyı göstermeli: iki kaynak = iki cevap.
+        assertEquals(
+            "Team.MAX_WAVE_SIZE ile TeamRoles.HARD_MAX_PARALLEL ayrisiyor",
+            TeamRoles.HARD_MAX_PARALLEL,
+            com.openminis.app.data.team.Team.MAX_WAVE_SIZE,
         )
     }
 
