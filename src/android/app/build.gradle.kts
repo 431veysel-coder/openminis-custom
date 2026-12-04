@@ -110,8 +110,9 @@ android {
         // [37174] Ekip uçtan uca duman testi + CI'da engelleyici smoke adımı.
         // [37175] APK boyut kapısı artefaktı ölçer + izometrik ofis görünümü.
         // [37176] Koşular ekranı: "şu anda çalışan" bitmiş koşuyu da listeliyordu.
-        versionCode = 37176
-        versionName = "1.15-ozel.96"
+        // [37177] Üye metni tur içinde aranır — araçla biten tur "boş cevap" sayılmaz.
+        versionCode = 37177
+        versionName = "1.15-ozel.97"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

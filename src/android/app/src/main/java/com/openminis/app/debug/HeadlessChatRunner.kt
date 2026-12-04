@@ -643,7 +643,7 @@ internal object HeadlessChatRunner {
     internal fun responseTextFor(sentText: String, rows: List<Pair<String, String>>, fromIndex: Int): String? {
         val marker = com.openminis.app.scheduled.ScheduledTaskMarker.parse(sentText)
         if (marker == null || fromIndex < 0) {
-            return rows.lastOrNull { it.first == "assistant" }?.let { extractText(it.second) }
+            return lastTurnText(rows)
         }
         val envelopeIdx = (fromIndex until rows.size).lastOrNull { i ->
             rows[i].first == "user" &&
@@ -653,6 +653,52 @@ internal object HeadlessChatRunner {
             .filter { rows[it].first == "assistant" }
             .mapNotNull { extractText(rows[it].second)?.takeIf { t -> t.isNotBlank() } }
             .firstOrNull()
+    }
+
+    /**
+     * [Koşu · 2026-12-04] **Son turun metni** — son asistan SATIRI değil.
+     *
+     * ## Ölçülen arıza
+     *
+     * Konsey koşusu (`run_e11d2930`, 6 üye) şu sonucu verdi: 5 üye
+     * "boş cevap: finished with no report (status Completed)".
+     *
+     * Üye transkripti (child session `araştırma ve kodlama · rex`) ise şunu
+     * gösterdi — model **çalışmıştı**:
+     * ```
+     * assistant : "I'll investigate the team module code directly."
+     * user      : [Tool result: ...TeamsScreen.kt ...]
+     * assistant : shell_execute, shell_execute      ← yalnız araç çağrısı
+     * user      : [Tool result: Error: Tool call rejected ... empty arguments {}]
+     * ```
+     * Yani son asistan satırı **metin parçası içermiyor** (yalnız `tool_use`
+     * parçaları). Eski kod `rows.lastOrNull { role == assistant }` alıp
+     * [extractText]'e veriyordu; metin parçası olmayınca `null` dönüyordu ve
+     * koşu "hiç cevap vermedi" diye raporlanıyordu. Model çalıştı, kayıt onu
+     * yok saydı.
+     *
+     * ## Neden "son asistan satırı" değil, "son turdaki son METİN"
+     *
+     * Bir tur `metin → araç → metin → araç` diye ilerler. Tur, modelin cevabı
+     * bitirdiği yerde biter; son satır çoğu zaman bir araç çağrısıdır. Metni
+     * o tur içinde geriye doğru aramak doğru olan; ama **turun başını aşmamak
+     * şart**, yoksa bir önceki isteğin metni bu isteğin cevabı sanılır.
+     * Tur başı = bu istemin gönderildiği son `user` satırı.
+     */
+    private fun lastTurnText(rows: List<Pair<String, String>>): String? {
+        val turnStart = rows.indexOfLast { it.first == "user" }
+        for (i in rows.indices.reversed()) {
+            if (i <= turnStart) break
+            val (role, parts) = rows[i]
+            if (role != "assistant") continue
+            val text = extractText(parts)?.takeIf { it.isNotBlank() }
+            if (text != null) return text
+        }
+        // Tur başı bulunamadıysa (ya da hiç metin yoksa) son çare: tüm satırlarda ara.
+        return rows.asSequence()
+            .filter { it.first == "assistant" }
+            .mapNotNull { extractText(it.second)?.takeIf { t -> t.isNotBlank() } }
+            .lastOrNull()
     }
 
     internal fun extractText(partsJson: String): String? {
