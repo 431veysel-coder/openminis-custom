@@ -764,6 +764,10 @@ fun AppNavigation(
         composable(Routes.TASK_HALL) {
             com.openminis.app.ui.team.TaskHallScreen(
                 onBack = { navController.safePopBackStack() },
+                // [2026-12-04] Görev satırına dokunmak koşunun odasını açar:
+                // kanıt ekleme ve "Bitti" orada. Panoda kural yazıyordu ama
+                // eylem yoktu — satır artık çıkmaz sokak değil.
+                onOpenRun = { runId -> navController.safeNavigate(Routes.teamRun(runId)) },
             )
         }
 

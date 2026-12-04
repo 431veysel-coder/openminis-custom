@@ -57,6 +57,17 @@ import com.openminis.app.ui.settings.SettingsSection
 @Composable
 fun TaskHallScreen(
     onBack: () -> Unit,
+    /**
+     * [2026-12-04] Pano artık **çıkmaz sokak değil**.
+     *
+     * Ölçülen kusur: bu ekrandaki satırlar salt okunurdu — kanıt ekleme,
+     * sahiplenme ve "Bitti" yalnız **koşu** ekranındaki bölümde vardı. Panoda
+     * "bir görev ancak kanıt eklenmişse bitti olur" yazıyor ama kanıt eklemenin
+     * hiçbir yolu yoktu; kullanıcı görevi açamıyordu (satır tıklanamıyordu).
+     *
+     * `null` = satır dokunulamaz (hedefsiz gezinme vaat etmiyoruz).
+     */
+    onOpenRun: ((runId: String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var generation by remember { mutableStateOf(0) }
@@ -132,7 +143,18 @@ fun TaskHallScreen(
                 // yaratırdı (üstte sayaçlar + altta liste, kafa karıştırır).
                 LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     items(shown) { (teamName, task) ->
-                        TaskRow(teamName = teamName, task = task)
+                        TaskRow(
+                            teamName = teamName,
+                            task = task,
+                            // Koşudan gelen görev, o koşunun odasına götürür:
+                            // kanıt ve durum orada yönetiliyor. Kullanıcının
+                            // elle açtığı görevin runId'si boş — tıklanmaz.
+                            onOpen = onOpenRun?.let { open ->
+                                task.runId.takeIf { it.isNotBlank() }?.let { id ->
+                                    { open(id) }
+                                }
+                            },
+                        )
                     }
                 }
             }
@@ -182,9 +204,10 @@ private fun FilterStrip(selected: TaskState?, onSelect: (TaskState?) -> Unit) {
  * decorative.
  */
 @Composable
-private fun TaskRow(teamName: String, task: TeamTask) {
+private fun TaskRow(teamName: String, task: TeamTask, onOpen: (() -> Unit)? = null) {
     SettingsRow(
         title = task.title,
+        onClick = onOpen,
         subtitle = buildString {
             if (teamName.isNotBlank()) append(teamName).append(" · ")
             if (task.owner.isNotBlank()) append(task.owner) else append(stringResource(R.string.task_unassigned))
@@ -195,6 +218,12 @@ private fun TaskRow(teamName: String, task: TeamTask) {
                 append(" · ").append(
                     stringResource(R.string.task_evidence_count, task.evidence.size),
                 )
+            }
+            // [2026-12-04] Aynı görev iki odada iki farklı bilgi gösteriyordu:
+            // koşu bölümü "kanıt yok" diyor, pano susuyordu. Kullanıcı panoda
+            // görevi kapatılabilir sanıyordu. Kural tek: kanıtsız görev kapanmaz.
+            if (!task.canBeDone && task.state != TaskState.DONE) {
+                append(" · ").append(stringResource(R.string.task_hall_no_evidence))
             }
             if (task.state == TaskState.DROPPED && task.detail.isNotBlank()) {
                 append(" · ").append(task.detail.take(60))

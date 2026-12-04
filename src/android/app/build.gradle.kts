@@ -106,8 +106,9 @@ android {
         // cift uye denetimi, 158 satir olu kod temizliği.
         // [37171] Sohbet besteci satırına Ekip giriş düğmesi (ContextMeterChip yanı).
         // [37172] Rol etiketi: çip "Eleştirmen" derken alan "critic" yazıyordu.
-        versionCode = 37172
-        versionName = "1.15-ozel.92"
+        // [37173] Rol çipi ✓'si yalnız geçerliyken; görev satırı koşuya götürür.
+        versionCode = 37173
+        versionName = "1.15-ozel.93"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -3242,6 +3242,7 @@
     <string name="council_needs_requests">Hand-off requests</string>
     <string name="council_needs_unowned">Tasks with no owner</string>
     <string name="council_needs_blocked">Tasks that cannot be finished (no evidence)</string>
+    <string name="task_hall_no_evidence">no evidence</string>
     <string name="council_needs_unowned_hint">Unowned tasks are nobody\'s work: assign one or drop it.</string>
     <string name="council_tab_floor">Floor</string>
     <string name="council_tab_agenda">Agenda</string>

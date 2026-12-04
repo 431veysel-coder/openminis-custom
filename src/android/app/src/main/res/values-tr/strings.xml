@@ -2393,6 +2393,7 @@
     <string name="council_needs_requests">Devir istekleri</string>
     <string name="council_needs_unowned">Sahipsiz görevler</string>
     <string name="council_needs_blocked">Bitirilemeyen görevler (kanıt yok)</string>
+    <string name="task_hall_no_evidence">kanıt yok</string>
     <string name="council_needs_unowned_hint">Sahipsiz görev kimsenin işi değildir: birine ata ya da düşür.</string>
     <string name="council_tab_floor">Kürsü</string>
     <string name="council_title">Konsey</string>

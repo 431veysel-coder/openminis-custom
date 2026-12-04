@@ -196,7 +196,11 @@ fun MemberBeltSection(
                 // `when` ile kopyalanıyordu; gösteren üç yer ondan habersiz
                 // kalınca aynı rol üç farklı adla okunuyordu.
                 val label = roleLabel(known)
-                val selected = role.trim().lowercase().startsWith(known)
+                // [2026-12-04] ✓ **yalnız rol gerçekten geçerliyse**. Önce
+                // yalnız `role` metnine bakıyordu: elle araç seçilmiş bir üyede
+                // çip ✓ görünüp altında "Rol yok sayılıyor" yazıyordu — aynı
+                // ekranda iki zıt cümle. ✓ "bu rol kemeri belirliyor" demek.
+                val selected = tools.isEmpty() && role.trim().lowercase().startsWith(known)
                 TextButton(onClick = { onRoleChange(known) }) {
                     Text(if (selected) "✓ $label" else label)
                 }
