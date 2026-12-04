@@ -160,12 +160,16 @@ class TeamSmokeTest {
         assertTrue("jeton muhasebesi tutulmalı", out.tokensUsed > 0)
     }
 
-    // ── 3. Konsey: itiraz varsa yakınsamaz — "anlaştılar" yalanı üretilmez ──
+    // ── 3. Konsey: gerçek çekişmede yakınsamaz — "anlaştılar" yalanı üretilmez ──
 
     @Test
     fun `kanitli itiraz varken yakinsama iddia edilmez`() = runTest {
+        // DİKKAT — ilk yazım burada yanlıştı ve CI yakaladı: 2 karşı + 1 destek
+        // YAKINSAR, çünkü "öneri yanlış" da bir anlaşmadır (StanceMath bunu
+        // bilerek DECIDED sayıyor). Yakınsamayan durum **çoğunluğun olmadığı**
+        // durumdur: 1 destek + 1 karşı + 1 kararsız → CONTESTED.
         val world = FakeWorld(
-            stances = mapOf("Ada" to Stance.SUPPORT, "Bor" to Stance.OPPOSE, "Cem" to Stance.OPPOSE),
+            stances = mapOf("Ada" to Stance.SUPPORT, "Bor" to Stance.OPPOSE, "Cem" to Stance.UNCERTAIN),
         )
         val out = loop(world).run(
             teamName = "sigorta",
@@ -173,7 +177,7 @@ class TeamSmokeTest {
             task = "Tartışmalı karar",
         )
 
-        assertFalse("karşıt çoğunlukta converged olmamalı", out.consensus.converged)
+        assertFalse("çoğunluk yokken converged olmamalı", out.consensus.converged)
         assertTrue("karşıt görüş raporda alıntılanmalı", out.dissent.isNotEmpty())
         assertTrue("cevap yine de yazılmalı", out.answer.isNotBlank())
     }
