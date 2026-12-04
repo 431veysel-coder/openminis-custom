@@ -108,8 +108,9 @@ android {
         // [37172] Rol etiketi: çip "Eleştirmen" derken alan "critic" yazıyordu.
         // [37173] Rol çipi ✓'si yalnız geçerliyken; görev satırı koşuya götürür.
         // [37174] Ekip uçtan uca duman testi + CI'da engelleyici smoke adımı.
-        versionCode = 37174
-        versionName = "1.15-ozel.94"
+        // [37175] APK boyut kapısı artefaktı ölçer + izometrik ofis görünümü.
+        versionCode = 37175
+        versionName = "1.15-ozel.95"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

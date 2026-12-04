@@ -133,15 +133,20 @@ fun OfficeScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         ) {
+            // [İzometrik ofis · 2026-12-04] Dördüncü görünüm: sabit masalar.
+            // Neden ayrı sekme değil de bu satıra eklendi: kullanıcı için
+            // "ofise bakmak" üç farklı çözünürlükte aynı şeydir; dördüncü
+            // görünüm o modun içinde bir bakış açısı, yeni bir mod değil.
             listOf(
                 R.string.office_tab_overview,
                 R.string.office_tab_floor,
+                R.string.office_tab_iso,
                 R.string.office_tab_log,
             ).forEachIndexed { index, label ->
                 SegmentedButton(
                     selected = mode == index,
                     onClick = { mode = index },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = 3),
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = 4),
                 ) { Text(stringResource(label)) }
             }
         }
@@ -150,6 +155,7 @@ fun OfficeScreen(
             when (mode) {
                 0 -> OverviewTab(live = live, elapsedSec = elapsedSec)
                 1 -> FloorTab(live = live, onOpenMember = onOpenMember)
+                2 -> IsoOfficeView(live = live, onOpenMember = onOpenMember)
                 else -> TimelineRoom(live = live)
             }
         }

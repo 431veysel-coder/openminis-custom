@@ -2565,6 +2565,7 @@
     <string name="office_tab_overview">Bakış</string>
     <string name="office_tab_floor">Kat</string>
     <string name="office_tab_log">Kayıt</string>
+    <string name="office_tab_iso">İzometrik</string>
     <string name="office_open">Ofisi aç</string>
     <string name="office_stop">Koşuyu durdur</string>
     <string name="office_round">tur %1$d/%2$d</string>

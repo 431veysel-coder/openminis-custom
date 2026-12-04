@@ -1012,6 +1012,25 @@ jobs:
           esac
           echo "APK checks passed"
 
+      # [2026-12-04] **Boyut denetimi — artefakt üzerinde.**
+      #
+      # Ölçülen kusur: `apk-butce.py` kaynak ağacındaki `assets/` klasörünü
+      # tarıyordu, ama `alpine-minirootfs.tar` (8,08 MB) build SIRASINDA oraya
+      # yazılıyor. Temiz checkout'ta koşan kapı dosyayı hiç göremediği için
+      # "gömülü işletim sistemi yok" kuralı asla kırmızı olamıyordu.
+      #
+      # Artık kapı APK'nın kendisini açıyor: katkıyı (lib/assets/dex/res/arsc)
+      # gruplar, bir önceki sürüme göre farkı yazar ve +1 MB üstü **beyansız**
+      # artışta kırmızı yanar. Beyan defteri: `docs/ozel/apk-boyut.json`.
+      # Toplam boyut dondurulmaz — sessiz sıçrama engellenir.
+      - name: APK boyut denetimi (artefakt)
+        run: |
+          set -e
+          APK=$(find src/android/app/build/outputs/apk -name 'app-github-*.apk' | sed -n '1p')
+          [ -n "$APK" ] || { echo "FAIL: no APK to measure"; exit 1; }
+          echo "ölçülen: $APK"
+          python3 scripts/ozel/apk-butce.py --apk "$APK" --fail-on-embed --fail-on-delta
+
       - name: Collect artifacts
         run: |
           set -e

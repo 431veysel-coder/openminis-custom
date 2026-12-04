@@ -1,0 +1,14 @@
+{
+  "_aciklama": "APK boyut kaydı. Kapı (scripts/ozel/apk-butce.py) bu dosyayı okur: her sürümün GERÇEK APK bayt sayısı + varsa artışın sebebi. +1 MB üstü artış sebep yazılmadan kırmızıdır. Toplam boyut dondurulmaz; yalnız sessiz sıçrama engellenir.",
+  "surumler": {
+    "1.15-ozel.90": { "bytes": 45773903 },
+    "1.15-ozel.91": { "bytes": 45774719 },
+    "1.15-ozel.92": { "bytes": 45773995 },
+    "1.15-ozel.93": { "bytes": 45778099 },
+    "1.15-ozel.94": { "bytes": 45778103 }
+  },
+  "gomulu_izinli": [
+    "alpine-minirootfs"
+  ],
+  "_gomulu_izin_gerekce": "alpine-minirootfs.tar ilk açılışta AĞ OLMADAN kabuğun açılması için gerekli (ölçüldü: .94 APK'da 8.08 MB açık / 3.68 MB sıkıştırılmış). Termux bootstrap'i bu istisnaya DAHİL DEĞİL — o 31.6 MB çalışma anında indiriliyor ve APK'da yok."
+}

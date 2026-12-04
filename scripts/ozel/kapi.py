@@ -67,7 +67,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "korpus": ([sys.executable, "scripts/ozel/risk-corpus.py", "--fail-on-mismatch"], True),
     "yapisal": ([sys.executable, "scripts/ozel/kotlin-denetim.py", "--no-warn"], True),
     "ceviri": ([sys.executable, "scripts/ozel/ceviri-denetim.py", "--fail-on-new"], True),
-    "apk-butce": ([sys.executable, "scripts/ozel/apk-butce.py", "--fail-on-embed"], True),
+    # [2026-12-04] Artık APK verilmediğinde kaynak ağacını bilgi olarak tarar
+    # (build sırasında üretilen dosyalar orada görünmez). Gerçek ölçüm CI'da,
+    # `--apk` ile üretilen artefakt üzerinde. Kendini-sına: 5 kasıtlı vaka.
+    "apk-butce": ([sys.executable, "scripts/ozel/apk-butce.py", "--kendini-sina"], True),
     "harita": ([sys.executable, "scripts/ozel/harita.py", "--check", "--quiet"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),

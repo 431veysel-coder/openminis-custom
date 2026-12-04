@@ -3338,6 +3338,7 @@
     <string name="office_tab_overview">Overview</string>
     <string name="office_tab_floor">Floor</string>
     <string name="office_tab_log">Log</string>
+    <string name="office_tab_iso">Isometric</string>
     <string name="office_open">Open the office</string>
     <string name="office_stop">Stop the run</string>
     <string name="office_round">round %1$d/%2$d</string>

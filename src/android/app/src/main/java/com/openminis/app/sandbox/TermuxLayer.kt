@@ -87,36 +87,22 @@ object TermuxLayer {
     const val RECOMMENDED_FREE_MB: Int = 400
 
     /**
-     * [37098] APK boyut bütçesi.
+     * [2026-12-04] Buradaki iki sabit (`APK_BUDGET_KB` = 120, `MAX_EMBEDDED_ASSET_KB`
+     * = 4 MB) **kaldırıldı**: ikisini de yalnız `apk-butce.py` *yazdırıyordu*,
+     * hiçbir karşılaştırma yapmıyordu. Yani "APK bütçesi 120 KB" cümlesi bir
+     * ölçüm değil, bir dilekti — bu deponun `.22` diye adlandırdığı sınıf.
      *
-     * ## Bu sürümün boyuta etkisi — ölçülmüş sınırlar
+     * Yerine gerçek kapı geldi: `scripts/ozel/apk-butce.py` artık **üretilen
+     * APK'yı** açar, katkıyı gruptan gruba ölçer, bir önceki sürüme göre farkı
+     * yazar ve +1 MB üstü beyansız artışta kırmızı yanar
+     * (`docs/ozel/apk-boyut.json` beyan defteri). Kural sabit tavan değil:
+     * boyut dondurulmaz, **sessiz sıçrama** engellenir.
      *
-     * Beyan: **bootstrap APK'ya gömülmez.** Gömülseydi APK +32 MB olurdu ve
-     * 43 MB'lık bir paket 75 MB'a çıkardı; telefondaki derleme (aapt2/dex/
-     * zipalign) ve CI'daki artefakt aktarımı bundan gerçekten etkilenir.
-     * Bu yüzden bootstrap **çalışma anında** indiriliyor: kullanmayan kullanıcı
-     * hiçbir bedel ödemiyor, kullanan 31,6 MB'ı bir kez indiriyor.
-     *
-     * ## Kodun kendisi ne kadar ekler
-     *
-     * Termux katmanının Kotlin kodu (TermuxLayer + Installer + Prompt + testler)
-     * DEX'e giren **~1 500 satır**. DEX sıkıştırılmış hâlde bu, APK'ya
-     * **tahmini 30–60 KB** ekler — ölçülecek, iddia edilmeyecek. Aşağıdaki
-     * bütçe bu yüzden var: sessiz büyüme, "küçük bir ekleme" diye başlayıp
-     * 5 MB'a çıkan onlarca eklemenin toplamıdır.
+     * Beyan (doğru olan): Termux bootstrap APK'ya **gömülmez** — 31,6 MB çalışma
+     * anında iner, APK'da izi yok (ölçüldü: `.94` APK'sında bootstrap yok).
+     * APK'da duran 8,08 MB'lık `alpine-minirootfs.tar` ayrı bir katman ve
+     * `apk-boyut.json` içinde **beyanlı**.
      */
-    const val APK_BUDGET_KB: Int = 120
-
-    /**
-     * APK'ya girebilecek **en büyük tek dosya** sınırı.
-     *
-     * Bootstrap 31,6 MB, `alpine-minirootfs.tar.gz` ~3 MB. Bir gün biri
-     * "hazır olsun" diye bootstrap'ı `assets/`e koyarsa bunu
-     * `scripts/ozel/apk-butce.py` yakalar — sabiti okuyan gerçek kapı odur
-     * (`ozel-guard.yml` + `paket.py`). 37099 öncesi bu yorum yalandı: sabiti
-     * hiçbir şey okumuyordu.
-     */
-    const val MAX_EMBEDDED_ASSET_KB: Int = 4 * 1024
 
     /** bionic yükleyicinin yaşadığı bilinen konumlar, sırayla. */
     private val LOADER_CANDIDATES = listOf(
