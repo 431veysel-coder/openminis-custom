@@ -749,21 +749,35 @@ fun CouncilRunsScreen(
     val interrupted = remember(live.size) {
         runCatching { TeamRunStore.journals(context) }.getOrDefault(emptyList())
     }
-    val liveRuns = live.values.sortedByDescending { it.startedAtMs }
-    val liveIds = liveRuns.map { it.runId }.toSet()
+    // [2026-12-04] DÜZELTME — "Şu anda çalışan" bölümü bitmiş koşuları da
+    // listeliyordu.
+    //
+    // Ölçüm (cihaz, 1.15-ozel.95): koşu `no_positions` ile bitip ekip ekranına
+    // dönüldüğünde satır **"ŞU ANDA ÇALIŞAN → araştırma ve kodlama · bitti ·
+    // tur 1/4"** olarak görünüyordu. Sebep: `CouncilLiveRegistry.runs` biten
+    // koşuyu bir süre DAHA tutuyor (F8: "koşu bitince de kaydı kalır"), ama bu
+    // ekran tüm kayıtları `running` süzgeci olmadan yazıyordu. Aynı satırda
+    // hem "şu anda" hem "bitti" demek, kullanıcıya çalışan bir iş olduğunu
+    // söylemek demek.
+    //
+    // İkinci yarısı daha kötüydü: `past` listesi `liveIds`'i dışladığı için
+    // bitmiş koşu **geçmişten de düşüyordu** — yani koşu hiçbir doğru listede
+    // yoktu. Artık dışlama `running` olanlara göre yapılıyor.
+    val runningRuns = live.values.filter { it.running }.sortedByDescending { it.startedAtMs }
+    val runningIds = runningRuns.map { it.runId }.toSet()
 
     SettingsScaffold(
         title = stringResource(R.string.council_title),
         onBack = onBack,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (liveRuns.isNotEmpty()) {
+            if (runningRuns.isNotEmpty()) {
                 SettingsSection(header = stringResource(R.string.council_section_running)) {
-                    liveRuns.forEachIndexed { i, run ->
+                    runningRuns.forEachIndexed { i, run ->
                         SettingsRow(
                             title = run.teamName,
                             subtitle = "${phaseLabel(run.phase)} · tur ${run.round}/${run.roundsPlanned}",
-                            showDivider = i < liveRuns.lastIndex,
+                            showDivider = i < runningRuns.lastIndex,
                             onClick = { onOpenRun(run.runId) },
                         )
                     }
@@ -793,7 +807,7 @@ fun CouncilRunsScreen(
                     }
                 }
             }
-            val past = recorded.filter { it.runId !in liveIds }
+            val past = recorded.filter { it.runId !in runningIds }
             SettingsSection(
                 header = stringResource(R.string.council_section_past),
                 footer = if (past.isEmpty()) stringResource(R.string.council_empty_hint) else null,

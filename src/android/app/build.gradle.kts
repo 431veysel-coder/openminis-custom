@@ -109,8 +109,9 @@ android {
         // [37173] Rol çipi ✓'si yalnız geçerliyken; görev satırı koşuya götürür.
         // [37174] Ekip uçtan uca duman testi + CI'da engelleyici smoke adımı.
         // [37175] APK boyut kapısı artefaktı ölçer + izometrik ofis görünümü.
-        versionCode = 37175
-        versionName = "1.15-ozel.95"
+        // [37176] Koşular ekranı: "şu anda çalışan" bitmiş koşuyu da listeliyordu.
+        versionCode = 37176
+        versionName = "1.15-ozel.96"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
