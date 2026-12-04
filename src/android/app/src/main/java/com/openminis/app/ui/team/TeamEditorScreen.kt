@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -621,20 +622,37 @@ private fun WaveSizeDialog(
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
                 // Auto option
-                androidx.compose.material3.RadioButton(
-                    selected = selected == null,
-                    onClick = { selected = null },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                // RadioButton içerik LAMBDA'sı almıyor (Material3): etiket ayrı
+                // satırda, tıklama da satırın tamamında. CI Compile bunu
+                // yakaladı: "@Composable invocations can only happen from…".
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { selected = null }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    androidx.compose.material3.RadioButton(
+                        selected = selected == null,
+                        onClick = null, // satırın kendisi tıklanabilir
+                    )
+                    Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.teams_wave_size_auto))
                 }
                 // 1-5 options (capped by Team.MAX_WAVE_SIZE)
                 (1..Team.MAX_WAVE_SIZE).forEach { i ->
-                    androidx.compose.material3.RadioButton(
-                        selected = selected == i,
-                        onClick = { selected = i },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { selected = i }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        androidx.compose.material3.RadioButton(
+                            selected = selected == i,
+                            onClick = null,
+                        )
+                        Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.teams_wave_size_value, i))
                     }
                 }

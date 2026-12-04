@@ -736,7 +736,7 @@ object CouncilRunner {
             // [CONCURRENCY] Team-configured overrides (if set). Still capped by
             // CouncilBudget.MAX_WAVE (5) and process-wide MAX_CONCURRENT (6).
             waveSize = team.waveSize?.coerceIn(1, CouncilBudget.MAX_WAVE) ?: policy.budget.waveSize,
-            maxRounds = team.maxRounds?.coerceIn(CouncilBudget.MAX_ROUNDS_CAP) ?: policy.budget.maxRounds,
+            maxRounds = team.maxRounds?.coerceIn(1, CouncilBudget.MAX_ROUNDS_CAP) ?: policy.budget.maxRounds,
         )
         val runId = "run_" + UUID.randomUUID().toString().replace("-", "").take(8)
         val runtime = AndroidCouncilRuntime(context, team, sessionId, runId)
