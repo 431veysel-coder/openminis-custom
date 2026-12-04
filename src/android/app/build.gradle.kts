@@ -105,8 +105,9 @@ android {
         // [37150] Kapı onarımı (H-027): cift-tanim kapisi, sinif kapsamli
         // cift uye denetimi, 158 satir olu kod temizliği.
         // [37171] Sohbet besteci satırına Ekip giriş düğmesi (ContextMeterChip yanı).
-        versionCode = 37171
-        versionName = "1.15-ozel.91"
+        // [37172] Rol etiketi: çip "Eleştirmen" derken alan "critic" yazıyordu.
+        versionCode = 37172
+        versionName = "1.15-ozel.92"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

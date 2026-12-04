@@ -388,7 +388,13 @@ private fun OverviewTab(live: CouncilLiveRegistry.LiveRun, elapsedSec: Long) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(m.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
                     Text(
-                        if (m.role.isBlank()) label else "${m.role} · $label",
+                        // [Rol etiketi] Ofis kartı da görünen adı yazar; üç
+                        // yüzey (çip, satır, kart) artık aynı sözcüğü kullanır.
+                        if (m.role.isBlank()) {
+                            label
+                        } else {
+                            "${com.openminis.app.ui.team.roleLabel(m.role)} · $label"
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

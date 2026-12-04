@@ -471,7 +471,9 @@ private fun MemberBox(
             }
             if (member.role.isNotBlank()) {
                 Text(
-                    member.role,
+                    // [Rol etiketi] Görünen ad, anahtar değil ("Eleştirmen",
+                    // "critic" değil) — düzenleyiciyle aynı kaynak.
+                    com.openminis.app.ui.team.roleLabel(member.role),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

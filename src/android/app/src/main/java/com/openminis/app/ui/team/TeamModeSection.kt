@@ -137,6 +137,59 @@ private fun ModeRow(
  * `TeamMember.tools` already documented — keeping that convention means a team
  * saved by 11.4 opens with the right belt instead of "no tools allowed".
  */
+/**
+ * [Rol etiketi · 2026-12-04] Rolün **görünen** adı — tek kaynak.
+ *
+ * ## Ölçülen kusur
+ *
+ * Çipler yerelleştirilmiş adı gösteriyordu ("Eleştirmen") ama role çipine
+ * basınca "Rol" alanına ve üye satırına **makine adı** yazılıyordu (`critic`,
+ * `researcher`, `engineer`). Aynı üye üç yerde üç farklı okunuyordu:
+ * çip "Eleştirmen", düzenleme alanı "critic", ofis kartı "critic".
+ * Kullanıcıya Türkçe sorup ona İngilizce anahtar göstermek, çevrilmemiş bir
+ * ekran kadar yanıltıcı: `critic` yazan alanı düzelten kullanıcı, kemeri
+ * sessizce bozabilir.
+ *
+ * ## Neden tek fonksiyon
+ *
+ * Eşleme daha önce yalnız çip satırının içindeydi; gösteren üç yer ondan
+ * habersizdi. Yeni bir rol eklendiğinde etiketin tek yerde tanımlı olması,
+ * "çipte var, satırda slug" sınıfını kapatır.
+ *
+ * Tanınmayan serbest metin (ör. "kaynakları okur ve özetler") olduğu gibi
+ * döner: kullanıcının kendi cümlesini çevirecek bir sözlük yok.
+ */
+@Composable
+fun roleLabel(role: String): String {
+    val key = role.trim().lowercase()
+    return when {
+        key.isEmpty() -> ""
+        key.startsWith("researcher") -> stringResource(R.string.teams_member_role_chip_researcher)
+        key.startsWith("engineer") -> stringResource(R.string.teams_member_role_chip_engineer)
+        key.startsWith("reviewer") -> stringResource(R.string.teams_member_role_chip_reviewer)
+        key.startsWith("debugger") -> stringResource(R.string.teams_member_role_chip_debugger)
+        key.startsWith("documenter") -> stringResource(R.string.teams_member_role_chip_documenter)
+        key.startsWith("critic") -> stringResource(R.string.teams_member_role_chip_critic)
+        // Serbest metin: olduğu gibi.
+        else -> role.trim()
+    }
+}
+
+/**
+ * Kullanıcının yazdığı metni rol anahtarına çevir — [roleLabel]'in tersi.
+ *
+ * "Eleştirmen" yazan bir kullanıcı `critic` almalı; yoksa kemer çözülemez ve
+ * üye sessizce GENEL sete düşer (tam olarak düzeltmeye çalıştığımız sınıf).
+ * Eşleşme yoksa metin olduğu gibi anahtar olur (serbest rol cümlesi).
+ */
+@Composable
+fun roleKeyFrom(text: String): String {
+    // Etiketler composable'dan geliyor; eşlemenin kendisi saf ve testli
+    // ([MemberToolBelt.roleKeyFromText]).
+    val labels = MemberToolBelt.KNOWN_ROLES.associateWith { roleLabel(it) }
+    return MemberToolBelt.roleKeyFromText(text, labels)
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MemberBeltSection(
@@ -157,17 +210,10 @@ fun MemberBeltSection(
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MemberToolBelt.KNOWN_ROLES.forEach { known ->
-                val label = when (known) {
-                    "researcher" -> stringResource(R.string.teams_member_role_chip_researcher)
-                    "engineer" -> stringResource(R.string.teams_member_role_chip_engineer)
-                    "reviewer" -> stringResource(R.string.teams_member_role_chip_reviewer)
-                    // [F14] Yeni roller açıkça eşlenir. `else` bırakmak, yeni
-                    // bir rolü sessizce "Critic" diye çizerdi — çipler
-                    // yanlış etiketlenir, kullanıcı yanlış kemeri seçerdi.
-                    "debugger" -> stringResource(R.string.teams_member_role_chip_debugger)
-                    "documenter" -> stringResource(R.string.teams_member_role_chip_documenter)
-                    else -> stringResource(R.string.teams_member_role_chip_critic)
-                }
+                // [Rol etiketi] Etiket tek yerde: `roleLabel`. Önce burada
+                // `when` ile kopyalanıyordu; gösteren üç yer ondan habersiz
+                // kalınca aynı rol üç farklı adla okunuyordu.
+                val label = roleLabel(known)
                 val selected = role.trim().lowercase().startsWith(known)
                 TextButton(onClick = { onRoleChange(known) }) {
                     Text(if (selected) "✓ $label" else label)

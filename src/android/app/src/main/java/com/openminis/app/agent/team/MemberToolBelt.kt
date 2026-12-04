@@ -175,6 +175,28 @@ object MemberToolBelt {
         listOf("researcher", "engineer", "debugger", "documenter", "reviewer", "critic")
 
     /**
+     * [Rol etiketi · 2026-12-04] Kullanıcının yazdığı metni rol **anahtarına** çevir.
+     *
+     * Saf: etiket sözlüğü parametre olarak gelir (Android'de `stringResource`,
+     * testte düz `mapOf`). Ters yön ([roleLabel]) UI'da; burası yalnız eşleme.
+     *
+     * Neden gerekli: çip "Eleştirmen" yazıyordu ama alan `critic` tutuyordu.
+     * Alan artık görünen adı gösterdiğine göre, kullanıcı o adı **yazarsa** da
+     * anahtara dönmeli; yoksa `rolePreset` çözülemez ve üye sessizce GENEL
+     * araca düşer (düzeltmeye çalıştığımız sınıfın ta kendisi).
+     *
+     * @return anahtar; tanınmıyorsa metnin kendisi (serbest rol cümlesi).
+     */
+    fun roleKeyFromText(text: String, labels: Map<String, String>): String {
+        val t = text.trim()
+        if (t.isEmpty()) return ""
+        val hit = labels.entries.firstOrNull { (key, label) ->
+            label.equals(t, ignoreCase = true) || key.equals(t, ignoreCase = true)
+        }
+        return hit?.key ?: t
+    }
+
+    /**
      * A one-line answer to "why can this member not do X", for the refusal text.
      *
      * A refused tool that says only "not allowed" teaches nothing and produces a

@@ -166,6 +166,7 @@ fun TeamEditorScreen(
                             subtitle = memberSubtitle(
                                 context = context,
                                 member = member,
+                                roleText = roleLabel(member.role),
                                 toolCountLabel = stringResource(
                                     R.string.teams_member_tool_count,
                                     com.openminis.app.agent.team.MemberToolBelt.resolve(
@@ -279,9 +280,12 @@ private fun memberSubtitle(
     /** [37060] Already-resolved tool count, formatted by the caller: this is not
      *  a @Composable, so it cannot call stringResource itself. */
     toolCountLabel: String,
+    /** [Rol etiketi] Görünen rol adı, `roleLabel`'dan. Slug ("critic") satırda
+     *  gösterilmiyordu: kullanıcı Türkçe seçip İngilizce anahtar okuyordu. */
+    roleText: String,
 ): String {
     val parts = mutableListOf<String>()
-    if (member.role.isNotBlank()) parts += member.role
+    if (roleText.isNotBlank()) parts += roleText
     val label = modelLabel(context, member)
     if (label != null) parts += label
     // The tool count, because a member with no shell and a member with a shell
@@ -318,6 +322,8 @@ private fun MemberDialog(
     val context = LocalContext.current
     var name by remember { mutableStateOf(initial.name) }
     var role by remember { mutableStateOf(initial.role) }
+    // [Rol etiketi] Ekranda görünen ad; anahtar `role`'de durur.
+    val roleDisplay = roleLabel(role)
     var providerInstanceId by remember { mutableStateOf(initial.providerInstanceId) }
     var modelId by remember { mutableStateOf(initial.modelId) }
     // [37060] Empty = "the role decides". That is the same convention
@@ -373,9 +379,16 @@ private fun MemberDialog(
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
+                // [Rol etiketi] Alan artık **görünen** adı taşır ("Eleştirmen"),
+                // anahtarı değil ("critic"). Yazılan metin geri anahtara çevrilir:
+                // kullanıcı "Eleştirmen" yazarsa kemer yine çözülür, serbest
+                // cümle yazarsa olduğu gibi rol olur.
                 OutlinedTextField(
-                    value = role,
-                    onValueChange = { role = it.take(Team.MAX_ROLE_CHARS) },
+                    value = roleDisplay,
+                    onValueChange = { typed ->
+                        val next = roleKeyFrom(typed)
+                        role = next.take(Team.MAX_ROLE_CHARS)
+                    },
                     label = { Text(stringResource(R.string.teams_member_role)) },
                     modifier = Modifier
                         .fillMaxWidth()
