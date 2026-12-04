@@ -396,6 +396,28 @@ jobs:
       # [37094] `if: always()` is the whole point: without it the upload step is
       # skipped exactly when the compile failed, i.e. when the log is the only
       # thing worth having. 90 days is the ceiling on a public repo.
+      # [2026-12-05] **Hangi ALAN kırdı?**
+      #
+      # Parti yönteminde 10 özellik tek derlemede birleşiyor; hata çıktığında
+      # "hangisini geri alacağım" sorusu cevapsız kalıyordu. Bu adım CI
+      # günlüğünü alana göre gruplar ve iş özetine yazar. KAPATMAZ
+      # (`continue-on-error`): teşhis adımı kapı değildir — aynı bilgiyi iki
+      # kez kırmızıya çevirmek, ikinci kırmızının sebebini gizler.
+      - name: Derleme hatasını alana bağla
+        if: always()
+        continue-on-error: true
+        run: |
+          LOG=build/logs/compile.log
+          if [ -f "$LOG" ]; then
+            {
+              echo "### Derleme hatası — alan dağılımı"
+              echo '```'
+              python3 scripts/ozel/hata-alani.py --log "$LOG" --no-git || true
+              echo '```'
+              echo '> Not: bölünme hata YERİNE göredir. Kök neden başka alanda olabilir.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Scrub secrets from the logs
         # [37094] GitHub masks secrets in the LIVE log stream only. These files
         # are the copy that survives, and artifact contents are not masked. A

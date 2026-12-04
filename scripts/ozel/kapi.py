@@ -71,6 +71,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # (build sırasında üretilen dosyalar orada görünmez). Gerçek ölçüm CI'da,
     # `--apk` ile üretilen artefakt üzerinde. Kendini-sına: 5 kasıtlı vaka.
     "apk-butce": ([sys.executable, "scripts/ozel/apk-butce.py", "--kendini-sina"], True),
+    # [2026-12-05] Sınıflandırıcı raporu güvenilir olmalı: kendi sınavını
+    # geçmeyen bir teşhis aracı, yanlış alana yönlendirir (en pahalı hata).
+    "hata-alani": ([sys.executable, "scripts/ozel/hata-alani.py", "--kendini-sina"], True),
     "harita": ([sys.executable, "scripts/ozel/harita.py", "--check", "--quiet"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),
