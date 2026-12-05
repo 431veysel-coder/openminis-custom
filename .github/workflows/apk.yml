@@ -160,7 +160,7 @@ jobs:
           python3 scripts/ozel/kapi.py
           korpus yapisal ceviri apk-butce harita entegrasyon etiket
           gorunurluk oda-sozlesmesi parite kotlin cift-tanim test-kalite
-          olu-kod olu-kod-sina varlik-parite serpinti yapilacaklar
+          olu-kod olu-kod-sina varlik-parite serpinti yapilacaklar durum
 
   version-gate:
     name: Version gate (fast)

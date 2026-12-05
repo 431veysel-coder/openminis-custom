@@ -86,6 +86,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [37131] Oda sozlesmesi: her CouncilEvent en az bir odaya bagli olmali.
     # `.22`'de bir oda bos acildi cunku veri uretiliyor ama tuketilmiyordu.
     "oda-sozlesmesi": ([sys.executable, "scripts/ozel/kural_oda_sozlesmesi.py"], True),
+    # [2026-12-05] Durum defteri: sohbet özeti yerine kaynaktan üretilen devir
+    # belgesi. Kapı, defterin KENDİSİNİ denetler: kanıtsız "bitti", sonuçsuz
+    # "kontrol", kaynaksız "ölçüm" kırmızıdır. Defter yalan söylüyorsa devralan
+    # ajan da söyler — ve bu, özetin çökme biçiminden daha sinsi.
+    "durum": ([sys.executable, "scripts/ozel/durum.py", "--check"], True),
     # [37099l] Ölü kod: yalnız **bu commit'te eklenen** fonksiyonlara bakar ve
     # yalnız bilgi verir (zorunlu değil). Tüm ağaçta 250 devralınmış kayıt var;
     # hepsini kırmızı yapmak kapıyı susturur. Amaç: "yazdım, bağlamadım"
