@@ -48,8 +48,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -58,6 +61,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,6 +97,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.OutputStream
 import com.openminis.app.ui.components.MinisTextButton
+import com.openminis.app.ui.components.DocumentEditorField
 import com.openminis.app.ui.components.safeLaunchPicker
 
 private const val MAX_TEXT_PREVIEW_BYTES = 512_000 // 500 KB
@@ -111,6 +116,7 @@ fun FilePreviewScreen(
     val history = remember(item.file.absolutePath) { mutableStateListOf<FileItem>() }
     // A web link opens in the in-app browser sheet, as it does from the chat.
     var webUrl by remember { mutableStateOf<String?>(null) }
+    var editingText by remember(current.file.absolutePath) { mutableStateOf(false) }
     val back: () -> Unit = {
         if (history.isNotEmpty()) current = history.removeAt(history.lastIndex) else onBack()
     }
@@ -157,7 +163,7 @@ fun FilePreviewScreen(
         }
     }
     androidx.compose.runtime.key(current.file.absolutePath) {
-        FilePreviewContent(item = current, onBack = back, onMarkdownLink = onMarkdownLink)
+        FilePreviewContent(\n            item = current,\n            onBack = back,\n            onMarkdownLink = onMarkdownLink,\n            editingText = editingText,\n            onFinishEditing = { editingText = false },\n            onStartEditing = { editingText = true },\n        )
     }
     webUrl?.let { url ->
         com.openminis.app.ui.components.UrlPreviewSheet(url = url, onDismiss = { webUrl = null })
@@ -275,6 +281,13 @@ private fun FilePreviewContent(
                     }
                 },
                 actions = {
+                    val editableSource = item.isMarkdownFile || item.isHtmlFile ||
+                        item.isTextFile || item.isJsonFile || item.isCsvFile
+                    if (!editingText && editableSource && item.file.length() <= MAX_TEXT_PREVIEW_BYTES && item.file.canWrite()) {
+                        IconButton(onClick = onStartEditing) {
+                            Icon(Icons.Default.Edit, contentDescription = "Kaynak dosyayı düzenle")
+                        }
+                    }
                     // T142: Share works for any file — FileProvider URI +
                     // ACTION_SEND + FLAG_GRANT_READ_URI_PERMISSION. iOS parity.
                     IconButton(onClick = { shareFile(context, item) }) {
@@ -324,6 +337,9 @@ private fun FilePreviewContent(
             // Order matters: markdown / html before generic text — both are
             // technically text but warrant richer renderers.
             when {
+                editingText && (item.isMarkdownFile || item.isHtmlFile || item.isTextFile ||
+                    item.isJsonFile || item.isCsvFile) ->
+                    TextPreview(item, editable = true, onFinishEditing = onFinishEditing)
                 item.isMarkdownFile -> MarkdownPreview(item, onMarkdownLink)
                 item.isHtmlFile -> HtmlPreview(item)
                 item.isImageFile -> ImagePreview(item)
@@ -430,10 +446,18 @@ internal fun ImagePreview(item: FileItem) {
 
 // Also the file preview of the in-chat Skills sheet (SessionSkillsSheet).
 @Composable
-internal fun TextPreview(item: FileItem) {
-    var content by remember { mutableStateOf<String?>(null) }
-    var truncated by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
+internal fun TextPreview(
+    item: FileItem,
+    editable: Boolean = false,
+    onFinishEditing: () -> Unit = {},
+) {
+    var content by remember(item.file.absolutePath) { mutableStateOf<String?>(null) }
+    var draft by remember(item.file.absolutePath) { mutableStateOf("") }
+    var truncated by remember(item.file.absolutePath) { mutableStateOf(false) }
+    var error by remember(item.file.absolutePath) { mutableStateOf<String?>(null) }
+    var saving by remember(item.file.absolutePath) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     LaunchedEffect(item.file) {
         withContext(Dispatchers.IO) {
@@ -441,15 +465,65 @@ internal fun TextPreview(item: FileItem) {
                 val bytes = item.file.readBytes()
                 if (bytes.size > MAX_TEXT_PREVIEW_BYTES) {
                     content = String(bytes, 0, MAX_TEXT_PREVIEW_BYTES, Charsets.UTF_8)
+                    draft = content.orEmpty()
                     truncated = true
                 } else {
                     content = String(bytes, Charsets.UTF_8)
+                    draft = content.orEmpty()
                     truncated = false
                 }
             } catch (e: Exception) {
                 error = e.message ?: "Failed to read file"
             }
         }
+    }
+
+    if (editable && content != null && !truncated && error == null) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            DocumentEditorField(
+                value = draft,
+                onValueChange = { draft = it },
+                modifier = Modifier.fillMaxWidth().weight(1f).padding(8.dp),
+                outlined = true,
+                ownScroll = true,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                TextButton(onClick = onFinishEditing, enabled = !saving) {
+                    Text("İptal")
+                }
+                Button(
+                    onClick = {
+                        scope.launch {
+                            saving = true
+                            try {
+                                withContext(Dispatchers.IO) {
+                                    item.file.writeText(draft, Charsets.UTF_8)
+                                }
+                                content = draft
+                                Toast.makeText(context, "Dosya kaydedildi.", Toast.LENGTH_SHORT).show()
+                                onFinishEditing()
+                            } catch (e: Exception) {
+                                Toast.makeText(
+                                    context,
+                                    "Kaydedilemedi: ${e.message ?: "dosya yazma hatası"}",
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            } finally {
+                                saving = false
+                            }
+                        }
+                    },
+                    enabled = !saving && draft != content,
+                ) {
+                    if (saving) CircularProgressIndicator()
+                    else Text("Kaydet")
+                }
+            }
+        }
+        return
     }
 
     when {
