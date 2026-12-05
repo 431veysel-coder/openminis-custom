@@ -210,6 +210,16 @@ object Routes {
     /** [37089] Replay: record a chat, run it again with frozen tool outputs. */
     const val REPLAY = "ozel_replay"
 
+    /** [urun-v2 · 15] Cihaz kaynakları: profil, anlık ölçüm, karar. */
+    const val RESOURCE_GOVERNOR = "ozel_resource_governor"
+
+    /** [urun-v2 · 13] CI koşuları: uygulama içinden son durum. */
+    const val GITHUB_PANEL = "ozel_github_panel"
+
+    /** [urun-v2 · 10] Kod editörü: yol sorgu parametresi (ekran yol içerebilir). */
+    const val CODE_EDITOR = "ozel_editor?path={path}"
+    fun codeEditor(path: String) = "ozel_editor?path=${android.net.Uri.encode(path)}"
+
     /** [MINIS-OZEL 11.3.1] Settings › Minis X › Agent scope. */
     const val AGENT_SCOPE = "agent_scope"
 
@@ -1563,6 +1573,13 @@ fun AppNavigation(
                 item = item,
                 sessionId = FilePreviewHolder.currentSessionId,
                 onBack = { navController.safePopBackStack() },
+                // [urun-v2 · 10] Önizleme penceresini kapat, editörü aç:
+                // ikisi üst üste binerse geri tuşu hangisini kapatacağını
+                // bilemez (preview bir Dialog destination).
+                onEdit = { editable ->
+                    navController.safePopBackStack()
+                    navController.safeNavigate(Routes.codeEditor(editable.file.absolutePath))
+                },
             )
         }
 
@@ -1849,6 +1866,28 @@ fun AppNavigation(
                 onOpenScope = { navController.safeNavigate(Routes.AGENT_SCOPE) },
                 onOpenBudget = { navController.safeNavigate(Routes.BUDGET_LIMITS) },
                 onOpenReplay = { navController.safeNavigate(Routes.REPLAY) },
+                onOpenResourceGovernor = { navController.safeNavigate(Routes.RESOURCE_GOVERNOR) },
+                onOpenGitHubPanel = { navController.safeNavigate(Routes.GITHUB_PANEL) },
+            )
+        }
+        composable(Routes.RESOURCE_GOVERNOR) {
+            com.openminis.app.ui.settings.ResourceGovernorScreen(
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+        composable(
+            route = Routes.CODE_EDITOR,
+            arguments = listOf(navArgument("path") { type = NavType.StringType }),
+        ) { backStackEntry ->
+            val path = backStackEntry.arguments?.getString("path") ?: return@composable
+            com.openminis.app.ui.editor.CodeEditorScreen(
+                path = path,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+        composable(Routes.GITHUB_PANEL) {
+            com.openminis.app.ui.settings.GitHubPanelScreen(
+                onBack = { navController.safePopBackStack() },
             )
         }
         composable(Routes.BUDGET_LIMITS) {
