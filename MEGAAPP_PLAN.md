@@ -61,6 +61,22 @@ Evolve this Android application into a modular, local-first AI workbench. The ex
 - Performance, thermal, battery, and storage guardrails.
 - Release signing and update channel review.
 
+## Current implementation status
+
+### Phase 0 — isolated development lane
+- [x] Debug package suffix `.lab` and display name `MegaApp Lab`.
+- [x] Preserve release application ID `com.minis.x`.
+- [x] Keep all work on `ai/mcp-integration`.
+- [ ] Complete a GitHub Actions debug build and install smoke test. A successful APK artifact has not yet been produced or verified.
+
+### Phase 1 — workspace shell (first slice)
+- [x] Add a MegaApp workspace dashboard in the Android Compose app.
+- [x] Open the dashboard by default only in debuggable builds; release builds retain the original sessions-first entry.
+- [x] Add a workspace shortcut to the existing session-list toolbar.
+- [x] Connect dashboard destinations to the existing chat, projects, terminal, providers, skills, Linux/rootfs, and settings screens.
+- [ ] Implement the Studio editor/build/preview workflow; the current Studio tile is an explicit placeholder, not a working code builder.
+- [ ] Add project creation and project-file actions beyond the existing project directory.
+
 ## Current install identities
 
 | Build | Application ID | Purpose |
