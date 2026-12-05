@@ -757,6 +757,12 @@ class CouncilLoop(
         ((prompt.length + reply.length) / 3) + 16
 
     companion object {
+        /**
+         * [2026-12-05] Başkan kaç kez yeni nesle geçebilir. Üç: sonrasında durup
+         * rapor yazmak dürüst olandır — sonsuz devir sonsuz koşu demek, ve
+         * bitmeyen iş "daha çok pencere" sorunu değil **kapsam** sorunudur.
+         */
+        const val MAX_CHAIR_HANDOFFS = 3
         const val CHAIR_MAX_TOKENS = 3000
         const val SYNTHESIS_MAX_TOKENS = 6000
         const val MAX_EVIDENCE = 120
