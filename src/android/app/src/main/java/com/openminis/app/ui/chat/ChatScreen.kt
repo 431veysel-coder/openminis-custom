@@ -661,8 +661,10 @@ fun ChatScreen(
     // [2026-12-05] Görev sırası: model `plan` aracıyla yazar, çip aynı akışı
     // okur. Oturum değişince diskten tazelenir (aynı oturumda ikinci okuma yok).
     val taskPlanState by viewModel.taskPlan.collectAsState()
+    val planDocsState by viewModel.planDocs.collectAsState()
     LaunchedEffect(viewModel.currentSessionId) {
         viewModel.ensurePlanLoaded()
+        viewModel.ensurePlanDocsLoaded()
     }
     // [T-android-compact-progress] null when no compaction is running.
     val compactProgress by viewModel.compactProgress.collectAsState()
@@ -5867,10 +5869,20 @@ fun ChatScreen(
                     // olmadan iki çip yan yana yapışırdı: solda "ne kadar
                     // doluyum", sağda "ne kadar kaldı", ortada boşluk.
                     Spacer(Modifier.weight(1f))
+                    // [2026-12-05] Plan belgeleri hemen sıranın yanında: belge
+                    // "neden", sıra "şimdi". Tek dokunuşla belge → görev.
+                    PlanDocsChip(
+                        docs = planDocsState,
+                        onCreate = { title, body -> viewModel.createPlanDoc(title, body); Unit },
+                        onExport = { doc -> viewModel.exportPlanDoc(doc) },
+                        onDelete = { doc -> viewModel.deletePlanDoc(doc) },
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
                     TaskPlanChip(
                         plan = taskPlanState,
                         onToggle = { next -> viewModel.saveTaskPlan(next) },
-                        modifier = Modifier.padding(end = 2.dp, bottom = 4.dp),
+                        onOpenDocs = null,
+                        modifier = Modifier.padding(start = 4.dp, end = 2.dp, bottom = 4.dp),
                     )
                 }
 

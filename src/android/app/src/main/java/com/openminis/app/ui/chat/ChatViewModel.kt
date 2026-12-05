@@ -6592,6 +6592,10 @@ class ChatViewModel(
 
     init {
         loadSession()
+        // [2026-12-05] Görev sırası: istem kurulmadan önce diskten yükle.
+        // Aksi hâlde ilk turda istem "boş plan" der, model listeyi sıfırdan
+        // yazar ve önceki ilerleme görünmez olur.
+        viewModelScope.launch { runCatching { ensurePlanLoaded() } }
         // [T-android-context-usage-hint] Loop-END path for the usage line.
         //
         // Driven off the isStreaming EDGE rather than hooked into each
@@ -6824,6 +6828,37 @@ class ChatViewModel(
 
     /** Oturum değişince planı diskten tazele. Aynı oturumda ikinci kez okumaz. */
     suspend fun ensurePlanLoaded() = planStore.load(activeSessionId)
+
+    // ---- [2026-12-05] Plan belgeleri -------------------------------------
+    private val planDocStore by lazy {
+        com.openminis.app.agent.plan.PlanDocStore(context.applicationContext)
+    }
+
+    /** Plan belgeleri — sağ alttaki ikinci çip. */
+    val planDocs: kotlinx.coroutines.flow.StateFlow<List<com.openminis.app.agent.plan.PlanDoc>> =
+        planDocStore.docs
+
+    suspend fun ensurePlanDocsLoaded() = planDocStore.load(activeSessionId)
+
+    suspend fun createPlanDoc(title: String, body: String): Boolean {
+        ensurePlanDocsLoaded()
+        val (_, doc) = planDocStore.create(title, body)
+        return doc != null
+    }
+
+    /**
+     * Belgeyi görev sırasına aktarır. Dönüş **kullanıcıya gösterilecek cümle**;
+     * sessiz başarı, "aktardım mı" sorusunu bırakır.
+     */
+    suspend fun exportPlanDoc(doc: com.openminis.app.agent.plan.PlanDoc): String {
+        ensurePlanLoaded()
+        val (_, message) = planDocStore.export(doc, planStore.plan.value, planStore)
+        return message
+    }
+
+    suspend fun deletePlanDoc(doc: com.openminis.app.agent.plan.PlanDoc) {
+        planDocStore.delete(doc.id)
+    }
 
     /** Kullanıcı çipten bir görevi işaretlediğinde. Dönüş: yazıldı mı. */
     suspend fun saveTaskPlan(next: com.openminis.app.agent.plan.TaskPlan): Boolean =
@@ -17968,6 +18003,14 @@ Memory system (currently DISABLED):
         // Metin anahtar kapalıyken boş: kapalı bir özelliği anlatmak modele
         // yapamayacağı bir şeyi düşündürür (`.14` STATION dersi).
         val virtualScreenSection = com.openminis.app.screen.VirtualScreenPrompt.section(context)
+        // [2026-12-05] Görev sırası. Bu satır olmadan `plan` aracı şemada
+        // görünüyor ama model ne işe yaradığını bilmiyordu — ölçülen arıza:
+        // çip boş kaldı, kullanıcı "hiçbir şey yapılmamış" dedi. Durum satırı
+        // her istemde tazelenir; yalnız açık işler yazılır.
+        val planSection = com.openminis.app.agent.plan.PlanPrompt.section(
+            plan = planStore.plan.value,
+            enabled = true,
+        )
         // [T-tools-granular-switches] The prompt must not advertise a tool the
         // schema does not carry. With browser_use switched off, the model would
         // otherwise be told it has a browser, find none in the schema, and
@@ -18109,7 +18152,7 @@ Environment variables:
 - Shell environment variables may contain sensitive API keys, tokens, or passwords. NEVER echo, print, cat, or otherwise output their values to stdout/stderr. Always reference them by variable name (e.g. ${'$'}API_KEY) inside scripts or commands — never inline the literal value.
 - When a skill or task requires an environment variable that is not set, tell the user which variable is missing and provide a tappable deep link to create it: [Set ENV_NAME](minis://settings/environments?create_key=ENV_NAME&create_value=) — the user can tap it to open the Environment Variables page with the key pre-filled.
 - Settings deep links: when you tell the user "go to Settings → X" or want to point them at a specific setting, prefer a Markdown link `[Label](minis://settings/<path>)` over plain prose. Available paths: providers (list), providers/<instanceId> (one provider), model-groups (incl. Agent Loop), model-groups/<groupId>, usage (token usage), skills, memory, storage, shared-folders (Shared Folders: /var/minis/{shared,skills,memory}), mount-external (Mount External Folders), logs, appearance, background, about, permissions, environments[?create_key=K&create_value=V[&create_note=N]], rootfs (also reachable as mirrors), network (Network Routing: Restore Direct Connections, Diagnose Network, default route, per-feature and per-provider routes), tailscale, proxy (upstream proxies), dns (Shell Container DNS). Unknown paths fall back to Settings home, but prefer the exact path so users land where they want. These settings/action links are app deep links — render them as Markdown links in chat (same action-vs-resource rule as the minis:// section above: only /var/minis resource URLs may go to browser_use).
-- To check if a variable is set, use `[ -n "${'$'}VAR" ] && echo 'set' || echo 'not set'`. NEVER use echo ${'$'}VAR, printenv VAR, or any command that would output the actual value into the conversation context.${memorySystemSection}${notesSection}${termuxSection}${virtualScreenSection}
+- To check if a variable is set, use `[ -n "${'$'}VAR" ] && echo 'set' || echo 'not set'`. NEVER use echo ${'$'}VAR, printenv VAR, or any command that would output the actual value into the conversation context.${memorySystemSection}${notesSection}${termuxSection}${virtualScreenSection}${planSection}
 
 Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended, so in-app scheduled scripts may not run as expected. For follow-ups and recurring prompts, run `minis-scheduled create …` via shell_execute: it fires through a system alarm, so it runs a new turn even when Minis is in the background or closed (a force-stop cancels pending tasks until the app is next opened). For a plain reminder that only needs to notify the user, running `android-alarm` via shell_execute (the system Clock app) or a system-level schedule (Google Calendar event, Tasker automation, etc.) also works. (Waiting or polling WITHIN the current turn is different — that is what shell_execute `delay` chains are for, per the shell_execute notes above.)"""
 

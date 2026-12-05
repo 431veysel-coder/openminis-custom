@@ -3651,4 +3651,20 @@
     <string name="ctx_meter_write_failed">Could not write (permission or disk)</string>
     <string name="teams_ready_header">Ready teams</string>
     <string name="teams_ready_title">Created on first open</string>
+    <string name="plan_running_for">running %1$d min</string>
+    <string name="plan_docs_open">Plans</string>
+    <string name="plan_docs_title">Plans — %1$d</string>
+    <string name="plan_docs_empty">No plan document yet. Write one, and its steps become the task order.</string>
+    <string name="plan_docs_new">New plan</string>
+    <string name="plan_docs_create">Save</string>
+    <string name="plan_docs_name">Title</string>
+    <string name="plan_docs_body">Plan document</string>
+    <string name="plan_docs_hint">Each line like `- [ ] step` becomes a task. Headings and prose stay in the document.</string>
+    <string name="plan_docs_export">Send to task order</string>
+    <string name="plan_docs_delete">Delete</string>
+    <string name="plan_docs_line">%1$d steps · %2$s</string>
+    <string name="plan_status_open">open</string>
+    <string name="plan_status_partial">half done</string>
+    <string name="plan_status_done">done</string>
+    <string name="plan_status_dropped">dropped</string>
 </resources>

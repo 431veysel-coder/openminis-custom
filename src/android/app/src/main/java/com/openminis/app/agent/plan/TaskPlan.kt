@@ -97,6 +97,21 @@ data class PlanNode(
     val proof: String = "",
     /** Varyant grubu: aynı anahtar = aynı işin alternatifleri. */
     val variantGroup: String = "",
+    /**
+     * [2026-12-05] **Şu an ne yapılıyor** — canlı durum satırı.
+     *
+     * Kullanıcının şikâyeti: "görevler görünüyor ama bitti mi devam mı ediyor,
+     * hangi işlemde, belli değil". Durum (`state`) **hangi aşamada** olduğunu
+     * söyler, `detail` **ne yapıldığını**. İkisi ayrı: `DOING` + "CI bekleniyor"
+     * ile `DOING` + "dosya okunuyor" aynı renkte ama farklı iştir.
+     *
+     * Boş olabilir; boşsa satır gösterilmez (uydurma metin yazılmaz).
+     */
+    val detail: String = "",
+    /** `DOING`'e geçiş anı (ms). 0 = bilinmiyor; süre uydurulmaz. */
+    val startedAtMs: Long = 0L,
+    /** `DONE`/`SKIPPED` anı (ms). 0 = bilinmiyor. */
+    val closedAtMs: Long = 0L,
 ) {
     val isLeaf: Boolean get() = children.isEmpty()
 
@@ -176,11 +191,53 @@ data class TaskPlan(
      * Görevi bitirir. **Kanıtsız bitmez**: boş `proof` → düğüm `DOING` olur.
      * Dönüş `false` ise çağıran modele "kanıt yaz" demeli.
      */
-    fun complete(id: String, proof: String): Pair<TaskPlan, Boolean> {
+    fun complete(id: String, proof: String, nowMs: Long = 0L): Pair<TaskPlan, Boolean> {
         val clean = proof.trim()
         if (clean.isEmpty()) return update(id) { it.copy(state = PlanState.DOING) } to false
-        return update(id) { it.copy(state = PlanState.DONE, proof = clean) } to true
+        return update(id) {
+            it.copy(
+                state = PlanState.DONE,
+                proof = clean,
+                detail = "",
+                closedAtMs = if (nowMs > 0L) nowMs else it.closedAtMs,
+            )
+        } to true
     }
+
+    /**
+     * [2026-12-05] "Üzerinde çalışıyorum" — durumu ve **ne yapıldığını** yazar.
+     *
+     * `detail` kırpılır: canlı satır tek satırdır, paragraf değil. Boş metin
+     * önceki açıklamayı SİLMEZ (model "durumu güncelle" derken cümleyi
+     * unutmuşsa bilgi kaybı olmamalı).
+     */
+    fun start(id: String, detail: String = "", nowMs: Long = 0L): TaskPlan = update(id) {
+        it.copy(
+            state = PlanState.DOING,
+            detail = detail.trim().take(80).ifEmpty { it.detail },
+            startedAtMs = if (it.startedAtMs > 0L) it.startedAtMs else nowMs,
+            closedAtMs = 0L,
+        )
+    }
+
+    /**
+     * Bekleyen bir işi yeniden açar (kullanıcı yanlış işaretlediyse).
+     * `closedAtMs` sıfırlanır; kanıt **korunur** — silmek, kullanıcının
+     * yazdığı cümleyi onayı olmadan yok etmek olurdu.
+     */
+    fun reopen(id: String): TaskPlan = update(id) {
+        it.copy(state = PlanState.PENDING, closedAtMs = 0L, detail = "")
+    }
+
+    /** `DOING` başlangıcından bu yana geçen süre (dk); bilinmiyorsa null. */
+    fun runningMinutes(id: String, nowMs: Long): Int? {
+        val node = find(id) ?: return null
+        if (node.state != PlanState.DOING || node.startedAtMs <= 0L || nowMs <= node.startedAtMs) return null
+        return ((nowMs - node.startedAtMs) / 60_000L).toInt()
+    }
+
+    /** Açık iş sayısı — çipte "3/7" ile birlikte "2 çalışıyor" demek için. */
+    fun doingCount(): Int = leaves().count { it.first.state == PlanState.DOING }
 
     /**
      * Bir varyantı seçer: aynı [PlanNode.variantGroup] içindeki diğer açık
@@ -277,6 +334,9 @@ data class TaskPlan(
                 children = (0 until kids.length()).mapNotNull { kids.optJSONObject(it)?.let(::nodeFrom) },
                 proof = o.optString("proof", ""),
                 variantGroup = o.optString("group", ""),
+                detail = o.optString("detail", ""),
+                startedAtMs = o.optLong("startedAt", 0L),
+                closedAtMs = o.optLong("closedAt", 0L),
             )
         }
 
@@ -286,6 +346,9 @@ data class TaskPlan(
             put("state", state.wire)
             put("kind", kind.wire)
             if (proof.isNotBlank()) put("proof", proof)
+            if (detail.isNotBlank()) put("detail", detail)
+            if (startedAtMs > 0L) put("startedAt", startedAtMs)
+            if (closedAtMs > 0L) put("closedAt", closedAtMs)
             if (variantGroup.isNotBlank()) put("group", variantGroup)
             if (children.isNotEmpty()) {
                 put("children", JSONArray().also { arr -> children.forEach { arr.put(it.toJson()) } })

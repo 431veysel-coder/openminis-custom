@@ -49,7 +49,8 @@ object PlanTool {
             "set (replace the whole tree — pass `tasks`, each {title, kind, group, children:[...]}; " +
             "the same title keeps its id, state and proof, so re-sending the tree does not reset progress), " +
             "done (finish one task: pass `title` and a short `proof` — a task never completes without proof), " +
-            "start (mark one task as being worked on), " +
+            "start (mark one task as being worked on — pass `title` and a short `detail` of what you are " +
+            "doing right now, e.g. 'reading ChatViewModel'; the user sees this line live), " +
             "pick (choose one variant in a group: pass `title`; the other variants of the same group are skipped), " +
             "next (returns the task to do now), " +
             "clear (delete the plan). " +
@@ -75,6 +76,12 @@ object PlanTool {
                 "string",
                 "For done / start / pick: the task title exactly as it appears in the plan.",
             ),
+            "detail" to AgentToolParam(
+                "string",
+                "For action=start (and optional for set): one short line of what is happening RIGHT NOW " +
+                    "('running tests', 'waiting for CI', 'writing PlanDoc'). Max 80 chars. " +
+                    "Leave empty to keep the previous line.",
+            ),
             "proof" to AgentToolParam(
                 "string",
                 "For action=done: a short checkable result — 'CI green', '24 tests pass', " +
@@ -82,7 +89,7 @@ object PlanTool {
             ),
         ),
         required = listOf("tool_title", "action"),
-        propertyOrdering = listOf("tool_title", "action", "tasks", "title", "proof"),
+        propertyOrdering = listOf("tool_title", "action", "tasks", "title", "detail", "proof"),
     )
 
     data class ToolResult(val success: Boolean, val output: String)
@@ -124,7 +131,7 @@ object PlanTool {
                             "(ör. 'CI yeşil', '12 test geçti', 'dosya: docs/X.md').",
                     )
                 }
-                val (next, ok) = current.complete(node.id, proof)
+                val (next, ok) = current.complete(node.id, proof, System.currentTimeMillis())
                 store.save(next)
                 ToolResult(ok, summary(next))
             }
@@ -132,7 +139,13 @@ object PlanTool {
             "start" -> {
                 val node = resolve(current, args.optString("title", ""))
                     ?: return ToolResult(false, "Görev bulunamadı")
-                val next = current.update(node.id) { it.copy(state = PlanState.DOING) }
+                // [2026-12-05] `detail` canlı satırdır: kullanıcı "hangi işlemde"
+                // sorusunun cevabını buradan görür. Boşsa önceki satır korunur.
+                val next = current.start(
+                    node.id,
+                    detail = args.optString("detail", ""),
+                    nowMs = System.currentTimeMillis(),
+                )
                 store.save(next)
                 ToolResult(true, summary(next))
             }
@@ -228,7 +241,8 @@ object PlanTool {
                 PlanState.PENDING -> "[ ]"
             }
             val kind = if (n.kind == PlanKind.MAIN) "" else " (${n.kind.wire})"
-            lines += "  ".repeat(d) + "$mark ${n.title}$kind"
+            val detail = if (n.detail.isNotBlank()) " — ${n.detail}" else ""
+            lines += "  ".repeat(d) + "$mark ${n.title}$kind$detail"
         }
         next?.let { lines += "Sıradaki: ${it.title}" }
         return lines.joinToString("\n")

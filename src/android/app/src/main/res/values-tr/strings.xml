@@ -2963,4 +2963,20 @@
     <string name="ctx_meter_write_failed">Yazılamadı (yetki ya da disk)</string>
     <string name="teams_ready_header">Hazır ekipler</string>
     <string name="teams_ready_title">İlk açılışta kuruldu</string>
+    <string name="plan_running_for">%1$d dk çalışıyor</string>
+    <string name="plan_docs_open">Planlar</string>
+    <string name="plan_docs_title">Planlar — %1$d</string>
+    <string name="plan_docs_empty">Henüz plan belgesi yok. Bir tane yaz; maddeleri görev sırasına dönüşür.</string>
+    <string name="plan_docs_new">Yeni plan</string>
+    <string name="plan_docs_create">Kaydet</string>
+    <string name="plan_docs_name">Başlık</string>
+    <string name="plan_docs_body">Plan belgesi</string>
+    <string name="plan_docs_hint">`- [ ] adım` biçimindeki her satır bir görev olur. Başlıklar ve düz metin belgede kalır.</string>
+    <string name="plan_docs_export">Görev sırasına aktar</string>
+    <string name="plan_docs_delete">Sil</string>
+    <string name="plan_docs_line">%1$d adım · %2$s</string>
+    <string name="plan_status_open">açık</string>
+    <string name="plan_status_partial">yarım</string>
+    <string name="plan_status_done">bitti</string>
+    <string name="plan_status_dropped">vazgeçildi</string>
 </resources>
