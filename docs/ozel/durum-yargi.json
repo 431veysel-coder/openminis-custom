@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g59 Koşarken yönlendirme: tur sınırında enjeksiyon, akış kesilmez",
+   "kaynak": "dosya:agent/steering/SteeringQueue.kt",
+   "kanit": "10 test; .118 CI yeşil"
+  },
+  {
    "baslik": "g45 PRoot --kill-on-exit + konuk TMPDIR=/tmp (4 spawn yolu)",
    "kaynak": "dosya:sandbox/PRootKernel.kt#pinGuestTmp",
    "kanit": "GuestTempPinTest 4 vaka; .117 CI yeşil"
@@ -412,12 +417,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.117 / 37197",
+   "deger": "1.15-ozel.118 / 37198",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45934411 bayt",
+   "deger": "45938471 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {
