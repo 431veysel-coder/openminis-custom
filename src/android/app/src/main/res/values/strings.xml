@@ -3626,4 +3626,27 @@
     <string name="teams_member_unarchive">Bring back</string>
     <string name="teams_duplicate">Duplicate team</string>
     <string name="council_sc_tokens">%1$d tokens</string>
+    <!-- [2026-12-05] Bağlam ölçeri: üç sayı ayrı. -->
+    <string name="ctx_meter_label">Context %1$d%% full</string>
+    <string name="ctx_meter_title">Context %1$d%%</string>
+    <string name="ctx_meter_numbers">%1$s / %2$s tokens</string>
+    <string name="ctx_meter_of_window">of a %1$s window</string>
+    <string name="ctx_meter_output_reserve">Reserved for the reply: %1$s</string>
+    <string name="ctx_meter_sendable_left">Left to send: %1$s</string>
+    <string name="ctx_meter_unknown_window">Unknown window: no percentage is guessed</string>
+    <!-- [2026-12-05] Görev sırası -->
+    <string name="plan_chip_label">Task order %1$d of %2$d</string>
+    <string name="plan_chip_empty">Task order</string>
+    <string name="plan_dialog_title">Task order — %1$d/%2$d</string>
+    <string name="plan_next">Next: %1$s</string>
+    <string name="plan_no_next">No task left.</string>
+    <string name="plan_kind_side">side</string>
+    <string name="plan_kind_variant">variant</string>
+    <string name="plan_tap_to_close">Tap a task to mark it done or reopen it.</string>
+    <string name="plan_empty_hint">Nothing planned yet. Ask for a job with more than two steps and the order appears here.</string>
+    <string name="plan_user_proof">marked by the user</string>
+    <string name="ctx_meter_export">Export context</string>
+    <string name="ctx_meter_close">Close</string>
+    <string name="ctx_meter_written">Written: %1$s</string>
+    <string name="ctx_meter_write_failed">Could not write (permission or disk)</string>
 </resources>

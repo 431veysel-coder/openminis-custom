@@ -68,13 +68,15 @@ internal fun ContextMeterChip(
 
     var showSheet by remember { mutableStateOf(false) }
     var written by remember { mutableStateOf<String?>(null) }
+    // Hata metni de kaynaktan gelir: gömülü Türkçe cümle 23 dilde yanlış olurdu.
+    val failedText = stringResource(R.string.ctx_meter_write_failed)
     val scope = rememberCoroutineScope()
     val tint = when (usage.tier) {
         ContextUsage.Tier.CRITICAL -> MaterialTheme.colorScheme.error
         ContextUsage.Tier.WARNING -> MaterialTheme.colorScheme.tertiary
         ContextUsage.Tier.NORMAL -> MaterialTheme.colorScheme.onSurfaceVariant
     }
-    val label = "Bağlam %${usage.percent} dolu"
+    val label = stringResource(R.string.ctx_meter_label, usage.percent)
 
     Row(
         modifier = modifier
@@ -111,30 +113,43 @@ internal fun ContextMeterChip(
     if (showSheet) {
         AlertDialog(
             onDismissRequest = { showSheet = false },
-            title = { Text("Bağlam %${usage.percent}") },
+            title = { Text(stringResource(R.string.ctx_meter_title, usage.percent)) },
             text = {
+                // [2026-12-05] Üç sayı ayrı gösterilir: kullanılan jeton,
+                // pencerenin kendisi ve **cevaba ayrılan**. Tek satırda
+                // "kalan" demek, cevap payını gizleyip fazla iyimser olurdu.
                 Column {
                     Text(
-                        "${kisaSayi(usage.usedTokens)} / ${kisaSayi(usage.windowTokens)} jeton",
+                        stringResource(
+                            R.string.ctx_meter_numbers,
+                            kisaSayi(usage.usedTokens),
+                            kisaSayi(usage.usableTokens),
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        "Kalan: ${kisaSayi((usage.windowTokens - usage.usedTokens).coerceAtLeast(0))} jeton",
+                        stringResource(R.string.ctx_meter_of_window, kisaSayi(usage.windowTokens)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (usage.tier != ContextUsage.Tier.NORMAL) {
+                    if (usage.outputReserve > 0) {
                         Text(
-                            "Doluluk yükseldi. Sıkıştırma geçmişi özetler ve ayrıntı kaybolur; " +
-                                "devir bağlamı numaralı bir dosyaya yazıp temiz başlar.",
+                            stringResource(R.string.ctx_meter_output_reserve, kisaSayi(usage.outputReserve)),
                             style = MaterialTheme.typography.bodySmall,
-                            color = tint,
-                            modifier = Modifier.padding(top = 8.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    Text(
+                        stringResource(
+                            R.string.ctx_meter_sendable_left,
+                            kisaSayi((usage.usableTokens - usage.usedTokens).coerceAtLeast(0)),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tint,
+                    )
                     written?.let {
                         Text(
-                            "Yazıldı: $it",
+                            stringResource(R.string.ctx_meter_written, it),
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(top = 8.dp),
                         )
@@ -147,16 +162,16 @@ internal fun ContextMeterChip(
                         enabled = written == null,
                         onClick = {
                             scope.launch {
-                                written = onExport() ?: "yazılamadı (yetki ya da disk)"
+                                written = onExport() ?: failedText
                             }
                         },
-                    ) { Text(if (written == null) "Bağlamı devret" else "Yazıldı") }
+                    ) { Text(stringResource(R.string.ctx_meter_export)) }
                 } else {
-                    TextButton(onClick = { showSheet = false }) { Text("Kapat") }
+                    TextButton(onClick = { showSheet = false }) { Text(stringResource(R.string.ctx_meter_close)) }
                 }
             },
             dismissButton = if (onExport != null) {
-                { TextButton(onClick = { showSheet = false }) { Text("Kapat") } }
+                { TextButton(onClick = { showSheet = false }) { Text(stringResource(R.string.ctx_meter_close)) } }
             } else null,
         )
     }

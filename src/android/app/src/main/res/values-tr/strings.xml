@@ -2938,4 +2938,27 @@
     <string name="teams_member_unarchive">Geri al</string>
     <string name="teams_duplicate">Ekibi çoğalt</string>
     <string name="council_sc_tokens">%1$d jeton</string>
+    <!-- [2026-12-05] Bağlam ölçeri: üç sayı ayrı. -->
+    <string name="ctx_meter_label">Bağlam %%%1$d dolu</string>
+    <string name="ctx_meter_title">Bağlam %%%1$d</string>
+    <string name="ctx_meter_numbers">%1$s / %2$s jeton</string>
+    <string name="ctx_meter_of_window">%1$s pencerenin içinde</string>
+    <string name="ctx_meter_output_reserve">Cevaba ayrılan: %1$s</string>
+    <string name="ctx_meter_sendable_left">Gönderilebilir kalan: %1$s</string>
+    <string name="ctx_meter_unknown_window">Pencere bilinmiyor: yüzde uydurulmaz</string>
+    <!-- [2026-12-05] Görev sırası -->
+    <string name="plan_chip_label">Görev sırası %1$d/%2$d</string>
+    <string name="plan_chip_empty">Görev sırası</string>
+    <string name="plan_dialog_title">Görev sırası — %1$d/%2$d</string>
+    <string name="plan_next">Sıradaki: %1$s</string>
+    <string name="plan_no_next">Sırada iş yok.</string>
+    <string name="plan_kind_side">yan</string>
+    <string name="plan_kind_variant">varyant</string>
+    <string name="plan_tap_to_close">Bir göreve dokun: bitir ya da yeniden aç.</string>
+    <string name="plan_empty_hint">Henüz plan yok. İki adımdan uzun bir iş isteyince sıra burada görünür.</string>
+    <string name="plan_user_proof">kullanıcı işaretledi</string>
+    <string name="ctx_meter_export">Bağlamı devret</string>
+    <string name="ctx_meter_close">Kapat</string>
+    <string name="ctx_meter_written">Yazıldı: %1$s</string>
+    <string name="ctx_meter_write_failed">Yazılamadı (yetki ya da disk)</string>
 </resources>

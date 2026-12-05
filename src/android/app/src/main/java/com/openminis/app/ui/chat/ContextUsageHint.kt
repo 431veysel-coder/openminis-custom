@@ -24,9 +24,24 @@ package com.openminis.app.ui.chat
 internal data class ContextUsage(
     val usedTokens: Int,
     val windowTokens: Int,
+    /**
+     * [2026-12-05] **Cevaba ayrılan jeton.** Kullanıcının tespiti: okuma boyutu,
+     * yazma boyutu ve işlem yapabilme boyutu farklıdır. Gösterge eskiden
+     * pencerenin tamamına bölüyordu; 128k pencerede 100k jeton "%78" görünüp
+     * **gönderilemiyordu** çünkü cevap için de yer gerekiyor. Oran artık
+     * `pencere − rezerv` üzerinden.
+     *
+     * 0 = bilinmiyor; o zaman eski davranış (pencere) korunur, uydurma rezerv
+     * uygulanmaz.
+     */
+    val outputReserve: Int = 0,
 ) {
+    /** Gerçekten istem için kullanılabilen bütçe. Rezerv bilinmiyorsa pencere. */
+    val usableTokens: Int
+        get() = if (outputReserve > 0 && windowTokens > outputReserve) windowTokens - outputReserve else windowTokens
+
     val fraction: Double
-        get() = if (windowTokens > 0) usedTokens.toDouble() / windowTokens.toDouble() else 0.0
+        get() = if (usableTokens > 0) usedTokens.toDouble() / usableTokens.toDouble() else 0.0
 
     val percent: Int
         get() = Math.round(fraction * 100).toInt()
@@ -67,10 +82,10 @@ internal data class ContextUsage(
          * 0". A missing measurement must look like no measurement, never like
          * an empty context.
          */
-        fun from(usedTokens: Int, windowTokens: Int?): ContextUsage? {
+        fun from(usedTokens: Int, windowTokens: Int?, outputReserve: Int = 0): ContextUsage? {
             if (usedTokens <= 0) return null
             if (windowTokens == null || windowTokens <= 0) return null
-            return ContextUsage(usedTokens, windowTokens)
+            return ContextUsage(usedTokens, windowTokens, outputReserve.coerceAtLeast(0))
         }
     }
 }

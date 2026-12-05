@@ -2337,7 +2337,11 @@ class ChatViewModel(
                 // Re-resolve the window on every emission: switching model or
                 // editing a group's contextLimitTokens changes the denominator
                 // without changing the token count, and the glow must follow.
-                ContextUsage.from(tokens, effectiveContextWindowTokens())
+                // [2026-12-05] Rezerv, ıskartacı (ContextTrimPlanner) ile AYNI
+                // kaynaktan: sağlayıcı tavanı, genel tavanla sınırlı. İki ayrı
+                // hesap iki ayrı gerçek anlatır — kullanıcı "78%" görürken
+                // sağlayıcı 400 dönerse hangisi doğru bilinmez.
+                ContextUsage.from(tokens, effectiveContextWindowTokens(), currentOutputReserve())
             }
             .stateIn(
                 viewModelScope,
@@ -4076,6 +4080,20 @@ class ChatViewModel(
      *      on Android — persisted by the group editor but never consulted at
      *      runtime.
      */
+    /**
+     * [2026-12-05] Cevaba ayrılan jeton — `ContextUsage` ve gösterge için.
+     *
+     * `ContextTrimPlanner.watermarks` bunu zaten düşüyordu; gösterge düşmüyordu.
+     * Tek kaynak: sağlayıcının etkin çıktı tavanı, genel tavanla sınırlı.
+     * Bilinmiyorsa **0** döner: gösterge eski davranışa (pencere) düşer,
+     * uydurma rezerv istemi daraltmaz.
+     */
+    private fun currentOutputReserve(): Int {
+        val provider = currentProvider ?: return 0
+        val model = currentModel ?: return 0
+        return minOf(GLOBAL_MAX_TOKENS_CEILING, provider.effectiveMaxOutputTokens(model)).coerceAtLeast(0)
+    }
+
     private fun effectiveContextWindowTokens(): Int? = resolvedContextWindow()?.first
 
     /**
@@ -6791,6 +6809,26 @@ class ChatViewModel(
      * `/var/minis/{attachments,workspace,...}` mounts, browser artifacts, and
      * the PersistentShell all land in a single directory that survives re-entry.
      */
+    // ---- [2026-12-05] Görev sırası (sağ alt çip) -------------------------
+    //
+    // Model `plan` aracıyla yazar, ekran aynı `StateFlow`'u okur. Ayrı bir
+    // kopya tutmak "model güncelledi, çip eskisini gösteriyor" sınıfını
+    // üretirdi; bu depoda koşu listesinde bir kez yaşandı.
+    private val planStore by lazy {
+        com.openminis.app.agent.plan.PlanStore(context.applicationContext)
+    }
+
+    /** Sağ alttaki çipin okuduğu plan. */
+    val taskPlan: kotlinx.coroutines.flow.StateFlow<com.openminis.app.agent.plan.TaskPlan> =
+        planStore.plan
+
+    /** Oturum değişince planı diskten tazele. Aynı oturumda ikinci kez okumaz. */
+    suspend fun ensurePlanLoaded() = planStore.load(activeSessionId)
+
+    /** Kullanıcı çipten bir görevi işaretlediğinde. Dönüş: yazıldı mı. */
+    suspend fun saveTaskPlan(next: com.openminis.app.agent.plan.TaskPlan): Boolean =
+        planStore.save(next)
+
     internal val activeSessionId: String
         get() = realSessionId.ifEmpty { sessionId }
 
@@ -15040,6 +15078,14 @@ class ChatViewModel(
                     toolDisabledResult("browser_use")
                 }
             "memory_write" -> executeMemoryWriteTool(argsJson)
+            // [2026-12-05] Görev sırası. Şema her zaman açık; dağıtıcıda
+            // ayrıca kapı yok, çünkü liste kullanıcının kendi ekranıdır ve
+            // kapatılabilir bir yetki değil (notların aksine).
+            com.openminis.app.tools.PlanTool.NAME -> {
+                ensurePlanLoaded()
+                val r = com.openminis.app.tools.PlanTool.execute(argsJson, planStore)
+                ToolExecutionResult(output = r.output, success = r.success)
+            }
             // [MINIS-OZEL 11.1] The notebook. Gated at the dispatcher as well as
             // the schema, for the same replay reason as browser_use above.
             com.openminis.app.tools.NoteTool.NAME ->

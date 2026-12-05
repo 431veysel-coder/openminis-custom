@@ -658,6 +658,12 @@ fun ChatScreen(
     // the discrete, generation-keyed placeholder line.
     val contextUsage by viewModel.contextUsage.collectAsState()
     val contextUsageHint by viewModel.contextUsageHint.collectAsState()
+    // [2026-12-05] Görev sırası: model `plan` aracıyla yazar, çip aynı akışı
+    // okur. Oturum değişince diskten tazelenir (aynı oturumda ikinci okuma yok).
+    val taskPlanState by viewModel.taskPlan.collectAsState()
+    LaunchedEffect(viewModel.currentSessionId) {
+        viewModel.ensurePlanLoaded()
+    }
     // [T-android-compact-progress] null when no compaction is running.
     val compactProgress by viewModel.compactProgress.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -5857,6 +5863,15 @@ fun ChatScreen(
                             modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
                         )
                     }
+                    // [2026-12-05] Görev sırası — satırın SAĞ ucu. Ayırıcı
+                    // olmadan iki çip yan yana yapışırdı: solda "ne kadar
+                    // doluyum", sağda "ne kadar kaldı", ortada boşluk.
+                    Spacer(Modifier.weight(1f))
+                    TaskPlanChip(
+                        plan = taskPlanState,
+                        onToggle = { next -> viewModel.saveTaskPlan(next) },
+                        modifier = Modifier.padding(end = 2.dp, bottom = 4.dp),
+                    )
                 }
 
                 // T13 banner moved INSIDE the LazyColumn so it renders at the
