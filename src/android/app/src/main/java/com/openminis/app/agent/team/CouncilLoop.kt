@@ -116,7 +116,20 @@ class CouncilLoop(
          */
         budgetFor: (TeamMember) -> TeamContextBudget? = { null },
         onEvent: (CouncilEvent) -> Unit = {},
+        /**
+         * [2026-12-05] Sağlayıcı başına eşzamanlılık. Boş = yalnız dalga boyu.
+         * Dolu ise dalga alt partilere bölünür: aynı sağlayıcıya limitinden
+         * fazla paralel istek gitmez; hiçbir üye düşmez, sırası değişir.
+         */
+        providerLimits: Map<String, ProviderConcurrency.Limit> = emptyMap(),
+        /** [2026-12-05] Başkanın gönderilebilir istem bütçesi (null = bilinmiyor). */
+        chairUsableTokens: Int? = null,
     ): CouncilOutcome {
+        // Başkan dosyası: üye başına pay + tür payı + toplam tavan. Taşan satır
+        // silinmez, sayılır (sessiz kırpma yok). `run()` gövdesinde çünkü
+        // başkan çağrısı burada; `runRound` yalnız dalgaları bekler.
+        var dossier = ChairDossier(runKey = "kol")
+        var chairHandoffsLeft = MAX_CHAIR_HANDOFFS
         val events = mutableListOf<CouncilEvent>()
         fun emit(e: CouncilEvent) {
             // [37131 · Ofis] Damga TEK yerde basılır. Dokuz olay tipinin her
@@ -310,7 +323,9 @@ class CouncilLoop(
                     }
                 }
             }
-            val lastCtx = positions.mapNotNull { it.promptTokens?.takeIf { t -> t > 0 } }.maxOrNull()
+            // Basınç ölçüsü: sağlayıcının bildirdiği jeton (yoksa 0 → karar
+            // "ölçüm yok" der, engellemez). Tahmini sayı burada kullanılmaz.
+            val lastCtx = positions.mapNotNull { it.tokens.takeIf { t -> t > 0 } }.maxOrNull()
             val verdict = ChairContinuation.decide(
                 usedTokens = lastCtx ?: 0,
                 usableTokens = chairUsableTokens,
@@ -455,13 +470,7 @@ class CouncilLoop(
          * düşmez, yalnız sırası değişir.
          */
         providerLimits: Map<String, ProviderConcurrency.Limit> = emptyMap(),
-        /** [2026-12-05] Başkanın gönderilebilir istem bütçesi (null = bilinmiyor). */
-        chairUsableTokens: Int? = null,
     ): List<Position> {
-        // Başkan dosyası: üye başına pay + tür payı + toplam tavan. Taşan satır
-        // silinmez, sayılır (sessiz kırpma yok).
-        var dossier = ChairDossier(runKey = "round")
-        var chairHandoffsLeft = MAX_CHAIR_HANDOFFS
         val results = mutableListOf<Position>()
         // Computed ONCE per round, not once per member: the board cannot change
         // during a round (evidence is registered after the wave returns), and

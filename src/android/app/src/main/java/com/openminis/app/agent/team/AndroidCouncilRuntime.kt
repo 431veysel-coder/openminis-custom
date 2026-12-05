@@ -438,6 +438,27 @@ class AndroidCouncilRuntime(
      * ilk sıraya girer. Bilinmeyen sağlayıcı **engellemez** (varsayılan 1,
      * muhafazakâr ama koşuyu durdurmaz).
      */
+    /**
+     * [2026-12-05] Başkanın **gönderilebilir istem bütçesi** (null = bilinmiyor).
+     *
+     * `ModelContextProfile` üç sayıyı ayırır; başkan dosyası yalnız bu bütçenin
+     * %20'sini kullanır (`ChairDossier.BUDGET_FRACTION`). Bilinmeyen pencere
+     * dosyayı kısıtlamaz — uydurma bütçe, dosyayı boşuna kırpardı.
+     */
+    fun chairUsableTokens(): Int? {
+        val entry = resolvedEntries.values.filterNotNull().firstOrNull() ?: return null
+        // Sağlayıcı varsayılanı verilmiyor: modelin kendi tavanı yoksa
+        // `ModelContextProfile` rezerv tabanını (16k) uygular. Sağlayıcıya özel
+        // varsayılanı burada tahmin etmek, olmayan bir tavana göre bütçe
+        // biçmek olurdu.
+        val profile = com.openminis.app.data.model.ModelContextProfile.resolve(
+            modelWindow = entry.baseModel.contextWindow,
+            modelMaxOutput = entry.baseModel.maxOutputTokens,
+            providerDefaultOutput = null,
+        )
+        return profile.usableInputTokens
+    }
+
     fun providerLimits(roster: List<TeamMember>): Map<String, ProviderConcurrency.Limit> {
         val config = runCatching { app?.providerRepositoryOrNull?.config?.value }.getOrNull()
             ?: return emptyMap()
@@ -877,6 +898,9 @@ object CouncilRunner {
                 // istese de aynı sağlayıcıya limitinden fazla paralel istek
                 // gitmez (429 → yarım tur → "ekip bozuk" dersinin önlemi).
                 providerLimits = runtime.providerLimits(roster),
+                // Başkan dosyasının bütçesi: başkanın modelinin gönderilebilir
+                // istem bütçesi. Bilinmiyorsa dosya varsayılan boyutta kalır.
+                chairUsableTokens = runtime.chairUsableTokens(),
                 onEvent = { e ->
                     // Two consumers, one source: the caller's callback (a screen
                     // that is showing this run) and the process-level registry

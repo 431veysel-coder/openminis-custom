@@ -15761,7 +15761,9 @@ class ChatViewModel(
         try {
             while (childVm.isStreaming.value) {
                 val now = System.currentTimeMillis()
-                if (now - startedAt >= args.minutes * 60_000L) {
+                // [2026-12-05] Bütçenin sonunda değil, %85'inde: 18 dakikalık
+                // koşuda "yaz" talimatı 2m42s ile verilir, 110 saniyeyle değil.
+                if (now - startedAt >= hr.wrapUpAtMs(args.minutes)) {
                     // [T-agent-wrapup-turn] Budget over: ask for the deliverable
                     // first; cancel only if that does not land within the grace.
                     val asked = wrapUpAskedAt
@@ -15769,7 +15771,7 @@ class ChatViewModel(
                         wrapUpAskedAt = now
                         childVm.helperWrapUpRequested = true
                         AppLogger.warning(TAG, "[delegate_task] budget over after ${args.minutes}m — asking child ${child.id.take(8)} to wrap up")
-                    } else if (now - asked >= hr.WRAP_UP_GRACE_MS) {
+                    } else if (now - asked >= hr.wrapUpGraceMs(args.minutes)) {
                         finalStatus = "timeout"
                         AppLogger.warning(TAG, "[delegate_task] TIMEOUT after ${args.minutes}m (+grace) — cancelling child ${child.id.take(8)}")
                         withContext(Dispatchers.Main) { childVm.cancelStream() }
@@ -16049,16 +16051,16 @@ class ChatViewModel(
 
         // Budget watcher: wrap-up first, cancel only if that does not land.
         viewModelScope.launch(Dispatchers.Default) {
-            val finishedInTime = withTimeoutOrNull(args.minutes * 60_000L) { childVm.isStreaming.first { !it }; true }
+            val finishedInTime = withTimeoutOrNull(hr.wrapUpAtMs(args.minutes)) { childVm.isStreaming.first { !it }; true }
             var timedOut = false
             if (finishedInTime == null && childVm.isStreaming.value) {
                 AppLogger.warning(TAG, "[delegate_task] BACKGROUND budget over after ${args.minutes}m — asking child ${childId.take(8)} to wrap up")
                 childVm.helperWrapUpRequested = true
-                val idleAfterPatience = withTimeoutOrNull(hr.WRAP_UP_TOOL_PATIENCE_MS) { childVm.isStreaming.first { !it }; true } != null
+                val idleAfterPatience = withTimeoutOrNull(hr.wrapUpGraceMs(args.minutes)) { childVm.isStreaming.first { !it }; true } != null
                 if (!idleAfterPatience && childVm.isStreaming.value) {
                     AppLogger.warning(TAG, "[delegate_task] BACKGROUND child ${childId.take(8)} still inside a tool — stopping it for the wrap-up turn")
                     ExecutionCoordinator.stopCurrentCommand(childId)
-                    val idleAfterGrace = withTimeoutOrNull(hr.WRAP_UP_GRACE_MS - hr.WRAP_UP_TOOL_PATIENCE_MS) { childVm.isStreaming.first { !it }; true } != null
+                    val idleAfterGrace = withTimeoutOrNull(hr.WRAP_UP_TOOL_PATIENCE_MS) { childVm.isStreaming.first { !it }; true } != null
                     if (!idleAfterGrace && childVm.isStreaming.value) {
                         AppLogger.warning(TAG, "[delegate_task] BACKGROUND TIMEOUT (+grace) — cancelling child ${childId.take(8)}")
                         timedOut = true

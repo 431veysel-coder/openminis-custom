@@ -135,6 +135,18 @@ object HelperRunner {
 
     /** Extra seconds a helper gets after its budget expires to answer the wrap-up prompt. */
     const val WRAP_UP_GRACE_MS = 90_000L
+
+    /** [2026-12-05] Sarmalama bütçenin bu oranında başlar (sonuna kadar beklenmez). */
+    const val WRAPUP_FRACTION = 0.85
+
+    /** Ek süre: bütçenin bu oranı, taban [MIN_WRAPUP_GRACE_MS]. */
+    const val WRAPUP_GRACE_FRACTION = 0.20
+
+    /** Sarmalama için ayrılan en az süre. */
+    const val MIN_WRAPUP_MS = 90_000L
+
+    /** Ek sürenin tabanı: tek bir uzun cevap turu rahatça sığsın. */
+    const val MIN_WRAPUP_GRACE_MS = 180_000L
     /** Seconds a running tool gets to return on its own after the budget expires
      *  before it is interrupted so the wrap-up turn can start. */
     const val WRAP_UP_TOOL_PATIENCE_MS = 20_000L
@@ -284,6 +296,55 @@ object HelperRunner {
     // ── Prompts ──────────────────────────────────────────────────────────
 
     /** [T-agent-wrapup-turn] The "time's up, write it up" message. */
+    /**
+     * [2026-12-05] **Sarmalama ne zaman başlar** — bütçenin sonunda değil,
+     * %85'inde.
+     *
+     * ## Ölçülen arıza
+     *
+     * 18 dakikalık bir alt ajan 19m30s'de kesildi ve **hiçbir şey** teslim
+     * etmedi: 33 tur, 78k jeton girdi, sonuç tek satırlık "başlıyorum" notu.
+     * Sarmalama bütçe bitince başlıyordu (18:00), sonra 20 sn araç sabrı +
+     * 90 sn ek süre = **110 saniye**. O anda çocuğun bağlamı 78k jetondu;
+     * tek bir model çağrısı bile 60–90 saniye sürer. Yani "yaz" talimatı,
+     * yazmaya fiziksel olarak yetmeyen bir süreyle veriliyordu.
+     *
+     * ## Kural
+     *
+     * Teslim yazmak için **bütçenin en az %15'i** ayrılır. 18 dakikada
+     * 2m42s; 10 dakikada 1m30s. Küçük bütçelerde taban [MIN_WRAPUP_MS] ile
+     * korunur (tek bir cevap turu sığsın).
+     *
+     * Sarmalamanın **erken** başlaması zarar vermez: çocuk zaten işinin
+     * sonuna yaklaşmıştır ve o tur araçsız yazmak zorunda kalır — geç
+     * başlaması ise işi tamamen çöpe atar.
+     */
+    fun wrapUpAtMs(minutes: Int): Long {
+        val total = minutes.coerceAtLeast(1) * 60_000L
+        return maxOf((total * WRAPUP_FRACTION).toLong(), MIN_WRAPUP_MS).coerceAtMost(total - MIN_WRAPUP_MS / 2)
+    }
+
+    /** Sarmalama başladıktan sonra tanınan ek süre: bütçenin %20'si, en az 3 dk. */
+    fun wrapUpGraceMs(minutes: Int): Long {
+        val total = minutes.coerceAtLeast(1) * 60_000L
+        return maxOf((total * WRAPUP_GRACE_FRACTION).toLong(), MIN_WRAPUP_GRACE_MS)
+    }
+
+    /**
+     * [2026-12-05] **Ara not disiplini** — sert kesilmede kalan tek sigorta.
+     *
+     * Bütçe hesabı ne kadar iyi olursa olsun, süreç öldürülürse (uygulama
+     * kapanır, Android arka planı keser) çocuğun bağlamı kaybolur. Bu yüzden
+     * çocuktan **işini açıkta yapması** istenir: her anlamlı adımdan sonra
+     * bulgusunu tek satır olarak dosyaya yazar. Kesilirse dosya kalır, ve
+     * ebeveyn "hiçbir şey yok" yerine "yarım ama gerçek" alır.
+     */
+    fun openWorkNote(): String =
+        "Work in the open: after each meaningful step, append ONE line of findings to a notes file " +
+            "under /var/minis/workspace/ (e.g. `notes-<topic>.md`), newest last. If this run is cut off, " +
+            "that file is all that survives — the transcript is not returned. Keep it terse (a fact per line, " +
+            "with the path/command it came from); it is a lifeboat, not a report."
+
     fun wrapUpPrompt(reason: HelperWrapUpReason): String {
         val why = if (reason == HelperWrapUpReason.TURNS) "You have used all of your tool rounds." else "Your time budget is up."
         return "[$why Tools are no longer available for this turn.]\n" +
@@ -353,6 +414,7 @@ object HelperRunner {
             "A parent agent delegated ONE focused task to you: \"${cfg.title}\". You cannot see the parent conversation and it cannot see yours; everything you need is in the task text. Work the task to completion using your tools, then finish with a single clear final answer — that final message is returned verbatim to the parent agent as the result, and it is the ONLY thing the parent receives. So the final message must contain the complete deliverable itself: the full report, document, list, code or answer the task asked for, in full — never a summary of what you did, a pointer to a file you wrote, or \"see above\". If you produced a file, paste its full content into the final message as well. Do not ask the parent or the user questions; make reasonable assumptions and state them. Do not restate the task or add meta-commentary. Do not create scheduled tasks or delegate further.\n" +
             browserSharingSection(browserEnabled) +
             "You have at most ${cfg.maxTurns} tool rounds and ${cfg.minutes} minutes of wall-clock time; either limit ends the run on its own, and whatever you have produced at that moment is all the parent receives. So: do not survey a whole repository when a targeted search answers the question, and start writing the deliverable while you still have room. If the task genuinely exceeds what you can do at your capability level, end your final message with a line `[ESCALATE] <one-line reason>` so the parent can rerun it on a stronger model.\n\n" +
+            openWorkNote() + "\n\n" +
             subAgentInstructionsSection(cfg.agentInstructions)
 
     /**
