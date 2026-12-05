@@ -14562,6 +14562,38 @@ class ChatViewModel(
                                 )
                             }
                         }
+                        // [2026-12-05 · g34] ARA-NOT KANCASI. Alt ajanın işini
+                        // "rica" ile değil, KODLA açıkta yaz: her başarılı/başarısız
+                        // araç satırı workspace'teki deftere düşer. Süreç ölürse
+                        // (uygulama kapanır, Android keser) transcript gider ama
+                        // bu dosya kalır — ebeveyn "hiçbir şey yok" yerine "yarım
+                        // ama gerçek" alır. Ölçüm: 18 dk'lık koşu 33 tur sonunda
+                        // tek satır bırakmıştı.
+                        if (helperConfig != null) {
+                            val note = com.openminis.app.agent.jobs.WorkNoteLog.lineFor(
+                                tool = name,
+                                argsJson = argsStr,
+                                output = result.output,
+                                success = result.success,
+                                turn = turn,
+                            )
+                            if (note != null) {
+                                // Üyenin KENDİ çalışma alanı (üye = ayrı space);
+                                // üye değilse oturumun alanı. `sessionDir` tek
+                                // kaynak: yol kuralını burada tekrarlamak, iki
+                                // farklı dizine yazan iki kanca üretirdi.
+                                val dir = com.openminis.app.sandbox.SessionMounts.sessionDir(
+                                    context.filesDir,
+                                    fsSessionId,
+                                    "workspace",
+                                )
+                                runCatching {
+                                    if (!com.openminis.app.agent.jobs.WorkNoteLog.append(dir, note)) {
+                                        AppLogger.debug(TAG, "[g34] ara-not yazılamadı tool=$name")
+                                    }
+                                }
+                            }
+                        }
                         val postRecord = toolLoopDetector.record(
                             toolName = name,
                             params = paramsMap,
