@@ -612,6 +612,8 @@ fun SessionListScreen(
     onTeamsClick: () -> Unit = {},
     /** [MINIS-OZEL 11.4] Home toolbar › Projeler: groups as projects. */
     onProjectsClick: () -> Unit = {},
+    /** [MEGAAPP-LAB] Opens the modular workspace dashboard. */
+    onMegaAppClick: () -> Unit = {},
     /** [FEAT-261021-07] A network pill under the title: opens that Settings > Network page (a route). */
     onNetworkPageClick: (String) -> Unit = {},
     /**
@@ -1058,6 +1060,12 @@ fun SessionListScreen(
                             Icon(
                                 Icons.Outlined.Folder,
                                 contentDescription = stringResource(R.string.sessionlist_projects),
+                            )
+                        }
+                        IconButton(onClick = onMegaAppClick) {
+                            Icon(
+                                Icons.Outlined.GridView,
+                                contentDescription = "MegaApp workspace",
                             )
                         }
                         com.openminis.app.ui.components.BadgedIconButton(
