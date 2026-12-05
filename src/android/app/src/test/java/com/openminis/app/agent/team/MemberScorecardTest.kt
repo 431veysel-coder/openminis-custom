@@ -146,10 +146,13 @@ class MemberScorecardTest {
             .map { it.name }
             .filterNot { it.startsWith("$") }      // derleyici üretimi alanlar
             .sorted()
+        // [EYS · §12.9] reportedTokens eklendi: bir SAYI, karar değil —
+        // testin kuralı ("kazanan/kaybeden alanı yok") aynen geçerli, liste
+        // yeni sayacı da taşıyor.
         assertEquals(
             "karne yalnız sayar",
             listOf("absentRounds", "claims", "member", "oppose", "points",
-                   "sourcelessEvidence", "support", "uncertain"),
+                   "reportedTokens", "sourcelessEvidence", "support", "uncertain"),
             fields,
         )
     }
