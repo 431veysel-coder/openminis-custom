@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-05T16:47:14Z",
+ "uretim": "2026-12-05T19:06:29Z",
  "kimlik": {
-  "surum": "1.15-ozel.111",
-  "versionCode": "37191",
+  "surum": "1.15-ozel.114",
+  "versionCode": "37194",
   "dal": "entegrasyon/urun-v2",
-  "head": "2881203",
-  "commit_sayisi": "433",
+  "head": "8bb2187",
+  "commit_sayisi": "437",
   "kirli": true,
   "kirli_dosya": 2,
-  "apk_bayt": 45930983,
-  "apk_surum": "1.15-ozel.111",
-  "test": 7228,
-  "test_dosya": 837
+  "apk_bayt": 45933339,
+  "apk_surum": "1.15-ozel.114",
+  "test": 7235,
+  "test_dosya": 838
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -122,6 +122,17 @@
    "baslik": "Üye ayrıntı ekranı: token, görevler, geçmiş, bağlam",
    "kaynak": "defter:g29",
    "kanit": "kismi: HardwarePanelScreen uye tablosu (tur, calisan/toplam, jeton, arac adi)"
+  },
+  {
+   "id": "g39",
+   "baslik": "g39 Başkan JSON üretemezse mekanik yedek + teşhis",
+   "kaynak": "defter:g39",
+   "kanit": "ClaimMatrix.fromPositions (Jaccard 0.45) + chair Pair dönüşü + rapor notu + clip; ChairFallbackTest 7 vaka; .112"
+  },
+  {
+   "baslik": "Başkan JSON üretemezse mekanik yedek (Jaccard birleştirme) + neden teşhisi",
+   "kaynak": "dosya:agent/team/CouncilModels.kt#fromPositions",
+   "kanit": "ChairFallbackTest 7 vaka; .114 CI yeşil"
   },
   {
    "baslik": "Görev sırası canlı: detail (hangi işlemde), süre, kanıt satırı, sıra okları, küresel mod",
@@ -394,6 +405,31 @@
    "baslik": "g38 Rol çakışması uyarısı (aynı rol iki üyede)",
    "kaynak": "defter:g38",
    "neden": "defterde açık"
+  },
+  {
+   "baslik": "g40 WorkerSpec çekirdeği: rol + kemer + bütçe + ara-not tek yerde (Dalga 7)",
+   "kaynak": "defter:g40",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g41 HelperRunner bütçesini WorkerSpec'e taşı (%85 oranı tek yerde)",
+   "kaynak": "defter:g41",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g42 Alt ajanı canlı ekip panosunda göster",
+   "kaynak": "defter:g42",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g43 ChatViewModel bölme (22 001 satır, hedef <6 000/dosya)",
+   "kaynak": "defter:g43",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g44 PIPELINE modu (araştırma→plan→kod→test→rapor) motorla",
+   "kaynak": "defter:g44",
+   "neden": "defterde açık"
   }
  ],
  "yapiliyor": [
@@ -431,6 +467,11 @@
   }
  ],
  "kontrol": [
+  {
+   "ne": "Ekip koşusu (run_b64ef3d3) — g19 gerçek kullanımda doğrulandı",
+   "sonuc": "chair_failed olarak raporlandı (eskiden NO_POSITIONS); üyeler konuştu, rapor üretildi",
+   "kaynak": "team_run 2026-12-05"
+  },
   {
    "ne": "CI .111 (Preflight/Compile/Unit/Lint/APK)",
    "sonuc": "yeşil",
@@ -620,18 +661,13 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.111 / 37191",
+   "deger": "1.15-ozel.114 / 37194",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 930 983 bayt (.103→.111: +50 548)",
+   "deger": "45 933 339 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
-  },
-  {
-   "ne": "Sürüm",
-   "deger": "1.15-ozel.103 / 37183",
-   "kaynak": "github release"
   },
   {
    "ne": "Sağlık puanı",

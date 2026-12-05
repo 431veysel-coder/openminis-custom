@@ -60,6 +60,11 @@
    "bytes": 45930983,
    "delta": 12660,
    "delta_neden": "donanim paneli ekrani + plan/doc/baskan baglantilari + ceviri duzeltmesi (+12660 bayt)"
+  },
+  "1.15-ozel.114": {
+   "bytes": 45933339,
+   "delta": 2356,
+   "delta_neden": "baskan mekanik yedegi + teshis + kelime kirpma (+2356 bayt)"
   }
  },
  "gomulu_izinli": [

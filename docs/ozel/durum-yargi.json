@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "Başkan JSON üretemezse mekanik yedek (Jaccard birleştirme) + neden teşhisi",
+   "kaynak": "dosya:agent/team/CouncilModels.kt#fromPositions",
+   "kanit": "ChairFallbackTest 7 vaka; .114 CI yeşil"
+  },
+  {
    "baslik": "Görev sırası canlı: detail (hangi işlemde), süre, kanıt satırı, sıra okları, küresel mod",
    "kaynak": "dosya:agent/plan/TaskPlan.kt",
    "kanit": "TaskPlanTest 23 vaka; .111 APK"
@@ -209,6 +214,11 @@
  ],
  "kontrol": [
   {
+   "ne": "Ekip koşusu (run_b64ef3d3) — g19 gerçek kullanımda doğrulandı",
+   "sonuc": "chair_failed olarak raporlandı (eskiden NO_POSITIONS); üyeler konuştu, rapor üretildi",
+   "kaynak": "team_run 2026-12-05"
+  },
+  {
    "ne": "CI .111 (Preflight/Compile/Unit/Lint/APK)",
    "sonuc": "yeşil",
    "kaynak": "ci:47541979811"
@@ -397,18 +407,13 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.111 / 37191",
+   "deger": "1.15-ozel.114 / 37194",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 930 983 bayt (.103→.111: +50 548)",
+   "deger": "45 933 339 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
-  },
-  {
-   "ne": "Sürüm",
-   "deger": "1.15-ozel.103 / 37183",
-   "kaynak": "github release"
   },
   {
    "ne": "Sağlık puanı",

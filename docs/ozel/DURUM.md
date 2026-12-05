@@ -19,7 +19,7 @@
 - 7 kapıyı CI'a bağla (21 kapının yalnız 7'si koşuyor) — `11 kapi apk.yml cagrisina eklendi; yerelde 17/17 OK`
 - TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor) — `TaskStore.write Boolean doner; renameTo + hedef silme denetlenir`
 - Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitli — `CouncilStop.CHAIR_FAILED; CouncilLoopTest yeni etikete bagli; CI`
-_(+34 satır daha — DURUM.json'da)_
+_(+36 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g34 Alt ajan ara-not kancası (süreç ölümünde tek sigorta)  · _(19 dk'lık iş kaybı tekrar etmesin)_
@@ -30,7 +30,7 @@ _(+34 satır daha — DURUM.json'da)_
 - g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
 - g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
-_(+20 satır daha — DURUM.json'da)_
+_(+25 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 - Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları
@@ -44,6 +44,7 @@ _(+20 satır daha — DURUM.json'da)_
 - Güvenli eşzamanlılık kapasitesi ilanı — §23: gerçek cihaz ölçümü olmadan sayı ilan edilmez
 
 ## Kontrol edilenler
+- Ekip koşusu (run_b64ef3d3) — g19 gerçek kullanımda doğrulandı → **chair_failed olarak raporlandı (eskiden NO_POSITIONS); üyeler konuştu, rapor üretildi** (team_run 2026-12-05)
 - CI .111 (Preflight/Compile/Unit/Lint/APK) → **yeşil** (ci:47541979811)
 - CI .102 ve .103 (Compile/Unit/Lint/APK) → **ikisi de yeşil** (ci:47518929287, ci:47521033300)
 - Yerel kapı taraması (22 kapı) → **22/22 yeşil, 2 uyarı (serpinti, devir)** (kapi.py 2026-12-05)
@@ -51,8 +52,7 @@ _(+20 satır daha — DURUM.json'da)_
 - Cihazda çökme taraması (crash buffer + son 4000 satır) → **.99 kurulumunda FATAL/ANR yok** (logcat 07:50)
 - Cihazda kurulu sürüm → **1.15-ozel.101 / 37181, 13:21** (dumpsys package)
 - Ekip denetimi (konsey koşusu, 20 bulgu) → **3'ü P0 kabul edildi (g18-g20)** (urun-v2/EKIP-DENETIM-2026-12-05.md)
-- Şartname denetimi (34 bölüm) → **19 VAR / 9 KISMEN / 4 YOK** (urun-v2/DENETIM-2026-12-05.md)
-_(+1 satır daha — DURUM.json'da)_
+_(+2 satır daha — DURUM.json'da)_
 
 ## Test edilenler
 - TaskQueueTest (kuyruk/öncelik/açlık/döngü) → 12 vaka yeşil (ci:47504400801)
@@ -93,15 +93,14 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sürüm: 1.15-ozel.111 / 37191 (github release)
-- APK: 45 930 983 bayt (.103→.111: +50 548) (docs/ozel/apk-boyut.json)
-- Sürüm: 1.15-ozel.103 / 37183 (github release)
+- Sürüm: 1.15-ozel.114 / 37194 (github release)
+- APK: 45 933 339 bayt (docs/ozel/apk-boyut.json)
 - Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 - Depo: 420 commit, 571 dosya değişti (main→hat) (git rev-list)
-_(+1 satır daha — DURUM.json'da)_
+- Ekran sayısı: 91 *Screen*.kt (rg --files)
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
