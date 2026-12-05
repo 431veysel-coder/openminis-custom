@@ -690,20 +690,28 @@ private fun MaxRoundsDialog(
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
                 // Auto option
-                androidx.compose.material3.RadioButton(
-                    selected = selected == null,
-                    onClick = { selected = null },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { selected = null }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    androidx.compose.material3.RadioButton(
+                        selected = selected == null, onClick = null,
+                    )
+                    Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.teams_max_rounds_auto))
                 }
                 // 2-20 options
                 listOf(2, 3, 4, 5, 6, 8, 10, 12, 15, 20).forEach { i ->
-                    androidx.compose.material3.RadioButton(
-                        selected = selected == i,
-                        onClick = { selected = i },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clickable { selected = i }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        androidx.compose.material3.RadioButton(
+                            selected = selected == i, onClick = null,
+                        )
+                        Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.teams_max_rounds_value, i))
                     }
                 }
