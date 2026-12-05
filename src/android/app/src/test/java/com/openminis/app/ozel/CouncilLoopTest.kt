@@ -21,6 +21,7 @@ import com.openminis.app.data.team.TeamMember
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -525,11 +526,17 @@ class CouncilLoopTest {
 
         val outcome = loop(model, members).run(teamName = "t", memberList = three, task = "decide")
 
-        // [g19 · 2026-12-05] Üyeler cevap verdi, BAŞKAN boş döndü. Eskiden bu
-        // `NO_POSITIONS` idi — "hiçbir üye konuşmadı" demek. Test bunu
-        // kilitliyordu; kural aynı (rapor ham iddialardan üretilir), yalnız
-        // etiket artık doğru arızayı gösteriyor.
-        assertEquals(CouncilStop.CHAIR_FAILED, outcome.stoppedBy)
+        // [g39 · 2026-12-05] Davranış İKİ kez değişti ve ikisi de doğru yönde:
+        //  1) g19: etiket `NO_POSITIONS` → `CHAIR_FAILED` (yanlış teşhis gitti).
+        //  2) g39: başkan JSON üretemezse MEKANİK yedek matris kurulur, koşu
+        //     DURMAZ. Bu yüzden `stoppedBy` artık CHAIR_FAILED değil; rapor
+        //     yine üyelerin kendi cümlelerinden üretilir ve neden yedeğe
+        //     düşüldüğü sonuna yazılır.
+        assertNotEquals(CouncilStop.CHAIR_FAILED, outcome.stoppedBy)
+        assertTrue(
+            "başkan yedeği rapora yazılmalı",
+            outcome.answer.contains("başkan JSON üretemedi"),
+        )
         // Fallback: the members' own sentences, not an empty screen and not a
         // fabricated consensus.
         assertTrue(outcome.answer.contains("says yes"))
