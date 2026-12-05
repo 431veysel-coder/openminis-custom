@@ -30,6 +30,11 @@
    "bytes": 45861935,
    "delta": 10760,
    "delta_neden": "uye arsivi/cogaltma + gorev kuyrugu (TaskQueue, TaskPriority, dependsOn) + 20 test + 17 string; olculen fark +10760 bayt"
+  },
+  "1.15-ozel.101": {
+   "bytes": 45864043,
+   "delta": 2108,
+   "delta_neden": "baglam butcesi (TeamContextBudget + 11 test) + ContextPressure olayi/oda sozlesmesi/ofis satiri + karneye reportedTokens; olculen fark +2108"
   }
  },
  "gomulu_izinli": [
