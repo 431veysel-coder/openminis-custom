@@ -749,6 +749,30 @@ object PRootKernel {
      *         /bin/sh -c "<command>"
      * ```
      */
+    /**
+     * [g45] Konuk `TMPDIR`/`TMP`/`TEMP` = `/tmp`.
+     *
+     * ## Ölçülen arıza (kaynak: tall-1997/OpenMinis-Linux, LINUX.md)
+     *
+     * Android'in `TMPDIR`'ı uygulama **cache** dizinini gösterir. Misafire
+     * olduğu gibi geçince `dpkg`/`apt` kendi dizinini cache altında açamıyor
+     * ("unable to create …") ve kurulum yarıda kalıyor. Bizde bu düzeltme
+     * yalnız `TermuxLayer` (apt yolu) içindeydi; `shell_execute` ile koşan
+     * `apt`/`pip` aynı tuzağa düşüyordu.
+     *
+     * ## Neden en SONA
+     *
+     * `customEnvironment` (kullanıcı ayarı) bu üç anahtarı taşıyabilir. Sabitleme
+     * ondan **sonra** gelmeli, yoksa kullanıcının eski değeri kazanır ve hata
+     * geri döner. `PROOT_TMP_DIR` (proot'un kendi dizini) BİLEREK ayrı: o host
+     * yoludur, konuğunkine karıştırmak proot'u kırar.
+     */
+    fun pinGuestTmp(env: MutableMap<String, String>) {
+        env["TMPDIR"] = "/tmp"
+        env["TMP"] = "/tmp"
+        env["TEMP"] = "/tmp"
+    }
+
     fun buildProotCommand(shellCommand: String): List<String> {
         check(isBooted) { "PRootKernel.boot() must be called before building commands" }
 
@@ -781,6 +805,13 @@ object PRootKernel {
         // install fails with "Permission denied". Symlinks are functionally
         // equivalent for the apk consumer.
         cmd.add("--link2symlink")
+
+        // [g45 · 2026-12-05] Ana süreç ölürse konuğu da topla.
+        // Ölçüm (aynı atadan gelen tall-1997/OpenMinis-Linux, PRootArgv.kt):
+        // bayrak yoksa proot ölünce tracee'ler sahipsiz kalıyor; sonraki açılışta
+        // hem bellek hem rootfs kilidi taşıyorlar. Tek bayrak, aynı semantik:
+        // "proot çıkınca içindeki her şey çıkar".
+        cmd.add("--kill-on-exit")
 
         // Set rootfs
         cmd.add("-r")

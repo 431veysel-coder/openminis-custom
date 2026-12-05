@@ -148,6 +148,11 @@ object ShellExecutor {
             env[key] = value
         }
 
+        // [g45] Konuk TMPDIR sabit: konukta /tmp, host cache dizini DEĞİL.
+        // Per-call override'lardan SONRA: apt/pip çağrısı TMPDIR taşısa bile
+        // misafirin kendi /tmp'si kazanır (kaynak: tall-1997/OpenMinis-Linux).
+        PRootKernel.pinGuestTmp(env)
+
         // [T-android-seccomp-selfheal / GH#186] Applied last so nothing above
         // can clobber it on the retry attempt.
         if (noSeccomp) {

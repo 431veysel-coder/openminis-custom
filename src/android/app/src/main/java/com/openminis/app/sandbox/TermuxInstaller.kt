@@ -483,6 +483,9 @@ object TermuxInstaller {
         env["PROOT_TMP_DIR"] = PRootKernel.getProotTmpDir(ctx).absolutePath
         PRootKernel.prootLoaderPath.takeIf { it.isNotEmpty() }?.let { env["PROOT_LOADER"] = it }
         PRootKernel.prootLoader32Path.takeIf { it.isNotEmpty() }?.let { env["PROOT_LOADER_32"] = it }
+        // [g45] Konuk TMPDIR = /tmp. apt/dpkg kendi geçici dizinini host cache
+        // altında açamıyordu; bu yol kurulumun TAM kalbi, atlanamaz.
+        PRootKernel.pinGuestTmp(env)
         val proc = pb.start()
         val out = proc.inputStream.bufferedReader().readText()
         val code = proc.waitFor()

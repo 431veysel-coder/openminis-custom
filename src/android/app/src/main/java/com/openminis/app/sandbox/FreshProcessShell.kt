@@ -317,6 +317,8 @@ internal class FreshProcessShell(
         if (debugOffload) env["MINIS_NOFF_DEBUG"] = "1"
         env["MINIS_CHAT_SESSION_ID"] = sessionId
         for ((k, v) in PRootKernel.customEnvironment) env[k] = v
+        // [g45] konuk TMPDIR sabit: konukta /tmp, host cache dizini DEĞİL
+        PRootKernel.pinGuestTmp(env)
         // [T-net-android-phase3] Settings > Network "Shell" route: proxy
         // variables for the local entry (empty = direct, unchanged). Before
         // the caller's / user's own variables, which may override them.

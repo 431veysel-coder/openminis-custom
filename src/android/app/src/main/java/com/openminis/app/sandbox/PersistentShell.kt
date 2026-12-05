@@ -290,6 +290,8 @@ class PersistentShell(
             env["PROOT_LOADER_32"] = PRootKernel.prootLoader32Path
         }
         env["TERM"] = "dumb"
+        // [g45] konuk TMPDIR sabit: konukta /tmp, host cache dizini DEĞİL
+        PRootKernel.pinGuestTmp(env)
         env["PS1"] = ""  // Suppress prompt to avoid polluting output
         // Timezone: customEnvironment["TZ"] is seeded at PRootKernel.boot(),
         // but refresh it here in case the system timezone changed between boot
