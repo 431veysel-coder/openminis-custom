@@ -67,7 +67,7 @@ fun ResourceGovernorScreen(onBack: () -> Unit) {
                         ResourceProfileStore.setProfile(context, candidate)
                     },
                     trailing = if (profile == candidate) {
-                        {
+                        @Composable {
                             Icon(
                                 Icons.Outlined.CheckCircle,
                                 contentDescription = null,
@@ -75,6 +75,7 @@ fun ResourceGovernorScreen(onBack: () -> Unit) {
                             )
                         }
                     } else {
+                        null
                     },
                 )
             }
