@@ -8,8 +8,8 @@ Sürüm `1.15-ozel.17` / 37098 · commit ve sayılar aşağıdaki ölçüm bloğ
 <!-- OTO:BASLA -->
 | Ölçüm | Değer |
 |---|---|
-| Kotlin dosyası (main) | 944 · 332 177 satır |
-| Ekran | 79 · UI paketi 20 |
+| Kotlin dosyası (main) | 945 · 332 423 satır |
+| Ekran | 80 · UI paketi 20 |
 | Dilim | 13 (bağımlılığı olan: 1) |
 | Risk kuralı | 43 — DENY 5 · karta düşen 38 |
 | Özellik anahtarı | 25 — açık 21 · kapalı 4 |
