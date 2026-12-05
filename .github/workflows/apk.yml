@@ -147,7 +147,13 @@ jobs:
         # `denetim` (audit, 48 sn) BİLEREK yok: import denetimi zaten
         # `Auditors` iş akışında ve burada onu beklemek preflight'ın
         # "saniyeler" sözünü bozar.
-        run: python3 scripts/ozel/kapi.py korpus yapisal ceviri apk-butce harita entegrasyon etiket
+        run: |
+          # Print exact generated-map drift, then restore tracked docs before
+          # the strict gate. CI never silently rewrites or forgives stale docs.
+          python3 scripts/ozel/harita.py
+          git --no-pager diff -- docs/harita/00-GIRIS.md docs/harita/10-KOD.md docs/ozel/HARITA.md
+          git restore --worktree -- docs/harita docs/ozel/HARITA.md
+          python3 scripts/ozel/kapi.py korpus yapisal ceviri apk-butce harita entegrasyon etiket
 
   version-gate:
     name: Version gate (fast)
