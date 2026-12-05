@@ -206,6 +206,12 @@ fun TeamsScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
+                        // [g20 · 2026-12-05] Ekip silinince **panosu da** silinir.
+                        // Eskiden yalnız ekip dosyası gidiyordu: panosu ve
+                        // görevleri sahipsiz kalıyor, bir sonraki aynı kimlikli
+                        // ekip onları miras alıyordu. `delete` yazılmış ama
+                        // hiç çağrılmamıştı (üreten var, kullanan yok).
+                        com.openminis.app.agent.team.TaskStore.delete(context, team.id)
                         TeamStore.delete(context, team.id)
                         pendingDelete = null
                         generation++

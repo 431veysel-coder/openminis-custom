@@ -525,7 +525,11 @@ class CouncilLoopTest {
 
         val outcome = loop(model, members).run(teamName = "t", memberList = three, task = "decide")
 
-        assertEquals(CouncilStop.NO_POSITIONS, outcome.stoppedBy)
+        // [g19 · 2026-12-05] Üyeler cevap verdi, BAŞKAN boş döndü. Eskiden bu
+        // `NO_POSITIONS` idi — "hiçbir üye konuşmadı" demek. Test bunu
+        // kilitliyordu; kural aynı (rapor ham iddialardan üretilir), yalnız
+        // etiket artık doğru arızayı gösteriyor.
+        assertEquals(CouncilStop.CHAIR_FAILED, outcome.stoppedBy)
         // Fallback: the members' own sentences, not an empty screen and not a
         // fabricated consensus.
         assertTrue(outcome.answer.contains("says yes"))

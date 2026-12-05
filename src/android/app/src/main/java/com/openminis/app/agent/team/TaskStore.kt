@@ -86,7 +86,11 @@ object TaskStore {
         val (next, refusal) = block(current)
         if (refusal.isNotEmpty()) return current to refusal
         if (next == current) return current to ""
-        write(context, teamId, next)
+        if (!write(context, teamId, next)) {
+            // Yazma başarısızsa **bellekteki ilerleme de geri alınır**: çağıran
+            // `next` görseydi ekran kaydedilmiş sanırdı (g18).
+            return current to "Pano diske yazılamadı (disk/izin). Değişiklik kaydedilmedi."
+        }
         return next to ""
     }
 
@@ -105,9 +109,17 @@ object TaskStore {
             next to ""
         }
 
-    fun save(context: Context, teamId: String, board: TaskBoard) {
+    /**
+     * [g18 · 2026-12-05] Panoyu kaydeder ve **yazıldı mı** döner.
+     *
+     * Eskiden `Unit` dönüyordu ve `write()` içindeki `renameTo` sonucu
+     * yutuluyordu: disk dolu, dosya izni bozuk ya da geçici dosya taşınamadığında
+     * ekran "kaydedildi" diyordu, dosya ise eskiydi. Kullanıcı bir sonraki
+     * açılışta işini kaybediyordu. Sessiz yazma hatası, hiç yazmamaktan kötüdür
+     * çünkü kullanıcıyı yanlış bilgilendirir.
+     */
+    fun save(context: Context, teamId: String, board: TaskBoard): Boolean =
         write(context, teamId, board)
-    }
 
     fun delete(context: Context, teamId: String) {
         fileFor(context, teamId).delete()
@@ -118,14 +130,31 @@ object TaskStore {
 
     // ── JSON ───────────────────────────────────────────────────────────────
 
-    private fun write(context: Context, teamId: String, board: TaskBoard) {
+    /**
+     * Atomik yazma. Dönüş: gerçekten yazıldı mı.
+     *
+     * `renameTo` **kontrol edilir**: bazı Android dosya sistemlerinde hedef
+     * varsa sessizce `false` döner. Önce hedef silinir, sonra taşınır; ikisi de
+     * doğrulanır. Başarısızlıkta geçici dosya temizlenir ve `false` döner —
+     * "yazdım" demek hiçbir koşulda tahmin olmamalı.
+     */
+    private fun write(context: Context, teamId: String, board: TaskBoard): Boolean {
         val dir = directory(context)
-        if (!dir.exists()) dir.mkdirs()
+        if (!dir.exists() && !dir.mkdirs()) return false
         val target = fileFor(context, teamId)
         val tmp = File(dir, "${target.name}.tmp")
-        tmp.writeText(serialize(board))
-        if (target.exists()) target.delete()
-        tmp.renameTo(target)
+        return runCatching {
+            tmp.writeText(serialize(board))
+            if (target.exists() && !target.delete()) error("hedef silinemedi")
+            if (!tmp.renameTo(target)) error("renameTo false döndü")
+            true
+        }.getOrElse { e ->
+            com.openminis.app.logging.AppLogger.warning(
+                "TaskStore", "[g18] pano yazılamadı team=$teamId: ${e.message}",
+            )
+            tmp.delete()
+            false
+        }
     }
 
     fun serialize(board: TaskBoard): String {

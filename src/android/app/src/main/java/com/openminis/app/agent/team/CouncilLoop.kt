@@ -286,7 +286,9 @@ class CouncilLoop(
             val matrix = chair(round, positions, previous) ?: previous ?: ClaimMatrix()
             emit(CouncilEvent.Canonicalized(matrix.claims.size, matrix.dropped.size))
             if (matrix.claims.isEmpty()) {
-                stop = CouncilStop.NO_POSITIONS
+                // [g19] Üyeler cevap VERDİ; boş olan başkanın çıktısı.
+                // `NO_POSITIONS` demek, beş üyenin konuşmadığını söylemek olurdu.
+                stop = CouncilStop.CHAIR_FAILED
                 break
             }
 

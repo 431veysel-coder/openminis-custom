@@ -341,6 +341,16 @@ enum class CouncilStop {
     TIME,
     TOKENS,
     NO_POSITIONS,
+
+    /**
+     * [g19 · 2026-12-05] Üyeler **cevap verdi**, başkan **iddia üretemedi**.
+     *
+     * Eskiden bu durum `NO_POSITIONS` olarak raporlanıyordu: kullanıcı "5 üye
+     * hiç konuşmadı" okuyordu, oysa beşi de konuşmuştu. İki farklı arıza tek
+     * etikete düşünce hangisinin düzeltileceği de bilinemiyordu. Ayrı etiket,
+     * ayrı onarım demek.
+     */
+    CHAIR_FAILED,
     CANCELLED,
 
     /**
