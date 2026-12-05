@@ -45,6 +45,21 @@
    "bytes": 45880435,
    "delta": -1056,
    "delta_neden": "g18 sessiz yazma + g19 CHAIR_FAILED + g20 sahipsiz pano (-1056 bayt)"
+  },
+  "1.15-ozel.106": {
+   "bytes": 45903651,
+   "delta": 23216,
+   "delta_neden": "sira degistirme + kuresel plan + baskan dosyasi + saglayici eszamanliligi (+23216 bayt)"
+  },
+  "1.15-ozel.109": {
+   "bytes": 45918323,
+   "delta": 14672,
+   "delta_neden": "canli kaynak olceri (saf cekirdek) (+14672 bayt)"
+  },
+  "1.15-ozel.111": {
+   "bytes": 45930983,
+   "delta": 12660,
+   "delta_neden": "donanim paneli ekrani + plan/doc/baskan baglantilari + ceviri duzeltmesi (+12660 bayt)"
   }
  },
  "gomulu_izinli": [

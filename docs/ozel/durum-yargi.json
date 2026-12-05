@@ -14,6 +14,41 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "Görev sırası canlı: detail (hangi işlemde), süre, kanıt satırı, sıra okları, küresel mod",
+   "kaynak": "dosya:agent/plan/TaskPlan.kt",
+   "kanit": "TaskPlanTest 23 vaka; .111 APK"
+  },
+  {
+   "baslik": "Görev sırası modele SÖYLENDİ (istem bölümü) — 'hareket etmiyor' arızasının kök nedeni",
+   "kaynak": "dosya:agent/plan/PlanPrompt.kt",
+   "kanit": "PlanDocTest 12 vaka; .105+ CI yeşil"
+  },
+  {
+   "baslik": "Plan belgeleri: markdown → görev aktarımı, ilerleme korunur",
+   "kaynak": "dosya:agent/plan/PlanDocStore.kt",
+   "kanit": "PlanDocTest; .111 APK"
+  },
+  {
+   "baslik": "Başkan dosyası: üye başına pay, %70 trim / %90 nesil devri, olay+oda+timeline",
+   "kaynak": "dosya:agent/team/ChairDossier.kt",
+   "kanit": "ChairDossierTest 14 vaka; .111 CI yeşil"
+  },
+  {
+   "baslik": "Sağlayıcı başına eşzamanlılık: dalga alt partilere bölünür, hiçbir üye düşmez",
+   "kaynak": "dosya:agent/team/ProviderConcurrency.kt",
+   "kanit": "12 test; CouncilLoop.runRound bağlı"
+  },
+  {
+   "baslik": "Alt ajan sarmalama bütçenin %85'inde + açıkta çalışma notu",
+   "kaynak": "dosya:agent/jobs/HelperRunner.kt#wrapUpAtMs",
+   "kanit": "18dk → 2m42s teslim payı; .108'de derlendi"
+  },
+  {
+   "baslik": "Canlı donanım paneli: süreç RSS/CPU, üye tablosu, ölçülemeyenler ayrı",
+   "kaynak": "dosya:power/LiveResourceMeter.kt",
+   "kanit": "6 test; .111 CI yeşil"
+  },
+  {
    "baslik": "Görev sırası: ağaç (main/side/variant), kanıtsız DONE yok, sağ alt çip, `plan` aracı",
    "kaynak": "dosya:agent/plan/TaskPlan.kt",
    "kanit": "TaskPlanTest 18 vaka; CI .102 Compile/Unit/Lint/APK yeşil"
@@ -111,24 +146,39 @@
  ],
  "siradaki": [
   {
+   "baslik": "g34 Alt ajan ara-not kancası (süreç ölümünde tek sigorta)",
+   "kaynak": "defter:g34",
+   "neden": "19 dk'lık iş kaybı tekrar etmesin"
+  },
+  {
+   "baslik": "g35 Bağlam eşikleri tek kaynak",
+   "kaynak": "defter:g35",
+   "neden": "5 ayrı tablo sessizce çelişir"
+  },
+  {
+   "baslik": "g37 Alpine/Termux denetimi (dar kapsam)",
+   "kaynak": "defter:g37",
+   "neden": "ilk denetim süre doldu, doğrulanmadı"
+  },
+  {
+   "baslik": "g36 TeamLoop'a RunLedger",
+   "kaynak": "defter:g36",
+   "neden": "handoff'ta jeton tavanı yok"
+  },
+  {
+   "baslik": "g38 rol çakışması uyarısı",
+   "kaynak": "defter:g38",
+   "neden": "iki üye aynı rolde olabilir"
+  },
+  {
    "baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı",
    "kaynak": "defter:g27",
    "neden": "uzun koşuların gerçek sorunu"
   },
   {
-   "baslik": "g23 Sağlayıcı bazlı tavan / ayrı kapasite havuzları",
-   "kaynak": "defter:g23",
-   "neden": "yerel ve bulut aynı havuzu tüketiyor"
-  },
-  {
    "baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)",
    "kaynak": "defter:g29",
    "neden": "veri var, gösteren yok"
-  },
-  {
-   "baslik": "ChatViewModel.kt bölme (22 001 satır)",
-   "kaynak": "dosya:ui/chat/ChatViewModel.kt",
-   "neden": "sağlık puanının tek sıfırı"
   }
  ],
  "yapilmadi": [
@@ -158,6 +208,11 @@
   }
  ],
  "kontrol": [
+  {
+   "ne": "CI .111 (Preflight/Compile/Unit/Lint/APK)",
+   "sonuc": "yeşil",
+   "kaynak": "ci:47541979811"
+  },
   {
    "ne": "CI .102 ve .103 (Compile/Unit/Lint/APK)",
    "sonuc": "ikisi de yeşil",
@@ -342,13 +397,18 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.103 / 37183",
+   "deger": "1.15-ozel.111 / 37191",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 880 435 bayt (.101→.103: +16 392)",
+   "deger": "45 930 983 bayt (.103→.111: +50 548)",
    "kaynak": "docs/ozel/apk-boyut.json"
+  },
+  {
+   "ne": "Sürüm",
+   "deger": "1.15-ozel.103 / 37183",
+   "kaynak": "github release"
   },
   {
    "ne": "Sağlık puanı",
