@@ -214,6 +214,8 @@ class CouncilLoop(
                     byTarget[member.name.lowercase()].orEmpty()
                 },
                 steer = userNow,
+                budgetFor = budgetFor,
+                onContextPressure = { pressure -> emit(pressure) },
                 onPosition = { position ->
                     if (!position.absent) {
                         registerEvidence(position, round, evidence, usedEvidenceIds)
@@ -391,6 +393,14 @@ class CouncilLoop(
         questionsFor: (TeamMember) -> List<Question>,
         onPosition: (Position) -> Unit,
         steer: UserSteer.State = UserSteer.State(),
+        /**
+         * [EYS · §6.4-6.7] Üye → bağlam bütçesi. `runRound` ayrı bir fonksiyon
+         * olduğu için `run` gövdesindeki yerel değişkenler buraya görünmez;
+         * kanca açıkça geçirilir (saklanan lambdadaki tip hatası dersi).
+         */
+        budgetFor: (TeamMember) -> TeamContextBudget? = { null },
+        /** Bağlam baskısı olayını yaymak için — `emit` de yereldi. */
+        onContextPressure: (CouncilEvent.ContextPressure) -> Unit = {},
     ): List<Position> {
         val results = mutableListOf<Position>()
         // Computed ONCE per round, not once per member: the board cannot change
@@ -444,7 +454,7 @@ class CouncilLoop(
                     val promptTokens = TeamContextBudget.estimateTokens(prompt)
                     budgetFor(member)?.let { ctx ->
                         if (!ctx.fits(promptTokens)) {
-                            emit(
+                            onContextPressure(
                                 CouncilEvent.ContextPressure(
                                     member = member.name,
                                     estimated = promptTokens,
