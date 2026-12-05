@@ -90,6 +90,26 @@ data class TaskEvidence(
  * can show "this is why we are doing this", which is the difference between a todo
  * list and a decision log.
  */
+/**
+ * [EYS · §5.7] Görev önceliği — sıralı, tek kaynak.
+ *
+ * Adlar kullanıcı diliyle yazılı: "Kritik/Yüksek/Normal/Düşük/Arka plan".
+ * `ordinal` sıralamada kullanılır, `wire` diskte.
+ */
+enum class TaskPriority(val wire: String, val rank: Int) {
+    CRITICAL("critical", 0),
+    HIGH("high", 1),
+    NORMAL("normal", 2),
+    LOW("low", 3),
+    BACKGROUND("background", 4),
+    ;
+
+    companion object {
+        fun parse(raw: String?): TaskPriority =
+            entries.firstOrNull { it.wire.equals(raw?.trim(), ignoreCase = true) } ?: NORMAL
+    }
+}
+
 data class TeamTask(
     val id: String,
     val title: String,
@@ -106,6 +126,23 @@ data class TeamTask(
     val updatedAtMs: Long = System.currentTimeMillis(),
     /** Who opened it: a member name, "chair", "user". */
     val createdBy: String = "",
+    /**
+     * [EYS · §5.7] Öncelik. 0 kritik … 4 arka plan; **2 normal** varsayılan,
+     * yani eski panolar aynı davranışta kalır.
+     *
+     * Neden sayı değil enum: `TaskPriority` bir sıra taşır, sıralama kuralı tek
+     * yerde yazılır. Ham `Int` ekranda "3" diye görünür ve kullanıcı 3'ün iyi
+     * mi kötü mü olduğunu bilemez.
+     */
+    val priority: TaskPriority = TaskPriority.NORMAL,
+    /**
+     * [EYS · §11.3] **Bağımlılıklar** — bu görev ancak şu görevler kapandığında
+     * başlayabilir. Boş = hemen hazır.
+     *
+     * Kapalı döngü (A→B→A) sessizce "hiç başlamaz" olur; [TaskQueue] onu
+     * tespit edip **gerekçesiyle** bekletir.
+     */
+    val dependsOn: List<String> = emptyList(),
 ) {
     /**
      * The proof rule, in one place.

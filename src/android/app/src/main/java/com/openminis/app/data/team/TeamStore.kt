@@ -31,6 +31,15 @@ data class TeamMember(
     val tools: List<String> = emptyList(),
     /** "open" | "read_only" | "workspace" — see AgentScope. Empty = inherit. */
     val scope: String = "",
+    /**
+     * [EYS · §22.1] **Arşiv** — üye silinmez, koşuya çıkmaz.
+     *
+     * Neden silmek yerine bayrak: bir üyenin geçmişi (karne, görevler, token
+     * tüketimi) adına bağlı yaşıyor. Üyeyi silmek o satırları "sahipsiz" hâle
+     * getirir ve rapor sessizce eksilir. Arşiv, üyeyi kadrodan çıkarır ama
+     * kayıtları yerinde bırakır — geri alınabilir tek işlem.
+     */
+    val archived: Boolean = false,
 )
 
 /**
@@ -125,6 +134,14 @@ data class Team(
      */
     val roleAssignments: List<RoleAssignment> = emptyList(),
 ) {
+    /**
+     * [EYS · §5.1] Koşuya çıkan kadro — arşivdekiler hariç.
+     *
+     * Tek okuma noktası: koşu, ön kontrol, eşzamanlılık hesabı ve arayüz aynı
+     * listeyi görmezse "24 üye" ile "22 üye" iki ayrı yerde yazılır.
+     */
+    fun runMembers(): List<TeamMember> = members.filter { !it.archived }
+
     /** Kayıtlı kural yoksa uygulanacak varsayılanlar. */
     fun effectiveRules(): List<String> =
         if (rules.isNotEmpty()) rules else defaultRules
@@ -226,9 +243,75 @@ object TeamStore {
         fileFor(context, id).delete()
     }
 
+    /**
+     * [EYS · §22.1] **Ekip çoğaltma.**
+     *
+     * Kopya ayrı bir kimlik taşır: iki ekip aynı id ile yaşarsa üye çalışma
+     * alanları (`sp_<run8>_...`) ve görev panoları aynı dosyaya yazar. Üyeler
+     * kopyalanır (aynı ad/rol/model/araç); pano **kopyalanmaz** — yeni ekip
+     * boş panoyla doğar, çünkü eski panonun görevleri eski ekibin geçmişidir.
+     */
+    fun duplicate(context: Context, id: String): Team? {
+        val source = get(context, id) ?: return null
+        val copy = source.copy(
+            id = UUID.randomUUID().toString(),
+            name = uniqueName(
+                wanted = "${source.name} ${copySuffix()}",
+                taken = list(context).map { it.name },
+            ),
+            createdAt = System.currentTimeMillis(),
+        )
+        return save(context, copy)
+    }
+
+    /** Yeni ad adayı: `ad (kopya)`, doluysa `ad (kopya 2)`, `ad (kopya 3)`… */
+    fun uniqueName(wanted: String, taken: Collection<String>): String {
+        val used = taken.map { it.trim().lowercase() }.toSet()
+        if (wanted.lowercase() !in used) return wanted.take(Team.MAX_NAME_CHARS)
+        var n = 2
+        while (true) {
+            val candidate = "$wanted $n".take(Team.MAX_NAME_CHARS)
+            if (candidate.lowercase() !in used) return candidate
+            n++
+            if (n > 999) return "$wanted ${System.currentTimeMillis() % 1000}".take(Team.MAX_NAME_CHARS)
+        }
+    }
+
+    /**
+     * [EYS · §22.1] **Üye çoğaltma** — aynı kadro içinde.
+     *
+     * Ad eşsiz olmak zorunda: defter ve karne üyeyi **ada** göre eşliyor
+     * (`assign work by name`). Aynı ad iki üye, iki farklı üyenin jetonlarını
+     * tek satırda toplar ve kimse fark etmez. Bu yüzden çoğaltma adı üretir.
+     */
+    fun duplicateMember(member: TeamMember, existing: List<TeamMember>): TeamMember {
+        return member.copy(
+            name = uniqueMemberName(member.name, existing.map { it.name }),
+            archived = false,
+        )
+    }
+
+    /** `Ayşe` → `Ayşe 2`, `Ayşe 3`… (boşluk + sayı; parantez ekranda kirlidir). */
+    fun uniqueMemberName(base: String, taken: Collection<String>): String {
+        val used = taken.map { it.trim().lowercase() }.toSet()
+        val root = base.trim().take(Team.MAX_NAME_CHARS - 4).ifBlank { "Üye" }
+        var n = 2
+        while (n < 1000) {
+            val candidate = "$root $n".take(Team.MAX_NAME_CHARS)
+            if (candidate.lowercase() !in used) return candidate
+            n++
+        }
+        return "$root ${System.currentTimeMillis() % 100}".take(Team.MAX_NAME_CHARS)
+    }
+
+    private fun copySuffix(): String = "(kopya)"
+
     // ── JSON ───────────────────────────────────────────────────────────────
 
-    private fun serialize(team: Team): String {
+    // `internal` (özel değil): tur-gidiş testi kodeği sınamalı. Alan eklemek
+    // sessiz bir hata sınıfı — yazılır da okunmazsa değer her açılışta varsayılana
+    // döner ve kimse fark etmez. Testin tek yolu bu iki fonksiyonu görmek.
+    internal fun serialize(team: Team): String {
         val members = JSONArray()
         team.members.forEach { m ->
             members.put(
@@ -239,6 +322,7 @@ object TeamStore {
                     m.modelId?.let { put("modelId", it) }
                     put("tools", JSONArray(m.tools))
                     put("scope", m.scope)
+                    if (m.archived) put("archived", true)
                 },
             )
         }
@@ -275,7 +359,7 @@ object TeamStore {
         }.toString(2)
     }
 
-    private fun parse(text: String): Team {
+    internal fun parse(text: String): Team {
         val o = JSONObject(text)
         val membersJson = o.optJSONArray("members") ?: JSONArray()
         val members = (0 until membersJson.length()).mapNotNull { i ->
@@ -288,6 +372,7 @@ object TeamStore {
                     modelId = m.optString("modelId").ifBlank { null },
                     tools = (0 until toolsJson.length()).map { toolsJson.optString(it) },
                     scope = m.optString("scope").orEmpty(),
+                    archived = m.optBoolean("archived", false),
                 )
             }
         }.filter { it.name.isNotBlank() }

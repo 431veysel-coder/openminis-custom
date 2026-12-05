@@ -15,7 +15,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -209,7 +212,20 @@ fun TeamEditorScreen(
                 } else {
                     current.members.forEachIndexed { index, member ->
                         SettingsRow(
-                            title = member.name,
+                            // [EYS · §22.1] Arşivli üye listede kalır ama
+                            // soluk ve "arşiv" etiketli: silinmiş gibi
+                            // görünürse kullanıcı onu yeniden ekler ve
+                            // iki kayıt doğar.
+                            title = if (member.archived) {
+                                stringResource(R.string.teams_member_archived_title, member.name)
+                            } else {
+                                member.name
+                            },
+                            titleColor = if (member.archived) {
+                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
                             subtitle = memberSubtitle(
                                 context = context,
                                 member = member,
@@ -230,13 +246,53 @@ fun TeamEditorScreen(
                             },
                             showDivider = index < current.members.lastIndex,
                             trailing = {
-                                IconButton(onClick = {
-                                    persist(current.copy(members = current.members.filterIndexed { i, _ -> i != index }))
-                                }) {
-                                    Icon(
-                                        Icons.Outlined.DeleteOutline,
-                                        contentDescription = stringResource(R.string.teams_remove_member),
-                                    )
+                                Row {
+                                    // [EYS · §22.1] Arşivle / geri al: kayıt
+                                    // korunur, kadro dışına çıkar.
+                                    IconButton(onClick = {
+                                        persist(
+                                            current.copy(
+                                                members = current.members.mapIndexed { i, m ->
+                                                    if (i == index) m.copy(archived = !m.archived) else m
+                                                },
+                                            ),
+                                        )
+                                    }) {
+                                        Icon(
+                                            if (member.archived) Icons.Outlined.Unarchive else Icons.Outlined.Archive,
+                                            contentDescription = stringResource(
+                                                if (member.archived) R.string.teams_member_unarchive
+                                                else R.string.teams_member_archive,
+                                            ),
+                                        )
+                                    }
+                                    // [EYS · §22.1] Çoğalt: aynı rol/model/araç.
+                                    IconButton(
+                                        enabled = current.members.size < Team.MAX_MEMBERS,
+                                        onClick = {
+                                            persist(
+                                                current.copy(
+                                                    members = current.members + TeamStore.duplicateMember(
+                                                        member,
+                                                        current.members,
+                                                    ),
+                                                ),
+                                            )
+                                        },
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.ContentCopy,
+                                            contentDescription = stringResource(R.string.teams_member_duplicate),
+                                        )
+                                    }
+                                    IconButton(onClick = {
+                                        persist(current.copy(members = current.members.filterIndexed { i, _ -> i != index }))
+                                    }) {
+                                        Icon(
+                                            Icons.Outlined.DeleteOutline,
+                                            contentDescription = stringResource(R.string.teams_remove_member),
+                                        )
+                                    }
                                 }
                             },
                         )

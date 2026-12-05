@@ -707,7 +707,9 @@ object CouncilRunner {
         // `absentWhy` ile gösteriyor, yani bilgi ikinci kez taşınmıyor.
         // Hiçbiri hazır değilse koşu BAŞLAMAZ.
         val preflightRuntime = AndroidCouncilRuntime(context, team, sessionId, "preflight")
-        val preflight = CouncilPreflight.check(team.members) { m -> preflightRuntime.canRun(m) }
+        // [EYS · §22.1] Koşu kadrosu = arşivde olmayanlar.
+        val roster = team.runMembers()
+        val preflight = CouncilPreflight.check(roster) { m -> preflightRuntime.canRun(m) }
         // [37099f] Koşu eksik üyeyle başlıyorsa bu metin ekrana taşınır.
         var pendingPreflightNote: String? = null
         if (!preflight.canStart) {
@@ -729,7 +731,7 @@ object CouncilRunner {
         }
 
         val policy = AndroidCouncilRuntime.policyFor(
-            context, team.members.size,
+            context, roster.size,
             teamWave = team.waveSize,
         )
         val effective = budget ?: policy.budget.copy(
@@ -753,7 +755,7 @@ object CouncilRunner {
             teamId = team.id,
             teamName = team.name,
             task = task,
-            memberNames = team.members.map { it.name to it.role },
+            memberNames = roster.map { it.name to it.role },
             roundsPlanned = effective.maxRounds,
             waveSize = effective.waveSize,
         )
@@ -827,7 +829,7 @@ object CouncilRunner {
         val outcome = try {
             loop.run(
                 teamName = team.name,
-                memberList = team.members,
+                memberList = roster,
                 task = task,
                 deliverable = deliverable,
                 constraints = constraints,

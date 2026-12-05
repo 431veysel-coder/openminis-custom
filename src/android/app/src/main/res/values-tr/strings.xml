@@ -2925,4 +2925,16 @@
     <string name="editor_leave_body">Şimdi çıkarsan yazdıkların kaybolur. Diskteki dosya olduğu gibi kalır.</string>
     <string name="editor_leave_confirm">Vazgeç</string>
     <string name="editor_leave_stay">Düzenlemeye dön</string>
+    <string name="task_priority_critical">kritik</string>
+    <string name="task_priority_high">yüksek</string>
+    <string name="task_priority_normal">normal</string>
+    <string name="task_priority_low">düşük</string>
+    <string name="task_priority_background">arka plan</string>
+    <string name="queue_reason_waiting">bağımlılık bekliyor</string>
+    <string name="queue_reason_cycle">engelli: bağımlılık döngüsü</string>
+    <string name="queue_reason_dropped_dep">engelli: bağımlılığı düştü</string>
+    <string name="teams_member_archived_title">%1$s (arşiv)</string>
+    <string name="teams_member_archive">Üyeyi arşivle</string>
+    <string name="teams_member_unarchive">Geri al</string>
+    <string name="teams_duplicate">Ekibi çoğalt</string>
 </resources>

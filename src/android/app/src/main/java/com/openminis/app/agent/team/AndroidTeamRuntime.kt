@@ -274,10 +274,14 @@ object TeamRunner {
             teamOutcome = null,
         )
 
-        if (team.members.size < Team.MIN_MEMBERS) {
+        // [EYS · §22.1] Arşivli üye kadroda durur, koşuya çıkmaz. Tek okuma
+        // noktası `Team.runMembers()`; sayı ve liste aynı yerden gelmezse
+        // "24 üye" ile "22 üye" iki ayrı ekranda yazılır.
+        val roster = team.runMembers()
+        if (roster.size < Team.MIN_MEMBERS) {
             return@withContext Outcome(
                 ok = false,
-                output = "Team \"${team.name}\" has ${team.members.size} member(s). " +
+                output = "Team \"${team.name}\" has ${roster.size} member(s). " +
                     "A team needs at least ${Team.MIN_MEMBERS}; add members on the Ekip screen.",
                 teamOutcome = null,
             )
@@ -328,7 +332,7 @@ object TeamRunner {
             budget = budget,
         )
         val outcome = try {
-            loop.run(teamName = team.name, members = team.members, task = task)
+            loop.run(teamName = team.name, members = roster, task = task)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
