@@ -13,6 +13,8 @@ on:
   push:
     branches:
       - main
+      # MegaApp development branch is permanently debug-only on push.
+      - ai/mcp-integration
       # [37124] GERCEK BOSLUK: bu filtre yalniz `ozel-*` (tire) desenini
       # tasiyordu, ama calisma dali `ozel/16-duzeltmeler` (SLASH). Yani
       # `.35`-`.43` arasindaki DOKUZ surumun hicbiri CI'da **derlenmedi**:
@@ -23,12 +25,9 @@ on:
       # kapisi ayni versionCode'u iki kez yayinlatmiyor).
       - 'ozel/**'
       - 'ozel-*'
-      # [MINIS-OZEL 11.4] A push to a feature branch publishes too. The user
-      # asked for it in one sentence — "every APK that is ready becomes a
-      # release" — and the version gate below is what keeps that safe: a build
-      # whose versionCode was already published fails in ~15 s instead of
-      # replacing a release nobody has installed yet. Debug builds never
-      # publish, so a dispatch run stays a throwaway verification build.
+      # [MEGAAPP-LAB] ai/mcp-integration is a special, debug-only lane.
+      # Its pushes must never publish a release or replace the production APK.
+      # Other feature branches retain the existing release behaviour.
     # [MINIS-OZEL] `tags: 'v*'` used to be here too, and every publish made it
     # fire again: action-gh-release creates the tag, the tag push starts a
     # second run for the same commit, and both try to write the same release.
@@ -164,7 +163,7 @@ jobs:
     # redundancy for its own sake: this job answers "may this run publish",
     # while the publishing step answers "may this exact APK replace that exact
     # asset". Two questions, two places they can be answered wrongly.
-    if: ${{ (inputs.build_type || 'release') == 'release' }}
+    if: ${{ (inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release') == 'release' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -746,7 +745,7 @@ jobs:
 
 
   build:
-    name: Android APK (${{ inputs.build_type || 'release' }})
+    name: Android APK (${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }})
     # The fast gate answers in seconds; letting the 10-minute build start first
     # would mean paying for the whole compile before a one-line fix is known.
     # The native layer arrives as an artifact. Depending on both keeps the
@@ -861,7 +860,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -e
-          BUILD_TYPE="${{ inputs.build_type || 'release' }}"
+          BUILD_TYPE="${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }}"
           if [ -z "$KEYSTORE_B64" ]; then
             if [ "$BUILD_TYPE" = "debug" ]; then
               echo "::warning::No keystore secret — debug build will use the debug key"
@@ -959,7 +958,7 @@ jobs:
           chmod +x gradlew
           LOG="$GITHUB_WORKSPACE/build/logs/assemble.log"
           mkdir -p "$(dirname "$LOG")"
-          BT="${{ inputs.build_type || 'release' }}"
+          BT="${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }}"
           if [ "$BT" = "debug" ]; then
             TASK=":app:assembleGithubDebug"
           else
@@ -974,7 +973,7 @@ jobs:
       - name: Verify APK contents
         working-directory: src/android
         env:
-          BTYPE: ${{ inputs.build_type || 'release' }}
+          BTYPE: ${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }}
         run: |
           set -e
           # [37094] No `| head` / `| grep -q` anywhere in this step. Both exit
@@ -995,9 +994,13 @@ jobs:
           # 1. identity really landed (one aapt2 call, not three)
           BADGING=$("$BT/aapt2" dump badging "$APK")
           printf '%s\n' "$BADGING" | sed -n '1,2p'
+          EXPECTED_ID="com.minis.x"
+          if [ "${BTYPE:-release}" = "debug" ]; then
+            EXPECTED_ID="${EXPECTED_ID}.lab"
+          fi
           case "$BADGING" in
-            *"package: name='com.minis.x'"*) : ;;
-            *) echo "FAIL: applicationId not applied"; exit 1 ;;
+            *"package: name='$EXPECTED_ID'"*) : ;;
+            *) echo "FAIL: expected applicationId $EXPECTED_ID"; exit 1 ;;
           esac
           # 2. signature is ours and verifies
           #
@@ -1073,7 +1076,12 @@ jobs:
           VERSION_NAME=$(printf '%s' "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
           echo "versionName=$VERSION_NAME versionCode=$VERSION_CODE"
           [ -n "$VERSION_CODE" ] || { echo "FAIL: could not read versionCode"; exit 1; }
-          OUT="out/MinisApp-${VERSION_NAME}-build${VERSION_CODE}-arm64-v8a.apk"
+          BTYPE="${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }}"
+          if [ "$BTYPE" = "debug" ]; then
+            OUT="out/MegaAppLab-${VERSION_NAME}-build${VERSION_CODE}-arm64-v8a.apk"
+          else
+            OUT="out/MinisApp-${VERSION_NAME}-build${VERSION_CODE}-arm64-v8a.apk"
+          fi
           cp -v "$APK" "$OUT"
           ls -la out/
           echo "### $OUT"
@@ -1087,7 +1095,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: minis-ozel-apk
+          name: ${{ (inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release') == 'debug' && 'megaapp-lab-apk' || 'minis-ozel-apk' }}
           path: out/*.apk
           retention-days: 30
           if-no-files-found: error
@@ -1095,7 +1103,7 @@ jobs:
       # Runs last and with a hard budget: a non-blocking step still blocks the
       # artifact upload when it hangs, and the full upstream suite takes 20+ min.
       - name: Build the release notes from commits
-        if: ${{ (inputs.build_type || 'release') == 'release' }}
+        if: ${{ (inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release') == 'release' }}
         id: notes
         run: |
           set -e
@@ -1186,7 +1194,7 @@ jobs:
         # strictly greater than the one it published. Bumping the version is
         # the only way to publish again, which is the rule the version scheme
         # in FORK.md §6 already implied.
-        if: ${{ (inputs.build_type || 'release') == 'release' }}
+        if: ${{ (inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release') == 'release' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -1257,7 +1265,7 @@ jobs:
         # tag_name is derived from the versionName (v1.15-ozel.2), so repeated
         # builds of the same version replace the same release instead of piling
         # up entries the updater would have to choose between.
-        if: ${{ (inputs.build_type || 'release') == 'release' }}
+        if: ${{ (inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release') == 'release' }}
         # [37094] Pinned to a commit, not `@v2`. This is the only THIRD-PARTY
         # action in the repo and it is handed `contents: write` — a moving tag
         # means whoever controls that tag can rewrite the publisher of every
@@ -1308,12 +1316,12 @@ jobs:
         if: always()
         run: |
           {
-            echo "## Minis X derlemesi"
+            echo "## MegaApp / Minis X derlemesi"
             echo ""
             echo "| alan | değer |"
             echo "|---|---|"
             echo "| sürüm | ${MINIS_VERSION_NAME:-?} / ${MINIS_VERSION_CODE:-?} |"
-            echo "| tür | ${{ inputs.build_type || 'release' }} |"
+            echo "| tür | ${{ inputs.build_type || (github.ref_name == 'ai/mcp-integration' && 'debug') || 'release' }} |"
             if [ -n "${MINIS_APK_NAME:-}" ] && [ -f "out/$MINIS_APK_NAME" ]; then
               echo "| boyut | $(wc -c < "out/$MINIS_APK_NAME") bayt |"
               echo "| sha256 | \`$(sha256sum "out/$MINIS_APK_NAME" | cut -d' ' -f1)\` |"
