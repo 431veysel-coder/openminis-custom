@@ -2961,4 +2961,6 @@
     <string name="ctx_meter_close">Kapat</string>
     <string name="ctx_meter_written">Yazıldı: %1$s</string>
     <string name="ctx_meter_write_failed">Yazılamadı (yetki ya da disk)</string>
+    <string name="teams_ready_header">Hazır ekipler</string>
+    <string name="teams_ready_title">İlk açılışta kuruldu</string>
 </resources>

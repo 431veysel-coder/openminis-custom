@@ -58,7 +58,30 @@ fun TeamsScreen(
     // Re-read on every mutation: the list is a handful of small files, and a
     // cached copy would go stale the moment another screen writes one.
     var generation by remember { mutableStateOf(0) }
-    val teams = remember(generation) { TeamStore.list(context) }
+    // [2026-12-05] Hazır ekipler. Liste BOŞSA tohumlanır; dolu ise hiçbir şeye
+    // dokunulmaz (kullanıcı ekibini sildiyse geri gelmemeli).
+    //
+    // Model listesi buradan okunur: tohumlama üyeleri **gerçekten var olan**
+    // modellere bağlar. Sağlayıcı deposu yoksa aday havuzu boş kalır ve üyeler
+    // oturumun modelini devralır — uydurma model kimliği yazılmaz.
+    val providerConfig = (context.applicationContext as? com.openminis.app.MinisApp)
+        ?.providerRepositoryOrNull
+        ?.config
+        ?.collectAsState()
+        ?.value
+    // Liste önce diskten okunur (ilk kare boş görünmesin), tohumlama
+    // `LaunchedEffect` içinde: composable gövdesinde disk yazmak, yeniden
+    // çizimde tekrar çalışabilecek bir yan etkidir.
+    var teams by remember { mutableStateOf(TeamStore.list(context)) }
+    var seededNames by remember { mutableStateOf<List<String>>(emptyList()) }
+    androidx.compose.runtime.LaunchedEffect(generation, providerConfig) {
+        val (list, wrote) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            com.openminis.app.agent.team.TeamSeed.seedIfEmpty(context, providerConfig)
+        }
+        teams = list
+        if (wrote.isNotEmpty()) seededNames = wrote
+    }
+
     var showCreate by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
     var pendingDelete by remember { mutableStateOf<Team?>(null) }

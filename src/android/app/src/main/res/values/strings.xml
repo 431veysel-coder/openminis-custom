@@ -3649,4 +3649,6 @@
     <string name="ctx_meter_close">Close</string>
     <string name="ctx_meter_written">Written: %1$s</string>
     <string name="ctx_meter_write_failed">Could not write (permission or disk)</string>
+    <string name="teams_ready_header">Ready teams</string>
+    <string name="teams_ready_title">Created on first open</string>
 </resources>
