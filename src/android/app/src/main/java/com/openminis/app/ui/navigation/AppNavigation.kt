@@ -32,6 +32,7 @@ import androidx.navigation.navArgument
 import com.openminis.app.data.repository.ChatRepository
 import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.ui.chat.ChatScreen
+import com.openminis.app.ui.megaapp.MegaAppHomeScreen
 import com.openminis.app.ui.sessions.SessionListScreen
 import com.openminis.app.ui.settings.AboutScreen
 import com.openminis.app.ui.settings.AddAgentLoopGroupsScreen
@@ -91,6 +92,8 @@ private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
 
 object Routes {
     const val SESSION_LIST = "sessions"
+    /** [MEGAAPP-LAB] Modular workspace dashboard; existing feature routes remain the source of truth. */
+    const val MEGAAPP_HOME = "megaapp_home"
     const val CHAT = "chat/{sessionId}"
     const val SETTINGS = "settings"
     const val PROVIDER_LIST = "providers"
@@ -690,6 +693,21 @@ fun AppNavigation(
             ) + fadeOut(animationSpec = tween(200, easing = EmphasizedAccelerate))
         },
     ) {
+        // [MEGAAPP-LAB] Workspace entry point. Each tile delegates to an existing
+        // destination so the dashboard does not duplicate business logic.
+        composable(Routes.MEGAAPP_HOME) {
+            MegaAppHomeScreen(
+                onOpenChat = { navController.safeNavigate(Routes.SESSION_LIST) },
+                onOpenProjects = { navController.safeNavigate(Routes.PROJECTS) },
+                onOpenTerminal = { navController.safeNavigate(Routes.terminal()) },
+                onOpenProviders = { navController.safeNavigate(Routes.PROVIDER_LIST) },
+                onOpenSkills = { navController.safeNavigate(Routes.SKILLS) },
+                onOpenLinux = { navController.safeNavigate(Routes.ROOTFS_MANAGEMENT) },
+                onOpenSettings = { navController.safeNavigate(Routes.SETTINGS) },
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
         // [T-android-tablet-split] SESSION_LIST and CHAT both render the same
         // ChatSplitScaffold; they differ only in which session it opens with.
         //
