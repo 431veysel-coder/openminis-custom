@@ -181,6 +181,10 @@ android {
 
     buildTypes {
         getByName("debug") {
+            // [MEGAAPP-LAB] Isolate development installs from the existing app.
+            // Debug builds use com.minis.x.lab; release keeps com.minis.x.
+            applicationIdSuffix = ".lab"
+            versionNameSuffix = "-lab"
             buildConfigField("boolean", "DEV_TOOLS", "true")
         }
         // `perf`: the debug variant minus android:debuggable. ART refuses to
