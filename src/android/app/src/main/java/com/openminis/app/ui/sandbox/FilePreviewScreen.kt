@@ -48,6 +48,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -102,6 +103,12 @@ fun FilePreviewScreen(
     item: FileItem,
     onBack: () -> Unit,
     sessionId: String? = null,
+    /**
+     * [urun-v2 · 10] "Düzenle" — metin/code dosyasını editörde açar.
+     * null = giriş noktası yok (ör. sohbet eki önizlemesi); o zaman düğme
+     * hiç çizilmez, tıklanınca hiçbir şey yapmayan bir düğme çizilmez.
+     */
+    onEdit: ((FileItem) -> Unit)? = null,
 ) {
     // [T-md-preview-links] Files opened from links inside a previewed
     // markdown document replace the page; Back walks this history before it
@@ -157,7 +164,12 @@ fun FilePreviewScreen(
         }
     }
     androidx.compose.runtime.key(current.file.absolutePath) {
-        FilePreviewContent(item = current, onBack = back, onMarkdownLink = onMarkdownLink)
+        FilePreviewContent(
+            item = current,
+            onBack = back,
+            onMarkdownLink = onMarkdownLink,
+            onEdit = onEdit,
+        )
     }
     webUrl?.let { url ->
         com.openminis.app.ui.components.UrlPreviewSheet(url = url, onDismiss = { webUrl = null })
@@ -170,6 +182,7 @@ private fun FilePreviewContent(
     item: FileItem,
     onBack: () -> Unit,
     onMarkdownLink: (String) -> Unit,
+    onEdit: ((FileItem) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -275,6 +288,12 @@ private fun FilePreviewContent(
                     }
                 },
                 actions = {
+                    // [urun-v2 · 10] Düzenle: yalnız düzenlenebilir metinde.
+                    if (onEdit != null && item.isEditableText) {
+                        IconButton(onClick = { onEdit(item) }) {
+                            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.editor_open))
+                        }
+                    }
                     // T142: Share works for any file — FileProvider URI +
                     // ACTION_SEND + FLAG_GRANT_READ_URI_PERMISSION. iOS parity.
                     IconButton(onClick = { shareFile(context, item) }) {

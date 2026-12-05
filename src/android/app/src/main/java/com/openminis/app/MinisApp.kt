@@ -313,6 +313,19 @@ class MinisApp : Application(), ImageLoaderFactory {
                     isLowRamDevice = am?.isLowRamDevice ?: false,
                     totalRamMb = totalMb,
                 )
+            // [urun-v2 · 15] Kaynak yöneticisi: eşzamanlı ajan komutu tavanı.
+            // Kabul yolunda her seferinde taze okunur — pil ve ısı saniyeler
+            // içinde değişir, önbelleğe alınan tavan ısınan cihazı eski
+            // bütçede koştururdu. Okuma başarısızsa governor kısıtlamaz.
+            com.openminis.app.sandbox.GlobalShellThrottle.externalCap = {
+                runCatching {
+                    val snapshot = com.openminis.app.power.DeviceResourceSnapshot.read(this)
+                    com.openminis.app.power.ResourceGovernor.decide(
+                        snapshot,
+                        com.openminis.app.power.ResourceProfileStore.profile(this),
+                    ).maxAgentCommands
+                }.getOrDefault(Int.MAX_VALUE)
+            }
         }
         // [T-android-tls-trust-error] Localized text for a rejected certificate;
         // LLMError has no Context of its own.

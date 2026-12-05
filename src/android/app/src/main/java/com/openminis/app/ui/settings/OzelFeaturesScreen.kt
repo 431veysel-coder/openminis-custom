@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +59,10 @@ fun OzelFeaturesScreen(
     onOpenBudget: () -> Unit = {},
     // [37089] Record a chat and replay it.
     onOpenReplay: () -> Unit = {},
+    // [urun-v2 · 15] Pil/ısı/RAM ölçümü ve ajan tavanı.
+    onOpenResourceGovernor: () -> Unit = {},
+    // [urun-v2 · 13] Son CI koşuları, uygulamadan okunur.
+    onOpenGitHubPanel: () -> Unit = {},
 ) {
     val context = LocalContext.current
 
@@ -212,7 +218,7 @@ fun OzelFeaturesScreen(
         // denildi, ölçüm 0 çağrı gösterdi; `.36`'da anahtar **ölçümle**
         // kapatıldı ve `gorunurluk.py` bu sınıfı artık kapıda yakalıyor.
 
-        // ── Teams / council [11.5] ───────────────────────────────────────
+        // ── Teams / council (11.5) ───────────────────────────────────────
         // The switch existed since 37060 but had NO row, so the only way to turn
         // council off was to edit preferences. `AndroidTeamRuntime` refuses a
         // council run when this is off, which makes the missing row a real
@@ -321,6 +327,27 @@ fun OzelFeaturesScreen(
                 icon = Icons.Outlined.Restore,
                 iconColor = Color(0xFF8E8E93),
                 onClick = if (values[Feature.REPLAY] == true) onOpenReplay else null,
+                showDivider = false,
+            )
+        }
+
+        // [urun-v2] İki ekran da "ölçüm göster" işi yapıyor: biri cihazın
+        // kendi kaynaklarını, diğeri deponun derleme durumunu. Anahtarları
+        // yok — kapatılacak bir davranışları da yok, yalnız okurlar.
+        SettingsSection(header = stringResource(R.string.mx_tools_section)) {
+            SettingsRow(
+                title = stringResource(R.string.mx_resource_governor_title),
+                subtitle = stringResource(R.string.mx_resource_governor_subtitle),
+                icon = Icons.Outlined.Speed,
+                iconColor = Color(0xFF8E8E93),
+                onClick = onOpenResourceGovernor,
+            )
+            SettingsRow(
+                title = stringResource(R.string.mx_github_panel_title),
+                subtitle = stringResource(R.string.mx_github_panel_subtitle),
+                icon = Icons.Outlined.Cloud,
+                iconColor = Color(0xFF8E8E93),
+                onClick = onOpenGitHubPanel,
                 showDivider = false,
             )
         }

@@ -75,6 +75,28 @@ data class FileItem(
             ) || ext.isEmpty() // extensionless files treated as text
         }
 
+    /**
+     * [urun-v2 · 10] Editörde düzenlenebilir mi.
+     *
+     * [isTextFile] uzantısız dosyaları da metin sayıyor (doğru: bir betik ya
+     * da README olabilir). Ama editör **ikili** bir uzantısız dosyayı (ör.
+     * bir VM imajı) UTF-8 sanıp açarsa içeriği bozar. Bu yüzden düzenleme
+     * ölçütü uzantı listesiyle sınırlı — bilinmeyen dosya okunur, yazılmaz.
+     */
+    val isEditableText: Boolean
+        get() {
+            if (isDirectory) return false
+            val ext = file.extension.lowercase()
+            return ext in setOf(
+                "txt", "md", "markdown", "json", "xml", "yaml", "yml", "conf", "cfg",
+                "ini", "log", "csv", "tsv", "sh", "bash", "zsh", "fish", "py", "js",
+                "ts", "jsx", "tsx", "kt", "kts", "java", "c", "cpp", "h", "hpp", "m",
+                "swift", "rs", "go", "rb", "php", "lua", "pl", "html", "htm", "css",
+                "scss", "toml", "env", "gitignore", "dockerfile", "makefile", "gradle",
+                "properties", "sql", "svg",
+            )
+        }
+
     val isImageFile: Boolean
         get() {
             val ext = file.extension.lowercase()

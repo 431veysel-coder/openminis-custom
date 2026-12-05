@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Kod ağacı — 943 dosya, 332043 satır
+# Kod ağacı — 951 dosya, 333241 satır
 
 | Paket | Dosya | Satır |
 |---|---|---|
@@ -26,13 +26,13 @@
 | `ozel/` | 16 | 2768 |
 | `plan/` | 1 | 106 |
 | `policy/` | 10 | 1954 |
-| `power/` | 1 | 193 |
+| `power/` | 4 | 452 |
 | `provider/` | 50 | 17194 |
 | `providers/` | 1 | 224 |
 | `quota/` | 6 | 4397 |
-| `remote/` | 1 | 97 |
+| `remote/` | 2 | 214 |
 | `replay/` | 1 | 129 |
-| `sandbox/` | 63 | 25002 |
+| `sandbox/` | 63 | 25018 |
 | `scheduled/` | 15 | 3557 |
 | `screen/` | 6 | 1063 |
 | `service/` | 15 | 6752 |
@@ -41,12 +41,12 @@
 | `speech/` | 42 | 11106 |
 | `terminal/` | 2 | 126 |
 | `tools/` | 16 | 3405 |
-| `ui/` | 325 | 155501 |
+| `ui/` | 329 | 156307 |
 | `usage/` | 6 | 805 |
 | `util/` | 2 | 266 |
 | `webapp/` | 5 | 1316 |
 
-Ekran (`*Screen.kt`): **78** · UI paketi: **19**
+Ekran (`*Screen.kt`): **81** · UI paketi: **20**
 
 ## Nerede ne var (sabit sınırlar)
 

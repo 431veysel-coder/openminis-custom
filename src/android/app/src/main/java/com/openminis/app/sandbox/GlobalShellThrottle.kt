@@ -236,7 +236,14 @@ object GlobalShellThrottle {
             // Boşta olan bir kapı yine de kabul eder: sistem kapalıysa hiçbir
             // şey çalışmaz ve bekleyen komut asla koşmaz. Sadece *ek* kabuk
             // açılırken bellek sorulur.
-            val roomByProcess = live + reserved + PROCESSES_PER_COMMAND <= processBudget
+            // [urun-v2 · 15] Resource Governor tavanı. Süreç bütçesini
+            // KISALTABİLİR, uzatamaz: `externalCap` varsayılanı MAX_VALUE,
+            // bağlanmazsa davranış eskisiyle birebir aynıdır. Pil/ısı
+            // yüzünden daraltılan bir tavanda ısrar etmek, cihazı termal
+            // kapanmaya götüren en kısa yol.
+            val cap = runCatching { externalCap() }.getOrDefault(Int.MAX_VALUE)
+            val effectiveBudget = minOf(processBudget, cap)
+            val roomByProcess = live + reserved + PROCESSES_PER_COMMAND <= effectiveBudget
             if (running.get() == 0 || (roomByProcess && !memoryLow)) return live
             if (memoryLow) {
                 announce(live, "boş RAM ${avail}MB < ${ShellPool.SYSTEM_MEMORY_FLOOR_MB}MB")
@@ -259,6 +266,15 @@ object GlobalShellThrottle {
     /** [F8] Kapı politikası — tavanlar `ShellPool`'da, burada yalnız uygulanır. */
     @Volatile
     internal var memoryGate: ShellPool = ShellPool()
+
+    /**
+     * [urun-v2 · 15] Kaynak yöneticisinin süreç tavanı (eşzamanlı ajan
+     * komutu). `Int.MAX_VALUE` = tavan yok: bağlanmadığında eski davranış.
+     * Karar her kabulde yeniden sorulur, çünkü pil/ısı saniyeler içinde
+     * değişebilir; değer önbelleğe alınsaydı ısınan cihaz eski tavanda koşardı.
+     */
+    @Volatile
+    internal var externalCap: () -> Int = { Int.MAX_VALUE }
 
     /** Processes charged for recently admitted commands not yet seen in [live]. */
     private fun reservedProcesses(live: Int): Int {
