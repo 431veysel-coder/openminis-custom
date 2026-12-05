@@ -37,9 +37,11 @@ fun MegaAppHomeScreen(
     onOpenSkills: () -> Unit,
     onOpenLinux: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenStudio: () -> Unit,
 ) {
     val destinations = listOf(
         WorkspaceDestination("AI Sohbet", "Modellerle konuş, görev ver ve araçları kullan.", onOpenChat),
+        WorkspaceDestination("Studio · Kod editörü", "Metin ve kaynak kod dosyalarını aç, düzenle ve kaydet.", onOpenStudio),
         WorkspaceDestination("Projeler", "Çalışma alanlarını ve proje oturumlarını yönet.", onOpenProjects),
         WorkspaceDestination("Terminal", "Cihazdaki komut satırına ve geliştirme ortamına eriş.", onOpenTerminal),
         WorkspaceDestination("Modeller ve sağlayıcılar", "AI sağlayıcılarını ve model bağlantılarını düzenle.", onOpenProviders),
@@ -101,26 +103,6 @@ fun MegaAppHomeScreen(
                             )
                             Text(
                                 destination.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text("Studio", style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "Kod, web ve APK üretim alanı sonraki geliştirme adımında bağlanacak.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
