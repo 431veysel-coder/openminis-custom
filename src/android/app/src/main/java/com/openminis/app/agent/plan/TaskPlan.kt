@@ -229,6 +229,57 @@ data class TaskPlan(
         it.copy(state = PlanState.PENDING, closedAtMs = 0L, detail = "")
     }
 
+    /**
+     * [2026-12-05] **Sırayı değiştir** — kullanıcı "önce şu yapılsın" diyor.
+     *
+     * Kardeşleri arasında yer değiştirir; `-1` yukarı, `+1` aşağı. Ağacın
+     * derinliği ve kimlikleri değişmez — sıra bir görüntüdür, kimlik değil.
+     * Kenardaki düğüm aynı yerde kalır (döngüsel sarma yok: "en üste attım ama
+     * listenin sonuna gitti" şaşkınlığı olmasın).
+     */
+    fun move(id: String, direction: Int): TaskPlan {
+        if (direction == 0) return this
+        fun walk(nodes: List<PlanNode>): List<PlanNode> {
+            val idx = nodes.indexOfFirst { it.id == id }
+            if (idx >= 0) {
+                val target = idx + direction
+                if (target !in nodes.indices) return nodes
+                val copy = nodes.toMutableList()
+                val moved = copy.removeAt(idx)
+                copy.add(target, moved)
+                return copy
+            }
+            return nodes.map { it.copy(children = walk(it.children)) }
+        }
+        return copy(roots = walk(roots))
+    }
+
+    /** Bir düğümün kardeşleri arasındaki sırası (0 tabanlı, yoksa -1). */
+    fun positionOf(id: String): Int {
+        fun walk(nodes: List<PlanNode>): Int {
+            nodes.forEachIndexed { i, n ->
+                if (n.id == id) return i
+                val inner = walk(n.children)
+                if (inner >= 0) return inner
+            }
+            return -1
+        }
+        return walk(roots)
+    }
+
+    /** Bu düğüm, kardeşleri arasında ilk mi / son mu (okları gizlemek için). */
+    fun isFirst(id: String): Boolean = positionOf(id) == 0
+    fun isLast(id: String): Boolean = positionOf(id) == siblingCount(id) - 1
+
+    private fun siblingCount(id: String): Int {
+        fun walk(nodes: List<PlanNode>): Int {
+            if (nodes.any { it.id == id }) return nodes.size
+            nodes.forEach { n -> val inner = walk(n.children); if (inner > 0) return inner }
+            return 0
+        }
+        return walk(roots)
+    }
+
     /** `DOING` başlangıcından bu yana geçen süre (dk); bilinmiyorsa null. */
     fun runningMinutes(id: String, nowMs: Long): Int? {
         val node = find(id) ?: return null

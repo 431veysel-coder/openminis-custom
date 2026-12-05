@@ -6860,6 +6860,21 @@ class ChatViewModel(
         planDocStore.delete(doc.id)
     }
 
+    /** [2026-12-05] Küresel mod: tek liste bütün sohbetlerde. */
+    val planGlobalMode: Boolean get() = planStore.globalMode
+
+    suspend fun setPlanGlobalMode(enabled: Boolean): Boolean {
+        planStore.setGlobalMode(enabled, activeSessionId)
+        return enabled
+    }
+
+    /** Sırayı değiştir: -1 yukarı, +1 aşağı. (Ad `movePlanTask`: ekip panosunun
+     *  `moveTask`'ı ile karışmasın — iki ayrı liste, iki ayrı sıra.) */
+    suspend fun movePlanTask(id: String, direction: Int): Boolean {
+        ensurePlanLoaded()
+        return planStore.save(planStore.plan.value.move(id, direction))
+    }
+
     /** Kullanıcı çipten bir görevi işaretlediğinde. Dönüş: yazıldı mı. */
     suspend fun saveTaskPlan(next: com.openminis.app.agent.plan.TaskPlan): Boolean =
         planStore.save(next)

@@ -216,6 +216,44 @@ class TaskPlanTest {
         assertEquals("ok", plan.leaves().first().first.id)
     }
 
+    // ── Sıra değiştirme ─────────────────────────────────────────────────────
+
+    @Test
+    fun `move kardesler arasinda yer degistirir`() {
+        val plan = TaskPlan(roots = listOf(leaf("a"), leaf("b"), leaf("c")))
+        assertEquals(listOf("b", "a", "c"), plan.move("a", 1).roots.map { it.id })
+        assertEquals(listOf("a", "c", "b"), plan.move("c", -1).roots.map { it.id })
+    }
+
+    @Test
+    fun `kenardaki dugum yerinde kalir`() {
+        val plan = TaskPlan(roots = listOf(leaf("a"), leaf("b")))
+        assertEquals(listOf("a", "b"), plan.move("a", -1).roots.map { it.id })
+        assertEquals(listOf("a", "b"), plan.move("b", 1).roots.map { it.id })
+    }
+
+    @Test
+    fun `alt gorev kendi kardesleri arasinda hareket eder`() {
+        val plan = TaskPlan(
+            roots = listOf(
+                PlanNode(id = "p", title = "Üst", children = listOf(leaf("x"), leaf("y"))),
+                leaf("q"),
+            ),
+        )
+        val moved = plan.move("y", -1)
+        assertEquals(listOf("y", "x"), moved.find("p")!!.children.map { it.id })
+        assertEquals("q", moved.roots[1].id)
+    }
+
+    @Test
+    fun `ilk ve son sorgusu dogru`() {
+        val plan = TaskPlan(roots = listOf(leaf("a"), leaf("b"), leaf("c")))
+        assertTrue(plan.isFirst("a"))
+        assertFalse(plan.isFirst("b"))
+        assertTrue(plan.isLast("c"))
+        assertFalse(plan.isLast("a"))
+    }
+
     @Test
     fun `childId cakismayan kimlik uretir`() {
         val ids = TaskPlan.allIds(listOf(leaf("t1"), PlanNode(id = "t2", title = "x", children = listOf(leaf("t3")))))

@@ -2979,4 +2979,6 @@
     <string name="plan_status_partial">yarım</string>
     <string name="plan_status_done">bitti</string>
     <string name="plan_status_dropped">vazgeçildi</string>
+    <string name="plan_global_title">Her sohbette görünsün</string>
+    <string name="plan_global_hint">Sohbetler arası tek liste. Kapalı = yalnız bu sohbet.</string>
 </resources>

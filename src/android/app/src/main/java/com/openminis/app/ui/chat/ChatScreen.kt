@@ -5882,6 +5882,9 @@ fun ChatScreen(
                         plan = taskPlanState,
                         onToggle = { next -> viewModel.saveTaskPlan(next) },
                         onOpenDocs = null,
+                        onMove = { id, dir -> viewModel.movePlanTask(id, dir) },
+                        globalMode = viewModel.planGlobalMode,
+                        onToggleGlobal = { on -> viewModel.setPlanGlobalMode(on) },
                         modifier = Modifier.padding(start = 4.dp, end = 2.dp, bottom = 4.dp),
                     )
                 }

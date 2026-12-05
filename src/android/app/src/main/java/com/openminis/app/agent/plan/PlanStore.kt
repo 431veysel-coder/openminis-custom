@@ -41,6 +41,9 @@ class PlanStore(private val context: Context) {
         private const val TAG = "PlanStore"
         private const val DIR = "plan"
         private const val MAX_FILE_BYTES = 256 * 1024
+        private const val SHARED = "_shared"
+        private const val PREFS = "plan_store"
+        private const val KEY_GLOBAL = "global_mode"
     }
 
     private val _plan = MutableStateFlow<TaskPlan>(TaskPlan())
@@ -49,6 +52,26 @@ class PlanStore(private val context: Context) {
 
     private var scope: String = ""
     private var loaded = false
+
+    /**
+     * [2026-12-05] **Küresel mod** — tek liste bütün sohbetlerde görünür.
+     *
+     * Kullanıcının isteği: "görev sırası diğer sohbetlerde dahi görünecek".
+     * Varsayılan **kapalı**: iki sohbetin işi kendiliğinden bir listeye
+     * karışırsa ikisi de anlamsızlaşır. Açıkken dosya tektir (`_shared.json`),
+     * böylece "hangi sohbetteydim" sorusu ortadan kalkar.
+     *
+     * Ayar diske yazılır: uygulama kapanınca mod kaybolmaz.
+     */
+    var globalMode: Boolean
+        get() = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .getBoolean(KEY_GLOBAL, false)
+        set(value) {
+            context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .edit().putBoolean(KEY_GLOBAL, value).apply()
+        }
+
+    private fun scopeFile(sid: String): String = if (globalMode) SHARED else sid
 
     private fun dir(): File = File(context.filesDir, DIR).apply { if (!exists()) mkdirs() }
 
@@ -61,10 +84,14 @@ class PlanStore(private val context: Context) {
 
     /** Kapsamı değiştirir ve o kapsamın planını okur. Aynı kapsam tekrar yüklenmez. */
     suspend fun load(sid: String) = withContext(Dispatchers.IO) {
-        if (loaded && sid == scope) return@withContext
-        scope = sid
+        // Kapsam, küresel modda dosya seçimini belirler; mod değişirse yeniden
+        // okunur (`loaded` bayrağı modu da anahtara katar).
+        val effective = scopeFile(sid)
+        val key = effective + "|" + globalMode
+        if (loaded && key == scope) return@withContext
+        scope = key
         loaded = true
-        val f = fileFor(sid)
+        val f = fileFor(effective)
         val text = if (f.exists() && f.length() <= MAX_FILE_BYTES) {
             runCatching { f.readText() }.getOrElse {
                 AppLogger.warning(TAG, "[plan] okunamadı ${f.name}: ${it.message}")
@@ -87,7 +114,7 @@ class PlanStore(private val context: Context) {
         val previous = _plan.value
         val stamped = next.copy(updatedAtMs = System.currentTimeMillis())
         _plan.value = stamped
-        val target = fileFor(scope)
+        val target = fileFor(scope.substringBefore('|'))
         val tmp = File(target.parentFile, "${target.name}.tmp")
         val ok = runCatching {
             tmp.writeText(stamped.toJson())
@@ -107,4 +134,17 @@ class PlanStore(private val context: Context) {
     }
 
     suspend fun clear(): Boolean = save(TaskPlan())
+
+    /**
+     * Küresel modu değiştirir ve yeni kapsamı yükler.
+     *
+     * Mod açılırken oturumun kendi planı **kaybolmaz**: dosyası yerinde kalır,
+     * yalnız görünmez. Kapatınca geri gelir — mod bir görünüm tercihidir,
+     * silme işlemi değil.
+     */
+    suspend fun setGlobalMode(enabled: Boolean, sid: String) {
+        globalMode = enabled
+        loaded = false
+        load(sid)
+    }
 }

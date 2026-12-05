@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Timelapse
@@ -79,6 +81,9 @@ internal fun TaskPlanChip(
     plan: TaskPlan,
     onToggle: suspend (TaskPlan) -> Boolean,
     onOpenDocs: (() -> Unit)? = null,
+    onMove: (suspend (String, Int) -> Boolean)? = null,
+    globalMode: Boolean = false,
+    onToggleGlobal: (suspend (Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -157,6 +162,14 @@ internal fun TaskPlanChip(
                                 node = node,
                                 depth = depth,
                                 nowMs = nowMs,
+                                canUp = !plan.isFirst(node.id),
+                                canDown = !plan.isLast(node.id),
+                                onUp = if (onMove != null) {
+                                    { scope.launch { onMove(node.id, -1) } }
+                                } else null,
+                                onDown = if (onMove != null) {
+                                    { scope.launch { onMove(node.id, 1) } }
+                                } else null,
                                 onTap = {
                                     val next = if (node.state == PlanState.DONE || node.state == PlanState.SKIPPED) {
                                         plan.reopen(node.id)
@@ -176,6 +189,28 @@ internal fun TaskPlanChip(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp),
                     )
+                    if (onToggleGlobal != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    stringResource(R.string.plan_global_title),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                Text(
+                                    stringResource(R.string.plan_global_hint),
+                                    fontSize = 9.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            androidx.compose.material3.Switch(
+                                checked = globalMode,
+                                onCheckedChange = { v -> scope.launch { onToggleGlobal(v) } },
+                            )
+                        }
+                    }
                     Text(
                         stringResource(R.string.plan_tap_to_close),
                         style = MaterialTheme.typography.bodySmall,
@@ -209,7 +244,16 @@ private fun d(live: Boolean) = if (live) 20.dp else 28.dp
 
 /** Tek satır: simge + başlık + tür + canlı açıklama + süre. */
 @Composable
-private fun PlanRow(node: PlanNode, depth: Int, nowMs: Long, onTap: () -> Unit) {
+private fun PlanRow(
+    node: PlanNode,
+    depth: Int,
+    nowMs: Long,
+    canUp: Boolean,
+    canDown: Boolean,
+    onUp: (() -> Unit)?,
+    onDown: (() -> Unit)?,
+    onTap: () -> Unit,
+) {
     val icon = when (node.state) {
         PlanState.DONE -> Icons.Outlined.CheckCircle
         PlanState.DOING -> Icons.Outlined.Timelapse
@@ -285,7 +329,35 @@ private fun PlanRow(node: PlanNode, depth: Int, nowMs: Long, onTap: () -> Unit) 
                 )
             }
         }
+        // [2026-12-05] Sıra okları. Kullanıcı "önce şu yapılsın" diyebilmeli;
+        // sıra yalnız modelin yazdığı bir şey olarak kalırsa kullanıcı
+        // plana dokunamaz ve liste bir rapor olur, plan olmaz.
+        if (onUp != null || onDown != null) {
+            Column {
+                if (onUp != null && canUp) {
+                    ArrowButton(Icons.Outlined.KeyboardArrowUp, "▲", onUp)
+                }
+                if (onDown != null && canDown) {
+                    ArrowButton(Icons.Outlined.KeyboardArrowDown, "▼", onDown)
+                }
+            }
+        }
     }
+}
+
+/** Küçük ok düğmesi: satır yüksekliğini büyütmeyecek kadar sıkı. */
+@Composable
+private fun ArrowButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    Icon(
+        imageVector = icon,
+        contentDescription = label,
+        modifier = Modifier
+            .size(17.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(1.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /**

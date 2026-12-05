@@ -3667,4 +3667,6 @@
     <string name="plan_status_partial">half done</string>
     <string name="plan_status_done">done</string>
     <string name="plan_status_dropped">dropped</string>
+    <string name="plan_global_title">Show in every chat</string>
+    <string name="plan_global_hint">One list across chats. Off = this chat only.</string>
 </resources>
