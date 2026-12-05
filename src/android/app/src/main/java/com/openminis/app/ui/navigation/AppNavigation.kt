@@ -1,5 +1,6 @@
 package com.openminis.app.ui.navigation
 
+import com.openminis.app.BuildConfig
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -634,6 +635,9 @@ fun AppNavigation(
             Routes.chat(htmlShortcut.sessionId)
         }
         quickActionStart != null -> quickActionStart
+        // [MEGAAPP-LAB] The isolated debug install opens the new workspace;
+        // production/release keeps the original sessions-first entry point.
+        BuildConfig.DEBUG -> Routes.MEGAAPP_HOME
         else -> Routes.SESSION_LIST
     }
     NavHost(
