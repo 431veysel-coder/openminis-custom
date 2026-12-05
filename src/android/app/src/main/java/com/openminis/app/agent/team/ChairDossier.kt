@@ -90,7 +90,10 @@ class ChairDossier(
         val duplicate = entries.any { it.member == entry.member && it.round == entry.round && it.text == text }
         if (duplicate) return
         val sameMember = entries.count { it.member == entry.member }
-        val sameKind = entries.count { it.kind == entry.kind }
+        // [2026-12-05] Tür tavanı **üye başına**. Global tutulduğunda testin
+        // yakaladığı şey oluyordu: ilk iki üye 40 "claim" yazınca sonraki üç
+        // üye defterde HİÇ görünmüyordu — sessiz sansür, en kötü tür.
+        val sameKind = entries.count { it.member == entry.member && it.kind == entry.kind }
         if (sameMember >= MAX_PER_MEMBER || sameKind >= MAX_PER_KIND || entries.size >= MAX_ENTRIES) {
             dropped++
             return

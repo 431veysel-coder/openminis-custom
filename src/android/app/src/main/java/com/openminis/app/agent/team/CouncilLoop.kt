@@ -216,6 +216,7 @@ class CouncilLoop(
                 steer = userNow,
                 budgetFor = budgetFor,
                 onContextPressure = { pressure -> emit(pressure) },
+                providerLimits = providerLimits,
                 onPosition = { position ->
                     if (!position.absent) {
                         registerEvidence(position, round, evidence, usedEvidenceIds)
@@ -283,7 +284,51 @@ class CouncilLoop(
                 break
             }
 
-            val matrix = chair(round, positions, previous) ?: previous ?: ClaimMatrix()
+            // [2026-12-05] Dosya: bu turun pozisyonları deftere yazılır, sonra
+            // başkana bütçeli metin verilir. Basınç %90'ı geçerse dosya yeni
+            // nesle taşınır — ham satırlar dosyada kalır, pencere boşalır.
+            positions.forEach { p ->
+                if (!p.absent) {
+                    dossier.record(
+                        ChairDossier.Entry(
+                            member = p.member,
+                            kind = ChairDossier.Kind.CLAIM,
+                            text = p.claim,
+                            round = round,
+                            atMs = System.currentTimeMillis(),
+                        ),
+                    )
+                    p.points.forEach { pt ->
+                        dossier.record(
+                            ChairDossier.Entry(
+                                member = p.member,
+                                kind = ChairDossier.Kind.FINDING,
+                                text = pt.text,
+                                round = round,
+                            ),
+                        )
+                    }
+                }
+            }
+            val lastCtx = positions.mapNotNull { it.promptTokens?.takeIf { t -> t > 0 } }.maxOrNull()
+            val verdict = ChairContinuation.decide(
+                usedTokens = lastCtx ?: 0,
+                usableTokens = chairUsableTokens,
+                handoffsLeft = chairHandoffsLeft,
+            )
+            if (verdict.decision == ChairContinuation.Decision.HANDOFF) {
+                dossier = dossier.carryOver()
+                chairHandoffsLeft--
+                emit(CouncilEvent.DossierCarried(dossier.generationNumber, dossier.size, verdict.reason))
+            } else if (verdict.decision == ChairContinuation.Decision.COMPACT) {
+                emit(CouncilEvent.DossierTrimmed(dossier.size, dossier.droppedCount, verdict.reason))
+            }
+            val matrix = chair(
+                round = round,
+                positions = positions,
+                previous = previous,
+                dossierText = dossier.render(ChairDossier.budgetChars(chairUsableTokens ?: 0)),
+            ) ?: previous ?: ClaimMatrix()
             emit(CouncilEvent.Canonicalized(matrix.claims.size, matrix.dropped.size))
             if (matrix.claims.isEmpty()) {
                 // [g19] Üyeler cevap VERDİ; boş olan başkanın çıktısı.
@@ -403,7 +448,20 @@ class CouncilLoop(
         budgetFor: (TeamMember) -> TeamContextBudget? = { null },
         /** Bağlam baskısı olayını yaymak için — `emit` de yereldi. */
         onContextPressure: (CouncilEvent.ContextPressure) -> Unit = {},
+        /**
+         * [2026-12-05] Sağlayıcı başına eşzamanlılık. Boş = mevcut davranış
+         * (yalnız dalga boyu). Dolu ise dalga **alt partilere** bölünür:
+         * aynı sağlayıcıya limitinden fazla paralel istek gitmez. Hiçbir üye
+         * düşmez, yalnız sırası değişir.
+         */
+        providerLimits: Map<String, ProviderConcurrency.Limit> = emptyMap(),
+        /** [2026-12-05] Başkanın gönderilebilir istem bütçesi (null = bilinmiyor). */
+        chairUsableTokens: Int? = null,
     ): List<Position> {
+        // Başkan dosyası: üye başına pay + tür payı + toplam tavan. Taşan satır
+        // silinmez, sayılır (sessiz kırpma yok).
+        var dossier = ChairDossier(runKey = "round")
+        var chairHandoffsLeft = MAX_CHAIR_HANDOFFS
         val results = mutableListOf<Position>()
         // Computed ONCE per round, not once per member: the board cannot change
         // during a round (evidence is registered after the wave returns), and
@@ -427,8 +485,22 @@ class CouncilLoop(
             // anları gösterirdi.
             stepGate()
             val slice = wave.map { memberList[it] }
-            val positions = coroutineScope {
-                slice.map { member ->
+            // [2026-12-05] Sağlayıcı bölmesi: dalga cihaz sayısına göre
+            // kurulmuş; sağlayıcı limiti daha küçükse alt partilere inilir.
+            // `providerLimits` boşsa tek parti döner — davranış değişmez.
+            val batches = if (providerLimits.isEmpty()) listOf(slice) else {
+                ProviderConcurrency.batches(
+                    slots = slice.map {
+                        ProviderConcurrency.MemberSlot(it.name, it.providerInstanceId, it.modelId)
+                    },
+                    limits = providerLimits,
+                    waveSize = budget.waveSize,
+                ).map { batch -> batch.mapNotNull { slot -> slice.firstOrNull { it.name == slot.name } } }
+                    .filter { it.isNotEmpty() }
+            }
+            val positions = batches.flatMap { batch ->
+            coroutineScope {
+                batch.map { member ->
                     // [F5] Kullanıcı notu üyeye ÖZEL eklenir; `brief` herkese
                     // bayt-bayt aynı kalır (o kural bozulursa "anlaşamadılar"
                     // cümlesi anlamsızlaşır). Boş not → boş metin.
@@ -501,6 +573,7 @@ class CouncilLoop(
                     }
                 }.awaitAll()
             }
+            }
             positions.forEach {
                 results += it
                 onPosition(it)
@@ -511,8 +584,27 @@ class CouncilLoop(
 
     // ── Chair ──────────────────────────────────────────────────────────────
 
-    private suspend fun chair(round: Int, positions: List<Position>, previous: ClaimMatrix?): ClaimMatrix? {
-        val prompt = CouncilPrompts.chair(round, positions, previous?.claims?.map { it.id }.orEmpty())
+    private suspend fun chair(
+        round: Int,
+        positions: List<Position>,
+        previous: ClaimMatrix?,
+        /**
+         * [2026-12-05] Başkan dosyasının o tura kadarki **bütçeli** görünümü.
+         *
+         * Neden: başkan her turda tüm üyelerin tüm metnini okursa pencere
+         * dolar (kullanıcının sorusu). Dosya, üye başına pay + tür payı ile
+         * sınırlar; taşan satır silinmez, sayılır. Boşsa davranış eskisi gibi.
+         */
+        dossierText: String = "",
+    ): ClaimMatrix? {
+        val prompt = buildString {
+            append(CouncilPrompts.chair(round, positions, previous?.claims?.map { it.id }.orEmpty()))
+            if (dossierText.isNotBlank()) {
+                appendLine()
+                appendLine("MEMBER DOSSIER (prior rounds, bounded — use it to keep ids stable):")
+                appendLine(dossierText)
+            }
+        }
         repeat(budget.maxChairRetries.coerceAtLeast(1)) {
             val raw = runCatching {
                 model.ask(prompt, json = true, maxTokens = CHAIR_MAX_TOKENS)

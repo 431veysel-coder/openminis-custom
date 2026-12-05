@@ -68,6 +68,12 @@ object RoomContract {
                 // [EYS · §6.7] Kat'ın sorusu: "şu an ne oluyor, neden
                 // yarım cevap geliyor". Tüketicisi üye kartı uyarı satırı.
                 "CouncilEvent.ContextPressure",
+                // [2026-12-05] Başkan dosyası devri/trimmesi de Kat'ın sorusuna
+                // aittir: "şu an ne oluyor" — pencere boşaltıldı mı, kaç satır
+                // dosyada kaldı. Sessiz devir, "bilgi kayboldu mu" sorusunu
+                // cevapsız bırakırdı.
+                "CouncilEvent.DossierCarried",
+                "CouncilEvent.DossierTrimmed",
             ),
             claimsNot = "council_not_floor",
             fromRecord = false,
@@ -91,6 +97,8 @@ object RoomContract {
                 // odasında hiçbir iz yok" dedirtirdi.
                 "CouncilEvent.BudgetWarned",
                 "CouncilEvent.ContextPressure",
+                "CouncilEvent.DossierCarried",
+                "CouncilEvent.DossierTrimmed",
                 "CouncilEvent.Finished",
             ),
             claimsNot = "council_not_result",
@@ -127,6 +135,8 @@ object RoomContract {
         "CouncilEvent.RoundAdvanced",
         "CouncilEvent.BudgetWarned",
         "CouncilEvent.ContextPressure",
+        "CouncilEvent.DossierCarried",
+        "CouncilEvent.DossierTrimmed",
         "CouncilEvent.Synthesized",
         "CouncilEvent.Audited",
         "CouncilEvent.Finished",

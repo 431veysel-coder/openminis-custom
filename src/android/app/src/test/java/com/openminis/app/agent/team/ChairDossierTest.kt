@@ -53,7 +53,9 @@ class ChairDossierTest {
             repeat(20) { i -> d.record(entry("Üye$m", ChairDossier.Kind.CLAIM, "iddia $i")) }
         }
         val perMember = d.all.groupBy { it.member }.mapValues { it.value.size }
-        assertEquals(5, perMember.size)
+        // Tür tavanı ÜYE BAŞINA: ilk üyeler defteri doldurup sonrakileri
+        // sessiz bırakamaz. Bu satır, global tavan hatasını kalıcı kapatır.
+        assertEquals("her üye defterde görünmeli", 5, perMember.size)
         assertTrue(perMember.values.all { it <= ChairDossier.MAX_PER_MEMBER })
     }
 

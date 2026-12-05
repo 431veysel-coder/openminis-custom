@@ -106,6 +106,14 @@ object CouncilTimeline {
                 e.atMs, e.member, "context_pressure",
                 "${e.estimated}/${e.capacity} (+${e.overflow})",
             )
+            // [2026-12-05] "Bilgi kayboldu mu" sorusunun geçmişteki cevabı:
+            // nesil numarası + satır sayısı. Sessiz devir yok.
+            is CouncilEvent.DossierCarried -> Line(
+                e.atMs, "", "dossier_carried", "g${e.generation} · ${e.entries} satır · ${e.reason}",
+            )
+            is CouncilEvent.DossierTrimmed -> Line(
+                e.atMs, "", "dossier_trimmed", "${e.entries} satır, ${e.dropped} dosyada · ${e.reason}",
+            )
             is CouncilEvent.Synthesized -> Line(e.atMs, "", "synthesized", e.chars.toString())
             is CouncilEvent.Audited -> Line(
                 e.atMs, "", if (e.passed) "audited_ok" else "audited_fail",

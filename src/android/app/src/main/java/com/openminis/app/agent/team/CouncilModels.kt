@@ -343,6 +343,13 @@ enum class CouncilStop {
     NO_POSITIONS,
 
     /**
+     * [2026-12-05] Başkan dosyası yeni nesle taşındı: pencere %90'ı geçti,
+     * ham satırlar dosyada kaldı, kararlar/uyuşmazlıklar taşındı. Koşu
+     * **sürer** — bu bir durdurma değil, pencere boşaltma.
+     */
+    DOSSIER_CARRIED,
+
+    /**
      * [g19 · 2026-12-05] Üyeler **cevap verdi**, başkan **iddia üretemedi**.
      *
      * Eskiden bu durum `NO_POSITIONS` olarak raporlanıyordu: kullanıcı "5 üye
@@ -404,6 +411,15 @@ data class CouncilOutcome(
 
 /** Everything the screen draws, in order. */
 sealed class CouncilEvent {
+    /**
+     * [2026-12-05] Başkan dosyası devri. Kullanıcı "bilgi kaybolmadan yeni
+     * sohbete geçsin" dedi: ham satır sayısı ve nesil numarası görünür, böylece
+     * "kayboldu mu" sorusu tahmine kalmaz.
+     */
+    data class DossierCarried(val generation: Int, val entries: Int, val reason: String) : CouncilEvent()
+
+    /** Dosya bütçesi doldu: satırlar dosyada, başkan yalnız özeti gördü. */
+    data class DossierTrimmed(val entries: Int, val dropped: Int, val reason: String) : CouncilEvent()
     /**
      * [37131 · Ofis] **Bu olay ne zaman oldu** (epoch ms).
      *

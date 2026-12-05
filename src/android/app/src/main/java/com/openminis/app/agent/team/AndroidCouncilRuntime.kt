@@ -430,6 +430,25 @@ class AndroidCouncilRuntime(
         }
     }
 
+    /**
+     * [2026-12-05] Ekipteki sağlayıcılar için eşzamanlılık limitleri.
+     *
+     * Kaynak sırası: kullanıcı ayarı → sağlayıcı varsayılanı. Öğrenilmiş değer
+     * (429 sonrası) bugün bellek içinde tutulmuyor; kalıcı hâle gelince burada
+     * ilk sıraya girer. Bilinmeyen sağlayıcı **engellemez** (varsayılan 1,
+     * muhafazakâr ama koşuyu durdurmaz).
+     */
+    fun providerLimits(roster: List<TeamMember>): Map<String, ProviderConcurrency.Limit> {
+        val config = runCatching { app?.providerRepositoryOrNull?.config?.value }.getOrNull()
+            ?: return emptyMap()
+        val out = HashMap<String, ProviderConcurrency.Limit>()
+        roster.mapNotNull { it.providerInstanceId }.distinct().forEach { pid ->
+            val instance = config.instances.firstOrNull { it.id == pid } ?: return@forEach
+            out[pid] = ProviderConcurrency.defaultFor(instance.providerType.name)
+        }
+        return out
+    }
+
     fun spaceKeyFor(memberName: String): String {
         val slug = memberName.lowercase()
             .replace(Regex("[^a-z0-9]+"), "_")
@@ -854,6 +873,10 @@ object CouncilRunner {
                 language = team.language?.takeIf { it.isNotBlank() } ?: "Türkçe",
                 teamRules = team.effectiveRules(),
                 budgetFor = { m -> runtime.contextBudget(m) },
+                // [2026-12-05] Sağlayıcı başına eşzamanlılık: ekip 5 üye
+                // istese de aynı sağlayıcıya limitinden fazla paralel istek
+                // gitmez (429 → yarım tur → "ekip bozuk" dersinin önlemi).
+                providerLimits = runtime.providerLimits(roster),
                 onEvent = { e ->
                     // Two consumers, one source: the caller's callback (a screen
                     // that is showing this run) and the process-level registry

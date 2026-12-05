@@ -80,17 +80,22 @@ object ProviderConcurrency {
     )
 
     /**
-     * Bilinmeyen sağlayıcı için varsayılan: **1**.
+     * Bilinmeyen sağlayıcı için limit: **yok** (`null`).
      *
-     * Neden 1: tanımadığımız bir uç noktaya beş paralel istek göndermek, hem
-     * 429 riskini hem de "kimse bilmiyor" hatasını büyütür. Kullanıcı
-     * ayarlardan yükseltebilir; ölçüm geldikçe de yükselir.
+     * İlk yazımda `1` idi; test haklı olarak kırmızı verdi. İki kural çelişiyordu:
+     * "bilinmeyen ölçüm engellemez" (bu deponun temel kuralı) ile "tanımadığına
+     * az istek at". Sonuç: iki üyeli bir ekip, tanımadığımız sağlayıcıda
+     * kendiliğinden tek üyeye düşüyordu — var olmayan bir sayı işi kısıtlıyordu.
+     *
+     * Doğru cevap: bilinmiyorsa limit YOKTUR. Cihaz tavanı (`waveSize`) zaten
+     * devrede; sağlayıcı bilgisi geldiğinde [DEFAULTS] uygulanır.
      */
-    const val UNKNOWN_PROVIDER_DEFAULT = 1
+    const val UNKNOWN_PROVIDER_DEFAULT = 1 // yalnız `learnFromRejection` için taban
 
     fun defaultFor(providerType: String?): Limit {
         val key = providerType?.trim()?.lowercase().orEmpty()
-        val n = DEFAULTS[key] ?: UNKNOWN_PROVIDER_DEFAULT
+        // Tanınmayan sağlayıcı → `null` limit: engellemez, yüzde uydurmaz.
+        val n = DEFAULTS[key]
         return Limit(maxConcurrent = n, source = Source.PROVIDER)
     }
 
@@ -133,7 +138,7 @@ object ProviderConcurrency {
         val waiting = ArrayList<Pair<String, String>>()
 
         byProvider.forEach { (provider, list) ->
-            val limit = limits[provider] ?: Limit(UNKNOWN_PROVIDER_DEFAULT, source = Source.PROVIDER)
+            val limit = limits[provider] ?: Limit(null, source = Source.PROVIDER)
             val cap = limit.maxConcurrent ?: list.size
             val allowed = minOf(cap, wave, list.size)
             concurrent[provider] = allowed
@@ -152,6 +157,51 @@ object ProviderConcurrency {
                 "o sağlayıcının limitine eklenir."
         }
         return Plan(concurrent, waiting, warnings)
+    }
+
+    /**
+     * [2026-12-05] Bir dalgayı sağlayıcı limitlerine göre **alt partilere** böler.
+     *
+     * Neden gerekli: `CouncilPolicy.waves` yalnız cihaz sayısına bakar (RAM,
+     * sıcaklık, yuva). Bir dalgada 4 üye varsa ve üçü aynı sağlayıcıdaysa, o
+     * sağlayıcıya 3 paralel istek gider — limit 2 ise biri 429 yer. Bu fonksiyon
+     * dalgayı sırayla koşulacak partilere böler; **hiçbir üye düşmez**, yalnız
+     * sırası değişir.
+     *
+     * Sıra korunur (greedy): bir üye sığmıyorsa sonraki partiye geçer, atlanmaz.
+     * Boş giriş → boş liste. Limit bilinmiyorsa [UNKNOWN_PROVIDER_DEFAULT].
+     */
+    fun batches(
+        slots: List<MemberSlot>,
+        limits: Map<String, ProviderConcurrency.Limit>,
+        waveSize: Int,
+    ): List<List<MemberSlot>> {
+        if (slots.isEmpty()) return emptyList()
+        val wave = waveSize.coerceAtLeast(1)
+        val out = ArrayList<List<MemberSlot>>()
+        var current = ArrayList<MemberSlot>()
+        val perProvider = HashMap<String, Int>()
+
+        fun fits(slot: MemberSlot): Boolean {
+            if (current.size >= wave) return false
+            val provider = slot.providerInstanceId ?: return true // oturum modeli: sağlayıcısı bilinmiyor
+            val limit = limits[provider]?.maxConcurrent ?: Int.MAX_VALUE
+            return (perProvider[provider] ?: 0) < limit
+        }
+
+        slots.forEach { slot ->
+            if (!fits(slot)) {
+                if (current.isNotEmpty()) {
+                    out += current
+                    current = ArrayList()
+                    perProvider.clear()
+                }
+            }
+            current += slot
+            slot.providerInstanceId?.let { perProvider[it] = (perProvider[it] ?: 0) + 1 }
+        }
+        if (current.isNotEmpty()) out += current
+        return out
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.openminis.app.agent.team
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -23,9 +24,29 @@ class ProviderConcurrencyTest {
     }
 
     @Test
-    fun `bilinmeyen saglayici muhafazakar tek`() {
-        val l = ProviderConcurrency.defaultFor("yeni-saglayici")
-        assertEquals(ProviderConcurrency.UNKNOWN_PROVIDER_DEFAULT, l.maxConcurrent)
+    fun `bilinmeyen saglayici engellemez`() {
+        // İlk yazım burada `1` bekliyordu ve haklı olarak kırmızıydı: var
+        // olmayan bir limit, iki üyeli ekibi tek üyeye düşürüyordu.
+        // "Bilinmeyen ölçüm engellemez" kuralı burada da geçerli.
+        assertNull(ProviderConcurrency.defaultFor("yeni-saglayici").maxConcurrent)
+        assertNull(ProviderConcurrency.defaultFor(null).maxConcurrent)
+    }
+
+    @Test
+    fun `partiler saglayici limitine uyar ve kimseyi dusurmez`() {
+        val slots = listOf(
+            member("a", "p1"), member("b", "p1"), member("c", "p1"), member("d", "p2"),
+        )
+        val batches = ProviderConcurrency.batches(
+            slots = slots,
+            limits = mapOf("p1" to ProviderConcurrency.Limit(2), "p2" to ProviderConcurrency.Limit(2)),
+            waveSize = 4,
+        )
+        assertEquals("hiçbir üye düşmemeli", slots.size, batches.sumOf { it.size })
+        batches.forEach { b ->
+            val p1 = b.count { it.providerInstanceId == "p1" }
+            assertTrue("p1 partisinde limit aşılmamalı", p1 <= 2)
+        }
     }
 
     @Test
