@@ -83,7 +83,7 @@ private fun studioDisplayName(uri: Uri, context: android.content.Context): Strin
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StudioScreen(onBack: () -> Unit) {
+fun StudioScreen(onBack: () -> Unit, onOpenLinuxFiles: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -199,7 +199,13 @@ fun StudioScreen(onBack: () -> Unit) {
                     onClick = { openDocument.launch(arrayOf("*/*")) },
                     enabled = !loading && !saving,
                 ) {
-                    Text("Dosya aç")
+                    Text("Cihazdan dosya aç")
+                }
+                OutlinedButton(
+                    onClick = onOpenLinuxFiles,
+                    enabled = !loading && !saving,
+                ) {
+                    Text("Linux dosyaları")
                 }
                 Button(
                     onClick = ::saveDocument,
@@ -209,8 +215,9 @@ fun StudioScreen(onBack: () -> Unit) {
                 }
             }
             Text(
-                "Metin ve kaynak kod dosyalarını açıp düzenler. Dosya Android dosya sağlayıcısına kaydedilir. " +
-                    "Kod çalıştırma, web önizleme ve APK derleme henüz bu ekrana bağlı değildir.",
+                "Cihazdan açtığın metin/kod dosyaları Android dosya sağlayıcısına kaydedilir. Linux dosyaları " +
+                    "uygulamanın PRoot dosya yöneticisinde açılır; burada düzenleyip kaydedebilirsin. " +
+                    "Kod çalıştırma, web önizleme ve APK derleme henüz bağlı değildir.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
