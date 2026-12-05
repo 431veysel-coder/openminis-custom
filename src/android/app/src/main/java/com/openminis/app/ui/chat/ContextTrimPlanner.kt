@@ -52,7 +52,7 @@ internal object ContextTrimPlanner {
         val mode: Mode,
     )
 
-    const val TRIGGER_SHARE = 0.90
+    val TRIGGER_SHARE = com.openminis.app.data.ContextThresholds.TRIM_TRIGGER
     const val TARGET_SHARE = 0.50
 
     /**

@@ -32,7 +32,7 @@ object HandoffPlan {
      * Ne zaman önerilir. %70: pencere dolduktan sonra devretmek, "önce sıkıştır
      * sonra devret" demek olurdu — yani kayıp zaten başlamış olur.
      */
-    const val SUGGEST_FRACTION = 0.70
+    val SUGGEST_FRACTION = com.openminis.app.data.ContextThresholds.HANDOFF_SUGGEST
 
     /** Klasör adı biçimi: `g01-baglam`. ASCII: kabukta tırnak gerekmesin. */
     fun dirName(number: Int): String = "g" + number.toString().padStart(2, '0') + "-baglam"

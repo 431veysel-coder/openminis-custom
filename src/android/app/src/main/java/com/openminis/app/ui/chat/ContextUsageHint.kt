@@ -70,8 +70,8 @@ internal data class ContextUsage(
     }
 
     companion object {
-        const val WARNING_FRACTION = 0.70
-        const val CRITICAL_FRACTION = 0.80
+        val WARNING_FRACTION = com.openminis.app.data.ContextThresholds.METER_WARNING
+        val CRITICAL_FRACTION = com.openminis.app.data.ContextThresholds.METER_CRITICAL
 
         /**
          * Build a usage from raw numbers, or null when there is nothing

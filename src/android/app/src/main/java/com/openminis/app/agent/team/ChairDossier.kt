@@ -242,8 +242,8 @@ object ChairContinuation {
 
     data class Verdict(val decision: Decision, val reason: String)
 
-    const val COMPACT_FRACTION = 0.70
-    const val HANDOFF_FRACTION = 0.90
+    val COMPACT_FRACTION = com.openminis.app.data.ContextThresholds.DOSSIER_COMPACT
+    val HANDOFF_FRACTION = com.openminis.app.data.ContextThresholds.DOSSIER_HANDOFF
 
     /**
      * @param usedTokens başkanın o anki istem büyüklüğü

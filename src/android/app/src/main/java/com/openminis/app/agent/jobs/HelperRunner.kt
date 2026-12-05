@@ -137,7 +137,7 @@ object HelperRunner {
     const val WRAP_UP_GRACE_MS = 90_000L
 
     /** [2026-12-05] Sarmalama bütçenin bu oranında başlar (sonuna kadar beklenmez). */
-    const val WRAPUP_FRACTION = 0.85
+    val WRAPUP_FRACTION = com.openminis.app.data.ContextThresholds.WRAPUP
 
     /** Ek süre: bütçenin bu oranı, taban [MIN_WRAPUP_GRACE_MS]. */
     const val WRAPUP_GRACE_FRACTION = 0.20
