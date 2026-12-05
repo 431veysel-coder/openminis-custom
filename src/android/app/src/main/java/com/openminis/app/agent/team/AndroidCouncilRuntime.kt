@@ -467,6 +467,20 @@ class AndroidCouncilRuntime(
      */
     fun canRun(member: TeamMember): Boolean = resolveEntry(member) != null
 
+    /**
+     * [EYS · §6.4] Üyenin modeli için bağlam bütçesi.
+     *
+     * Kapasite **model kataloğundan** gelir (`contextWindow`), sağlayıcının
+     * gerçek isteğinden değil. İkisi farklı olabilir; katalogda değer yoksa
+     * `null` döner ve döngü hiçbir şeyi kısıtlamaz — uydurulmuş bir pencereye
+     * göre kesmek, olmayan bir sayıya göre davranmak olurdu.
+     */
+    fun contextBudget(member: TeamMember): TeamContextBudget? {
+        val model = resolveEntry(member)?.baseModel ?: return null
+        val capacity = model.contextWindow?.takeIf { it > 0 } ?: return null
+        return TeamContextBudget.of(capacity = capacity, maxOutputTokens = model.maxOutputTokens)
+    }
+
     private fun resolveEntry(member: TeamMember): ModelEntry? {
         val repository = app?.providerRepositoryOrNull ?: return null
         val cacheKey = "${member.providerInstanceId}#${member.modelId}"
@@ -839,6 +853,7 @@ object CouncilRunner {
                 // rica değil, varsayılan. Ekip tanımında dil varsa o kazanır.
                 language = team.language?.takeIf { it.isNotBlank() } ?: "Türkçe",
                 teamRules = team.effectiveRules(),
+                budgetFor = { m -> runtime.contextBudget(m) },
                 onEvent = { e ->
                     // Two consumers, one source: the caller's callback (a screen
                     // that is showing this run) and the process-level registry
@@ -884,6 +899,13 @@ object CouncilRunner {
                             // yazılmıyordu — `.22` sınıfı. Tek satır, tek yer.
                             is CouncilEvent.BudgetWarned ->
                                 CouncilLiveRegistry.budgetWarn(runId, e.line)
+                            // [EYS · §6.7] Bağlam baskısı: sessiz kesme yok.
+                            is CouncilEvent.ContextPressure ->
+                                CouncilLiveRegistry.contextWarn(
+                                    runId,
+                                    "${e.member}: ${e.estimated} / ${e.capacity} token " +
+                                        "(+${e.overflow} fazla)",
+                                )
                             is CouncilEvent.Canonicalized ->
                                 CouncilLiveRegistry.phase(runId, CouncilLiveRegistry.Phase.CANONICALIZING)
                             is CouncilEvent.ConsensusReached ->

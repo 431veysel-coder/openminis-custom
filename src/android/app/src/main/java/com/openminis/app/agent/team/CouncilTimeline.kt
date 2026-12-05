@@ -101,6 +101,11 @@ object CouncilTimeline {
             // [F8] Bütçe uyarısı kayda da düşer: geçmiş koşuda "neden
             // yavaşladı / neden durdu" sorusunun ilk yarısı burada.
             is CouncilEvent.BudgetWarned -> Line(e.atMs, "", "budget_warn", e.line.take(200))
+            // [EYS · §6.7] Geçmiş koşuda "neden yarım cevap" sorusunun izi.
+            is CouncilEvent.ContextPressure -> Line(
+                e.atMs, e.member, "context_pressure",
+                "${e.estimated}/${e.capacity} (+${e.overflow})",
+            )
             is CouncilEvent.Synthesized -> Line(e.atMs, "", "synthesized", e.chars.toString())
             is CouncilEvent.Audited -> Line(
                 e.atMs, "", if (e.passed) "audited_ok" else "audited_fail",

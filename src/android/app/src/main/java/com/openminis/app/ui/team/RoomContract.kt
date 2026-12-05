@@ -65,6 +65,9 @@ object RoomContract {
                 // [F8] Bütçe uyarısı Kat'ın sorusuna aittir: "şu an ne
                 // oluyor, neden durmuyor". Tüketicisi ofis şeridi.
                 "CouncilEvent.BudgetWarned",
+                // [EYS · §6.7] Kat'ın sorusu: "şu an ne oluyor, neden
+                // yarım cevap geliyor". Tüketicisi üye kartı uyarı satırı.
+                "CouncilEvent.ContextPressure",
             ),
             claimsNot = "council_not_floor",
             fromRecord = false,
@@ -87,6 +90,7 @@ object RoomContract {
                 // habercisi; ikisini ayrı odalara koymak "uyardı ama sonuç
                 // odasında hiçbir iz yok" dedirtirdi.
                 "CouncilEvent.BudgetWarned",
+                "CouncilEvent.ContextPressure",
                 "CouncilEvent.Finished",
             ),
             claimsNot = "council_not_result",
@@ -122,6 +126,7 @@ object RoomContract {
         "CouncilEvent.StableRound",
         "CouncilEvent.RoundAdvanced",
         "CouncilEvent.BudgetWarned",
+        "CouncilEvent.ContextPressure",
         "CouncilEvent.Synthesized",
         "CouncilEvent.Audited",
         "CouncilEvent.Finished",

@@ -3625,4 +3625,5 @@
     <string name="teams_member_archive">Archive member</string>
     <string name="teams_member_unarchive">Bring back</string>
     <string name="teams_duplicate">Duplicate team</string>
+    <string name="council_sc_tokens">%1$d tokens</string>
 </resources>
