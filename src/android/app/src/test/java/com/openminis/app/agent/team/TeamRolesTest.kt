@@ -37,9 +37,18 @@ class TeamRolesTest {
         for (role in TeamRoles.all) {
             val preset = MemberToolBelt.rolePreset(role.key)!!
             for (tool in preset) {
+                // Gerçek üretim yolu: `resolve` istemci + rol + elle seçim
+                // birleşimini döndürür ve MEMBER_ALLOWED/DENIED süzgecinden
+                // geçirir. `rolePreset` süzgeçsiz ham kemerdir; izin sınırını
+                // sınamak için doğru kapı `resolve`.
+                val izinli = MemberToolBelt.resolve(
+                    com.openminis.app.agent.AgentKind.MEMBER,
+                    role.key,
+                    emptyList(),
+                )
                 assertTrue(
                     "${role.key} izin verilmeyen arac istiyor: $tool",
-                    MemberToolBelt.forRole(role.key, emptyList()).contains(tool),
+                    izinli.contains(tool),
                 )
             }
         }
