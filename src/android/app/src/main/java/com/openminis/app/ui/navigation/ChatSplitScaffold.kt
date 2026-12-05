@@ -940,6 +940,7 @@ fun ChatSplitScaffoldRoute(
                 // [MINIS-OZEL 11.4] The two home entries the toolbar carries.
                 onTeamsClick = { navController.safeNavigate(Routes.TEAMS) },
                 onProjectsClick = { navController.safeNavigate(Routes.PROJECTS) },
+                onMegaAppClick = { navController.safeNavigate(Routes.MEGAAPP_HOME) },
                 onNetworkPageClick = { route -> navController.safeNavigate(route) },
                 selectedSessionId = selectedSessionId,
                 // [T-android-draft-placeholder-row] Synthetic "New Chat" row,
