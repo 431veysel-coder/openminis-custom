@@ -96,13 +96,14 @@ class TeamRolesTest {
     fun `istek sinirlanir ve kirpildigi soylenir`() {
         assertEquals(null to "", TeamRoles.clampWave(null))
         assertEquals(1 to "", TeamRoles.clampWave(1))
-        val (six, whySix) = TeamRoles.clampWave(6)
-        assertEquals(6, six)
-        assertEquals("sinir icinde uyari olmamali", "", whySix)
+        val cap = TeamRoles.HARD_MAX_PARALLEL
+        val (atCap, whyAtCap) = TeamRoles.clampWave(cap)
+        assertEquals(cap, atCap)
+        assertEquals("sinir icinde uyari olmamali", "", whyAtCap)
 
-        val (nine, whyNine) = TeamRoles.clampWave(9)
-        assertEquals(6, nine)
-        assertTrue("kirpma sessiz olmamali", whyNine.contains("sert tavan"))
+        val (over, whyOver) = TeamRoles.clampWave(cap + 3)
+        assertEquals(cap, over)
+        assertTrue("kirpma sessiz olmamali", whyOver.contains("sert tavan"))
 
         val (zero, _) = TeamRoles.clampWave(0)
         assertEquals(1, zero)
@@ -115,9 +116,10 @@ class TeamRolesTest {
             label = "Dengeli",
             reason = "cihaz",
         )
-        // Yükseltme: cihaz 3 dedi, kullanıcı 6 istedi.
-        val up = CouncilScaling.applyUserWave(base, 6)
-        assertEquals(6, up.budget.waveSize)
+        // Yükseltme: cihaz 3 dedi, kullanıcı tavanı istedi.
+        val cap = TeamRoles.HARD_MAX_PARALLEL
+        val up = CouncilScaling.applyUserWave(base, cap)
+        assertEquals(cap, up.budget.waveSize)
         assertEquals("tur sayisi degismemeli", 3, up.budget.maxRounds)
 
         // Düşürme.
@@ -126,9 +128,9 @@ class TeamRolesTest {
         // null = dokunma.
         assertEquals(base, CouncilScaling.applyUserWave(base, null))
 
-        // Sert tavan: 9 → 6, ve sebep yazılı.
-        val capped = CouncilScaling.applyUserWave(base, 9)
-        assertEquals(6, capped.budget.waveSize)
+        // Sert tavan: aşan istek kırpılır, ve sebep yazılı.
+        val capped = CouncilScaling.applyUserWave(base, cap + 4)
+        assertEquals(cap, capped.budget.waveSize)
         assertTrue(capped.reason.contains("sert tavan"))
     }
 
