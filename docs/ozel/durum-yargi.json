@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g45 PRoot --kill-on-exit + konuk TMPDIR=/tmp (4 spawn yolu)",
+   "kaynak": "dosya:sandbox/PRootKernel.kt#pinGuestTmp",
+   "kanit": "GuestTempPinTest 4 vaka; .117 CI yeşil"
+  },
+  {
    "baslik": "g34 Ara-not kancası: alt ajan her araçtan sonra kendi workspace'ine satır yazar (süreç ölümü sigortası)",
    "kaynak": "dosya:agent/jobs/WorkNoteLog.kt",
    "kanit": "8 test; .115 CI yeşil"
@@ -407,12 +412,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.116 / 37196",
+   "deger": "1.15-ozel.117 / 37197",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 933 039 bayt",
+   "deger": "45934411 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

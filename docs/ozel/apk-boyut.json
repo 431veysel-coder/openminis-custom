@@ -70,6 +70,11 @@
    "bytes": 45933039,
    "delta": -300,
    "delta_neden": "g34 ara-not kancasi + g35 tek esik kaynagi (-300 bayt)"
+  },
+  "1.15-ozel.117": {
+   "bytes": 45934411,
+   "delta": 1372,
+   "delta_neden": "g45 --kill-on-exit + konuk TMPDIR (+1372 bayt)"
   }
  },
  "gomulu_izinli": [
