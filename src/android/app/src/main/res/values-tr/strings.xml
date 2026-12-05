@@ -2994,7 +2994,7 @@
     <string name="hw_member_cpu">Üye başına CPU</string>
     <string name="hw_unmeasurable_why">Üyeler tek süreçte coroutine — Android ajan başına CPU sayacı tutmaz</string>
     <string name="hw_gpu">GPU</string>
-    <string name="hw_gpu_why">Android'de genel GPU kullanım API'si yok; buraya sayı yazmak tahmin olurdu</string>
+    <string name="hw_gpu_why">Android\'de genel GPU kullanım API\'si yok; buraya sayı yazmak tahmin olurdu</string>
     <string name="hw_member_section">Ekip üyeleri</string>
     <string name="hw_no_run">Çalışan ekip yok</string>
     <string name="hw_run_line">tur %1$d/%2$d · %3$d/%4$d çalışıyor · %5$d jeton</string>
