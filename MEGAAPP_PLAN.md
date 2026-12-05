@@ -67,7 +67,7 @@ Evolve this Android application into a modular, local-first AI workbench. The ex
 - [x] Debug package suffix `.lab` and display name `MegaApp Lab`.
 - [x] Preserve release application ID `com.minis.x`.
 - [x] Keep all work on `ai/mcp-integration`.
-- [ ] Complete a GitHub Actions debug build and install smoke test. A successful APK artifact has not yet been produced or verified.
+- [x] Configure branch pushes to build the isolated debug variant only; release publishing is excluded on this branch.\n- [ ] Complete a successful GitHub Actions debug build, verify the .lab package identity, and perform an install smoke test. A successful APK artifact has not yet been produced or verified.
 
 ### Phase 1 — workspace shell (first slice)
 - [x] Add a MegaApp workspace dashboard in the Android Compose app.
