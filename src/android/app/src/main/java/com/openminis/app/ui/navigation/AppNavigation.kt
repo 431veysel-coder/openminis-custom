@@ -34,6 +34,7 @@ import com.openminis.app.data.repository.ChatRepository
 import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.ui.chat.ChatScreen
 import com.openminis.app.ui.megaapp.MegaAppHomeScreen
+import com.openminis.app.ui.megaapp.StudioScreen
 import com.openminis.app.ui.sessions.SessionListScreen
 import com.openminis.app.ui.settings.AboutScreen
 import com.openminis.app.ui.settings.AddAgentLoopGroupsScreen
@@ -95,6 +96,8 @@ object Routes {
     const val SESSION_LIST = "sessions"
     /** [MEGAAPP-LAB] Modular workspace dashboard; existing feature routes remain the source of truth. */
     const val MEGAAPP_HOME = "megaapp_home"
+    /** [MEGAAPP-LAB] Document-backed source editor; SAF controls file access. */
+    const val MEGAAPP_STUDIO = "megaapp_studio"
     const val CHAT = "chat/{sessionId}"
     const val SETTINGS = "settings"
     const val PROVIDER_LIST = "providers"
@@ -708,7 +711,12 @@ fun AppNavigation(
                 onOpenSkills = { navController.safeNavigate(Routes.SKILLS) },
                 onOpenLinux = { navController.safeNavigate(Routes.ROOTFS_MANAGEMENT) },
                 onOpenSettings = { navController.safeNavigate(Routes.SETTINGS) },
+                onOpenStudio = { navController.safeNavigate(Routes.MEGAAPP_STUDIO) },
             )
+        }
+
+        composable(Routes.MEGAAPP_STUDIO) {
+            StudioScreen(onBack = { navController.safePopBackStack() })
         }
 
         // [T-android-tablet-split] SESSION_LIST and CHAT both render the same
