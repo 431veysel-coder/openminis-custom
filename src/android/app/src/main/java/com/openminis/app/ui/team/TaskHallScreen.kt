@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
 import com.openminis.app.agent.team.TaskBoard
+import com.openminis.app.agent.team.TaskPriority
+import com.openminis.app.agent.team.TaskQueue
 import com.openminis.app.agent.team.TaskState
 import com.openminis.app.agent.team.TaskStore
 import com.openminis.app.agent.team.TeamTask
@@ -85,8 +87,27 @@ fun TaskHallScreen(
         board.tasks.map { teamNames[teamId].orEmpty() to it }
     }
     val counts = TaskState.entries.associateWith { state -> all.count { it.second.state == state } }
+    /**
+     * [EYS · §11] **Sıra artık kuyruktan geliyor.**
+     *
+     * Önceki sıralama yalnız duruma ve güncelleme zamanına bakıyordu: kritik
+     * bir iş, dün dokunulmuş bir arka plan işinin altında kalabiliyordu. Kuyruk
+     * sırası önceliği, yaşlanmayı ve bağımlılığı birlikte uygular; ekran
+     * yalnız onu gösterir (kural tek yerde: [TaskQueue]).
+     */
+    val queueOrder = remember(all) {
+        TaskQueue.build(all.map { it.second }, System.currentTimeMillis())
+            .mapIndexed { index, entry -> entry.task.id to (index to entry) }
+            .toMap()
+    }
     val shown = all.filter { filter == null || it.second.state == filter }
-        .sortedWith(compareBy({ it.second.state.ordinal }, { it.second.updatedAtMs }))
+        .sortedWith(
+            compareBy(
+                { queueOrder[it.second.id]?.first ?: Int.MAX_VALUE },
+                { it.second.state.ordinal },
+                { it.second.updatedAtMs },
+            ),
+        )
 
     SettingsScaffold(
         title = stringResource(R.string.task_hall_title),
@@ -146,6 +167,7 @@ fun TaskHallScreen(
                         TaskRow(
                             teamName = teamName,
                             task = task,
+                            queueEntry = queueOrder[task.id]?.second,
                             // Koşudan gelen görev, o koşunun odasına götürür:
                             // kanıt ve durum orada yönetiliyor. Kullanıcının
                             // elle açtığı görevin runId'si boş — tıklanmaz.
@@ -167,6 +189,20 @@ private fun stateLabel(state: TaskState): Int = when (state) {
     TaskState.DOING -> R.string.task_state_doing
     TaskState.DONE -> R.string.task_state_done
     TaskState.DROPPED -> R.string.task_state_dropped
+}
+
+private fun priorityLabel(priority: TaskPriority): Int = when (priority) {
+    TaskPriority.CRITICAL -> R.string.task_priority_critical
+    TaskPriority.HIGH -> R.string.task_priority_high
+    TaskPriority.NORMAL -> R.string.task_priority_normal
+    TaskPriority.LOW -> R.string.task_priority_low
+    TaskPriority.BACKGROUND -> R.string.task_priority_background
+}
+
+private fun queueReasonLabel(reason: TaskQueue.BlockReason?): Int = when (reason) {
+    TaskQueue.BlockReason.CYCLE -> R.string.queue_reason_cycle
+    TaskQueue.BlockReason.DROPPED_DEPENDENCY -> R.string.queue_reason_dropped_dep
+    else -> R.string.queue_reason_waiting
 }
 
 @Composable
@@ -204,11 +240,24 @@ private fun FilterStrip(selected: TaskState?, onSelect: (TaskState?) -> Unit) {
  * decorative.
  */
 @Composable
-private fun TaskRow(teamName: String, task: TeamTask, onOpen: (() -> Unit)? = null) {
+private fun TaskRow(
+    teamName: String,
+    task: TeamTask,
+    queueEntry: TaskQueue.Entry? = null,
+    onOpen: (() -> Unit)? = null,
+) {
     SettingsRow(
         title = task.title,
         onClick = onOpen,
         subtitle = buildString {
+            // [EYS · §5.7] Öncelik yalnız NORMAL'den farklıysa yazılır: her
+            // satırda "Normal" yazmak, hiçbir şey söylememektir.
+            if (task.priority != TaskPriority.NORMAL) {
+                append(stringResource(priorityLabel(task.priority))).append(" · ")
+            }
+            if (queueEntry?.blocked == true) {
+                append(stringResource(queueReasonLabel(queueEntry.reason))).append(" · ")
+            }
             if (teamName.isNotBlank()) append(teamName).append(" · ")
             if (task.owner.isNotBlank()) append(task.owner) else append(stringResource(R.string.task_unassigned))
             if (task.fromClaim.isNotBlank()) append(" · ").append(task.fromClaim)

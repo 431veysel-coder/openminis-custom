@@ -3613,4 +3613,16 @@
     <string name="editor_leave_body">Leaving now discards what you typed. The file on disk stays as it was.</string>
     <string name="editor_leave_confirm">Discard</string>
     <string name="editor_leave_stay">Keep editing</string>
+    <string name="task_priority_critical">critical</string>
+    <string name="task_priority_high">high</string>
+    <string name="task_priority_normal">normal</string>
+    <string name="task_priority_low">low</string>
+    <string name="task_priority_background">background</string>
+    <string name="queue_reason_waiting">waiting for a dependency</string>
+    <string name="queue_reason_cycle">blocked: dependency loop</string>
+    <string name="queue_reason_dropped_dep">blocked: a dependency was dropped</string>
+    <string name="teams_member_archived_title">%1$s (archived)</string>
+    <string name="teams_member_archive">Archive member</string>
+    <string name="teams_member_unarchive">Bring back</string>
+    <string name="teams_duplicate">Duplicate team</string>
 </resources>

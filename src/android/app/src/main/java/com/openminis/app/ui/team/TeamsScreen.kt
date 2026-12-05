@@ -1,10 +1,12 @@
 package com.openminis.app.ui.team
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -129,11 +131,25 @@ fun TeamsScreen(
                             onClick = { onOpenTeam(team.id) },
                             showDivider = index < teams.lastIndex,
                             trailing = {
-                                IconButton(onClick = { pendingDelete = team }) {
-                                    Icon(
-                                        Icons.Outlined.DeleteOutline,
-                                        contentDescription = stringResource(R.string.teams_delete),
-                                    )
+                                Row {
+                                    // [EYS · §22.1] Kopyala: aynı kadro, yeni
+                                    // kimlik ve boş pano (eski pano eski ekibin
+                                    // geçmişidir).
+                                    IconButton(onClick = {
+                                        TeamStore.duplicate(context, team.id)
+                                        generation++
+                                    }) {
+                                        Icon(
+                                            Icons.Outlined.ContentCopy,
+                                            contentDescription = stringResource(R.string.teams_duplicate),
+                                        )
+                                    }
+                                    IconButton(onClick = { pendingDelete = team }) {
+                                        Icon(
+                                            Icons.Outlined.DeleteOutline,
+                                            contentDescription = stringResource(R.string.teams_delete),
+                                        )
+                                    }
                                 }
                             },
                         )

@@ -152,6 +152,8 @@ object TaskStore {
                     if (t.runId.isNotBlank()) put("runId", t.runId)
                     if (t.fromClaim.isNotBlank()) put("fromClaim", t.fromClaim)
                     if (t.createdBy.isNotBlank()) put("createdBy", t.createdBy)
+                    if (t.priority != TaskPriority.NORMAL) put("priority", t.priority.wire)
+                    if (t.dependsOn.isNotEmpty()) put("dependsOn", org.json.JSONArray(t.dependsOn))
                     put("createdAtMs", t.createdAtMs)
                     put("updatedAtMs", t.updatedAtMs)
                     if (evidence.length() > 0) put("evidence", evidence)
@@ -203,6 +205,10 @@ object TaskStore {
                 createdAtMs = o.optLong("createdAtMs", 0L),
                 updatedAtMs = o.optLong("updatedAtMs", 0L),
                 createdBy = o.optString("createdBy"),
+                priority = TaskPriority.parse(o.optString("priority")),
+                dependsOn = o.optJSONArray("dependsOn")?.let { a ->
+                    (0 until a.length()).map { k -> a.optString(k).trim() }.filter { it.isNotEmpty() }
+                }.orEmpty(),
             )
         }.take(TaskBoard.MAX_TASKS)
         return TaskBoard(tasks)
