@@ -74,8 +74,25 @@ Evolve this Android application into a modular, local-first AI workbench. The ex
 - [x] Open the dashboard by default only in debuggable builds; release builds retain the original sessions-first entry.
 - [x] Add a workspace shortcut to the existing session-list toolbar.
 - [x] Connect dashboard destinations to the existing chat, projects, terminal, providers, skills, Linux/rootfs, and settings screens.
-- [ ] Implement the Studio editor/build/preview workflow; the current Studio tile is an explicit placeholder, not a working code builder.
-- [ ] Add project creation and project-file actions beyond the existing project directory.
+- [x] Replace the Studio placeholder with a real Android Storage Access Framework text/source editor (open, edit, save; 1 MiB safety limit; UTF-8).\n- [ ] Add project-root-aware editing, code execution, web preview/deployment, and Android APK builds; these are not implemented yet.
+- [ ] Connect project folders to dedicated working directories and file operations; current Projects screens manage persisted chat groups and sessions.
+
+## Detailed delivery gates
+
+| Workstream | Required real-world acceptance test | Status |
+|---|---|---|
+| AI providers | Send a real request through each configured provider; validate timeout, quota, cancellation, and fallback | Existing upstream capability; MegaApp integration audit pending |
+| Projects | Create/rename/delete a project, persist its workspace, create/open/move files, reopen after app restart | Existing session-group UI works; dedicated project filesystem pending |
+| Source editor | Open a user-selected text/source file, edit, save, reopen and compare bytes | Implemented in Studio; CI/device validation pending |
+| Code execution | Run a selected project command in the intended sandbox, capture stdout/stderr/exit code, enforce approval and cancellation | Pending |
+| Web development | Create a template, install dependencies, start local server, preview on device, export/deploy with user approval | Pending |
+| Android builds | Build a sample Android project, verify APK package/signature, install beside production app | Pending |
+| Linux/terminal | Run real commands, verify process lifecycle, storage limits, cancellation and app restart recovery | Existing subsystem; MegaApp end-to-end test pending |
+| Browser/device | Verify browsing, file access and each Android bridge against granted permissions | Existing subsystems; dashboard-level validation pending |
+| Extensions/agents | Install/disable an extension, validate declared capabilities, require approval for privileged actions | Pending integration audit |
+| Reliability | Unit + integration tests, clean install/upgrade, low-storage/network-loss handling, device smoke test | Pending |
+
+A feature is marked complete only after its implementation is connected to navigation, its failure states are handled, automated checks pass, and the relevant end-to-end test has evidence. A screen or placeholder alone never satisfies a delivery gate.
 
 ## Current install identities
 
