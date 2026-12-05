@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Shield
@@ -61,6 +62,8 @@ fun OzelFeaturesScreen(
     onOpenReplay: () -> Unit = {},
     // [urun-v2 · 15] Pil/ısı/RAM ölçümü ve ajan tavanı.
     onOpenResourceGovernor: () -> Unit = {},
+    /** [2026-12-05] Canlı donanım paneli (RAM/CPU/üye). */
+    onOpenHardwarePanel: () -> Unit = {},
     // [urun-v2 · 13] Son CI koşuları, uygulamadan okunur.
     onOpenGitHubPanel: () -> Unit = {},
 ) {
@@ -341,6 +344,13 @@ fun OzelFeaturesScreen(
                 icon = Icons.Outlined.Speed,
                 iconColor = Color(0xFF8E8E93),
                 onClick = onOpenResourceGovernor,
+            )
+            SettingsRow(
+                title = stringResource(R.string.hw_title),
+                subtitle = stringResource(R.string.hw_hub_subtitle),
+                icon = Icons.Outlined.Memory,
+                iconColor = Color(0xFF8E8E93),
+                onClick = onOpenHardwarePanel,
             )
             SettingsRow(
                 title = stringResource(R.string.mx_github_panel_title),

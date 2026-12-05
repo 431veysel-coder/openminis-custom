@@ -213,6 +213,9 @@ object Routes {
     /** [urun-v2 · 15] Cihaz kaynakları: profil, anlık ölçüm, karar. */
     const val RESOURCE_GOVERNOR = "ozel_resource_governor"
 
+    /** [2026-12-05] Canlı donanım paneli: süreç RSS/CPU + üye tablosu. */
+    const val HARDWARE_PANEL = "ozel_hardware_panel"
+
     /** [urun-v2 · 13] CI koşuları: uygulama içinden son durum. */
     const val GITHUB_PANEL = "ozel_github_panel"
 
@@ -1867,7 +1870,13 @@ fun AppNavigation(
                 onOpenBudget = { navController.safeNavigate(Routes.BUDGET_LIMITS) },
                 onOpenReplay = { navController.safeNavigate(Routes.REPLAY) },
                 onOpenResourceGovernor = { navController.safeNavigate(Routes.RESOURCE_GOVERNOR) },
+                onOpenHardwarePanel = { navController.safeNavigate(Routes.HARDWARE_PANEL) },
                 onOpenGitHubPanel = { navController.safeNavigate(Routes.GITHUB_PANEL) },
+            )
+        }
+        composable(Routes.HARDWARE_PANEL) {
+            com.openminis.app.ui.settings.HardwarePanelScreen(
+                onBack = { navController.safePopBackStack() },
             )
         }
         composable(Routes.RESOURCE_GOVERNOR) {

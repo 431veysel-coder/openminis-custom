@@ -3669,4 +3669,25 @@
     <string name="plan_status_dropped">dropped</string>
     <string name="plan_global_title">Show in every chat</string>
     <string name="plan_global_hint">One list across chats. Off = this chat only.</string>
+    <string name="hw_title">Hardware use</string>
+    <string name="hw_app_section">This app</string>
+    <string name="hw_rss">Private memory (RSS)</string>
+    <string name="hw_ram">Free RAM / total</string>
+    <string name="hw_cpu">CPU (this process)</string>
+    <string name="hw_threads">Threads</string>
+    <string name="hw_live_members">Members working right now</string>
+    <string name="hw_unknown">unreadable</string>
+    <string name="hw_first_sample">measuring…</string>
+    <string name="hw_unmeasurable_section">Not measurable</string>
+    <string name="hw_member_cpu">CPU per member</string>
+    <string name="hw_unmeasurable_why">Members are coroutines in one process — Android keeps no per-agent CPU counter</string>
+    <string name="hw_gpu">GPU</string>
+    <string name="hw_gpu_why">Android has no general GPU-usage API; a number here would be a guess</string>
+    <string name="hw_member_section">Team members</string>
+    <string name="hw_no_run">No team running</string>
+    <string name="hw_run_line">round %1$d/%2$d · %3$d/%4$d working · %5$d tokens</string>
+    <string name="hw_member_tool">tool: %1$s</string>
+    <string name="hw_member_idle">waiting</string>
+    <string name="hw_note">Refresh every 2 s while this screen is open. Unmeasurable rows stay unmeasurable on purpose — showing 0 would claim these agents use no CPU, which is not a measurement.</string>
+    <string name="hw_hub_subtitle">Live RAM, CPU and per-member activity</string>
 </resources>

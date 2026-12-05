@@ -2981,4 +2981,25 @@
     <string name="plan_status_dropped">vazgeçildi</string>
     <string name="plan_global_title">Her sohbette görünsün</string>
     <string name="plan_global_hint">Sohbetler arası tek liste. Kapalı = yalnız bu sohbet.</string>
+    <string name="hw_title">Donanım kullanımı</string>
+    <string name="hw_app_section">Bu uygulama</string>
+    <string name="hw_rss">Özel bellek (RSS)</string>
+    <string name="hw_ram">Boş RAM / toplam</string>
+    <string name="hw_cpu">CPU (bu süreç)</string>
+    <string name="hw_threads">İş parçacığı</string>
+    <string name="hw_live_members">Şu an çalışan üye</string>
+    <string name="hw_unknown">okunamadı</string>
+    <string name="hw_first_sample">ölçülüyor…</string>
+    <string name="hw_unmeasurable_section">Ölçülemeyenler</string>
+    <string name="hw_member_cpu">Üye başına CPU</string>
+    <string name="hw_unmeasurable_why">Üyeler tek süreçte coroutine — Android ajan başına CPU sayacı tutmaz</string>
+    <string name="hw_gpu">GPU</string>
+    <string name="hw_gpu_why">Android'de genel GPU kullanım API'si yok; buraya sayı yazmak tahmin olurdu</string>
+    <string name="hw_member_section">Ekip üyeleri</string>
+    <string name="hw_no_run">Çalışan ekip yok</string>
+    <string name="hw_run_line">tur %1$d/%2$d · %3$d/%4$d çalışıyor · %5$d jeton</string>
+    <string name="hw_member_tool">araç: %1$s</string>
+    <string name="hw_member_idle">bekliyor</string>
+    <string name="hw_note">Bu ekran açıkken 2 saniyede bir yenilenir. Ölçülemeyen satırlar bilerek ölçülemez kalır — 0 göstermek "bu ajanlar hiç CPU kullanmıyor" demek olurdu; bu bir ölçüm değil.</string>
+    <string name="hw_hub_subtitle">Canlı RAM, CPU ve üye etkinliği</string>
 </resources>
