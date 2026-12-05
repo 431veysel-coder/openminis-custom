@@ -163,7 +163,14 @@ fun FilePreviewScreen(
         }
     }
     androidx.compose.runtime.key(current.file.absolutePath) {
-        FilePreviewContent(\n            item = current,\n            onBack = back,\n            onMarkdownLink = onMarkdownLink,\n            editingText = editingText,\n            onFinishEditing = { editingText = false },\n            onStartEditing = { editingText = true },\n        )
+        FilePreviewContent(
+            item = current,
+            onBack = back,
+            onMarkdownLink = onMarkdownLink,
+            editingText = editingText,
+            onFinishEditing = { editingText = false },
+            onStartEditing = { editingText = true },
+        )
     }
     webUrl?.let { url ->
         com.openminis.app.ui.components.UrlPreviewSheet(url = url, onDismiss = { webUrl = null })
