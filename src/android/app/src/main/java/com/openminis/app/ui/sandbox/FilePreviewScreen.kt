@@ -491,7 +491,7 @@ internal fun TextPreview(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = onFinishEditing, enabled = !saving) {
+                TextButton(onClick = { draft = content.orEmpty(); onFinishEditing() }, enabled = !saving) {
                     Text("İptal")
                 }
                 Button(
