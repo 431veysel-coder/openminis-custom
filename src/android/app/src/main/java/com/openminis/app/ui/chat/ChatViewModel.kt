@@ -1853,6 +1853,15 @@ class ChatViewModel(
     private val delegateBlockOverrides = java.util.concurrent.ConcurrentHashMap<String, AssistantBlock>()
 
     /** Prompts enqueued while the agent loop is running. Drained after the loop finishes. */
+    /**
+     * [g59 · 2026-12-06] Koşarken yazılan mesajlar burada bekler ve **tur
+     * sınırında** enjekte edilir; süren tur kesilmez.
+     *
+     * Neden iptal değil: iptal o ana kadar yapılan işi de atıyor. 10 dakikalık
+     * koşu, 3 saniyelik bir not yüzünden çöpe gidiyordu.
+     */
+    internal val steering = com.openminis.app.agent.steering.SteeringQueue()
+
     private val _promptQueue = MutableStateFlow<List<QueuedPrompt>>(emptyList())
     val promptQueue: StateFlow<List<QueuedPrompt>> = _promptQueue.asStateFlow()
 
@@ -10145,7 +10154,24 @@ class ChatViewModel(
         AppLogger.info(TAG, "[provider-edit] rebuilt provider for edited instance ${id.take(8)} (responses=${instance.useResponsesAPI})")
     }
 
+    /**
+     * [g59] Koşu sürerken gelen mesajı **tur sınırına** koyar; süren turu kesmez.
+     *
+     * Dönüş: kabul edildi mi. Reddedilirse (boş metin, arka arkaya aynı metin)
+     * çağıran normal yola düşmeli — sessizce yutmak mesaj kaybı olurdu.
+     */
+    fun steerWhileRunning(text: String): Boolean = steering.offer(text)
+
     fun sendMessage(text: String) {
+        // [g59 · 2026-12-06] Koşu sürüyorsa mesajı **kesme**, tur sınırına koy.
+        // Ölçülen davranış: bu yol yokken tek seçenek iptaldi ve 10 dakikalık
+        // koşu 3 saniyelik bir not yüzünden çöpe gidiyordu.
+        // Reddedilirse (boş / arka arkaya aynı metin) aşağıdaki normal yol
+        // çalışır: sessiz yutma yok.
+        if (_isStreaming.value && steerWhileRunning(text)) {
+            AppLogger.info(TAG_STREAM, "[g59] mesaj tur sınırına alındı (koşu kesilmedi)")
+            return
+        }
         // [37085] Remember the request for schema construction (see lastUserIntent).
         if (text.isNotBlank()) lastUserIntent = text
         // [37081] Budget stop. Checked HERE, before anything is queued or
@@ -12027,6 +12053,36 @@ class ChatViewModel(
             // [stop-diag] Every iteration is one model request; turn>0 means the
             // previous turn's tool results were judged worth sending on.
             AppLogger.info(TAG_STREAM, "[stop-diag] turn=$turn START sid=$activeSessionId — requesting the model")
+
+            // [g59] TUR SINIRI: bekleyen yönlendirmeleri düz kullanıcı sözü
+            // olarak geçmişe ekle. Tur 0'da drain YOK: kuyruk ancak koşu
+            // başladıktan sonra dolabilir ve ilk istek zaten atılmış olur.
+            if (turn > 0) {
+                val steered = steering.drain()
+                if (steered.isNotEmpty()) {
+                    val text = steering.format(steered)
+                    agentHistory.add(
+                        LLMMessage(
+                            role = LLMMessage.Role.USER,
+                            content = text,
+                            contentParts = listOf(AgentContentPart.Text(text)),
+                        )
+                    )
+                    val sidForSteer = activeSessionId
+                    AppLogger.info(TAG_STREAM, "[g59] steering injected at turn=$turn (${steered.size} not)")
+                    // Kalıcı: kullanıcının yazdığı söz sohbet geçmişinde de
+                    // durmalı, yalnız modele giden kopyada değil.
+                    viewModelScope.launch(Dispatchers.IO) {
+                        runCatching {
+                            chatRepository.appendMessage(
+                                sidForSteer,
+                                "user",
+                                """[{"type":"text","value":${escapeJson(text)}}]""",
+                            )
+                        }
+                    }
+                }
+            }
             // [T-android-switch-model-next-request] The user picked another
             // model while this turn ran. Apply it HERE, before the next
             // request: the request or tool call that was in flight when they
@@ -14939,6 +14995,19 @@ class ChatViewModel(
                 // pin the loop indefinitely.
             }
         }
+        // [g59] GÜVENCE: koşu bitti ama kullanıcı son turda bir not yazmış
+        // olabilir. O not kuyrukta kaldıysa "sıradaki mesajla birleşmek" yerine
+        // KENDİ turu olarak gitsin — birleştirmek, iki ayrı isteği tek tura
+        // sıkıştırıp modelin ikisini de yarım yapmasına yol açıyordu.
+        if (!_isStreaming.value) {
+            val leftoverSteering = steering.drain()
+            if (leftoverSteering.isNotEmpty()) {
+                val merged = steering.format(leftoverSteering)
+                AppLogger.info(TAG_STREAM, "[g59] run bitti, ${leftoverSteering.size} not kendi turuna gönderiliyor")
+                sendMessage(merged)
+            }
+        }
+
         // Two ways to leave the for-loop above:
         //   (a) `break` from the "no tool calls" happy-path → loopExitedNormally=true,
         //       updateAssistantMessage(...false...) already cleared streaming state.
