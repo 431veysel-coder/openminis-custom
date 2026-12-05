@@ -25,6 +25,11 @@
    "bytes": 45851175,
    "delta": 64260,
    "delta_neden": "Resource Governor (3 sinif+ekran) + kod editoru (cekirdek+ekran) + CI paneli (ayristirici+ekran) + 33 test vakasi + 68 string anahtari; olculen fark +64260 bayt"
+  },
+  "1.15-ozel.100": {
+   "bytes": 45861935,
+   "delta": 10760,
+   "delta_neden": "uye arsivi/cogaltma + gorev kuyrugu (TaskQueue, TaskPriority, dependsOn) + 20 test + 17 string; olculen fark +10760 bayt"
   }
  },
  "gomulu_izinli": [
