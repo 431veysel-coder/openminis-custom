@@ -704,7 +704,6 @@ fun AppNavigation(
                 onOpenSkills = { navController.safeNavigate(Routes.SKILLS) },
                 onOpenLinux = { navController.safeNavigate(Routes.ROOTFS_MANAGEMENT) },
                 onOpenSettings = { navController.safeNavigate(Routes.SETTINGS) },
-                onBack = { navController.safePopBackStack() },
             )
         }
 
