@@ -14,6 +14,16 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g34 Ara-not kancası: alt ajan her araçtan sonra kendi workspace'ine satır yazar (süreç ölümü sigortası)",
+   "kaynak": "dosya:agent/jobs/WorkNoteLog.kt",
+   "kanit": "8 test; .115 CI yeşil"
+  },
+  {
+   "baslik": "g35 Bağlam eşikleri tek kaynak (5 dosya delege, ilişki testi)",
+   "kaynak": "dosya:data/ContextThresholds.kt",
+   "kanit": "8 vaka; .116 CI yeşil"
+  },
+  {
    "baslik": "Başkan JSON üretemezse mekanik yedek (Jaccard birleştirme) + neden teşhisi",
    "kaynak": "dosya:agent/team/CouncilModels.kt#fromPositions",
    "kanit": "ChairFallbackTest 7 vaka; .114 CI yeşil"
@@ -150,16 +160,6 @@
   }
  ],
  "siradaki": [
-  {
-   "baslik": "g34 Alt ajan ara-not kancası (süreç ölümünde tek sigorta)",
-   "kaynak": "defter:g34",
-   "neden": "19 dk'lık iş kaybı tekrar etmesin"
-  },
-  {
-   "baslik": "g35 Bağlam eşikleri tek kaynak",
-   "kaynak": "defter:g35",
-   "neden": "5 ayrı tablo sessizce çelişir"
-  },
   {
    "baslik": "g37 Alpine/Termux denetimi (dar kapsam)",
    "kaynak": "defter:g37",
@@ -407,12 +407,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.114 / 37194",
+   "deger": "1.15-ozel.116 / 37196",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 933 339 bayt",
+   "deger": "45 933 039 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-05T19:06:29Z",
+ "uretim": "2026-12-05T20:05:20Z",
  "kimlik": {
-  "surum": "1.15-ozel.114",
-  "versionCode": "37194",
+  "surum": "1.15-ozel.116",
+  "versionCode": "37196",
   "dal": "entegrasyon/urun-v2",
-  "head": "8bb2187",
-  "commit_sayisi": "437",
+  "head": "4f35b72",
+  "commit_sayisi": "440",
   "kirli": true,
   "kirli_dosya": 2,
-  "apk_bayt": 45933339,
-  "apk_surum": "1.15-ozel.114",
-  "test": 7235,
-  "test_dosya": 838
+  "apk_bayt": 45933039,
+  "apk_surum": "1.15-ozel.116",
+  "test": 7251,
+  "test_dosya": 840
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -124,10 +124,32 @@
    "kanit": "kismi: HardwarePanelScreen uye tablosu (tur, calisan/toplam, jeton, arac adi)"
   },
   {
+   "id": "g34",
+   "baslik": "g34 Alt ajan ara-not kancası: araç sonrası otomatik workspace satırı",
+   "kaynak": "defter:g34",
+   "kanit": "WorkNoteLog (saf, 8 test) + ChatViewModel kancasi (helper ise her arac sonrasi kendi workspace'ine satir); .115 CI yesil"
+  },
+  {
+   "id": "g35",
+   "baslik": "g35 Bağlam eşikleri tek kaynak (ContextThresholds) — 5 ayrı tablo birleşsin",
+   "kaynak": "defter:g35",
+   "kanit": "ContextThresholds tek nesne + 5 dosya delege + 8 vaka iliski testi; .116 CI yesil"
+  },
+  {
    "id": "g39",
    "baslik": "g39 Başkan JSON üretemezse mekanik yedek + teşhis",
    "kaynak": "defter:g39",
    "kanit": "ClaimMatrix.fromPositions (Jaccard 0.45) + chair Pair dönüşü + rapor notu + clip; ChairFallbackTest 7 vaka; .112"
+  },
+  {
+   "baslik": "g34 Ara-not kancası: alt ajan her araçtan sonra kendi workspace'ine satır yazar (süreç ölümü sigortası)",
+   "kaynak": "dosya:agent/jobs/WorkNoteLog.kt",
+   "kanit": "8 test; .115 CI yeşil"
+  },
+  {
+   "baslik": "g35 Bağlam eşikleri tek kaynak (5 dosya delege, ilişki testi)",
+   "kaynak": "dosya:data/ContextThresholds.kt",
+   "kanit": "8 vaka; .116 CI yeşil"
   },
   {
    "baslik": "Başkan JSON üretemezse mekanik yedek (Jaccard birleştirme) + neden teşhisi",
@@ -267,16 +289,6 @@
  ],
  "siradaki": [
   {
-   "baslik": "g34 Alt ajan ara-not kancası (süreç ölümünde tek sigorta)",
-   "kaynak": "defter:g34",
-   "neden": "19 dk'lık iş kaybı tekrar etmesin"
-  },
-  {
-   "baslik": "g35 Bağlam eşikleri tek kaynak",
-   "kaynak": "defter:g35",
-   "neden": "5 ayrı tablo sessizce çelişir"
-  },
-  {
    "baslik": "g37 Alpine/Termux denetimi (dar kapsam)",
    "kaynak": "defter:g37",
    "neden": "ilk denetim süre doldu, doğrulanmadı"
@@ -379,16 +391,6 @@
   {
    "baslik": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
    "kaynak": "defter:g33",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g34 Alt ajan ara-not kancası: araç sonrası otomatik workspace satırı",
-   "kaynak": "defter:g34",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g35 Bağlam eşikleri tek kaynak (ContextThresholds) — 5 ayrı tablo birleşsin",
-   "kaynak": "defter:g35",
    "neden": "defterde açık"
   },
   {
@@ -661,12 +663,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.114 / 37194",
+   "deger": "1.15-ozel.116 / 37196",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45 933 339 bayt",
+   "deger": "45 933 039 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

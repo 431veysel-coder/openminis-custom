@@ -19,18 +19,18 @@
 - 7 kapıyı CI'a bağla (21 kapının yalnız 7'si koşuyor) — `11 kapi apk.yml cagrisina eklendi; yerelde 17/17 OK`
 - TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor) — `TaskStore.write Boolean doner; renameTo + hedef silme denetlenir`
 - Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitli — `CouncilStop.CHAIR_FAILED; CouncilLoopTest yeni etikete bagli; CI`
-_(+36 satır daha — DURUM.json'da)_
+_(+40 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g34 Alt ajan ara-not kancası (süreç ölümünde tek sigorta)  · _(19 dk'lık iş kaybı tekrar etmesin)_
-- g35 Bağlam eşikleri tek kaynak  · _(5 ayrı tablo sessizce çelişir)_
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
 - g36 TeamLoop'a RunLedger  · _(handoff'ta jeton tavanı yok)_
 - g38 rol çakışması uyarısı  · _(iki üye aynı rolde olabilir)_
 - g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
 - g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
-_(+25 satır daha — DURUM.json'da)_
+- Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi  · _(defterde açık)_
+- Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
+_(+21 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 - Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları
@@ -93,8 +93,8 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sürüm: 1.15-ozel.114 / 37194 (github release)
-- APK: 45 933 339 bayt (docs/ozel/apk-boyut.json)
+- Sürüm: 1.15-ozel.116 / 37196 (github release)
+- APK: 45 933 039 bayt (docs/ozel/apk-boyut.json)
 - Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
