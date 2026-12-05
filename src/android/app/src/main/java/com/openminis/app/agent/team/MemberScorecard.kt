@@ -47,6 +47,14 @@ object MemberScorecard {
         val points: Int?,
         /** Rounds where the member returned nothing usable. */
         val absentRounds: Int,
+        /**
+         * [EYS · §12.9] Bu üyenin **bildirdiği** jeton toplamı.
+         *
+         * `null` = sağlayıcı hiçbir turda jeton söylemedi (ya da pozisyon verisi
+         * yok). `0` yazmak "baktım, hiç jeton harcamadı" demek olurdu — bu
+         * depoda ölçülmemiş sayıyı ekrana yazmama kuralı (İ4) tam bunu yasaklar.
+         */
+        val reportedTokens: Int? = null,
     ) {
         /** Belirsiz oranı, 0..1. Duruş yoksa 0 — "yarı belirsiz" demek yanlış olurdu. */
         val uncertainRate: Double
@@ -96,6 +104,9 @@ object MemberScorecard {
                 else mine.sumOf { p -> p.points.count { !it.hasSource } },
                 points = if (!hasPositionData) null else mine.sumOf { it.points.size },
                 absentRounds = mine.count { it.absent },
+                // Yalnız sağlayıcının SÖYLEDİĞİ jeton toplanır. Hiçbiri
+                // söylemediyse null: "0" demek ölçüm değil, yokluk.
+                reportedTokens = if (mine.none { it.tokens > 0 }) null else mine.sumOf { it.tokens },
             )
         }.sortedWith(
             // Önce en çok duruş alan; eşitlikte ad. Karne bir sıralama değil,

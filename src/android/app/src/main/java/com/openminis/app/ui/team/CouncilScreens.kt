@@ -710,11 +710,15 @@ private fun scoreLine(row: MemberScorecard.Row): String {
     } else {
         stringResource(R.string.council_sc_evidence, evidence)
     }
+    // [EYS · §12.9] Üye başına jeton. Sağlayıcı söylemediyse satır yazılmaz:
+    // "0 jeton" demek ölçüm değil, yokluk olurdu.
+    val tokensText = row.reportedTokens?.let { stringResource(R.string.council_sc_tokens, it) }
     return buildString {
         append(row.member).append(" · ").append(claimsText)
         if (row.uncertain > 0) append(" · ").append(uncertainText)
         if (row.absentRounds > 0) append(" · ").append(absentText)
         append(" · ").append(evidenceText)
+        if (tokensText != null) append(" · ").append(tokensText)
     }
 }
 

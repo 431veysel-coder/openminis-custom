@@ -421,6 +421,24 @@ sealed class CouncilEvent {
     }
 
     data class Started(val task: String, val members: List<String>, val waveSize: Int) : CouncilEvent()
+
+    /**
+     * [EYS · §6.7] **Bağlam baskısı** — bir üyenin istemi, modelinin
+     * penceresine cevap rezerviyle birlikte sığmıyor.
+     *
+     * Neden olay: belge "bağlam sınırı aşıldığında sessizce kesilmesin" diyor.
+     * Bu olay çıkmazsa aşım yalnız modelin yarım cevabında görünür — ve orada
+     * "üye susmayı seçti" diye okunur, "pencere doldu" diye değil.
+     *
+     * [estimated] bir **tahmindir** (ölçer), [capacity] model kataloğundan
+     * **bildirilen** değerdir; ikisi karıştırılmaz (§12.2).
+     */
+    data class ContextPressure(
+        val member: String,
+        val estimated: Int,
+        val capacity: Int,
+        val overflow: Int,
+    ) : CouncilEvent()
     data class RoundStarted(val round: Int, val questions: Int) : CouncilEvent()
     /**
      * [37099c] Bir üyenin tur sonu pozisyonu.

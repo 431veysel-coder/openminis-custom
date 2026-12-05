@@ -109,6 +109,12 @@ class CouncilLoop(
         language: String? = null,
         /** [2026-12-05] Ekip tanımındaki kurallar; istemde aynen gider. */
         teamRules: List<String> = emptyList(),
+        /**
+         * [EYS · §6.4-6.7] Üyenin modeli için bağlam bütçesi. `null` = kapasite
+         * bilinmiyor (çağıran o üyenin modelini çözemedi). Bilinmeyen değer
+         * kısıtlamaz; bu yüzden varsayılan "yok".
+         */
+        budgetFor: (TeamMember) -> TeamContextBudget? = { null },
         onEvent: (CouncilEvent) -> Unit = {},
     ): CouncilOutcome {
         val events = mutableListOf<CouncilEvent>()
@@ -430,6 +436,23 @@ class CouncilLoop(
                             // queue path and needs no second channel here.
                             addressedAnswers = emptyList(),
                         ) + userBlock
+                    }
+                    // [EYS · §6.7] İstem sığıyor mu? Karar `TeamContextBudget`'ta,
+                    // burada yalnız **sorulur ve bildirilir**. Sessiz kırpma yok:
+                    // belge "kesme değil, söyle" diyor. Aşım varsa tur yine koşar
+                    // (model yarım cevap verebilir) ama kullanıcı nedenini görür.
+                    val promptTokens = TeamContextBudget.estimateTokens(prompt)
+                    budgetFor(member)?.let { ctx ->
+                        if (!ctx.fits(promptTokens)) {
+                            emit(
+                                CouncilEvent.ContextPressure(
+                                    member = member.name,
+                                    estimated = promptTokens,
+                                    capacity = ctx.capacity ?: 0,
+                                    overflow = ctx.overflowBy(promptTokens),
+                                ),
+                            )
+                        }
                     }
                     async {
                         val reply = runCatching {

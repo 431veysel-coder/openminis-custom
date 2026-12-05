@@ -286,6 +286,19 @@ private fun OfficeHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+        // [EYS · §6.7] Bağlam baskısı. Bütçeden ayrı renk: biri para uyarısı,
+        // diğeri "modelin penceresi doldu, cevap yarım gelebilir" uyarısı.
+        val ctxWarn = live.contextWarn
+        if (!ctxWarn.isNullOrBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                ctxWarn,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         if (live.preflightNote.isNotBlank()) {
             Spacer(Modifier.height(4.dp))
             Text(

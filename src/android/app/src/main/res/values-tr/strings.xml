@@ -2937,4 +2937,5 @@
     <string name="teams_member_archive">Üyeyi arşivle</string>
     <string name="teams_member_unarchive">Geri al</string>
     <string name="teams_duplicate">Ekibi çoğalt</string>
+    <string name="council_sc_tokens">%1$d jeton</string>
 </resources>

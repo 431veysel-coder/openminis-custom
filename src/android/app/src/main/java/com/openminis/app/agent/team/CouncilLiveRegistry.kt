@@ -93,6 +93,12 @@ object CouncilLiveRegistry {
          */
         val budgetWarn: String? = null,
         /**
+         * [EYS · §6.7] Bağlam baskısı satırı — istem modele sığmadı.
+         * `budgetWarn`'dan AYRI: biri para, diğeri pencere. Tek satırda
+         * birleştirmek "bütçe doldu" ile "pencere doldu"yu karıştırırdı.
+         */
+        val contextWarn: String? = null,
+        /**
          * [37051] The task board this run is writing to, keyed by task id.
          *
          * Held as a map rather than a list so a task that changes state updates in
@@ -430,6 +436,13 @@ object CouncilLiveRegistry {
      * kullanıcı "neden burada uyarı vardı" cevabını görebilmeli. Arayüz
      * yalnız `running` iken "şu an" diye çizer.
      */
+    fun contextWarn(runId: String, line: String) {
+        _runs.update { current ->
+            val run = current[runId] ?: return@update current
+            current + (runId to run.copy(contextWarn = line))
+        }
+    }
+
     fun budgetWarn(runId: String, line: String) {
         _runs.update { current ->
             val run = current[runId] ?: return@update current
