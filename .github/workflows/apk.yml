@@ -994,6 +994,8 @@ jobs:
           # 1. identity really landed (one aapt2 call, not three)
           BADGING=$("$BT/aapt2" dump badging "$APK")
           printf '%s\n' "$BADGING" | sed -n '1,2p'
+          # [MEGAAPP-LAB] Debug APKs must remain side-by-side installable.
+          # Production release identity is unchanged; only debug gets the .lab suffix.
           EXPECTED_ID="com.minis.x"
           if [ "${BTYPE:-release}" = "debug" ]; then
             EXPECTED_ID="${EXPECTED_ID}.lab"
