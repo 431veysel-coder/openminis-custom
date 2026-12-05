@@ -129,6 +129,11 @@ class CouncilLoop(
         // silinmez, sayılır (sessiz kırpma yok). `run()` gövdesinde çünkü
         // başkan çağrısı burada; `runRound` yalnız dalgaları bekler.
         var dossier = ChairDossier(runKey = "kol")
+        /**
+         * [g39] Başkan üretemediğinde rapora giren **tek cümle**.
+         * Sessiz yedek, "anlaşma neden 0" sorusunu cevapsız bırakırdı.
+         */
+        var chairFailureNote = ""
         var chairHandoffsLeft = MAX_CHAIR_HANDOFFS
         val events = mutableListOf<CouncilEvent>()
         fun emit(e: CouncilEvent) {
@@ -338,17 +343,22 @@ class CouncilLoop(
             } else if (verdict.decision == ChairContinuation.Decision.COMPACT) {
                 emit(CouncilEvent.DossierTrimmed(dossier.size, dossier.droppedCount, verdict.reason))
             }
-            val matrix = chair(
+            val (chairOut, chairNote) = chair(
                 round = round,
                 positions = positions,
                 previous = previous,
                 dossierText = dossier.render(ChairDossier.budgetChars(chairUsableTokens ?: 0)),
-            ) ?: previous ?: ClaimMatrix()
+            )
+            // [g39] "Başkan JSON üretemedi" bilgisi rapora girer: sessiz yedek,
+            // anlaşmanın neden düşük göründüğünü açıklamaz.
+            if (chairNote.isNotBlank()) chairFailureNote = chairNote
+            val matrix = chairOut ?: previous ?: ClaimMatrix()
             emit(CouncilEvent.Canonicalized(matrix.claims.size, matrix.dropped.size))
             if (matrix.claims.isEmpty()) {
                 // [g19] Üyeler cevap VERDİ; boş olan başkanın çıktısı.
                 // `NO_POSITIONS` demek, beş üyenin konuşmadığını söylemek olurdu.
                 stop = CouncilStop.CHAIR_FAILED
+                if (chairNote.isNotBlank()) chairFailureNote = chairNote
                 break
             }
 
@@ -426,8 +436,13 @@ class CouncilLoop(
         emit(CouncilEvent.Audited(audit.passed, audit.problems))
         emit(CouncilEvent.Finished(stop, audit.passed))
 
+        // [g39] Başkan notu raporun sonunda: okunur, ama sonucun kendisi gibi
+        // görünmez (yargı değil, arıza kaydı).
+        val reportWithNote = if (chairFailureNote.isBlank()) report else {
+            report.trimEnd() + "\n\n— " + chairFailureNote
+        }
         return CouncilOutcome(
-            answer = report,
+            answer = reportWithNote,
             verified = audit.passed,
             audit = audit,
             consensus = consensus,
@@ -605,7 +620,7 @@ class CouncilLoop(
          * sınırlar; taşan satır silinmez, sayılır. Boşsa davranış eskisi gibi.
          */
         dossierText: String = "",
-    ): ClaimMatrix? {
+    ): Pair<ClaimMatrix?, String> {
         val prompt = buildString {
             append(CouncilPrompts.chair(round, positions, previous?.claims?.map { it.id }.orEmpty()))
             if (dossierText.isNotBlank()) {
@@ -614,14 +629,36 @@ class CouncilLoop(
                 appendLine(dossierText)
             }
         }
-        repeat(budget.maxChairRetries.coerceAtLeast(1)) {
+        var lastWhy = "denenmedi"
+        repeat(budget.maxChairRetries.coerceAtLeast(1)) { attempt ->
             val raw = runCatching {
                 model.ask(prompt, json = true, maxTokens = CHAIR_MAX_TOKENS)
-            }.getOrNull()
+            }.getOrElse { e ->
+                // [g39] Sağlayıcı hatası ile "JSON bozuk" AYRI şeyler.
+                // İkisini tek "başkan başarısız" altında toplamak, hangisinin
+                // onarılacağını bilinmez bırakıyordu.
+                lastWhy = "model hatası: ${e.message ?: e.javaClass.simpleName}"
+                com.openminis.app.logging.AppLogger.warning(
+                    "CouncilLoop", "[g39] chair attempt ${attempt + 1} threw: ${e.message}",
+                )
+                null
+            }
             val parsed = ClaimMatrixParser.parse(raw, positions.map { it.member })
-            if (parsed != null) return parsed
+            if (parsed != null) return parsed to ""
+            lastWhy = "ayrıştırılamadı: ${raw?.length ?: 0} karakter" +
+                (if (raw != null && !raw.trimEnd().endsWith("}")) ", JSON yarım (tavan ${CHAIR_MAX_TOKENS})" else "") +
+                (if (raw != null && raw.length > 20) ", başı: ${raw.take(80).replace('\n', ' ')}" else "")
+            com.openminis.app.logging.AppLogger.warning("CouncilLoop", "[g39] chair attempt ${attempt + 1}: $lastWhy")
         }
-        return null
+        // [g39] Başkan üretemedi → MEKANİK yedek. Üyeler konuştu; anlaşmayı
+        // saymamak, raporun en değerli satırını ("kaçı aynı şeyi dedi")
+        // kaybetmek olurdu. Yedek muhafazakâr: birleştirme kelime örtüşmesiyle,
+        // bu yüzden anlaşma olduğundan AZ görünür.
+        val fallback = ClaimMatrix.fromPositions(positions)
+        val why = "başkan JSON üretemedi ($lastWhy); matris mekanik kuruldu: " +
+            "${fallback.claims.size} iddia"
+        com.openminis.app.logging.AppLogger.warning("CouncilLoop", "[g39] $why")
+        return fallback to why
     }
 
     // ── Synthesis ──────────────────────────────────────────────────────────

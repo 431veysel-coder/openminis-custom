@@ -32,6 +32,23 @@ object PositionParser {
     const val MAX_TEXT = 600
     const val MAX_CLAIM = 400
 
+    /**
+     * [2026-12-05] Metni **kelime sınırında** kırpar ve `…` ekler.
+     *
+     * `take(n)` bir harf ortasında keser: rapor "StorageU" diye biter, okuyan
+     * bunu bozuk çıktı sanar. Sınır `n`'i aşmaz (tavan korunur); kesme varsa
+     * sonuna tek karakterlik işaret konur.
+     */
+    fun clip(text: String, max: Int): String {
+        if (max <= 0) return ""
+        if (text.length <= max) return text
+        val cut = text.take(max)
+        val space = cut.lastIndexOf(' ')
+        // Boşluk çok gerideyse (uzun teknik terim) yine de kes: tavan kuralı.
+        val body = if (space > max / 2) cut.substring(0, space) else cut
+        return body.trimEnd() + "…"
+    }
+
     fun parse(raw: String?, member: String): Position {
         if (raw.isNullOrBlank()) return absent(member, "boş cevap")
         val json = extractJsonObject(raw) ?: return absent(member, "JSON bulunamadı")
@@ -39,7 +56,10 @@ object PositionParser {
         val obj = runCatching { JSONObject(json) }.getOrNull()
             ?: return absent(member, "JSON okunamadı")
 
-        val claim = obj.optString("claim").trim().take(MAX_CLAIM)
+        // [2026-12-05] Kırpma KELİME sınırında ve "…" ile: 400'de kesilen bir
+        // cümle "TermuxDoctor/ToolchainManager/StorageU" diye bitiyordu ve
+        // kullanıcı raporu bozuk sanıyordu. Kesme dürüst olmalı, görünür olmalı.
+        val claim = clip(obj.optString("claim").trim(), MAX_CLAIM)
         val points = parsePoints(obj.optJSONArray("points"))
         val falsifier = obj.optString("falsifier").trim().take(MAX_TEXT)
 

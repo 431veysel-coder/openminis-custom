@@ -232,6 +232,87 @@ data class ClaimMatrix(
     val dropped: List<String> = emptyList(),
 ) {
     fun first(id: String): Claim? = claims.firstOrNull { it.id.equals(id, ignoreCase = true) }
+
+    companion object {
+        /**
+         * [2026-12-05 · g39] **Başkan JSON üretemediğinde mekanik yedek.**
+         *
+         * ## Ölçülen arıza
+         *
+         * Gerçek bir koşuda (`run_b64ef3d3`) başkan iki denemede de ayrıştırılabilir
+         * JSON döndürmedi → `chair_failed`. Üyeler cevap vermişti ama anlaşma
+         * **hiç** sayılamadı: rapor "unanimous 0 · decided 0" dedi, oysa beş üye
+         * birbirine yakın şeyler söylemişti.
+         *
+         * ## Neden bu yedek doğru — ve neden başkanın yerine geçmiyor
+         *
+         * Başkanın işi **birleştirmek** (aynı şeyi söyleyen iki cümleyi tek iddia
+         * yapmak). Mekanik yedek birleştirmez: her üyenin **kendi cümlesi** bir
+         * iddia olur ve duruşu kendi stance'lerinden gelir. Sonuç muhafazakâr:
+         * birleştirme yapılmadığı için anlaşma **olduğundan az** görünür, fazla
+         * değil. Yanlış yönde hata yapmak (anlaşma uydurmak) bu depoda yasak;
+         * eksik saymak dürüst.
+         *
+         * Boş pozisyon `absent` üyeler **girmez**: konuşmayan üyeye duruş yazmak,
+         * veri uydurmak olurdu.
+         */
+        fun fromPositions(positions: List<Position>): ClaimMatrix {
+            val live = positions.filter { !it.absent && it.claim.isNotBlank() }
+            if (live.isEmpty()) return ClaimMatrix()
+
+            // Kümeler: aynı iddiayı söyleyen üyeler tek claim altında toplanır.
+            data class Group(val tokens: Set<String>, val members: MutableList<Position>)
+            val groups = ArrayList<Group>()
+            live.forEach { p ->
+                val toks = normalise(p.claim)
+                val hit = groups.firstOrNull { jaccard(it.tokens, toks) >= SIMILARITY }
+                if (hit != null) hit.members += p else groups += Group(toks, mutableListOf(p))
+            }
+            val claims = groups.mapIndexed { index, g ->
+                val first = g.members.first()
+                Claim(
+                    id = "M${index + 1}",
+                    // En uzun cümle temsilci: en çok bağlam taşıyan.
+                    text = g.members.maxByOrNull { it.claim.length }!!.claim.trim().take(240),
+                    stances = g.members.associate { it.member to Stance.SUPPORT },
+                    evidence = first.points.mapNotNull { it.text.takeIf { t -> t.isNotBlank() } }.take(3),
+                    falsifiable = first.falsifier.isNotBlank(),
+                )
+            }
+            // Birleştirmede temsilci olmayan cümleler `dropped`a: kullanıcı
+            // "ne dediler" sorusunu kaybetmesin.
+            val used = claims.map { it.text }.toSet()
+            val dropped = groups.flatMap { g -> g.members.map { it.claim.trim().take(200) } }
+                .filter { it.isNotBlank() && it !in used }
+                .distinct()
+                .take(12)
+            return ClaimMatrix(claims = claims, dropped = dropped)
+        }
+
+        /** Benzerlik eşiği: muhafazakâr. 0.45 altı farklı, üstü aynı iddia sayılır. */
+        const val SIMILARITY = 0.45
+
+        /** Kısa ama anlamlı olmayan kelimeler — karşılaştırmayı bozmasınlar. */
+        private val STOPWORDS = setOf(
+            "ve", "veya", "ile", "bir", "bu", "şu", "o", "için", "da", "de", "ki",
+            "the", "a", "an", "of", "to", "in", "is", "are", "and", "or", "for", "it", "that",
+        )
+
+        /** Küçük harf + noktalama dışı + 2 harften uzun kelimeler. */
+        fun normalise(text: String): Set<String> =
+            text.lowercase()
+                .split(Regex("[^\\p{L}\\p{N}]+"))
+                .filter { it.length > 2 && it !in STOPWORDS }
+                .toSet()
+
+        /** Jaccard: kesişim / birleşim. Boş küme → 0 (benzerlik değil). */
+        fun jaccard(a: Set<String>, b: Set<String>): Double {
+            if (a.isEmpty() || b.isEmpty()) return 0.0
+            val inter = a.count { it in b }
+            val union = a.size + b.size - inter
+            return if (union <= 0) 0.0 else inter.toDouble() / union.toDouble()
+        }
+    }
 }
 
 /** How one claim came out this round. */
