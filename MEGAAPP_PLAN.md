@@ -83,7 +83,7 @@ Evolve this Android application into a modular, local-first AI workbench. The ex
 |---|---|---|
 | AI providers | Send a real request through each configured provider; validate timeout, quota, cancellation, and fallback | Existing upstream capability; MegaApp integration audit pending |
 | Projects | Create/rename/delete a project, persist its workspace, create/open/move files, reopen after app restart | Existing session-group UI works; dedicated project filesystem pending |
-| Source editor | Open a user-selected text/source file, edit, save, reopen and compare bytes | Implemented in Studio; CI/device validation pending |
+| Source editor | Open a user-selected text/source file or a writable PRoot text file, edit, save and reopen; both editors enforce size/type limits | Implemented in Studio; CI/device validation pending |
 | Code execution | Run a selected project command in the intended sandbox, capture stdout/stderr/exit code, enforce approval and cancellation | Pending |
 | Web development | Create a template, install dependencies, start local server, preview on device, export/deploy with user approval | Pending |
 | Android builds | Build a sample Android project, verify APK package/signature, install beside production app | Pending |
