@@ -716,7 +716,19 @@ fun AppNavigation(
         }
 
         composable(Routes.MEGAAPP_STUDIO) {
-            StudioScreen(onBack = { navController.safePopBackStack() })
+            val context = LocalContext.current
+            StudioScreen(
+                onBack = { navController.safePopBackStack() },
+                onOpenLinuxFiles = {
+                    val rootfs = RootfsManager.getInstance(context.applicationContext)
+                    FilePreviewHolder.fileBrowserViewModel = FileBrowserViewModel(
+                        rootPath = rootfs.rootfsDir,
+                        rootLabel = "/",
+                        displayLinuxPrefix = "/",
+                    )
+                    navController.safeNavigate(Routes.FILE_BROWSER)
+                },
+            )
         }
 
         // [T-android-tablet-split] SESSION_LIST and CHAT both render the same
