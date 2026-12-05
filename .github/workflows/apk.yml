@@ -148,7 +148,19 @@ jobs:
         # `denetim` (audit, 48 sn) BİLEREK yok: import denetimi zaten
         # `Auditors` iş akışında ve burada onu beklemek preflight'ın
         # "saniyeler" sözünü bozar.
-        run: python3 scripts/ozel/kapi.py korpus yapisal ceviri apk-butce harita entegrasyon etiket
+        # [urun-v2 · 8.1] ÖLÇÜLDÜ (2026-12-05): 22 kapının 11'i hiçbir
+        # workflow'da koşmuyordu. `kapi.py` dördünü ZORUNLU işaretliyor
+        # (gorunurluk, oda-sozlesmesi, parite, kotlin) — yani depo kendi
+        # kuralını CI'da uygulamıyordu ve "yeşil" ölçtüğünden fazlasını
+        # vaat ediyordu. Hepsi bu cihazda yeşil ölçüldü, süre ~40 sn.
+        #
+        # `devir` bilerek yok: /var/minis/shared altındaki oturum durumuna
+        # bağlı, CI'da o dizin yok (kapı zaten "betik yoksa atla" der).
+        run: >
+          python3 scripts/ozel/kapi.py
+          korpus yapisal ceviri apk-butce harita entegrasyon etiket
+          gorunurluk oda-sozlesmesi parite kotlin cift-tanim test-kalite
+          olu-kod olu-kod-sina varlik-parite serpinti yapilacaklar
 
   version-gate:
     name: Version gate (fast)
