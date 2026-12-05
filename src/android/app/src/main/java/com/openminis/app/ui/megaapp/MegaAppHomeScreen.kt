@@ -37,7 +37,6 @@ fun MegaAppHomeScreen(
     onOpenSkills: () -> Unit,
     onOpenLinux: () -> Unit,
     onOpenSettings: () -> Unit,
-    onBack: () -> Unit,
 ) {
     val destinations = listOf(
         WorkspaceDestination("AI Sohbet", "Modellerle konuş, görev ver ve araçları kullan.", onOpenChat),
