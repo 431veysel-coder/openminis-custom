@@ -35,6 +35,16 @@
    "bytes": 45864043,
    "delta": 2108,
    "delta_neden": "baglam butcesi (TeamContextBudget + 11 test) + ContextPressure olayi/oda sozlesmesi/ofis satiri + karneye reportedTokens; olculen fark +2108"
+  },
+  "1.15-ozel.102": {
+   "bytes": 45881491,
+   "delta": 17448,
+   "delta_neden": "gorev sirasi cipi + plan araci + baglamda cevap rezervi (uc sayi) (+17448 bayt)"
+  },
+  "1.15-ozel.103": {
+   "bytes": 45880435,
+   "delta": -1056,
+   "delta_neden": "g18 sessiz yazma + g19 CHAIR_FAILED + g20 sahipsiz pano (-1056 bayt)"
   }
  },
  "gomulu_izinli": [

@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-05T11:01:16Z",
+ "uretim": "2026-12-05T13:07:38Z",
  "kimlik": {
-  "surum": "1.15-ozel.101",
-  "versionCode": "37181",
+  "surum": "1.15-ozel.103",
+  "versionCode": "37183",
   "dal": "entegrasyon/urun-v2",
-  "head": "65ad454",
-  "commit_sayisi": "420",
+  "head": "deb021f",
+  "commit_sayisi": "424",
   "kirli": true,
   "kirli_dosya": 4,
-  "apk_bayt": 45864043,
-  "apk_surum": "1.15-ozel.101",
-  "test": 7137,
-  "test_dosya": 830
+  "apk_bayt": 45880435,
+  "apk_surum": "1.15-ozel.103",
+  "test": 7164,
+  "test_dosya": 832
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -64,6 +64,24 @@
    "kanit": "11 kapi apk.yml cagrisina eklendi; yerelde 17/17 OK"
   },
   {
+   "id": "g18",
+   "baslik": "TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor)",
+   "kaynak": "defter:g18",
+   "kanit": "TaskStore.write Boolean doner; renameTo + hedef silme denetlenir; update() basarisizsa bellegi geri alir ve gerekce doner; CI .103"
+  },
+  {
+   "id": "g19",
+   "baslik": "Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitliyor)",
+   "kaynak": "defter:g19",
+   "kanit": "CouncilStop.CHAIR_FAILED; CouncilLoopTest yeni etikete bagli; CI .103"
+  },
+  {
+   "id": "g20",
+   "baslik": "Takım/koşu silme uçları ölü: TaskStore.delete, TeamRunStore.delete çağrı 0",
+   "kaynak": "defter:g20",
+   "kanit": "Ekip silme akisi TaskStore.delete cagiriyor; TeamsScreen; CI .103"
+  },
+  {
    "id": "g21",
    "baslik": "Kod editoru (EditorBuffer + ekran) — 1.15-ozel.99",
    "kaynak": "defter:g21",
@@ -92,6 +110,36 @@
    "baslik": "TeamContextBudget çekirdeği + doluluk seviyeleri (%60/75/85/95)",
    "kaynak": "defter:g26",
    "kanit": "TeamContextBudget esikleri %60/75/85/95 + rezerv; 11 test"
+  },
+  {
+   "baslik": "Görev sırası: ağaç (main/side/variant), kanıtsız DONE yok, sağ alt çip, `plan` aracı",
+   "kaynak": "dosya:agent/plan/TaskPlan.kt",
+   "kanit": "TaskPlanTest 18 vaka; CI .102 Compile/Unit/Lint/APK yeşil"
+  },
+  {
+   "baslik": "Bağlamda üç sayı: pencere / cevap tavanı / gönderilebilir istem; gösterge rezervi düşer",
+   "kaynak": "dosya:data/model/ModelContextProfile.kt",
+   "kanit": "ModelContextProfileTest 10 vaka; .102 APK"
+  },
+  {
+   "baslik": "Katmanlı hafıza dizini (HIERARŞİK okuma) — özet yerine kısa yol + dosya açma",
+   "kaynak": "dosya:/var/minis/shared/HAFIZA/INDEX.md",
+   "kanit": "14 dosya; ~1.2k jeton dizin"
+  },
+  {
+   "baslik": "g18 TaskStore yazma hatası yüzeye çıktı (Boolean + bellek geri alma)",
+   "kaynak": "dosya:agent/team/TaskStore.kt#write",
+   "kanit": "CI .103 Compile/Unit yeşil"
+  },
+  {
+   "baslik": "g19 başkan hatası ayrı sınıf: CouncilStop.CHAIR_FAILED",
+   "kaynak": "dosya:agent/team/CouncilModels.kt#CHAIR_FAILED",
+   "kanit": "CouncilLoopTest güncellendi; CI .103"
+  },
+  {
+   "baslik": "g20 ekip silinince panosu da silinir",
+   "kaynak": "dosya:ui/team/TeamsScreen.kt",
+   "kanit": "CI .103 yeşil"
   },
   {
    "baslik": "Bağlam devri F9/F10: %70 eşiği, numaralı değişmez dosya, 9 bölüm",
@@ -160,21 +208,6 @@
   }
  ],
  "siradaki": [
-  {
-   "baslik": "g18 TaskStore yazma hatasını yüzeye çıkar",
-   "kaynak": "defter:g18",
-   "neden": "kullanıcıya 'yazıldı' yalanı; en yüksek risk"
-  },
-  {
-   "baslik": "g19 başkan hatasını CHAIR_FAILED olarak ayır + testi düzelt",
-   "kaynak": "defter:g19",
-   "neden": "yanlış sınıflandırma testle kilitli"
-  },
-  {
-   "baslik": "g20 silme uçlarını bağla (pano + koşu), süpürücüyü işler yap",
-   "kaynak": "defter:g20",
-   "neden": "koşu dosyaları birikiyor, silme yolu yok"
-  },
   {
    "baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı",
    "kaynak": "defter:g27",
@@ -246,21 +279,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor)",
-   "kaynak": "defter:g18",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitliyor)",
-   "kaynak": "defter:g19",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Takım/koşu silme uçları ölü: TaskStore.delete, TeamRunStore.delete çağrı 0",
-   "kaynak": "defter:g20",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "Eşzamanlılık ekranı: sağlayıcı bazlı tavan (yerel/bulut ayrı havuz)",
    "kaynak": "defter:g23",
    "neden": "defterde açık"
@@ -278,6 +296,26 @@
   {
    "baslik": "Üye ayrıntı ekranı: token, görevler, geçmiş, bağlam",
    "kaynak": "defter:g29",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
+   "kaynak": "defter:g30",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g31 Devir paketi = DURUM şemasının ekip içi hâli (g27 ile birleşik)",
+   "kaynak": "defter:g31",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
+   "kaynak": "defter:g32",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
+   "kaynak": "defter:g33",
    "neden": "defterde açık"
   }
  ],
@@ -316,6 +354,11 @@
   }
  ],
  "kontrol": [
+  {
+   "ne": "CI .102 ve .103 (Compile/Unit/Lint/APK)",
+   "sonuc": "ikisi de yeşil",
+   "kaynak": "ci:47518929287, ci:47521033300"
+  },
   {
    "ne": "Yerel kapı taraması (22 kapı)",
    "sonuc": "22/22 yeşil, 2 uyarı (serpinti, devir)",
@@ -494,8 +537,18 @@
  ],
  "olcumler": [
   {
+   "ne": "Sürüm",
+   "deger": "1.15-ozel.103 / 37183",
+   "kaynak": "github release"
+  },
+  {
+   "ne": "APK",
+   "deger": "45 880 435 bayt (.101→.103: +16 392)",
+   "kaynak": "docs/ozel/apk-boyut.json"
+  },
+  {
    "ne": "Sağlık puanı",
-   "deger": "67.9/100 (.99'da 55.4)",
+   "deger": "67.9/100",
    "kaynak": "scripts/ozel/saglik.py"
   },
   {
@@ -507,11 +560,6 @@
    "ne": "Kapı kapsamı",
    "deger": "%100 (22/22 kapı CI'da)",
    "kaynak": "saglik.py"
-  },
-  {
-   "ne": "APK",
-   "deger": "45 864 043 bayt (.99→.101 +12 868)",
-   "kaynak": "github release + apk-boyut.json"
   },
   {
    "ne": "En büyük kaynak dosya",

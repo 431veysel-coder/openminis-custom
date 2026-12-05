@@ -17,20 +17,20 @@
 - Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
 - Tek partide toplu entegrasyon + alan raporu (hata-alani.py kuruldu) — `hata-alani.py + kapi.py girdisi + CI ozet adimi; ilk gercek isin`
 - 7 kapıyı CI'a bağla (21 kapının yalnız 7'si koşuyor) — `11 kapi apk.yml cagrisina eklendi; yerelde 17/17 OK`
-- Kod editoru (EditorBuffer + ekran) — 1.15-ozel.99 — `15 test; CI .99 Compile+Unit+Lint+APK yesil`
-- Resource Governor (pil/isi/RAM -> ajan tavani) — `10 test; externalCap kancasi; .99 yayinlandi`
-_(+16 satır daha — DURUM.json'da)_
+- TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor) — `TaskStore.write Boolean doner; renameTo + hedef silme denetlenir`
+- Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitli — `CouncilStop.CHAIR_FAILED; CouncilLoopTest yeni etikete bagli; CI`
+_(+25 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g18 TaskStore yazma hatasını yüzeye çıkar  · _(kullanıcıya 'yazıldı' yalanı; en yüksek risk)_
-- g19 başkan hatasını CHAIR_FAILED olarak ayır + testi düzelt  · _(yanlış sınıflandırma testle kilitli)_
-- g20 silme uçlarını bağla (pano + koşu), süpürücüyü işler yap  · _(koşu dosyaları birikiyor, silme yolu yok)_
 - g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
 - g23 Sağlayıcı bazlı tavan / ayrı kapasite havuzları  · _(yerel ve bulut aynı havuzu tüketiyor)_
 - g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
 - ChatViewModel.kt bölme (22 001 satır)  · _(sağlık puanının tek sıfırı)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
-_(+16 satır daha — DURUM.json'da)_
+- Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi  · _(defterde açık)_
+- Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
+- Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıraya alma  · _(defterde açık)_
+_(+14 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 - Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları
@@ -44,6 +44,7 @@ _(+16 satır daha — DURUM.json'da)_
 - Güvenli eşzamanlılık kapasitesi ilanı — §23: gerçek cihaz ölçümü olmadan sayı ilan edilmez
 
 ## Kontrol edilenler
+- CI .102 ve .103 (Compile/Unit/Lint/APK) → **ikisi de yeşil** (ci:47518929287, ci:47521033300)
 - Yerel kapı taraması (22 kapı) → **22/22 yeşil, 2 uyarı (serpinti, devir)** (kapi.py 2026-12-05)
 - CI: Compile + Unit + Lint + APK (.101) → **yeşil** (ci:47504400801)
 - Cihazda çökme taraması (crash buffer + son 4000 satır) → **.99 kurulumunda FATAL/ANR yok** (logcat 07:50)
@@ -91,19 +92,14 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sağlık puanı: 67.9/100 (.99'da 55.4) (scripts/ozel/saglik.py)
+- Sürüm: 1.15-ozel.103 / 37183 (github release)
+- APK: 45 880 435 bayt (.101→.103: +16 392) (docs/ozel/apk-boyut.json)
+- Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
-- APK: 45 864 043 bayt (.99→.101 +12 868) (github release + apk-boyut.json)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 - Depo: 420 commit, 571 dosya değişti (main→hat) (git rev-list)
 - Ekran sayısı: 91 *Screen*.kt (rg --files)
-
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
-- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı

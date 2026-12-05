@@ -13,93 +13,373 @@
   "varsayılan dal entegrasyon/urun-v2; main 270 commit geride, ona doğrudan yazılmaz."
  ],
  "bitti_ek": [
-  {"baslik": "Bağlam devri F9/F10: %70 eşiği, numaralı değişmez dosya, 9 bölüm", "kaynak": "dosya:agent/handoff/HandoffPlan.kt", "kanit": "HandoffPlan 226 satır + devret.py; bolumler/uygulama g02-g05"},
-  {"baslik": "3 çalışma modu: HANDOFF / FANOUT / COUNCIL", "kaynak": "dosya:data/team/TeamStore.kt#TeamMode", "kanit": "FanoutRunner.kt + CouncilLoop.kt; .99-.101 sürümleri"},
-  {"baslik": "Konsey odaları + oda sözleşmesi (her olay bir odaya bağlı)", "kaynak": "dosya:ui/team/RoomContract.kt", "kanit": "kapi oda-sozlesmesi yeşil"},
-  {"baslik": "Kaynak yöneticisi: pil/ısı/RAM → ajan komut tavanı", "kaynak": "dosya:power/ResourceGovernor.kt", "kanit": "10 test; .99 CI yeşil"},
-  {"baslik": "Kod editörü: önizlemeden düzenle, atomik yazma, CRLF korunur", "kaynak": "dosya:ui/editor/EditorBuffer.kt", "kanit": "15 test; .99 CI yeşil"},
-  {"baslik": "Uygulama içi CI paneli (son 20 koşu)", "kaynak": "dosya:remote/GitHubRuns.kt", "kanit": "8 test; .99 CI yeşil"},
-  {"baslik": "Sağlık puanı betiği (6 parça, ölçülmeyen toplama girmez)", "kaynak": "dosya:scripts/ozel/saglik.py", "kanit": "bugün 67.9/100"},
-  {"baslik": "11 kapalı kapı CI'a bağlandı (kapsam %50→%100)", "kaynak": "dosya:.github/workflows/apk.yml#L151", "kanit": "g17; kapi.py 22 kapı yeşil"},
-  {"baslik": "Görev kuyruğu: öncelik + bağımlılık + açlık + döngü tespiti", "kaynak": "dosya:agent/team/TaskQueue.kt", "kanit": "12 test; .100 CI yeşil"},
-  {"baslik": "Üye arşivi/çoğaltma, ekip çoğaltma (eşsiz ad kuralı)", "kaynak": "dosya:data/team/TeamStore.kt#duplicateMember", "kanit": "8 test; .100 CI yeşil"},
-  {"baslik": "Bağlam bütçesi: kapasite + cevap rezervi + güvenlik payı, eşikler %60/75/85/95", "kaynak": "dosya:agent/team/TeamContextBudget.kt", "kanit": "11 test; .101 CI yeşil"},
-  {"baslik": "Bağlam baskısı görünürlüğü: sessiz kesme yok (oda + ofis + timeline)", "kaynak": "dosya:agent/team/CouncilModels.kt#ContextPressure", "kanit": ".101; oda-sozlesmesi yeşil"},
-  {"baslik": "Üye bazında jeton (yalnız sağlayıcının söylediği; yoksa null)", "kaynak": "dosya:agent/team/MemberScorecard.kt#reportedTokens", "kanit": ".101 CI yeşil"}
+  {
+   "baslik": "Görev sırası: ağaç (main/side/variant), kanıtsız DONE yok, sağ alt çip, `plan` aracı",
+   "kaynak": "dosya:agent/plan/TaskPlan.kt",
+   "kanit": "TaskPlanTest 18 vaka; CI .102 Compile/Unit/Lint/APK yeşil"
+  },
+  {
+   "baslik": "Bağlamda üç sayı: pencere / cevap tavanı / gönderilebilir istem; gösterge rezervi düşer",
+   "kaynak": "dosya:data/model/ModelContextProfile.kt",
+   "kanit": "ModelContextProfileTest 10 vaka; .102 APK"
+  },
+  {
+   "baslik": "Katmanlı hafıza dizini (HIERARŞİK okuma) — özet yerine kısa yol + dosya açma",
+   "kaynak": "dosya:/var/minis/shared/HAFIZA/INDEX.md",
+   "kanit": "14 dosya; ~1.2k jeton dizin"
+  },
+  {
+   "baslik": "g18 TaskStore yazma hatası yüzeye çıktı (Boolean + bellek geri alma)",
+   "kaynak": "dosya:agent/team/TaskStore.kt#write",
+   "kanit": "CI .103 Compile/Unit yeşil"
+  },
+  {
+   "baslik": "g19 başkan hatası ayrı sınıf: CouncilStop.CHAIR_FAILED",
+   "kaynak": "dosya:agent/team/CouncilModels.kt#CHAIR_FAILED",
+   "kanit": "CouncilLoopTest güncellendi; CI .103"
+  },
+  {
+   "baslik": "g20 ekip silinince panosu da silinir",
+   "kaynak": "dosya:ui/team/TeamsScreen.kt",
+   "kanit": "CI .103 yeşil"
+  },
+  {
+   "baslik": "Bağlam devri F9/F10: %70 eşiği, numaralı değişmez dosya, 9 bölüm",
+   "kaynak": "dosya:agent/handoff/HandoffPlan.kt",
+   "kanit": "HandoffPlan 226 satır + devret.py; bolumler/uygulama g02-g05"
+  },
+  {
+   "baslik": "3 çalışma modu: HANDOFF / FANOUT / COUNCIL",
+   "kaynak": "dosya:data/team/TeamStore.kt#TeamMode",
+   "kanit": "FanoutRunner.kt + CouncilLoop.kt; .99-.101 sürümleri"
+  },
+  {
+   "baslik": "Konsey odaları + oda sözleşmesi (her olay bir odaya bağlı)",
+   "kaynak": "dosya:ui/team/RoomContract.kt",
+   "kanit": "kapi oda-sozlesmesi yeşil"
+  },
+  {
+   "baslik": "Kaynak yöneticisi: pil/ısı/RAM → ajan komut tavanı",
+   "kaynak": "dosya:power/ResourceGovernor.kt",
+   "kanit": "10 test; .99 CI yeşil"
+  },
+  {
+   "baslik": "Kod editörü: önizlemeden düzenle, atomik yazma, CRLF korunur",
+   "kaynak": "dosya:ui/editor/EditorBuffer.kt",
+   "kanit": "15 test; .99 CI yeşil"
+  },
+  {
+   "baslik": "Uygulama içi CI paneli (son 20 koşu)",
+   "kaynak": "dosya:remote/GitHubRuns.kt",
+   "kanit": "8 test; .99 CI yeşil"
+  },
+  {
+   "baslik": "Sağlık puanı betiği (6 parça, ölçülmeyen toplama girmez)",
+   "kaynak": "dosya:scripts/ozel/saglik.py",
+   "kanit": "bugün 67.9/100"
+  },
+  {
+   "baslik": "11 kapalı kapı CI'a bağlandı (kapsam %50→%100)",
+   "kaynak": "dosya:.github/workflows/apk.yml#L151",
+   "kanit": "g17; kapi.py 22 kapı yeşil"
+  },
+  {
+   "baslik": "Görev kuyruğu: öncelik + bağımlılık + açlık + döngü tespiti",
+   "kaynak": "dosya:agent/team/TaskQueue.kt",
+   "kanit": "12 test; .100 CI yeşil"
+  },
+  {
+   "baslik": "Üye arşivi/çoğaltma, ekip çoğaltma (eşsiz ad kuralı)",
+   "kaynak": "dosya:data/team/TeamStore.kt#duplicateMember",
+   "kanit": "8 test; .100 CI yeşil"
+  },
+  {
+   "baslik": "Bağlam bütçesi: kapasite + cevap rezervi + güvenlik payı, eşikler %60/75/85/95",
+   "kaynak": "dosya:agent/team/TeamContextBudget.kt",
+   "kanit": "11 test; .101 CI yeşil"
+  },
+  {
+   "baslik": "Bağlam baskısı görünürlüğü: sessiz kesme yok (oda + ofis + timeline)",
+   "kaynak": "dosya:agent/team/CouncilModels.kt#ContextPressure",
+   "kanit": ".101; oda-sozlesmesi yeşil"
+  },
+  {
+   "baslik": "Üye bazında jeton (yalnız sağlayıcının söylediği; yoksa null)",
+   "kaynak": "dosya:agent/team/MemberScorecard.kt#reportedTokens",
+   "kanit": ".101 CI yeşil"
+  }
  ],
  "siradaki": [
-  {"baslik": "g18 TaskStore yazma hatasını yüzeye çıkar", "kaynak": "defter:g18", "neden": "kullanıcıya 'yazıldı' yalanı; en yüksek risk"},
-  {"baslik": "g19 başkan hatasını CHAIR_FAILED olarak ayır + testi düzelt", "kaynak": "defter:g19", "neden": "yanlış sınıflandırma testle kilitli"},
-  {"baslik": "g20 silme uçlarını bağla (pano + koşu), süpürücüyü işler yap", "kaynak": "defter:g20", "neden": "koşu dosyaları birikiyor, silme yolu yok"},
-  {"baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı", "kaynak": "defter:g27", "neden": "uzun koşuların gerçek sorunu"},
-  {"baslik": "g23 Sağlayıcı bazlı tavan / ayrı kapasite havuzları", "kaynak": "defter:g23", "neden": "yerel ve bulut aynı havuzu tüketiyor"},
-  {"baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)", "kaynak": "defter:g29", "neden": "veri var, gösteren yok"},
-  {"baslik": "ChatViewModel.kt bölme (22 001 satır)", "kaynak": "dosya:ui/chat/ChatViewModel.kt", "neden": "sağlık puanının tek sıfırı"}
+  {
+   "baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı",
+   "kaynak": "defter:g27",
+   "neden": "uzun koşuların gerçek sorunu"
+  },
+  {
+   "baslik": "g23 Sağlayıcı bazlı tavan / ayrı kapasite havuzları",
+   "kaynak": "defter:g23",
+   "neden": "yerel ve bulut aynı havuzu tüketiyor"
+  },
+  {
+   "baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)",
+   "kaynak": "defter:g29",
+   "neden": "veri var, gösteren yok"
+  },
+  {
+   "baslik": "ChatViewModel.kt bölme (22 001 satır)",
+   "kaynak": "dosya:ui/chat/ChatViewModel.kt",
+   "neden": "sağlık puanının tek sıfırı"
+  }
  ],
  "yapilmadi": [
-  {"baslik": "com.minis.x.test ikinci kimlik hattı", "neden": "kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman"},
-  {"baslik": "PIPELINE / SWARM / uzman / insan onaylı modlar (4/7 eksik)", "neden": "runner ile birlikte yapılmalı; mod vaat edip motor koşmazsa hata sessiz (FANOUT dersi)"},
-  {"baslik": "Otomatik ekip oluşturma (§17)", "neden": "önce üye/kaynak verisi ölçülmeli; bugün tahminle öneri üretmek yanıltıcı"},
-  {"baslik": "Otomatik özetleme (§8) — ESKİ YAKLAŞIM", "neden": "2026-12-05 kararı: sohbet özeti yerine kaynaktan üretilen DURUM defteri kullanılacak"},
-  {"baslik": "Ekip lideri yetkileri (g6)", "neden": "izin modeli önce gerçek işlem katmanına bağlanmalı"},
-  {"baslik": "Güvenli eşzamanlılık kapasitesi ilanı", "neden": "§23: gerçek cihaz ölçümü olmadan sayı ilan edilmez"}
+  {
+   "baslik": "com.minis.x.test ikinci kimlik hattı",
+   "neden": "kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman"
+  },
+  {
+   "baslik": "PIPELINE / SWARM / uzman / insan onaylı modlar (4/7 eksik)",
+   "neden": "runner ile birlikte yapılmalı; mod vaat edip motor koşmazsa hata sessiz (FANOUT dersi)"
+  },
+  {
+   "baslik": "Otomatik ekip oluşturma (§17)",
+   "neden": "önce üye/kaynak verisi ölçülmeli; bugün tahminle öneri üretmek yanıltıcı"
+  },
+  {
+   "baslik": "Otomatik özetleme (§8) — ESKİ YAKLAŞIM",
+   "neden": "2026-12-05 kararı: sohbet özeti yerine kaynaktan üretilen DURUM defteri kullanılacak"
+  },
+  {
+   "baslik": "Ekip lideri yetkileri (g6)",
+   "neden": "izin modeli önce gerçek işlem katmanına bağlanmalı"
+  },
+  {
+   "baslik": "Güvenli eşzamanlılık kapasitesi ilanı",
+   "neden": "§23: gerçek cihaz ölçümü olmadan sayı ilan edilmez"
+  }
  ],
  "kontrol": [
-  {"ne": "Yerel kapı taraması (22 kapı)", "sonuc": "22/22 yeşil, 2 uyarı (serpinti, devir)", "kaynak": "kapi.py 2026-12-05"},
-  {"ne": "CI: Compile + Unit + Lint + APK (.101)", "sonuc": "yeşil", "kaynak": "ci:47504400801"},
-  {"ne": "Cihazda çökme taraması (crash buffer + son 4000 satır)", "sonuc": ".99 kurulumunda FATAL/ANR yok", "kaynak": "logcat 07:50"},
-  {"ne": "Cihazda kurulu sürüm", "sonuc": "1.15-ozel.101 / 37181, 13:21", "kaynak": "dumpsys package"},
-  {"ne": "Ekip denetimi (konsey koşusu, 20 bulgu)", "sonuc": "3'ü P0 kabul edildi (g18-g20)", "kaynak": "urun-v2/EKIP-DENETIM-2026-12-05.md"},
-  {"ne": "Şartname denetimi (34 bölüm)", "sonuc": "19 VAR / 9 KISMEN / 4 YOK", "kaynak": "urun-v2/DENETIM-2026-12-05.md"},
-  {"ne": "APK boyut disiplini", "sonuc": "beyanlı (.101 +2 108 bayt)", "kaynak": "docs/ozel/apk-boyut.json"}
+  {
+   "ne": "CI .102 ve .103 (Compile/Unit/Lint/APK)",
+   "sonuc": "ikisi de yeşil",
+   "kaynak": "ci:47518929287, ci:47521033300"
+  },
+  {
+   "ne": "Yerel kapı taraması (22 kapı)",
+   "sonuc": "22/22 yeşil, 2 uyarı (serpinti, devir)",
+   "kaynak": "kapi.py 2026-12-05"
+  },
+  {
+   "ne": "CI: Compile + Unit + Lint + APK (.101)",
+   "sonuc": "yeşil",
+   "kaynak": "ci:47504400801"
+  },
+  {
+   "ne": "Cihazda çökme taraması (crash buffer + son 4000 satır)",
+   "sonuc": ".99 kurulumunda FATAL/ANR yok",
+   "kaynak": "logcat 07:50"
+  },
+  {
+   "ne": "Cihazda kurulu sürüm",
+   "sonuc": "1.15-ozel.101 / 37181, 13:21",
+   "kaynak": "dumpsys package"
+  },
+  {
+   "ne": "Ekip denetimi (konsey koşusu, 20 bulgu)",
+   "sonuc": "3'ü P0 kabul edildi (g18-g20)",
+   "kaynak": "urun-v2/EKIP-DENETIM-2026-12-05.md"
+  },
+  {
+   "ne": "Şartname denetimi (34 bölüm)",
+   "sonuc": "19 VAR / 9 KISMEN / 4 YOK",
+   "kaynak": "urun-v2/DENETIM-2026-12-05.md"
+  },
+  {
+   "ne": "APK boyut disiplini",
+   "sonuc": "beyanlı (.101 +2 108 bayt)",
+   "kaynak": "docs/ozel/apk-boyut.json"
+  }
  ],
  "testler": [
-  {"ne": "TaskQueueTest (kuyruk/öncelik/açlık/döngü)", "sonuc": "12 vaka yeşil", "kaynak": "ci:47504400801"},
-  {"ne": "TeamMemberArchiveTest (arşiv/çoğaltma + JSON turu)", "sonuc": "8 vaka yeşil", "kaynak": "ci:47504400801"},
-  {"ne": "TeamContextBudgetTest (eşik/rezerv/bilinmeyen)", "sonuc": "11 vaka yeşil", "kaynak": "ci:47504400801"},
-  {"ne": "EditorBufferTest (CRLF, geri al sınırı)", "sonuc": "15 vaka yeşil", "kaynak": "ci:47476375762"},
-  {"ne": "ResourceGovernorTest (pil/ısı/RAM kararı)", "sonuc": "10 vaka yeşil", "kaynak": "ci:47476375762"},
-  {"ne": "GitHubRunsTest (bozuk JSON, null conclusion)", "sonuc": "8 vaka yeşil", "kaynak": "ci:47476375762"},
-  {"ne": "Toplam birim testi", "sonuc": "7 137 @Test, 510'i son koşuda çalıştı (tek modül dilimi)", "kaynak": "rg + ci:47503014375"},
-  {"ne": "Gerçek cihaz tıklamalı test", "sonuc": "YAPILMADI (onay kartı gerektirir)", "kaynak": "oturum notu"}
+  {
+   "ne": "TaskQueueTest (kuyruk/öncelik/açlık/döngü)",
+   "sonuc": "12 vaka yeşil",
+   "kaynak": "ci:47504400801"
+  },
+  {
+   "ne": "TeamMemberArchiveTest (arşiv/çoğaltma + JSON turu)",
+   "sonuc": "8 vaka yeşil",
+   "kaynak": "ci:47504400801"
+  },
+  {
+   "ne": "TeamContextBudgetTest (eşik/rezerv/bilinmeyen)",
+   "sonuc": "11 vaka yeşil",
+   "kaynak": "ci:47504400801"
+  },
+  {
+   "ne": "EditorBufferTest (CRLF, geri al sınırı)",
+   "sonuc": "15 vaka yeşil",
+   "kaynak": "ci:47476375762"
+  },
+  {
+   "ne": "ResourceGovernorTest (pil/ısı/RAM kararı)",
+   "sonuc": "10 vaka yeşil",
+   "kaynak": "ci:47476375762"
+  },
+  {
+   "ne": "GitHubRunsTest (bozuk JSON, null conclusion)",
+   "sonuc": "8 vaka yeşil",
+   "kaynak": "ci:47476375762"
+  },
+  {
+   "ne": "Toplam birim testi",
+   "sonuc": "7 137 @Test, 510'i son koşuda çalıştı (tek modül dilimi)",
+   "kaynak": "rg + ci:47503014375"
+  },
+  {
+   "ne": "Gerçek cihaz tıklamalı test",
+   "sonuc": "YAPILMADI (onay kartı gerektirir)",
+   "kaynak": "oturum notu"
+  }
  ],
  "dosyalar": [
-  {"yol": "src/android/app/src/main/java/com/openminis/app/agent/team/TaskQueue.kt", "ne": "kuyruk çekirdeği (.100)"},
-  {"yol": "src/android/app/src/main/java/com/openminis/app/agent/team/TeamContextBudget.kt", "ne": "bağlam bütçesi (.101)"},
-  {"yol": "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLoop.kt", "ne": "kanca: budgetFor + ContextPressure"},
-  {"yol": "src/android/app/src/main/java/com/openminis/app/data/team/TeamStore.kt", "ne": "archived + duplicate"},
-  {"yol": "src/android/app/src/main/java/com/openminis/app/ui/editor/", "ne": "kod editörü (.99)"},
-  {"yol": "src/android/app/src/main/java/com/openminis/app/power/ResourceGovernor.kt", "ne": "kaynak yöneticisi (.99)"},
-  {"yol": "scripts/ozel/saglik.py", "ne": "sağlık puanı (.99)"},
-  {"yol": "scripts/ozel/durum.py", "ne": "bu defterin üreticisi"},
-  {"yol": "docs/ozel/DURUM.md", "ne": "üretilen defter"},
-  {"yol": "docs/ozel/apk-boyut.json", "ne": "boyut defteri (.90→.101)"}
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/agent/team/TaskQueue.kt",
+   "ne": "kuyruk çekirdeği (.100)"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/agent/team/TeamContextBudget.kt",
+   "ne": "bağlam bütçesi (.101)"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLoop.kt",
+   "ne": "kanca: budgetFor + ContextPressure"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/data/team/TeamStore.kt",
+   "ne": "archived + duplicate"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/ui/editor/",
+   "ne": "kod editörü (.99)"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/power/ResourceGovernor.kt",
+   "ne": "kaynak yöneticisi (.99)"
+  },
+  {
+   "yol": "scripts/ozel/saglik.py",
+   "ne": "sağlık puanı (.99)"
+  },
+  {
+   "yol": "scripts/ozel/durum.py",
+   "ne": "bu defterin üreticisi"
+  },
+  {
+   "yol": "docs/ozel/DURUM.md",
+   "ne": "üretilen defter"
+  },
+  {
+   "yol": "docs/ozel/apk-boyut.json",
+   "ne": "boyut defteri (.90→.101)"
+  }
  ],
  "kararlar": [
-  {"karar": "Sohbet özeti yerine kaynaktan üretilen durum defteri", "neden": "özet olguyu yargıya karıştırıyor, sayı unutuluyor; defter her hafta yeniden üretilebilir"},
-  {"karar": "Üye silinmez, arşivlenir", "neden": "karne/görev kayıtları üye ADINA bağlı; silmek onları sahipsiz bırakır"},
-  {"karar": "Ekip çoğaltmada pano kopyalanmaz", "neden": "eski pano eski ekibin geçmişi"},
-  {"karar": "Bilinmeyen kapasite/ölçüm kısıtlamaz", "neden": "ölçüm hatasını kullanıcının hatasına çevirmemek"},
-  {"karar": "Tahmini token ölçüm gibi gösterilmez", "neden": "§12.2; kullanıcı hangi sayının tahmin olduğunu bilmeli"},
-  {"karar": "Kapı önce, kod sonra", "neden": "yeni hata sınıfı önce kapıya, sonra koda"},
-  {"karar": "Parti yöntemi: feat/* → entegrasyon/* → tek CI", "neden": "her özellik ayrı derleme yaparsa CI maliyeti ve süre artar"}
+  {
+   "karar": "Sohbet özeti yerine kaynaktan üretilen durum defteri",
+   "neden": "özet olguyu yargıya karıştırıyor, sayı unutuluyor; defter her hafta yeniden üretilebilir"
+  },
+  {
+   "karar": "Üye silinmez, arşivlenir",
+   "neden": "karne/görev kayıtları üye ADINA bağlı; silmek onları sahipsiz bırakır"
+  },
+  {
+   "karar": "Ekip çoğaltmada pano kopyalanmaz",
+   "neden": "eski pano eski ekibin geçmişi"
+  },
+  {
+   "karar": "Bilinmeyen kapasite/ölçüm kısıtlamaz",
+   "neden": "ölçüm hatasını kullanıcının hatasına çevirmemek"
+  },
+  {
+   "karar": "Tahmini token ölçüm gibi gösterilmez",
+   "neden": "§12.2; kullanıcı hangi sayının tahmin olduğunu bilmeli"
+  },
+  {
+   "karar": "Kapı önce, kod sonra",
+   "neden": "yeni hata sınıfı önce kapıya, sonra koda"
+  },
+  {
+   "karar": "Parti yöntemi: feat/* → entegrasyon/* → tek CI",
+   "neden": "her özellik ayrı derleme yaparsa CI maliyeti ve süre artar"
+  }
  ],
  "yanlislar": [
-  {"denendi": "ai/mcp-integration dalı yoktur (ilk denetim raporu)", "sonuc": "YANLIŞ: dal uzakta var, 00:34'te derleme koştu. git branch -a yalnız fetch edilmiş dalları gösterir"},
-  {"denendi": "Özetleme ile bağlam yönetimi (compaction)", "sonuc": "Yetersiz: özet üstüne özet kaybı biriktiriyor, 'bitti' kanıtsız kalıyor"},
-  {"denendi": "trailing = if(...) { {...} } else {}", "sonuc": "CI Compile kırmızı: boş else ()->Unit üretiyor, @Composable bekleniyor"},
-  {"denendi": "run() içindeki yerel değişkeni runRound()'da kullanmak", "sonuc": "CI kırmızı: 'Unresolved reference budgetFor'. Kanca parametre olmalı"},
-  {"denendi": "MemberScorecard Row'a alan eklemek (test kırılmadan)", "sonuc": "Test alan listesini kilitliyor; liste güncellenmeli (kural aynı)"},
-  {"denendi": "ozel/** push ile APK tetikleme", "sonuc": "İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir"}
+  {
+   "denendi": "ai/mcp-integration dalı yoktur (ilk denetim raporu)",
+   "sonuc": "YANLIŞ: dal uzakta var, 00:34'te derleme koştu. git branch -a yalnız fetch edilmiş dalları gösterir"
+  },
+  {
+   "denendi": "Özetleme ile bağlam yönetimi (compaction)",
+   "sonuc": "Yetersiz: özet üstüne özet kaybı biriktiriyor, 'bitti' kanıtsız kalıyor"
+  },
+  {
+   "denendi": "trailing = if(...) { {...} } else {}",
+   "sonuc": "CI Compile kırmızı: boş else ()->Unit üretiyor, @Composable bekleniyor"
+  },
+  {
+   "denendi": "run() içindeki yerel değişkeni runRound()'da kullanmak",
+   "sonuc": "CI kırmızı: 'Unresolved reference budgetFor'. Kanca parametre olmalı"
+  },
+  {
+   "denendi": "MemberScorecard Row'a alan eklemek (test kırılmadan)",
+   "sonuc": "Test alan listesini kilitliyor; liste güncellenmeli (kural aynı)"
+  },
+  {
+   "denendi": "ozel/** push ile APK tetikleme",
+   "sonuc": "İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir"
+  }
  ],
  "olcumler": [
-  {"ne": "Sağlık puanı", "deger": "67.9/100 (.99'da 55.4)", "kaynak": "scripts/ozel/saglik.py"},
-  {"ne": "Test sayısı", "deger": "7 137 @Test / 859 dosya", "kaynak": "rg -c '@Test'"},
-  {"ne": "Kapı kapsamı", "deger": "%100 (22/22 kapı CI'da)", "kaynak": "saglik.py"},
-  {"ne": "APK", "deger": "45 864 043 bayt (.99→.101 +12 868)", "kaynak": "github release + apk-boyut.json"},
-  {"ne": "En büyük kaynak dosya", "deger": "ChatViewModel.kt 22 001 satır", "kaynak": "saglik.py"},
-  {"ne": "Depo", "deger": "420 commit, 571 dosya değişti (main→hat)", "kaynak": "git rev-list"},
-  {"ne": "Ekran sayısı", "deger": "91 *Screen*.kt", "kaynak": "rg --files"}
+  {
+   "ne": "Sürüm",
+   "deger": "1.15-ozel.103 / 37183",
+   "kaynak": "github release"
+  },
+  {
+   "ne": "APK",
+   "deger": "45 880 435 bayt (.101→.103: +16 392)",
+   "kaynak": "docs/ozel/apk-boyut.json"
+  },
+  {
+   "ne": "Sağlık puanı",
+   "deger": "67.9/100",
+   "kaynak": "scripts/ozel/saglik.py"
+  },
+  {
+   "ne": "Test sayısı",
+   "deger": "7 137 @Test / 859 dosya",
+   "kaynak": "rg -c '@Test'"
+  },
+  {
+   "ne": "Kapı kapsamı",
+   "deger": "%100 (22/22 kapı CI'da)",
+   "kaynak": "saglik.py"
+  },
+  {
+   "ne": "En büyük kaynak dosya",
+   "deger": "ChatViewModel.kt 22 001 satır",
+   "kaynak": "saglik.py"
+  },
+  {
+   "ne": "Depo",
+   "deger": "420 commit, 571 dosya değişti (main→hat)",
+   "kaynak": "git rev-list"
+  },
+  {
+   "ne": "Ekran sayısı",
+   "deger": "91 *Screen*.kt",
+   "kaynak": "rg --files"
+  }
  ],
  "sorular": [
   "PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?",
