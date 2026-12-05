@@ -183,6 +183,9 @@ private fun FilePreviewContent(
     item: FileItem,
     onBack: () -> Unit,
     onMarkdownLink: (String) -> Unit,
+    editingText: Boolean,
+    onFinishEditing: () -> Unit,
+    onStartEditing: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
