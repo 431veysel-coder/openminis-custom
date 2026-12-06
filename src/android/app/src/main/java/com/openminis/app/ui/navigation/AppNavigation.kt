@@ -2024,9 +2024,10 @@ fun AppNavigation(
             // [g15 · 2026-12-06] Üye çipleri: log satırlarını üyeye göre
             // süzmek için adlar ekip defterinden gelir (boşsa yalnız serbest
             // metin filtresi kalır — çipsiz ekran yine çalışır).
-            val logMembers = androidx.compose.runtime.remember {
+            val logCtx = androidx.compose.ui.platform.LocalContext.current
+            val logMembers = androidx.compose.runtime.remember(logCtx) {
                 runCatching {
-                    com.openminis.app.data.team.TeamStore.list(backStackEntry.context)
+                    com.openminis.app.data.team.TeamStore.list(logCtx)
                         .flatMap { t -> t.members.map { it.name } }
                         .distinct()
                 }.getOrDefault(emptyList())
