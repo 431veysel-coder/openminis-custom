@@ -10,6 +10,19 @@ on:
         type: choice
         options: [release, debug]
         default: release
+      # [2026-12-06 · g89] Hızlı kapı: yalnız Preflight + Native + Compile.
+      #
+      # Ölçüm (.148, toplam 16 dk 46 sn): Preflight 24s · Native 67s ·
+      # Compile 230s · Unit 262s · Lint 669s · APK 436s. Yani en pahalı iş
+      # APK değil, LINT (11 dk). Şu turda 7 kırmızının 6'sı tip hatasıydı
+      # (eksik import, olmayan enum, zorunlu parametre, composable lambda) —
+      # hepsini Compile yakalıyor, lint ve test hiçbirini yakalamadı.
+      # `fast` bunları atlar: 16 dk yerine ~5 dk. Yayın için `full` şart.
+      gate:
+        description: "Gate depth"
+        type: choice
+        options: [full, fast]
+        default: full
   push:
     branches:
       - main
@@ -254,6 +267,9 @@ jobs:
     # Ölçüldü (ilk koşu): onsuz `checkGithubDebugAarMetadata` düşüyor:
     # "Could not find :rclone:." — lint hiç başlamıyor.
     needs: [preflight, native]
+    # [g89] gate=fast yalnız derlemeyi ölçer; lint 11 dk sürüyor ve bu turda
+    # yakaladığı hiçbir hata Compile'ın kaçırdığı bir hata değildi.
+    if: ${{ (inputs.gate || 'full') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -472,6 +488,7 @@ jobs:
     # Starting after the native layer costs ~2 min of the parallel window and
     # buys a tests job that does not rebuild Go.
     needs: [native, compile]
+    if: ${{ (inputs.gate || 'full') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -790,7 +807,9 @@ jobs:
     # and looked like an unrelated GitHub quirk. The explicit `if` below says
     # what was always meant: run unless something FAILED or was CANCELLED.
     # A red `tests` still stops the build, which is the rule that matters.
-    if: ${{ !cancelled() && !failure() }}
+    # [g89] gate=fast'te APK üretilmez — hızlı kapı yalnız "derleniyor mu"
+    # sorusunu cevaplar, yayınlanabilir bir şey iddia etmez.
+    if: ${{ !cancelled() && !failure() && (inputs.gate || 'full') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
 

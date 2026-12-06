@@ -16,6 +16,11 @@ defter 36, çip 31). Bu betik kuralın **yedi maddesini** her koşuda ölçer.
 | 6 | Kimlikler eşsiz | tekrar sayımı | aynı kimlik iki işi bir sayar (g73 arızası) |
 | 7 | Hiçbir paket boş değil | sayım | boş paket "0/0" gösterir |
 
+> **2026-12-06 · sıralı tek görev (T1–T6).** Paketler artık **tur** değil,
+> **sıra** demek: her görev tek tek yapılır, aralarında `gate=fast` derleme koşar.
+> Kural: `docs/ozel/CALISMA-KURALI-SIRALI.md`. Kapılar (P1–P7) aynı kaldı —
+> değişen, bir paketin kaç turda bittiği.
+
 > **2026-12-06 · Paket 0 kaldırıldı.** Kapı ilk koşuda gerçek dengesizlik
 > yakaladı: Paket 0'da 1 iş, Paket 2'de 10 iş (oran 10 > 3). Paket 0 yapay bir
 > kutu değil, **ölçüm hatasıydı**: 36 açık iş 5 pakete sığıyordu, altıncıyı ben
