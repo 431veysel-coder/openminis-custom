@@ -14,6 +14,31 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g40 WorkerSpec: ad/rol/kemer/kural/kanıt/biçim/bütçe tek kayıt; brief() alt ajanın görmediği her şeyi taşır",
+   "kaynak": "dosya:agent/team/WorkerSpec.kt",
+   "kanit": "RouterTest 14 vaka; .143 CI yeşil"
+  },
+  {
+   "baslik": "g41 Bütçe oranı tek yere indi: ContextThresholds.WRAPUP = 1 - WorkerSpec.WRAPUP_FRACTION (önce 3 ayrı set vardı)",
+   "kaynak": "dosya:data/ContextThresholds.kt + agent/jobs/HelperRunner.kt",
+   "kanit": ".143 CI yeşil"
+  },
+  {
+   "baslik": "g85 Yönlendirme: risk→betik→araştırma→ekip→L→ben; yıkıcı iş devredilmez; schedule() risk sırası + özet",
+   "kaynak": "dosya:agent/team/Router.kt",
+   "kanit": "RouterTest 14 vaka"
+  },
+  {
+   "baslik": "g84 Sayı uyuşmazlığı çözüldü: plan defterden türetiliyor (plan-uret.py), 'sayi' kapısı defter=plan denetliyor; ölçüm 39=39",
+   "kaynak": "dosya:scripts/ozel/plan-uret.py + docs/ozel/plan-snapshot.json",
+   "kanit": "kapi.py sayi yeşil; plan 39/39"
+  },
+  {
+   "baslik": "Teşhis aracı 3 kırmızı turda kendini kanıtladı: her koşuda hatayı 2-4 satırda adlandırdı (88 hata → 3 test)",
+   "kaynak": "dosya:scripts/ozel/build-teshis.py",
+   "kanit": ".141/.142/.143 koşularında kullanıldı"
+  },
+  {
    "baslik": "P1 Planlar sıfır sorunu çözüldü: PlanDoc görev ağacından TÜRETİLİYOR (tek 'auto' belgesi yerinde güncellenir); PlanTool tek yazma noktasından geçiyor",
    "kaynak": "dosya:agent/plan/PlanSync.kt + tools/PlanTool.kt#save",
    "kanit": "PlanSyncTest 8 vaka; .140 CI yeşil"
@@ -542,12 +567,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.140 / 37220",
+   "deger": "1.15-ozel.143 / 37223",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45952087 bayt",
+   "deger": "45952175 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

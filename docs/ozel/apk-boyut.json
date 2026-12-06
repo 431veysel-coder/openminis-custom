@@ -120,6 +120,11 @@
    "bytes": 45952087,
    "delta": 1124,
    "delta_neden": "PlanSync + advance + build-teshis + belge yuzdesi (+1124 bayt)"
+  },
+  "1.15-ozel.143": {
+   "bytes": 45952175,
+   "delta": 88,
+   "delta_neden": "WorkerSpec+Router+plan-uret+sayi kapisi (+88 bayt)"
   }
  },
  "gomulu_izinli": [
