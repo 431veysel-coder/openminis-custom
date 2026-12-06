@@ -89,7 +89,11 @@ object OnDemandBash {
         }
 
         Log.i(TAG, "installing bash (budget ${INSTALL_BUDGET_MS / 1000}s)…")
-        val rc = executor.run("apk add bash", INSTALL_BUDGET_MS)
+        // [g54] Komut dağıtımdan gelir: Ubuntu'da `apt-get install -y bash`.
+        val rc = executor.run(
+            com.openminis.app.sandbox.Distros.current().installCmd(listOf("bash")),
+            INSTALL_BUDGET_MS,
+        )
         if (rc == STOPPED_EXIT) {
             // [FIX-261025-05] Stopped mid-install by the user: not a failed
             // install, so no strike and no back-off; a later command may
@@ -111,7 +115,7 @@ object OnDemandBash {
         }
         recordFailure(context); markUnavailable()
         Log.e(TAG, "bash install failed (rc=$rc)")
-        return Outcome.Unavailable("apk add bash failed (rc=$rc)")
+        return Outcome.Unavailable("${com.openminis.app.sandbox.Distros.current().id} bash kurulumu başarısız (rc=$rc)")
     }
 
     /** Called when `bash <file>` itself returned 127 (user apk del'd) — M5. */
@@ -124,7 +128,10 @@ object OnDemandBash {
     private fun backoffReason(context: Context): String? {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val count = p.getInt(KEY_FAIL_COUNT, 0)
-        if (count >= MAX_STRIKES) return "bash install disabled after $MAX_STRIKES failures (retry manually: apk add bash)"
+        if (count >= MAX_STRIKES) {
+            val cmd = com.openminis.app.sandbox.Distros.current().installCmd(listOf("bash"))
+            return "bash install disabled after $MAX_STRIKES failures (retry manually: $cmd)"
+        }
         val last = p.getLong(KEY_LAST_FAIL, 0)
         if (last > 0 && System.currentTimeMillis() - last < BACKOFF_WINDOW_MS) return "bash install backing off (recent failure)"
         return null

@@ -281,7 +281,8 @@ object TermuxLayer {
      * sabiti onunla hizalar. `RootfsManager`'ın kendisi tanımı elinde tutar,
      * buradaki sabit yalnız diğer kullanıcılara çıkarılmış addır.
      */
-    const val ROOTFS_DIR_NAME: String = "alpine-rootfs"
+    // [g54] Ad artık tek kaynaktan: dağıtım değişince burası da değişir.
+    val ROOTFS_DIR_NAME: String get() = com.openminis.app.sandbox.Distros.current().rootfsDirName
 
     /**
      * Bootstrap zip girişinin **açılacağı** yer.

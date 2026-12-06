@@ -273,7 +273,7 @@ object ToolchainManager {
         if (clean.isEmpty()) return@withContext false
         AppLogger.info(TAG, "[install-custom] packages=${clean.joinToString(" ")}")
 
-        val cmd = "apk update >/dev/null 2>&1; apk add --no-cache ${clean.joinToString(" ")} 2>&1"
+        val cmd = Distros.current().installCmd(clean)
         val result = runCatching {
             ExecutionCoordinator.execute(
                 TOOLCHAIN_SESSION,
@@ -373,7 +373,7 @@ object ToolchainManager {
         val result = runCatching {
             ExecutionCoordinator.execute(
                 TOOLCHAIN_SESSION,
-                "apk del ${allowed.joinToString(" ")} 2>&1",
+                Distros.current().removeCmd(allowed),
                 timeout = 10L * 60_000L,
                 lineCallback = { line -> if (line.isNotBlank()) onLine(line.trim()) },
             )
@@ -538,7 +538,7 @@ object ToolchainManager {
         set(groupId, InstallState.Installing(null))
         AppLogger.info(TAG, "[install] ${group.id} packages=${group.packages.joinToString(" ")}")
 
-        val cmd = "apk update >/dev/null 2>&1; apk add --no-cache ${group.packages.joinToString(" ")} 2>&1"
+        val cmd = Distros.current().installCmd(group.packages)
         val result = runCatching {
             ExecutionCoordinator.execute(
                 TOOLCHAIN_SESSION,
@@ -617,7 +617,7 @@ object ToolchainManager {
             val result = runCatching {
                 ExecutionCoordinator.execute(
                     TOOLCHAIN_SESSION,
-                    "apk del ${group.packages.joinToString(" ")} 2>&1",
+                    Distros.current().removeCmd(group.packages),
                     timeout = 10L * 60_000L,
                     lineCallback = { line -> if (line.isNotBlank()) onLine(line.trim()) },
                 )
