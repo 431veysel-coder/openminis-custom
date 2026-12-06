@@ -91,7 +91,11 @@ object ResponseCompare {
         negations: List<String> = listOf("olmasın", "gerekmez", "yanlış", "değil", "hayır"),
     ): Comparison {
         val memberNames = answers.map { it.member }
-        val silent = answers.filter { !it.answered || it.text.isBlank() }.map { it.member }
+        // "Sessiz" = ne metin ne iddia. Yalnız metne bakmak, iddiaları
+        // ayrıştırılmış üyeyi sessiz sayar (yanlış: o üye cevap verdi).
+        val silent = answers
+            .filter { !it.answered || (it.text.isBlank() && it.claims.isEmpty()) }
+            .map { it.member }
 
         // Tüm iddiaları kümele.
         data class Cluster(val text: String, val sup: MutableList<String>, val opp: MutableList<String>)
