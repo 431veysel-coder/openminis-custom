@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g56 İki kök dizin + seçim ekranı: Alpine (gömülü) ve Ubuntu (indirmeli) yan yana; ölçülen çıkarma süresi",
+   "kaynak": "dosya:sandbox/GuestRoots.kt + ui/settings/GuestDistroScreen.kt",
+   "kanit": "GuestRootsTest 9 vaka + DistroTest 9 vaka; .124 CI yeşil"
+  },
+  {
    "baslik": "g55 Ubuntu kök imajı: 3 kanonik URL, ölçülmüş boyut+SHA256, kısmi indirme kararı",
    "kaynak": "dosya:sandbox/UbuntuImage.kt",
    "kanit": "UbuntuImageTest 10 vaka; .122 CI yeşil"
@@ -437,12 +442,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.122 / 37202",
+   "deger": "1.15-ozel.124 / 37204",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45937203 bayt",
+   "deger": "45944511 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {
