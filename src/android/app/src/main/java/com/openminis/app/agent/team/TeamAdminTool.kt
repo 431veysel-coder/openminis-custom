@@ -128,7 +128,7 @@ object TeamAdminTool {
         "none" -> EvidenceRule.None
         "file_line", "fileline" -> EvidenceRule.FileLine
         "command_output", "command" -> EvidenceRule.CommandOutput
-        "number", "sayi", "sayı" -> EvidenceRule.Number
+        "number", "sayi" -> EvidenceRule.Number
         "source", "kaynak" -> EvidenceRule.Source
         else -> null
     }
@@ -136,7 +136,7 @@ object TeamAdminTool {
     fun format(raw: String?): ReplyFormat? = when (raw?.trim()?.lowercase()) {
         null, "" -> null
         "free", "serbest" -> ReplyFormat.Free
-        "lines", "satir", "satır" -> ReplyFormat.Lines
+        "lines", "satir" -> ReplyFormat.Lines
         "json" -> ReplyFormat.Json
         else -> null
     }
@@ -147,48 +147,48 @@ object TeamAdminTool {
      * Komutu ekibe uygular. Aynı adla ikinci kez ekleme yapılmaz, olmayan üyeyi
      * değiştirmek hata döner — "sessizce hiçbir şey yapmamak" yok.
      */
-    fun apply(command: Command, team: Team): Result = when (command.op) {
-        when (command.op) {
-            Op.LIST -> Result.Ok(team, list(team))
+    fun apply(command: Command, team: Team): Result {
+        if (command.op == Op.LIST) return Result.Ok(team, list(team))
 
-            Op.ADD -> {
-                val name = command.name
-                    ?: Result.Failed("add için 'name' gerekli")
-                if (team.members.any { it.name.equals(name, ignoreCase = true) }) {
-                    Result.Failed("'$name' zaten var — adlar eşsiz olmalı (karne ada bağlı)")
-                }
-                val spec = MemberSpec(
-                    name = name,
-                    role = command.role.orEmpty(),
-                    rules = command.rules.orEmpty(),
-                    evidence = command.evidence ?: EvidenceRule.None,
-                    format = command.format ?: ReplyFormat.Free,
-                    providerInstanceId = command.providerInstanceId,
-                    modelId = command.modelId,
-                )
-                (MemberSpecs.check(spec) as? SpecCheck.Problem)?.let {
-                    Result.Failed("${it.field}: ${it.why}")
-                }
-                val member = TeamMember(
-                    name = name,
-                    role = spec.role,
-                    providerInstanceId = spec.providerInstanceId,
-                    modelId = spec.modelId,
-                    rules = spec.rules,
-                    evidence = spec.evidence.name,
-                    replyFormat = spec.format.name,
-                )
-                Result.Ok(
-                    team.copy(members = team.members + member),
-                    "'$name' eklendi (${member.modelId ?: "model atanmadı"}). " +
-                        "Ekipte ${team.runMembers().size + 1} çalışan üye.",
-                )
+        if (command.op == Op.ADD) {
+            val name = command.name ?: return Result.Failed("add için 'name' gerekli")
+            if (team.members.any { it.name.equals(name, ignoreCase = true) }) {
+                return Result.Failed("'$name' zaten var — adlar eşsiz olmalı (karne ada bağlı)")
             }
+            val spec = MemberSpec(
+                name = name,
+                role = command.role.orEmpty(),
+                rules = command.rules.orEmpty(),
+                evidence = command.evidence ?: EvidenceRule.None,
+                format = command.format ?: ReplyFormat.Free,
+                providerInstanceId = command.providerInstanceId,
+                modelId = command.modelId,
+            )
+            (MemberSpecs.check(spec) as? SpecCheck.Problem)?.let {
+                return Result.Failed("${it.field}: ${it.why}")
+            }
+            val member = TeamMember(
+                name = name,
+                role = spec.role,
+                providerInstanceId = spec.providerInstanceId,
+                modelId = spec.modelId,
+                rules = spec.rules,
+                evidence = spec.evidence.name,
+                replyFormat = spec.format.name,
+            )
+            return Result.Ok(
+                team.copy(members = team.members + member),
+                "'$name' eklendi (${member.modelId ?: "model atanmadı"}). " +
+                    "Ekipte ${team.runMembers().size + 1} çalışan üye.",
+            )
+        }
 
+        val m = find(team, command) ?: return missing(team, command)
+
+        return when (command.op) {
             Op.SET_MODEL -> {
-                val m = find(team, command) ?: missing(team, command)
                 val model = command.modelId
-                    ?: Result.Failed("set_model için 'model_id' gerekli")
+                    ?: return Result.Failed("set_model için 'model_id' gerekli")
                 Result.Ok(
                     replace(team, m.copy(modelId = model, providerInstanceId = command.providerInstanceId)),
                     "${m.name}: model ${m.modelId ?: "(yok)"} → $model",
@@ -196,70 +196,55 @@ object TeamAdminTool {
             }
 
             Op.SET_RULES -> {
-                val m = find(team, command)
                 val rules = command.rules
-                when {
-                    m == null -> missing(team, command)
-                    rules == null -> Result.Failed("set_rules için 'rules' gerekli")
-                    rules.size > MemberSpecs.MAX_RULES ->
-                        Result.Failed("en fazla ${MemberSpecs.MAX_RULES} kural")
-                    rules.any { it.isBlank() } -> Result.Failed("boş kural satırı var")
-                    else -> {
-                        var updated = m.copy(rules = rules)
-                        command.evidence?.let { updated = updated.copy(evidence = it.name) }
-                        command.format?.let { updated = updated.copy(replyFormat = it.name) }
-                        Result.Ok(
-                            replace(team, updated),
-                            "${m.name}: ${rules.size} kural" +
-                                (command.evidence?.let { ", kanıt ${it.name}" } ?: "") +
-                                (command.format?.let { ", biçim ${it.name}" } ?: ""),
-                        )
-                    }
+                    ?: return Result.Failed("set_rules için 'rules' gerekli")
+                if (rules.size > MemberSpecs.MAX_RULES) {
+                    return Result.Failed("en fazla ${MemberSpecs.MAX_RULES} kural")
                 }
-            }
-
-            Op.PAUSE -> {
-                val m = find(team, command)
-                when {
-                    m == null -> missing(team, command)
-                    m.paused -> Result.Ok(team, "${m.name} zaten duraklatılmış")
-                    else -> Result.Ok(
-                        replace(team, m.copy(paused = true)),
-                        "${m.name} duraklatıldı — koşuya çıkmaz, ayarları korunur",
-                    )
-                }
-            }
-
-            Op.RESUME -> {
-                val m = find(team, command)
-                when {
-                    m == null -> missing(team, command)
-                    !m.paused -> Result.Ok(team, "${m.name} zaten çalışıyor")
-                    else -> Result.Ok(
-                        replace(team, m.copy(paused = false)),
-                        "${m.name} yeniden çalışıyor",
-                    )
-                }
-            }
-
-            Op.ARCHIVE -> {
-                val m = find(team, command) ?: missing(team, command)
+                if (rules.any { it.isBlank() }) return Result.Failed("boş kural satırı var")
+                var updated = m.copy(rules = rules)
+                command.evidence?.let { updated = updated.copy(evidence = it.name) }
+                command.format?.let { updated = updated.copy(replyFormat = it.name) }
                 Result.Ok(
-                    replace(team, m.copy(archived = true)),
-                    "${m.name} arşivlendi — karne/görev kayıtları silinmedi",
+                    replace(team, updated),
+                    "${m.name}: ${rules.size} kural" +
+                        (command.evidence?.let { ", kanıt ${it.name}" } ?: "") +
+                        (command.format?.let { ", biçim ${it.name}" } ?: ""),
                 )
             }
 
-            Op.RESTORE -> {
-                val m = find(team, command) ?: missing(team, command)
+            Op.PAUSE -> if (m.paused) {
+                Result.Ok(team, "${m.name} zaten duraklatılmış")
+            } else {
                 Result.Ok(
-                    replace(team, m.copy(archived = false)),
-                    "${m.name} kadroya döndü",
+                    replace(team, m.copy(paused = true)),
+                    "${m.name} duraklatıldı — koşuya çıkmaz, ayarları korunur",
                 )
             }
+
+            Op.RESUME -> if (!m.paused) {
+                Result.Ok(team, "${m.name} zaten çalışıyor")
+            } else {
+                Result.Ok(
+                    replace(team, m.copy(paused = false)),
+                    "${m.name} yeniden çalışıyor",
+                )
+            }
+
+            Op.ARCHIVE -> Result.Ok(
+                replace(team, m.copy(archived = true)),
+                "${m.name} arşivlendi — karne/görev kayıtları silinmedi",
+            )
+
+            Op.RESTORE -> Result.Ok(
+                replace(team, m.copy(archived = false)),
+                "${m.name} kadroya döndü",
+            )
+
+            Op.LIST -> Result.Ok(team, list(team))
+            Op.ADD -> Result.Failed("ulaşılamaz")
         }
     }
-
 
     private fun find(team: Team, c: Command): TeamMember? {
         val name = c.member ?: return null
