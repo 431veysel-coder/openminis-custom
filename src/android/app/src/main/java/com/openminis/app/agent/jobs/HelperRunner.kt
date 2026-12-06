@@ -139,14 +139,20 @@ object HelperRunner {
     /** [2026-12-05] Sarmalama bütçenin bu oranında başlar (sonuna kadar beklenmez). */
     val WRAPUP_FRACTION = com.openminis.app.data.ContextThresholds.WRAPUP
 
-    /** Ek süre: bütçenin bu oranı, taban [MIN_WRAPUP_GRACE_MS]. */
-    const val WRAPUP_GRACE_FRACTION = 0.20
+    /**
+     * [g41 · 2026-12-06] **Oranlar artık tek yerde: [WorkerSpec].**
+     *
+     * Ölçülen arıza: ekip üyesi ile alt ajan farklı oranlar kullanıyordu
+     * (%85 vs %15 pay, iki ayrı sabit seti). Aynı olgunun iki tanımı, birinde
+     * değişiklik yapılınca diğerinin sessizce eski kalması demek.
+     */
+    const val WRAPUP_GRACE_FRACTION = com.openminis.app.agent.team.WorkerSpec.GRACE_FRACTION
 
     /** Sarmalama için ayrılan en az süre. */
-    const val MIN_WRAPUP_MS = 90_000L
+    const val MIN_WRAPUP_MS = com.openminis.app.agent.team.WorkerSpec.MIN_WRAPUP_MS
 
     /** Ek sürenin tabanı: tek bir uzun cevap turu rahatça sığsın. */
-    const val MIN_WRAPUP_GRACE_MS = 180_000L
+    const val MIN_WRAPUP_GRACE_MS = com.openminis.app.agent.team.WorkerSpec.MIN_GRACE_MS
     /** Seconds a running tool gets to return on its own after the budget expires
      *  before it is interrupted so the wrap-up turn can start. */
     const val WRAP_UP_TOOL_PATIENCE_MS = 20_000L

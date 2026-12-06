@@ -123,23 +123,12 @@ object TeamAdminTool {
 
     private fun text(v: Any?): String? = v?.toString()?.trim()?.takeIf { it.isNotEmpty() }
 
-    fun evidence(raw: String?): EvidenceRule? = when (raw?.trim()?.lowercase()?.replace('-', '_')) {
-        null, "" -> null
-        "none" -> EvidenceRule.None
-        "file_line", "fileline" -> EvidenceRule.FileLine
-        "command_output", "command" -> EvidenceRule.CommandOutput
-        "number", "sayi" -> EvidenceRule.Number
-        "source", "kaynak" -> EvidenceRule.Source
-        else -> null
-    }
+    /** [g85] Çözücüler tek yerde: [MemberHealth]. Boş girdi burada null kalır. */
+    fun evidence(raw: String?): EvidenceRule? =
+        if (raw.isNullOrBlank()) null else MemberHealth.parseEvidence(raw)
 
-    fun format(raw: String?): ReplyFormat? = when (raw?.trim()?.lowercase()) {
-        null, "" -> null
-        "free", "serbest" -> ReplyFormat.Free
-        "lines", "satir" -> ReplyFormat.Lines
-        "json" -> ReplyFormat.Json
-        else -> null
-    }
+    fun format(raw: String?): ReplyFormat? =
+        if (raw.isNullOrBlank()) null else MemberHealth.parseFormat(raw)
 
     // ── Uygulama (saf) ──────────────────────────────────────────────────────
 

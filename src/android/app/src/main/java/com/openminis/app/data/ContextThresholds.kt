@@ -77,7 +77,14 @@ object ContextThresholds {
      * 0.85, 0.90'dan **küçük** olmalı: sarmalama ıskartadan önce başlamalı,
      * yoksa "yaz" talimatı geçmişi budanmış bir bağlamla verilir.
      */
-    const val WRAPUP = 0.85
+    /**
+     * [g41 · 2026-12-06] Alt ajan sarmalama oranı — **[WorkerSpec] türetir**.
+     *
+     * Önceden burada 0.85, `HelperRunner`'da ayrıca 0.20/90sn/180sn sabitleri
+     * vardı; ekip üyesi tarafı üçüncü bir set kullanıyordu. Aynı olgunun üç
+     * tanımı → biri değişince diğerleri sessizce eski kalır. Artık tek kaynak.
+     */
+    const val WRAPUP = 1.0 - com.openminis.app.agent.team.WorkerSpec.WRAPUP_FRACTION
 
     // ── Üye bütçesi (ekip) ─────────────────────────────────────────────────
 

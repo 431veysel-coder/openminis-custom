@@ -1,0 +1,197 @@
+{
+ "roots": [
+  {
+   "title": "Paket 1 — Ekip görünürlüğü (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g4 Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları",
+     "kind": "main"
+    },
+    {
+     "title": "g6 Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi",
+     "kind": "main"
+    },
+    {
+     "title": "g8 Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıraya alma",
+     "kind": "main"
+    },
+    {
+     "title": "g13 Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 2 — Arayüz (10)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g15 Uygulama içi log görüntüleyici (üye + genel) filtreli",
+     "kind": "main"
+    },
+    {
+     "title": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
+     "kind": "main"
+    },
+    {
+     "title": "g42 Alt ajanı canlı ekip panosunda göster",
+     "kind": "main"
+    },
+    {
+     "title": "g60 U2 ChatSubAgentBar: alt ajan canli cubugu (g42 ile)",
+     "kind": "main"
+    },
+    {
+     "title": "g61 U3 UsageTrendChart + jeton atfi (kime kac jeton)",
+     "kind": "main"
+    },
+    {
+     "title": "g62 U4 GoalSheet: hedef + duraklat/devam",
+     "kind": "main"
+    },
+    {
+     "title": "g64 U6 ModelBrandResolver: tek renk/ikon kaynagi",
+     "kind": "main"
+    },
+    {
+     "title": "g65 U7 LogcatPanelScreen: uygulama ici logcat",
+     "kind": "main"
+    },
+    {
+     "title": "g66 U8 SoulPromptEditorScreen",
+     "kind": "main"
+    },
+    {
+     "title": "g67 U9 LifecycleHooksScreen: acilis/kapanis betigi",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 3 — Altyapı + kalite (8)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g7 Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar",
+     "kind": "main"
+    },
+    {
+     "title": "g37 Alpine/Termux denetimi (dar kapsam: TermuxLayer+RootfsManager+apk.yml)",
+     "kind": "main"
+    },
+    {
+     "title": "g47 ShellDeathTail: proot olumunde HEAD+TAIL teshis",
+     "kind": "main"
+    },
+    {
+     "title": "g49 Mimari circir: yeni dosya <=800 satir, baseline yalniz kuculur",
+     "kind": "main"
+    },
+    {
+     "title": "g50 PRootArgv tek kurucu (4 elle yazilmis kopya -> 1)",
+     "kind": "main"
+    },
+    {
+     "title": "g70 Test kapsami %69 -> %75: en az test edilen 5 cekirdek modul",
+     "kind": "main"
+    },
+    {
+     "title": "g71 Ceviri %87: eksik anahtar listesi + 4 dil",
+     "kind": "main"
+    },
+    {
+     "title": "g84 Plan defterden turetilir + sayi-denetim kapisi (31 vs 36 uyusmazligi)",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 4 — Bağlam + düzen (9)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g9 Görev geri dönüşleri: yapılan işin geri alınabilmesi",
+     "kind": "main"
+    },
+    {
+     "title": "g10 /var/minis/{dosyalar,ekip,ortamlar,sohbetler} dizinleri + ayar/otomasyon",
+     "kind": "main"
+    },
+    {
+     "title": "g11 Bağlam sıkıştırma: neden uzun sürüyor + hatasız yol",
+     "kind": "main"
+    },
+    {
+     "title": "g12 Bağlam devri: mevcut yol, hatalar, eksikler",
+     "kind": "main"
+    },
+    {
+     "title": "g27 Devir paketi (HandoffPacket): hedef/durum/dosya/kanıt/hata/sonraki adım",
+     "kind": "main"
+    },
+    {
+     "title": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
+     "kind": "main"
+    },
+    {
+     "title": "g31 Devir paketi = DURUM şemasının ekip içi hâli (g27 ile birleşik)",
+     "kind": "main"
+    },
+    {
+     "title": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
+     "kind": "main"
+    },
+    {
+     "title": "g63 U5 ProgressiveTrim: kademeli budama",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 5 — Büyük işler (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g5 Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan kapalı)",
+     "kind": "main"
+    },
+    {
+     "title": "g43 ChatViewModel bölme (22 001 satır, hedef <6 000/dosya)",
+     "kind": "main"
+    },
+    {
+     "title": "g44 PIPELINE modu (araştırma→plan→kod→test→rapor) motorla",
+     "kind": "main"
+    },
+    {
+     "title": "g68 /dev/pts + /proc dogrulama ve gradle assembleDebug suresi (uygulama PRoot yoluyla)",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 0 — Yönlendirme çekirdeği (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g40 WorkerSpec çekirdeği: rol + kemer + bütçe + ara-not tek yerde (Dalga 7)",
+     "kind": "main"
+    },
+    {
+     "title": "g41 HelperRunner bütçesini WorkerSpec'e taşı (%85 oranı tek yerde)",
+     "kind": "main"
+    },
+    {
+     "title": "g85 Yonlendirme cekirdegi: gorevi kime ver (ben/alt ajan/uye/betik)",
+     "kind": "main"
+    },
+    {
+     "title": "g86 Toplu paket bolucu: gorevleri paketlere ayir + bagimlilik sirasi",
+     "kind": "main"
+    }
+   ]
+  }
+ ],
+ "count": 39
+}

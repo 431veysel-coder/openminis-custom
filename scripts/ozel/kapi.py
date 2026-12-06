@@ -105,6 +105,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # iz kayda baglandi, SAHIPSIZ 0 oldu; yeni sahipsiz iz artik kirmizi.
     # (Bu yorum bilerek etiketsiz: etiketli bir aciklama, kendini iz sayiyordu.)
     "serpinti": ([sys.executable, "scripts/ozel/serpinti.py"], False),
+    # [g84 · 2026-12-06] Defter ile gorev sirasi AYNI sayiyi vermeli.
+    # Olculen uyusmazlik: defter 36, cip 31 — planda alti cift sessizce
+    # birlestirilmis, deftere yazilmamis. Kullanici yakaladi.
+    "sayi": ([sys.executable, "scripts/ozel/plan-uret.py", "--check"], True),
     # [g48 · 2026-12-06] Istemde anilan arac semada olmali (ve tersi).
     # Olculen sinif: `plan` araci semadaydi ama istemde adi gecmiyordu -> model
     # hic cagirmadi. Adi: "arac var, haber yok = ozellik yok".

@@ -143,6 +143,30 @@ object MemberHealth {
     }
 
     /**
+     * [g85] Kayıtlı metni kanıt türüne çevirir.
+     *
+     * Neden burada: `TeamMember.evidence` metin olarak saklanıyor; çözen iki
+     * yer olursa biri "file_line" diğerini tanımaz (bu depoda ölçülmüş sınıf).
+     */
+    fun parseEvidence(raw: String?): EvidenceRule = when (raw?.trim()?.lowercase()?.replace('-', '_')) {
+        null, "" -> EvidenceRule.None
+        "none" -> EvidenceRule.None
+        "file_line", "fileline" -> EvidenceRule.FileLine
+        "command_output", "command" -> EvidenceRule.CommandOutput
+        "number", "sayi" -> EvidenceRule.Number
+        "source", "kaynak" -> EvidenceRule.Source
+        else -> EvidenceRule.None
+    }
+
+    /** [g85] Kayıtlı cevap biçimi metnini çözer. */
+    fun parseFormat(raw: String?): ReplyFormat = when (raw?.trim()?.lowercase()) {
+        null, "" -> ReplyFormat.Free
+        "lines", "satir" -> ReplyFormat.Lines
+        "json" -> ReplyFormat.Json
+        else -> ReplyFormat.Free
+    }
+
+    /**
      * Koşu sürerken **durdurma** kararı gerekir mi?
      *
      * Kural: sağlıklı üye sayısı çoğunluğun altına düşerse koşu anlamsızlaşır
