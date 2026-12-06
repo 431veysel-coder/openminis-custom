@@ -105,6 +105,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # iz kayda baglandi, SAHIPSIZ 0 oldu; yeni sahipsiz iz artik kirmizi.
     # (Bu yorum bilerek etiketsiz: etiketli bir aciklama, kendini iz sayiyordu.)
     "serpinti": ([sys.executable, "scripts/ozel/serpinti.py"], False),
+    # [g48 · 2026-12-06] Istemde anilan arac semada olmali (ve tersi).
+    # Olculen sinif: `plan` araci semadaydi ama istemde adi gecmiyordu -> model
+    # hic cagirmadi. Adi: "arac var, haber yok = ozellik yok".
+    "duyuru": ([sys.executable, "scripts/ozel/announced-tools.py"], True),
     # [2026-11-30] Platform paritesi: aynı kural sabiti iki kod tabanında
     # (1 733 Kotlin / 1 040 Swift) aynı değeri taşımalı. Zorunlu: sapma
     # fark edilmeden cihaza gidiyordu.
