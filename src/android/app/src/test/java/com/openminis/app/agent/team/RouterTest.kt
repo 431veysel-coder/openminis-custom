@@ -78,8 +78,10 @@ class RouterTest {
     @Test
     fun `iki uye varsa arastirma ekibe gidebilir`() {
         val d = Router.decide(profile("kaynaklardan karşılaştır ve incele"), members = listOf("Ayşe", "Mehmet"))
-        // S boyut tek başına ekip gerektirmez; S'te bende kalmalı.
-        assertEquals(Router.Who.ME, d.who)
+        // Kural tablosu: "farklı görüş gerekiyor" + 2 üye -> EKİP ÜYESİ.
+        // Alt ajan dalı yalnız S OLMAYAN araştırmada devreye girer; bu iş S.
+        assertEquals(Router.Who.MEMBER, d.who)
+        assertEquals("Ayşe", d.member)
         // Araştırma + alt görev = L/M -> alt ajan (bağlam koruması önce gelir);
         // ekip ancak arastirma işareti olup alt ajan dalına düşmediğinde seçilir.
         val big = Router.decide(
