@@ -15234,7 +15234,7 @@ class ChatViewModel(
             // kapatılabilir bir yetki değil (notların aksine).
             com.openminis.app.tools.PlanTool.NAME -> {
                 ensurePlanLoaded()
-                val r = com.openminis.app.tools.PlanTool.execute(argsJson, planStore)
+                val r = com.openminis.app.tools.PlanTool.execute(argsJson, planStore, planDocStore)
                 ToolExecutionResult(output = r.output, success = r.success)
             }
             // [MINIS-OZEL 11.1] The notebook. Gated at the dispatcher as well as

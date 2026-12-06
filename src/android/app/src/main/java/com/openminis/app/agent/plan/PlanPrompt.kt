@@ -39,7 +39,10 @@ object PlanPrompt {
 
     private val RULES = """
 
-**Task order (the `plan` tool).** The user watches a task list in this chat. Keep it truthful.
+**Task order (the `plan` tool).** Finishing a task with a proof moves the next
+open task to "in progress" automatically, and the plan is mirrored into the
+Plans section of the chat — you do not need to create a plan document by hand.
+Keep `start` details short and current: that line is what the user watches. The user watches a task list in this chat. Keep it truthful.
 - Use it for any job with more than two steps. `set` replaces the WHOLE tree as `tasks` JSON; the same
   title keeps its id, state and proof, so re-sending the tree never resets progress — do that instead of
   inventing per-task edits.

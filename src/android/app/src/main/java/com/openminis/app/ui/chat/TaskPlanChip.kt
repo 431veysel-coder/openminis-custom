@@ -442,12 +442,19 @@ internal fun PlanDocsChip(
                             val doc = docs[i]
                             Column(modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
                                 Text(doc.title, fontSize = 13.sp, style = MaterialTheme.typography.bodyMedium)
+                                // [P1 · 2026-12-06] Belgenin GERÇEK ilerlemesi:
+                                // gövdedeki `[x]` sayısı. Adım sayısı tek başına
+                                // "ne kadar bitti"yi söylemiyordu — kullanıcının
+                                // istediği yüzde belgede de görünmeli.
+                                val (docDone, docTotal) =
+                                    com.openminis.app.agent.plan.PlanSync.progressOf(doc)
+                                val docPct = if (docTotal <= 0) 0 else docDone * 100 / docTotal
                                 Text(
                                     stringResource(
                                         R.string.plan_docs_line,
                                         doc.steps.size,
                                         stringResource(statusLabel(doc.status)),
-                                    ),
+                                    ) + if (docTotal > 0) " · %$docPct ($docDone/$docTotal)" else "",
                                     fontSize = 10.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

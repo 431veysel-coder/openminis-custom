@@ -3,7 +3,9 @@ package com.openminis.app.tools
 import com.openminis.app.agent.plan.PlanKind
 import com.openminis.app.agent.plan.PlanNode
 import com.openminis.app.agent.plan.PlanState
+import com.openminis.app.agent.plan.PlanDocStore
 import com.openminis.app.agent.plan.PlanStore
+import com.openminis.app.agent.plan.PlanSync
 import com.openminis.app.agent.plan.TaskPlan
 import com.openminis.app.data.model.AgentToolDefinition
 import com.openminis.app.data.model.AgentToolParam
@@ -94,7 +96,36 @@ object PlanTool {
 
     data class ToolResult(val success: Boolean, val output: String)
 
-    suspend fun execute(argsJson: String, store: PlanStore): ToolResult {
+    /**
+     * Tek yazma noktası: sırayı kaydeder, sonra belgeyi türetir.
+     *
+     * Neden tek nokta: `execute` içinde beş ayrı `store.save` vardı; belgeyi her
+     * birine eklemek birini unutmak demekti (bu depoda ölçülmüş sınıf).
+     */
+    private suspend fun save(next: TaskPlan, store: PlanStore, docs: PlanDocStore?): Boolean {
+        val ok = store.save(next)
+        if (!ok || docs == null) return ok
+        val now = System.currentTimeMillis()
+        val previous = docs.docs.value.firstOrNull { it.id == PlanSync.autoId() }
+        val doc = PlanSync.render(next, previous, now) ?: return ok
+        docs.save(PlanSync.merge(docs.docs.value, doc))
+        return ok
+    }
+
+    /**
+     * [P1 · 2026-12-06] `docs` verilirse plan belgesi **her** başarılı yazmadan
+     * sonra türetilir. Kullanıcının şikâyeti: "Planlar 0 görünüyor, yaptığımız
+     * hiçbir şey buraya yansımıyor". Kök neden: araç yalnız `TaskPlan`'a
+     * yazıyordu, `PlanDoc` ayrı ve hep boş bir liste kalıyordu.
+     *
+     * Belge **türetilir** (tek kaynak ağaç); ters yön yalnız kullanıcı
+     * istediğinde ([PlanDoc.export]) çalışır.
+     */
+    suspend fun execute(
+        argsJson: String,
+        store: PlanStore,
+        docs: PlanDocStore? = null,
+    ): ToolResult {
         val args = runCatching { JSONObject(argsJson) }.getOrElse {
             return ToolResult(false, "Geçersiz JSON: ${it.message}")
         }
@@ -112,7 +143,7 @@ object PlanTool {
                 val roots = buildRoots(parsed, current.roots, depth = 1)
                 if (roots.isEmpty()) return ToolResult(false, "Plan boş olamaz: en az bir görev başlığı gerekli")
                 val next = TaskPlan(title = title, roots = roots)
-                val ok = store.save(next)
+                val ok = save(next, store, docs)
                 if (!ok) return ToolResult(false, "Plan yazılamadı — disk hatası; kullanıcıya söyle")
                 ToolResult(true, summary(next))
             }
@@ -124,16 +155,22 @@ object PlanTool {
                 if (proof.isEmpty()) {
                     // Kanıtsız bitti yok. Düğüm DOING'e geçer ki kullanıcı
                     // "üzerinde çalışılıyor" görsün, "bitti" sanmasın.
-                    store.save(current.update(node.id) { it.copy(state = PlanState.DOING) })
+                    save(current.update(node.id) { it.copy(state = PlanState.DOING) }, store, docs)
                     return ToolResult(
                         false,
                         "'${node.title}' bitmedi: `proof` boş. Kısa ve denetlenebilir bir sonuç yaz " +
                             "(ör. 'CI yeşil', '12 test geçti', 'dosya: docs/X.md').",
                     )
                 }
-                val (next, ok) = current.complete(node.id, proof, System.currentTimeMillis())
-                store.save(next)
-                ToolResult(ok, summary(next))
+                val (closed, ok) = current.complete(node.id, proof, System.currentTimeMillis())
+                // [P2] Bitti -> sıradaki açık görev DOING olur. Kullanıcının
+                // sözü: "sıradaki göreve otomatik olarak geçiş yapacak".
+                val (next, auto) = if (ok) closed.advance(System.currentTimeMillis()) else closed to null
+                save(next, store, docs)
+                ToolResult(
+                    ok,
+                    summary(next) + (auto?.let { "\nSıradaki: ${it.title}" } ?: ""),
+                )
             }
 
             "start" -> {
@@ -146,7 +183,7 @@ object PlanTool {
                     detail = args.optString("detail", ""),
                     nowMs = System.currentTimeMillis(),
                 )
-                store.save(next)
+                save(next, store, docs)
                 ToolResult(true, summary(next))
             }
 
@@ -157,7 +194,7 @@ object PlanTool {
                     return ToolResult(false, "'${node.title}' bir varyant grubunda değil (group boş)")
                 }
                 val next = current.pickVariant(node.id)
-                store.save(next)
+                save(next, store, docs)
                 ToolResult(true, summary(next))
             }
 
@@ -172,7 +209,7 @@ object PlanTool {
             }
 
             "clear" -> {
-                store.save(TaskPlan())
+                save(TaskPlan(), store, docs)
                 ToolResult(true, "Plan silindi.")
             }
 

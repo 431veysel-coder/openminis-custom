@@ -181,6 +181,35 @@ data class TaskPlan(
         return leaves().firstOrNull { it.first.state.isOpen }?.first
     }
 
+    /**
+     * [P2 · 2026-12-06] **Biten işten sıradakine otomatik geçiş.**
+     *
+     * Kullanıcının sözü: *"yapılan görev görev sırasında bitti olarak
+     * işaretlenmeli, sıradaki göreve otomatik olarak geçiş yapacak."*
+     *
+     * `complete()` yalnız o düğümü kapatıyordu; sıradaki görev `PENDING`
+     * kalıyordu ve çip "hiçbir şey olmuyor" gibi görünüyordu. Bu metot bir
+     * sonraki açık yaprağı `DOING` yapar.
+     *
+     * Kurallar:
+     *  - Aynı anda **tek** görev `DOING` (çip tek satır gösterir; iki "şu an"
+     *    olmaz).
+     *  - Yan görev varsa ve ana görev açıksa, `next()` ana görevi seçer.
+     *  - Hepsi bittiyse dokunmaz (`null` döner) — plan kapanır, yeni görev
+     *    uydurulmaz.
+     */
+    fun advance(nowMs: Long = 0L): Pair<TaskPlan, PlanNode?> {
+        val target = leaves().firstOrNull { it.first.state.isOpen && it.first.kind != PlanKind.SIDE }
+            ?.first
+            ?: leaves().firstOrNull { it.first.state.isOpen }?.first
+            ?: return this to null
+        // Zaten DOING ise tekrar yazma (döngü/kilitlenme olmasın).
+        if (target.state == PlanState.DOING) return this to target
+        // `start()` rengi/durumu da yazar; burada elle kopyalamak iki kaynak olurdu.
+        val nextPlan = start(target.id, detail = target.detail.ifBlank { "sıradaki" }, nowMs = nowMs)
+        return nextPlan to target
+    }
+
     // ── Güncellemeler ───────────────────────────────────────────────────────
 
     /** Tek düğümü değiştirir; ağacın geri kalanı aynı kalır. */
