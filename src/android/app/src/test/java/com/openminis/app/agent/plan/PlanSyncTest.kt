@@ -72,7 +72,7 @@ class PlanSyncTest {
     @Test
     fun `hepsi bitince belge kapanir`() {
         val p = plan(node("t1", "a", state = PlanState.DONE, proof = "ok"))
-        assertEquals(PlanStatus.CLOSED, PlanSync.render(p, null, 1L)!!.status)
+        assertEquals(PlanStatus.DONE, PlanSync.render(p, null, 1L)!!.status)
         val open = plan(node("t1", "a"))
         assertEquals(PlanStatus.OPEN, PlanSync.render(open, null, 1L)!!.status)
     }

@@ -55,7 +55,7 @@ object PlanSync {
             title = title,
             // Durum: hepsi bittiyse CLOSED, değilse OPEN. Belge "kapandı" bilgisi
             // kullanıcının listede hangi planın iş olduğunu ayırt etmesini sağlar.
-            status = if (p.allDone) PlanStatus.CLOSED else PlanStatus.OPEN,
+            status = if (p.allDone) PlanStatus.DONE else PlanStatus.OPEN,
             createdAtMs = previous?.createdAtMs?.takeIf { it > 0L } ?: nowMs,
             updatedAtMs = nowMs,
             body = body,
