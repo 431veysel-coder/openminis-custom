@@ -665,7 +665,9 @@
     <string name="toolchain_title">Araç Zincirleri</string>
     <string name="toolchain_section_installed">Sandbox</string>
     <string name="toolchain_summary">%2$d araç zincirinden %1$d tanesi kurulu</string>
-    <string name="toolchain_summary_subtitle">Buraya kurulur, uygulama güncellemelerinde korunur. Satırdan kaldırılır.</string>
+        <string name="guest_distro_title">Çalışma ortamı</string>
+    <string name="guest_distro_summary">Hangi Linux dağıtımı: Alpine (gömülü) veya Ubuntu (indirmeli)</string>
+<string name="toolchain_summary_subtitle">Buraya kurulur, uygulama güncellemelerinde korunur. Satırdan kaldırılır.</string>
     <string name="toolchain_section_progress">Kuruluyor</string>
     <string name="toolchain_starting">Başlıyor…</string>
     <string name="toolchain_section_available">Kurulabilir</string>

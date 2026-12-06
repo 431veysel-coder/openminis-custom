@@ -39,7 +39,12 @@ sealed class RootfsInstallState {
  */
 class RootfsManager private constructor(private val context: Context) {
 
-    val rootfsDir: File = File(context.filesDir, "alpine-rootfs")
+    /**
+     * [g56] Kök dizin artık **dağıtımdan** gelir: `filesDir/alpine-rootfs` veya
+     * `filesDir/ubuntu-rootfs`. Aynı kavram iki yerde yaşamasın diye ad tek
+     * kaynaktan (`GuestRoots`) okunuyor. Varsayılan değişmedi: Alpine.
+     */
+    val rootfsDir: File = GuestRoots.rootDirFor(context, Distros.default)
     val prootBinary: File = File(context.applicationInfo.nativeLibraryDir, "libproot.so")
 
     private val archFile: File get() = File(rootfsDir, ".arch")

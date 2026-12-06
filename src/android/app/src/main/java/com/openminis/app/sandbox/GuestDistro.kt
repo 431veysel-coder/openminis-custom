@@ -87,13 +87,54 @@ object AlpineDistro : GuestDistro {
         "apk del ${packages.joinToString(" ")} 2>&1"
 }
 
+/**
+ * Ubuntu 24.04 LTS (glibc) — **indirmeli** konuk (g55).
+ *
+ * ## Neden var
+ *
+ * Ölçüldü (2026-12-06): Alpine musl'da `java` açılmıyor; aynı cihazda Ubuntu
+ * glibc konuğunda OpenJDK 21 **0.127 s**'de çalıştı. Yerel derleme (ve JDK'ya
+ * bağlı her araç) bu dağıtımda mümkün. APK'ya gömülmez, çalışma anında iner.
+ *
+ * ## Komut farkları — ölçülmüş, tahmin değil
+ *
+ * - `apt-get` **kök olarak çalışmayı reddeder**: `-i <kullanıcı>` şart.
+ * - `apt-get install` sessiz çalışmaz: `DEBIAN_FRONTEND=noninteractive` ve
+ *   `-y` gerekir, yoksa `dpkg` soru sorup asılır.
+ * - Ayna **ports.ubuntu.com**: `archive.ubuntu.com` arm64'te boş (klasik hata).
+ */
+object UbuntuDistro : GuestDistro {
+    override val id = "ubuntu"
+    override val displayName = "Ubuntu 24.04 LTS"
+    override val rootfsDirName = "ubuntu-rootfs"
+    override val libc = "glibc"
+    override val mirrorHost = "ports.ubuntu.com"
+
+    override fun refreshIndexSilently(): String = "apt-get update >/dev/null 2>&1"
+
+    override fun installCmd(packages: List<String>): String =
+        "DEBIAN_FRONTEND=noninteractive " +
+            "${refreshIndexSilently()}; " +
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends " +
+            packages.joinToString(" ") + " 2>&1"
+
+    override fun removeCmd(packages: List<String>): String =
+        "DEBIAN_FRONTEND=noninteractive apt-get remove -y " +
+            packages.joinToString(" ") + " 2>&1"
+
+    override fun needsNonRootIdentity(command: String): Boolean =
+        command.contains("apt-get") || command.contains("apt ")
+
+    override val nonRootUser: String = "minis"
+}
+
 /** Dağıtım kaydı — kodun tek okuma noktası. */
 object Distros {
 
     /** Varsayılan. APK'ya gömülü olan budur (3.68 MB); davranış değişmesin. */
     val default: GuestDistro = AlpineDistro
 
-    private val all: List<GuestDistro> = listOf(AlpineDistro)
+    private val all: List<GuestDistro> = listOf(AlpineDistro, UbuntuDistro)
 
     fun byId(id: String?): GuestDistro = all.firstOrNull { it.id == id } ?: default
 

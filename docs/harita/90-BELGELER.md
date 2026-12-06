@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 98 dosya
+# Belgeler — 100 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -12,7 +12,7 @@
 | `docs/ozel/DENETIM-37099.md` | DENETİM — `37099` / düzeltme turu | `.17` paketi satır satır yeniden okundu. **Sekiz gerçek hata** bulundu; |
 | `docs/ozel/DENETIM-BASLIKLARI.md` | DENETİM BAŞLIKLARI — 13 eksen | Kullanıcının verdiği başlıklar: görev paylaşımı · kodlama · yazılım · güvenlik · |
 | `docs/ozel/DILIM-KAPISI.md` | DİLİM KAPISI — her dilim ayrı derlenir, ayrı rapor verir | Tek büyük derlemede 11 dilimin hatası tek log'a düşer ve birbirini maskeler. |
-| `docs/ozel/DURUM.md` | DURUM.md | _(+25 satır daha — DURUM.json'da)_ |
+| `docs/ozel/DURUM.md` | DURUM.md | _(+40 satır daha — DURUM.json'da)_ |
 | `docs/ozel/ENTEGRASYON-DURUMU.md` | MINIS X — entegrasyon durumu ve kullanıcı yüzeyi | `scripts/integration_audit.py` yalnız **bir** soruyu cevaplar: *üretim kodu bu |
 | `docs/ozel/HAFIZA-INDEX.md` | HAFIZA — giriş (tek okunacak dosya) | 1. Bu dosyayı oku. Başka bir şey okuma. |
 | `docs/ozel/HARITA.md` | HARİTA — Minis X | Bu dosya "ne, kim için, nasıl" sorusunun tek cevabı. Sayılar **ölçülmüş**; |
@@ -21,12 +21,14 @@
 | `docs/ozel/KARAR-DEFTERI.md` | Karar Defteri — Minis X | Bu dosya, **benim verdiğim** ve geri alınabilir teknik kararların kaydıdır. |
 | `docs/ozel/KIMLIK.md` | YAYIN KİMLİĞİ — tek kaynak | `com.veysel.minis` kurulu bir cihaza `com.minis.x` **güncelleme olarak |
 | `docs/ozel/KONSEY-DILIMLERI.md` | Konsey hattı — dilim haritası (37037–37069) | Dal: `toplama-11.4` · taban `db2566e` · **derleme yok** (bu dal `apk.yml` |
+| `docs/ozel/OLCUM-UBUNTU-2026-12-06.md` | ÖLÇÜM — Ubuntu konuğu, JVM ve kurulum süreleri (2026-12-06) | 0.13 saniyede açılıyor. "Bu cihazda JVM imkânsız" sınırı **libc seçiminden** |
 | `docs/ozel/OZELLIK-PAKETI.md` | ÖZELLİK PAKETİ — 37080–37090 (11 dilim) | Bu dosya, planlanan işlerin (konsey 37037–37069, proje hafızası 37070–37079, |
 | `docs/ozel/PLAN-35-45.md` | PLAN .35 → .46 — tur tur, kategori kategori, madde madde | Tek cümle: **çekirdek sağlam, kabuk yarım; belgeler bir sürüm geride.** |
 | `docs/ozel/PLAN-48-53.md` | YOL HARİTASI — .48 → .53 (37128 → 37133) | Yol haritasını yazarken kodu okurken çıktılar; planı **değiştiriyorlar**. |
 | `docs/ozel/PLAN-57-64-OFIS-OLCEK.md` | PLAN — Konsey Ofisi · Adım Adım Koşu · Bellek Disiplini | Konsey **çalışıyor** ama **izlenemiyor**: altı oda aynı anı (koşunun sonunu) |
 | `docs/ozel/PLAN-KONSEY-OFIS-DONANIM.md` | PLAN — Konsey · Sanal Ofis · Odalar · Donanım Farkındalığı | Bu depoda tekrar eden "yazılmış ama bağlanmamış" sınıfının üç yeni örneği. |
 | `docs/ozel/SANAL-EKRAN.md` | SANAL EKRAN — ne mümkün, ne değil | <!-- ELLE YAZILDI: tasarım kararı. Ölçüm bloğu OTO ile tazelenir. --> |
+| `docs/ozel/SIRADAKI-ISLER.md` | SIRADAKİ İŞLER — tek tek tanımlı (2026-12-06 · .118 sonrası) | CI turu". Bu kısıt libc seçiminden doğuyor (Alpine musl). Ubuntu glibc ile |
 | `docs/ozel/SIRADAKI-SURUM.md` | SIRADAKİ SÜRÜM — `37098` / `1.15-ozel.17` · iş listesi | seferde yapılacak, iki ayrı bekleyen sürüm tutmak yanıltıcı. |
 | `docs/ozel/SOHBET-SAGLIK-GOSTERGESI.md` | Sohbet sağlık göstergesi — plan (37095) | Sohbet ekranında yanıt beklerken kullanıcının elinde tek bir işaret var: üç nokta. |
 | `docs/ozel/SURUM-GECMISI-1.15-ozel.18-31.md` | SÜRÜM GEÇMİŞİ — 1.15-ozel.18 → .31 | tek bir derlemede doğrulanacak; bu yüzden `compile` adımı hâlâ ilk kez |

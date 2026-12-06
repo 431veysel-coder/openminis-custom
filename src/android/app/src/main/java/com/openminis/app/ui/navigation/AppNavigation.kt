@@ -187,6 +187,9 @@ object Routes {
     const val LIVE_TASKS = "live_tasks"
     /** [MINIS-OZEL] Settings > Storage > Toolchains (install build tools once). */
     const val TOOLCHAINS = "toolchains"
+
+    /** [g56] Konuk dağıtım seçimi (Alpine / Ubuntu). */
+    const val GUEST_DISTROS = "guest-distros"
     /** [MINIS-OZEL] Settings > Agent Runtime > Translation (thinking-block translation). */
     const val TRANSLATION_SETTINGS = "translation_settings"
     /** [37099] Settings > Minis X > Virtual screen (agent's own surface). */
@@ -935,6 +938,7 @@ fun AppNavigation(
                     navController.safeNavigate(Routes.LIVE_TASKS)
                 },
                 onToolchainsClick = { navController.safeNavigate(Routes.TOOLCHAINS) },
+                onGuestDistrosClick = { navController.safeNavigate(Routes.GUEST_DISTROS) },
                 onTranslationClick = { navController.safeNavigate(Routes.TRANSLATION_SETTINGS) },
                 onVirtualScreenClick = { navController.safeNavigate(Routes.VIRTUAL_SCREEN) },
                 onThinkingClick = { navController.safeNavigate(Routes.THINKING_SETTINGS) },
@@ -1838,6 +1842,11 @@ fun AppNavigation(
             com.openminis.app.ui.settings.LiveTasksScreen(
                 onBack = { navController.safePopBackStack() },
                 onOpenSession = { sid -> navController.safeNavigate(Routes.chat(sid)) },
+            )
+        }
+        composable(Routes.GUEST_DISTROS) {
+            com.openminis.app.ui.settings.GuestDistroScreen(
+                onBack = { navController.safePopBackStack() },
             )
         }
         composable(Routes.TOOLCHAINS) {

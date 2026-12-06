@@ -38,6 +38,21 @@ class DistroTest {
     }
 
     @Test
+    fun `ubuntu apt komutu kok kimlik ister`() {
+        val cmd = UbuntuDistro.installCmd(listOf("python3"))
+        assertTrue("sorun sormamalı", cmd.contains("DEBIAN_FRONTEND=noninteractive"))
+        assertTrue("onay istememeli", cmd.contains("-y"))
+        assertTrue(UbuntuDistro.needsNonRootIdentity(cmd))
+        assertEquals("minis", UbuntuDistro.nonRootUser)
+        assertEquals("glibc", UbuntuDistro.libc)
+    }
+
+    @Test
+    fun `ubuntu ve alpine ayri kok dizini`() {
+        assertTrue(UbuntuDistro.rootfsDirName != AlpineDistro.rootfsDirName)
+    }
+
+    @Test
     fun `alpine kok kimlik ister`() {
         assertFalse("apk kök ister; -i verilmemeli", AlpineDistro.needsNonRootIdentity("apk add bash"))
         assertEquals("", AlpineDistro.nonRootUser)
@@ -52,7 +67,7 @@ class DistroTest {
     @Test
     fun `bilinmeyen kimlik varsayilana duser`() {
         // Sessizce "hiç dağıtım yok" demek, komut üretimini patlatırdı.
-        assertEquals(AlpineDistro, Distros.byId("ubuntu"))
+        assertEquals(AlpineDistro, Distros.byId("debian"))
         assertEquals(AlpineDistro, Distros.byId(null))
     }
 
@@ -67,6 +82,6 @@ class DistroTest {
     fun `ayna ve libc bildirilir`() {
         assertEquals("musl", AlpineDistro.libc)
         assertTrue(AlpineDistro.mirrorHost.isNotEmpty())
-        assertEquals(1, Distros.available().size)
+        assertEquals(2, Distros.available().size)
     }
 }

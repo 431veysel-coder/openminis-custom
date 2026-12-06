@@ -113,6 +113,8 @@ fun SettingsScreen(
     // agents, scheduled alarms) plus the live memory figures.
     onLiveTasksClick: () -> Unit = {},
     onToolchainsClick: () -> Unit = {},
+    /** [g56] Konuk dağıtım seçimi. */
+    onGuestDistrosClick: () -> Unit = {},
     onTranslationClick: () -> Unit = {},
     /** [37099] Ajanın kendi yüzeyi — sanal ekran düzeni. */
     onVirtualScreenClick: () -> Unit = {},
@@ -359,6 +361,15 @@ fun SettingsScreen(
                         title = stringResource(R.string.toolchain_title),
                         subtitle = stringResource(R.string.toolchain_summary_subtitle),
                         onClick = onToolchainsClick,
+                    )
+                }
+                if (on(OzelFeatures.Feature.TOOLCHAINS)) {
+                    SettingsItem(
+                        icon = Icons.Outlined.Memory,
+                        iconColor = Color(0xFF0A84FF),
+                        title = stringResource(R.string.guest_distro_title),
+                        subtitle = stringResource(R.string.guest_distro_summary),
+                        onClick = onGuestDistrosClick,
                     )
                 }
                 SettingsItem(

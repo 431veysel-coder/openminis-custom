@@ -758,6 +758,8 @@
     <string name="toolchain_title">Toolchains</string>
     <string name="toolchain_section_installed">Sandbox</string>
     <string name="toolchain_summary">%1$d of %2$d toolchains installed</string>
+    <string name="guest_distro_title">Calisma ortami</string>
+    <string name="guest_distro_summary">Hangi Linux dagitimi: Alpine (gomulu) veya Ubuntu (indirmeli)</string>
     <string name="toolchain_summary_subtitle">Installed here, kept across app updates. Remove with the row action.</string>
     <string name="toolchain_section_progress">Installing</string>
     <string name="toolchain_starting">Starting…</string>
