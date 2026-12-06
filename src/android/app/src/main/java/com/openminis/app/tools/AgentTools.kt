@@ -166,6 +166,15 @@ object AgentTools {
             if (agentKind == AgentKind.MEMBER && memberPeers.isNotEmpty()) {
                 add(com.openminis.app.agent.team.AskTeammateTool.definition(memberPeers))
             }
+            // [g80 · 2026-12-06] Team management from the chat. Main agent only:
+            // a member editing the roster is a member editing its own judges.
+            if (agentKind == AgentKind.TOP && memberPeers.isNotEmpty()) {
+                add(
+                    com.openminis.app.agent.team.TeamAdminTool.definition(
+                        memberNames = memberPeers,
+                    ),
+                )
+            }
             // [MINIS-OZEL 11.5 · 37050] The task board. A member reads its own
             // tasks and writes their state; there is no delete, because a wrong
             // task is dropped with a reason rather than erased.

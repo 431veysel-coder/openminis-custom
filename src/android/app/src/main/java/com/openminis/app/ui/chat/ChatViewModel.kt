@@ -15458,6 +15458,11 @@ class ChatViewModel(
                 } else {
                     executeAskTeammate(argsJson)
                 }
+            // [g80 · 2026-12-06] Ekip yönetimi sohbetten: üye ekle/model/kural/
+            // duraklat/arşivle. Teşhis (MemberHealth) ile eylem arasındaki boşluğu
+            // kapatır — öneri aynı turda uygulanabilir.
+            com.openminis.app.agent.team.TeamAdminTool.NAME ->
+                executeTeamAdmin(argsJson)
             // [F12] Plan koşullu yükleme. `list` isim+tek satır, `load` açar.
             com.openminis.app.agent.router.ToolCatalog.TOOL_NAME -> executeToolCatalog(argsJson)
             "memory_get" -> executeMemoryGetTool(argsJson)
@@ -16991,6 +16996,65 @@ class ChatViewModel(
      * the run's wave accounting, and the next round would begin with an unknown
      * number of agents already running.
      */
+
+    /**
+     * [g80] `team_admin` — ekip üzerinde tek değişiklik, sonucu söyleyerek.
+     *
+     * Neden `memberConfig` gerekmiyor: ekip yönetimi **kullanıcının** işi, bir
+     * konsey üyesinin değil. Üye araçları yalnız kendi panolarını görür; bu araç
+     * tüm ekibi görür ve yalnız ana ajana açılır (kayıt `AgentTools`'ta).
+     */
+    private suspend fun executeTeamAdmin(argsJson: String): ToolExecutionResult {
+        val title = "team_admin"
+        val args: Map<String, Any?> = runCatching {
+            val o = org.json.JSONObject(argsJson)
+            o.keys().asSequence().associateWith { k -> o.opt(k) }
+        }.getOrElse { return ToolExecutionResult("argüman çözülemedi: ${it.message}", false, toolTitle = title) }
+
+        val parsed = com.openminis.app.agent.team.TeamAdminTool.parse(args)
+        val command = when (parsed) {
+            is com.openminis.app.agent.team.TeamAdminTool.Parsed.Bad ->
+                return ToolExecutionResult(parsed.why, false, toolTitle = title)
+            is com.openminis.app.agent.team.TeamAdminTool.Parsed.Ok -> parsed.command
+        }
+
+        val team = activeTeam()
+            ?: return ToolExecutionResult(
+                "Etkin ekip yok — önce Ekip ekranından bir ekip seç.",
+                false,
+                toolTitle = title,
+            )
+
+        return when (val r = com.openminis.app.agent.team.TeamAdminTool.apply(command, team)) {
+            is com.openminis.app.agent.team.TeamAdminTool.Result.Failed ->
+                ToolExecutionResult(r.message, false, toolTitle = title)
+            is com.openminis.app.agent.team.TeamAdminTool.Result.Ok -> {
+                if (command.op != com.openminis.app.agent.team.TeamAdminTool.Op.LIST) {
+                    com.openminis.app.data.team.TeamStore.save(context, r.team)
+                }
+                ToolExecutionResult(r.message, true, toolTitle = title)
+            }
+        }
+    }
+
+    /**
+     * Etkin ekip: koşu içindeysek o ekip, değilse son açılan ekip.
+     *
+     * Neden "son açılan": kullanıcı sohbette "şu üyeyi duraklat" dediğinde ekran
+     * kapalı olabilir; ayarlarda seçili ekip kaynağıdır.
+     */
+    private fun activeTeam(): com.openminis.app.data.team.Team? {
+        memberConfig?.let { cfg ->
+            com.openminis.app.data.team.TeamStore.get(context, cfg.teamId)?.let { return it }
+        }
+        val id = runCatching {
+            context.getSharedPreferences("teams", android.content.Context.MODE_PRIVATE)
+                .getString("active_team_id", null)
+        }.getOrNull()
+        id?.let { com.openminis.app.data.team.TeamStore.get(context, it)?.let { t -> return t } }
+        return com.openminis.app.data.team.TeamStore.list(context).firstOrNull()
+    }
+
     private fun executeAssignTask(argsJson: String): ToolExecutionResult {
         val member = memberConfig
             ?: return ToolExecutionResult(

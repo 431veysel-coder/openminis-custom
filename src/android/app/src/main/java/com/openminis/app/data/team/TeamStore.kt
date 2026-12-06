@@ -40,6 +40,25 @@ data class TeamMember(
      * kayıtları yerinde bırakır — geri alınabilir tek işlem.
      */
     val archived: Boolean = false,
+    /**
+     * [2026-12-06 · g80] Davranış kuralları — tek cümle, emir kipi.
+     *
+     * Üyede kural yoksa `MemberSpec.promptBlock()` bunu "tanımlı değil" diye
+     * yazar; sessiz kalmaz.
+     */
+    val rules: List<String> = emptyList(),
+    /** [g80] Kanıt kuralı — `EvidenceRule.name`. Boş = istenmiyor. */
+    val evidence: String = "",
+    /** [g80] Cevap biçimi — `ReplyFormat.name`. Boş = serbest. */
+    val replyFormat: String = "",
+    /**
+     * [g80] Duraklatıldı — kadroda kalır, koşuya çıkmaz.
+     *
+     * `archived`tan farkı: arşiv "kadrodan çıktı", duraklatma "şimdilik
+     * çalışmıyor". İkisi ayrı çünkü bir üyeyi bir tur atlatmak için arşivlemek
+     * karne geçmişini "sahipsiz" bırakır.
+     */
+    val paused: Boolean = false,
 )
 
 /**
@@ -140,7 +159,7 @@ data class Team(
      * Tek okuma noktası: koşu, ön kontrol, eşzamanlılık hesabı ve arayüz aynı
      * listeyi görmezse "24 üye" ile "22 üye" iki ayrı yerde yazılır.
      */
-    fun runMembers(): List<TeamMember> = members.filter { !it.archived }
+    fun runMembers(): List<TeamMember> = members.filter { !it.archived && !it.paused }
 
     /** Kayıtlı kural yoksa uygulanacak varsayılanlar. */
     fun effectiveRules(): List<String> =
@@ -323,6 +342,10 @@ object TeamStore {
                     put("tools", JSONArray(m.tools))
                     put("scope", m.scope)
                     if (m.archived) put("archived", true)
+                    if (m.rules.isNotEmpty()) put("rules", JSONArray(m.rules))
+                    if (m.evidence.isNotBlank()) put("evidence", m.evidence)
+                    if (m.replyFormat.isNotBlank()) put("replyFormat", m.replyFormat)
+                    if (m.paused) put("paused", true)
                 },
             )
         }
@@ -373,6 +396,12 @@ object TeamStore {
                     tools = (0 until toolsJson.length()).map { toolsJson.optString(it) },
                     scope = m.optString("scope").orEmpty(),
                     archived = m.optBoolean("archived", false),
+                    rules = m.optJSONArray("rules")
+                        ?.let { a -> (0 until a.length()).map { a.optString(it) } }
+                        .orEmpty(),
+                    evidence = m.optString("evidence").orEmpty(),
+                    replyFormat = m.optString("replyFormat").orEmpty(),
+                    paused = m.optBoolean("paused", false),
                 )
             }
         }.filter { it.name.isNotBlank() }
