@@ -11,7 +11,7 @@ import org.junit.Test
  * [g57 · 2026-12-06] Ubuntu apt yolu — 12 vaka.
  *
  * Üç klasik arıza burada kilitleniyor: **yanlış ayna** (archive), **CA yok**
- * (https ile başlamak), **/dev/pts yok** (dpkg postinst ölür). Her biri gerçek
+ * (https ile başlamak), "dev/pts yok" (dpkg postinst ölür). Her biri gerçek
  * çıktı metniyle sınanıyor — kurgu değil, bu depoda görülmüş metinler.
  */
 class UbuntuSetupTest {
