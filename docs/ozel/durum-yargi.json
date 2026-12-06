@@ -14,6 +14,31 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g86 PlanPacker + paket-denetim (P1-P7) + kural belgesi; ilk koşuda gerçek dengesizliği yakaladı (Paket 0: 1 vs 10) ve Paket 0 kaldırıldı",
+   "kaynak": "dosya:agent/plan/PlanPacker.kt + scripts/ozel/paket-denetim.py + docs/ozel/YONLENDIRME-VE-PAKETLEME.md",
+   "kanit": "PlanPackerTest 9 vaka; 'paket' kapısı yeşil (35 iş, 5 paket 4-4-8-9-10)"
+  },
+  {
+   "baslik": "g4 MemberTrace: üye bazlı iz, sır maskeleme (API_KEY/Bearer/sk-), duran üye teşhisi",
+   "kaynak": "dosya:agent/team/MemberTrace.kt",
+   "kanit": "5 test"
+  },
+  {
+   "baslik": "g6 TeamLeader: 9 yetki + 6 yasak (gerekçeli), istek denetimi, üye taslağı doğrulama, SELF_CHECK",
+   "kaynak": "dosya:agent/team/TeamLeader.kt",
+   "kanit": "6 test"
+  },
+  {
+   "baslik": "g8 TeamChat: posta kutusu modeli, cevapsız görünür, hata sohbette satır, sıra+bağımlılık önceliği yener",
+   "kaynak": "dosya:agent/team/TeamChat.kt",
+   "kanit": "4 test"
+  },
+  {
+   "baslik": "g13 ResponseCompare: Jaccard 0,5 eşleme, karşı oy ayrı, sessiz≠katılmayan, kanıtlı iddia öne çıkar",
+   "kaynak": "dosya:agent/team/ResponseCompare.kt",
+   "kanit": "5 test; CI 664 test yeşil"
+  },
+  {
    "baslik": "g40 WorkerSpec: ad/rol/kemer/kural/kanıt/biçim/bütçe tek kayıt; brief() alt ajanın görmediği her şeyi taşır",
    "kaynak": "dosya:agent/team/WorkerSpec.kt",
    "kanit": "RouterTest 14 vaka; .143 CI yeşil"
@@ -567,7 +592,7 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.143 / 37223",
+   "deger": "1.15-ozel.146 / 37226",
    "kaynak": "github release"
   },
   {

@@ -125,6 +125,11 @@
    "bytes": 45952175,
    "delta": 88,
    "delta_neden": "WorkerSpec+Router+plan-uret+sayi kapisi (+88 bayt)"
+  },
+  "1.15-ozel.146": {
+   "bytes": 45952175,
+   "delta": 0,
+   "delta_neden": "PlanPacker+MemberTrace+TeamLeader+TeamChat+ResponseCompare+paket kapisi"
   }
  },
  "gomulu_izinli": [

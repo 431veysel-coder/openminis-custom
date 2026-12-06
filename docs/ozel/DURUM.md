@@ -14,12 +14,12 @@
 - Eşzamanlı üye sayısı: ekip sayfasından ayarlanabilir (1-6) + sert tavan — `Team.waveSize + CouncilScaling.applyUserWave + WaveSizeDialog; C`
 - Rol kataloğu: kategori kategori roller (7 kategori, 17 rol) + kemer atam — `TeamRoles.kt 7 kategori/17 rol + kemerler + TeamRolesTest 10 vak`
 - Ekip kuralları: madde madde, Türkçe dili koda gömülü, isteme aynen girer — `Team.rules + defaultRules (Turkce ilk madde) + CouncilPrompts TE`
+- Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları — `MemberTrace: uye izi+sir maskeleme+duran uye; 5 test`
+- Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
+- Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
+- Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı — `ResponseCompare: Jaccard esleme, karsi oy, sessiz, kanitli; 5 te`
 - Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
-- Tek partide toplu entegrasyon + alan raporu (hata-alani.py kuruldu) — `hata-alani.py + kapi.py girdisi + CI ozet adimi; ilk gercek isin`
-- 7 kapıyı CI'a bağla (21 kapının yalnız 7'si koşuyor) — `11 kapi apk.yml cagrisina eklendi; yerelde 17/17 OK`
-- TaskStore yazma hatası sessiz (renameTo dönüşü yutuluyor) — `TaskStore.write Boolean doner; renameTo + hedef silme denetlenir`
-- Başkan hatası NO_POSITIONS diye yanlış etiketleniyor (+test bunu kilitli — `CouncilStop.CHAIR_FAILED; CouncilLoopTest yeni etikete bagli; CI`
-_(+40 satır daha — DURUM.json'da)_
+_(+114 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
@@ -28,12 +28,12 @@ _(+40 satır daha — DURUM.json'da)_
 - g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
 - g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
-- Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi  · _(defterde açık)_
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
-_(+21 satır daha — DURUM.json'da)_
+- Görev geri dönüşleri: yapılan işin geri alınabilmesi  · _(defterde açık)_
+_(+27 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
-- Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları
+_(yok)_
 
 ## Yapılmadı / ertelendi
 - com.minis.x.test ikinci kimlik hattı — kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman
@@ -93,8 +93,8 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sürüm: 1.15-ozel.116 / 37196 (github release)
-- APK: 45 933 039 bayt (docs/ozel/apk-boyut.json)
+- Sürüm: 1.15-ozel.146 / 37226 (github release)
+- APK: 45952175 bayt (docs/ozel/apk-boyut.json)
 - Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
