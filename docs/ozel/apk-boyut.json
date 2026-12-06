@@ -115,6 +115,11 @@
    "bytes": 45950963,
    "delta": 6232,
    "delta_neden": "g77 konsey odasi + g38 kadro denetimi + g46 bayat /tmp + g48 duyuru kapisi (+6232 bayt)"
+  },
+  "1.15-ozel.140": {
+   "bytes": 45952087,
+   "delta": 1124,
+   "delta_neden": "PlanSync + advance + build-teshis + belge yuzdesi (+1124 bayt)"
   }
  },
  "gomulu_izinli": [

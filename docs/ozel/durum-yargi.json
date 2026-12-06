@@ -14,6 +14,36 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "P1 Planlar sıfır sorunu çözüldü: PlanDoc görev ağacından TÜRETİLİYOR (tek 'auto' belgesi yerinde güncellenir); PlanTool tek yazma noktasından geçiyor",
+   "kaynak": "dosya:agent/plan/PlanSync.kt + tools/PlanTool.kt#save",
+   "kanit": "PlanSyncTest 8 vaka; .140 CI yeşil"
+  },
+  {
+   "baslik": "P2 Sıradakine otomatik geçiş: done → sonraki açık yaprak DOING, yan görev ana görevin önüne geçmez, hepsi bittiyse görev uydurulmaz",
+   "kaynak": "dosya:agent/plan/TaskPlan.kt#advance",
+   "kanit": "PlanSyncTest 4 vaka; done yanıtı 'Sıradaki:' satırı döndürür"
+  },
+  {
+   "baslik": "P3 Toplu teşhis: build-teshis.py hataları bölüme ve dosyaya göre gruplar, 'kök aday' verir",
+   "kaynak": "dosya:scripts/ozel/build-teshis.py",
+   "kanit": "ölçüm: .136'da 88 hata → 1 dosya + 1 eksik import; .140'ı 'YEŞİL' diye adlandırdı"
+  },
+  {
+   "baslik": "Planlar listesinde gerçek ilerleme: '%52 (11/21)' belgedeki [x] sayısından",
+   "kaynak": "dosya:ui/chat/TaskPlanChip.kt",
+   "kanit": "kapi.py kotlin yeşil"
+  },
+  {
+   "baslik": "Kural defteri 4 yeni kural (11-15): toplu paket/tek derleme · teşhis önce · import listesi · tek kaynak · kapsam bekçisi",
+   "kaynak": "dosya:/var/minis/shared/HAFIZA/kural/00-calisma.md",
+   "kanit": "dosya yazıldı"
+  },
+  {
+   "baslik": "Ön-kontrol enum kapısı .139'u durdurdu: PlanStatus.CLOSED yok (gerçek: OPEN/PARTIAL/DONE) — yerel kotlin kapısı göremedi",
+   "kaynak": "PlanSync.kt:58",
+   "kanit": ".139 kırmızı → .140 yeşil"
+  },
+  {
    "baslik": "g77 Konsey sohbet odası: anlık+zaman sırası ayrı; tek üyeye yazılan mesaj başkasının istemine girmez; kapasite sınırlı, düşen sayılır",
    "kaynak": "dosya:agent/team/CouncilRoom.kt",
    "kanit": "CouncilRoomTest 13 vaka; .135 CI yeşil"
@@ -512,12 +542,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.138 / 37218",
+   "deger": "1.15-ozel.140 / 37220",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45950963 bayt",
+   "deger": "45952087 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {
