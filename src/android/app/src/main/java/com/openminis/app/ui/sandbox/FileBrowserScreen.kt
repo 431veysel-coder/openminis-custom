@@ -645,7 +645,7 @@ private fun FileRowMenu(
                 ).show()
             },
         )
-        // TODO(webapp-hidden): WebApp / "Add to Home Screen" item temporarily
+        // TODO(webapp-hidden): WebApp / "Add to Home Screen" item temporarily [H-039]
         // hidden — feature not yet validated/complete. Re-enable by removing
         // `false &&` from the guard below.
         if (false && isHtml) {

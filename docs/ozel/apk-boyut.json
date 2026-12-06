@@ -80,6 +80,11 @@
    "bytes": 45938471,
    "delta": 4060,
    "delta_neden": "g59 kosarken yonlendirme (SteeringQueue + tur siniri enjeksiyonu) (+4060 bayt)"
+  },
+  "1.15-ozel.119": {
+   "bytes": 45937251,
+   "delta": -1220,
+   "delta_neden": "g54 GuestDistro arayuzu (-1220 bayt)"
   }
  },
  "gomulu_izinli": [

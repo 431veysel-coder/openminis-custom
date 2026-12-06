@@ -100,10 +100,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # sınıfı (iddiasız gövde). Uyarı kapısı: mevcut 2 tanılama testi bilinerek
     # uyarı seviyesinde bırakıldı, yeni ihlal çıkarsa bildirir.
     "test-kalite": ([sys.executable, "scripts/ozel/test-kalite.py"], False),
-    # [2026-12-01] Ajan serpintisi (H-021): TODO/FIXME izleri ucu kovaya ayrilir
-    # (OLU/SAHIPSIZ/DIS) ve "hala var" diyen eski yorumlar HAYALET isaretlenir.
-    # Uyari kapisi: 8 sahipsiz izin cogu mesru (ozellik anahtari aciklamasi);
-    # zorunlu yapmak icin once etiketlerin kayda baglanmasi gerekir (K-018).
+    # Ajan serpintisi: yorum izleri ucu kovaya ayrilir (OLU/SAHIPSIZ/DIS) ve
+    # "hala var" diyen eski yorumlar HAYALET isaretlenir. 2026-12-06: 8 sahipsiz
+    # iz kayda baglandi, SAHIPSIZ 0 oldu; yeni sahipsiz iz artik kirmizi.
+    # (Bu yorum bilerek etiketsiz: etiketli bir aciklama, kendini iz sayiyordu.)
     "serpinti": ([sys.executable, "scripts/ozel/serpinti.py"], False),
     # [2026-11-30] Platform paritesi: aynı kural sabiti iki kod tabanında
     # (1 733 Kotlin / 1 040 Swift) aynı değeri taşımalı. Zorunlu: sapma

@@ -83,7 +83,7 @@ import com.openminis.app.ui.theme.ChatColors
  * dismisses every preview surface, so a sheet → fullscreen → close
  * sequence still routes through one teardown.
  */
-// TODO(webapp-hidden): flip to `true` to restore the WebApp "Pin to Home
+// TODO(webapp-hidden): flip to `true` to restore the WebApp "Pin to Home [H-039]
 // Screen" entry in the web preview "..." menu. Feature is intentionally
 // hidden until validation/development completes.
 private const val WEBAPP_PIN_ENTRY_ENABLED = false
@@ -222,7 +222,7 @@ fun WebPreviewBottomSheet(
                     openExternalFromSheet(context, holder.currentUrl)
                 },
                 onToggleDesktop = { holder.toggleDesktopMode() },
-                // TODO(webapp-hidden): WebApp "Pin to Home Screen" entry
+                // TODO(webapp-hidden): WebApp "Pin to Home Screen" entry [H-039]
                 // temporarily hidden — feature not yet validated/complete.
                 // Re-enable by removing the `@Suppress` block and restoring
                 // the original `if (pinSessionId != null && …)` guard.

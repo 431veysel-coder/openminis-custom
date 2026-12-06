@@ -1946,7 +1946,7 @@ class BrowserUseManager(
             // sameSite accepted (Lax/Strict/None, any case) so exports including
             // it aren't rejected, but NOT applied yet — CookieManager.setCookie
             // honors a SameSite attribute, but wiring it needs validation against
-            // the cross-site captcha flows. TODO [set-cookies-samesite].
+            // the cross-site captcha flows. TODO [set-cookies-samesite]. [H-039]
             @Suppress("UNUSED_VARIABLE")
             val sameSite = cookieString(raw, "sameSite", "same_site")
 

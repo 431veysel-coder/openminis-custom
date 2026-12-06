@@ -1132,7 +1132,7 @@ final class OpenAIAgentProvider: AgentProvider {
     /// Everyone else — plain custom-base OpenAI-compatible endpoints, Azure —
     /// gets the field omitted, which is the pre-regression behaviour.
     ///
-    /// TODO: if a specific non-`forceResponsesAPI` gateway is later confirmed to
+    /// TODO: if a specific non-`forceResponsesAPI` gateway is later confirmed to [H-039]
     /// handle the field correctly, add it here by base-URL match rather than
     /// widening the default.
     static func shouldSendPromptCacheKey(for provider: OpenAIProvider) -> Bool {

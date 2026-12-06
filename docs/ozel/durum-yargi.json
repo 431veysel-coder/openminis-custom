@@ -14,6 +14,16 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g54 GuestDistro arayüzü: 49 apk referansı tek seçim noktasından (Alpine davranışı birebir)",
+   "kaynak": "dosya:sandbox/GuestDistro.kt",
+   "kanit": "DistroTest 8 vaka; .119 CI yeşil"
+  },
+  {
+   "baslik": "g69 Serpinti: 8 sahipsiz iz H-039'a bağlandı, 1 ölü iz düzeltildi",
+   "kaynak": "docs/ozel/HATA-DEFTERI.md#H-039",
+   "kanit": "serpinti.py: ÖLÜ 0 · SAHİPSİZ 0 · AÇIK 8"
+  },
+  {
    "baslik": "g59 Koşarken yönlendirme: tur sınırında enjeksiyon, akış kesilmez",
    "kaynak": "dosya:agent/steering/SteeringQueue.kt",
    "kanit": "10 test; .118 CI yeşil"
@@ -417,12 +427,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.118 / 37198",
+   "deger": "1.15-ozel.119 / 37199",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45938471 bayt",
+   "deger": "45937251 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

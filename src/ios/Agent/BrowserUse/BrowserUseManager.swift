@@ -1400,7 +1400,7 @@ final class BrowserUseManager: NSObject, ObservableObject {
             // sameSite is accepted (Lax / Strict / None, any case) so exports
             // that include it aren't rejected, but is NOT yet applied: HTTPCookie
             // has no public SameSite property key honored by WKHTTPCookieStore.
-            // TODO [set-cookies-samesite]: wire through once a write path exists.
+            // TODO [set-cookies-samesite]: wire through once a write path exists. [H-039]
             _ = str(["sameSite", "same_site"])
 
             guard let cookie = HTTPCookie(properties: properties) else {
