@@ -1,18 +1,18 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Testler — 7421 birim testi
+# Testler — 7450 birim testi
 
 | | |
 |---|---|
-| Birim test dosyası | 857 |
-| Birim `@Test` | 7421 |
+| Birim test dosyası | 859 |
+| Birim `@Test` | 7450 |
 | Cihaz testi dosyası | 12 |
 | Cihaz `@Test` | 124 |
 
 | Paket | Test dosyası |
 |---|---|
 | `ui` | 246 |
-| `agent` | 89 |
+| `agent` | 91 |
 | `provider` | 86 |
 | `data` | 83 |
 | `backup` | 53 |

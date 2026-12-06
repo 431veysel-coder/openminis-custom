@@ -1,28 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Ekip görünürlüğü (4)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g4 Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları",
-     "kind": "main"
-    },
-    {
-     "title": "g6 Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi",
-     "kind": "main"
-    },
-    {
-     "title": "g8 Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıraya alma",
-     "kind": "main"
-    },
-    {
-     "title": "g13 Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket 2 — Arayüz (10)",
    "kind": "main",
    "children": [
@@ -69,7 +47,7 @@
    ]
   },
   {
-   "title": "Paket 3 — Altyapı + kalite (8)",
+   "title": "Paket 3 — Altyapı + kalite (7)",
    "kind": "main",
    "children": [
     {
@@ -98,10 +76,6 @@
     },
     {
      "title": "g71 Ceviri %87: eksik anahtar listesi + 4 dil",
-     "kind": "main"
-    },
-    {
-     "title": "g84 Plan defterden turetilir + sayi-denetim kapisi (31 vs 36 uyusmazligi)",
      "kind": "main"
     }
    ]
@@ -169,29 +143,7 @@
      "kind": "main"
     }
    ]
-  },
-  {
-   "title": "Paket 0 — Yönlendirme çekirdeği (4)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g40 WorkerSpec çekirdeği: rol + kemer + bütçe + ara-not tek yerde (Dalga 7)",
-     "kind": "main"
-    },
-    {
-     "title": "g41 HelperRunner bütçesini WorkerSpec'e taşı (%85 oranı tek yerde)",
-     "kind": "main"
-    },
-    {
-     "title": "g85 Yonlendirme cekirdegi: gorevi kime ver (ben/alt ajan/uye/betik)",
-     "kind": "main"
-    },
-    {
-     "title": "g86 Toplu paket bolucu: gorevleri paketlere ayir + bagimlilik sirasi",
-     "kind": "main"
-    }
-   ]
   }
  ],
- "count": 39
+ "count": 30
 }

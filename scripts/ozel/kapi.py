@@ -109,6 +109,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # Olculen uyusmazlik: defter 36, cip 31 — planda alti cift sessizce
     # birlestirilmis, deftere yazilmamis. Kullanici yakaladi.
     "sayi": ([sys.executable, "scripts/ozel/plan-uret.py", "--check"], True),
+    # [g86 · 2026-12-06] Bolme/paketleme kurali P1-P7: sahipsiz is, kapasite,
+    # denge, essiz kimlik. Kural belgesi: docs/ozel/YONLENDIRME-VE-PAKETLEME.md
+    "paket": ([sys.executable, "scripts/ozel/paket-denetim.py"], True),
     # [g48 · 2026-12-06] Istemde anilan arac semada olmali (ve tersi).
     # Olculen sinif: `plan` araci semadaydi ama istemde adi gecmiyordu -> model
     # hic cagirmadi. Adi: "arac var, haber yok = ozellik yok".
