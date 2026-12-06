@@ -28,7 +28,8 @@ object ResponseCompare {
     data class Answer(
         val member: String,
         val model: String? = null,
-        val text: String,
+        /** Tam cevap metni. Boş olabilir: iddialar ayrıştırılmışsa metin şart değil. */
+        val text: String = "",
         val claims: List<String> = emptyList(),
         val evidenceCount: Int = 0,
         val tokens: Int? = null,
