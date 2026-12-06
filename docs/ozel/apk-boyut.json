@@ -100,6 +100,11 @@
    "bytes": 45944511,
    "delta": 7308,
    "delta_neden": "g56 iki kok dizin + secim ekrani (+7308 bayt)"
+  },
+  "1.15-ozel.126": {
+   "bytes": 45944511,
+   "delta": 0,
+   "delta_neden": "g57 Ubuntu apt yolu cekirdegi (+0 bayt)"
   }
  },
  "gomulu_izinli": [

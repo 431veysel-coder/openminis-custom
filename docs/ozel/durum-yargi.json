@@ -14,6 +14,21 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g57 Ubuntu apt yolu: ports aynası, CA iki aşama (ölçüldü: imajda etc/ssl HİÇ yok), 7 bağlayıcı adım + çıktıdan arıza adlandırma",
+   "kaynak": "dosya:sandbox/UbuntuSetup.kt",
+   "kanit": "UbuntuSetupTest 12 vaka; .126 CI yeşil"
+  },
+  {
+   "baslik": "Ekip koşusu denetimi: 5 üye sayı konusunda çelişti (30/37 var vs 31/37 yok) → kanıt sayılmadı, 3 iddia kendim ölçüldü ve doğru çıktı: RunLedger/androidTest/offload zaten var",
+   "kaynak": "run_a66f2f32",
+   "kanit": "rg ile doğrulandı; g36/g52/g51 kapandı"
+  },
+  {
+   "baslik": "g58/g54/g55/g56/g57/g69/g73 tamam; kalan 37 → 33 açık iş",
+   "kaynak": "gorevler.json",
+   "kanit": "defter: açık sayısı"
+  },
+  {
    "baslik": "g56 İki kök dizin + seçim ekranı: Alpine (gömülü) ve Ubuntu (indirmeli) yan yana; ölçülen çıkarma süresi",
    "kaynak": "dosya:sandbox/GuestRoots.kt + ui/settings/GuestDistroScreen.kt",
    "kanit": "GuestRootsTest 9 vaka + DistroTest 9 vaka; .124 CI yeşil"
@@ -442,7 +457,7 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.124 / 37204",
+   "deger": "1.15-ozel.126 / 37206",
    "kaynak": "github release"
   },
   {
