@@ -19,7 +19,7 @@
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
 - Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı — `ResponseCompare: Jaccard esleme, karsi oy, sessiz, kanitli; 5 te`
 - Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
-_(+114 satır daha — DURUM.json'da)_
+_(+116 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
@@ -30,7 +30,7 @@ _(+114 satır daha — DURUM.json'da)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
 - Görev geri dönüşleri: yapılan işin geri alınabilmesi  · _(defterde açık)_
-_(+27 satır daha — DURUM.json'da)_
+_(+29 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -93,8 +93,8 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sürüm: 1.15-ozel.146 / 37226 (github release)
-- APK: 45952175 bayt (docs/ozel/apk-boyut.json)
+- Sürüm: 1.15-ozel.148 / 37228 (github release)
+- APK: 45971975 bayt (+19800) (docs/ozel/apk-boyut.json)
 - Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)

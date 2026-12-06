@@ -1,13 +1,9 @@
 {
  "roots": [
   {
-   "title": "Paket 2 — Arayüz (12)",
+   "title": "Paket 2 — Arayüz (9)",
    "kind": "main",
    "children": [
-    {
-     "title": "g15 Uygulama içi log görüntüleyici (üye + genel) filtreli",
-     "kind": "main"
-    },
     {
      "title": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
      "kind": "main"
@@ -42,14 +38,6 @@
     },
     {
      "title": "g67 U9 LifecycleHooksScreen: acilis/kapanis betigi",
-     "kind": "main"
-    },
-    {
-     "title": "g87 Ekran: üye izi + yanıt karşılaştırma paneli (çekirdek hazır, bağlanmadı)",
-     "kind": "main"
-    },
-    {
-     "title": "g88 Ekran: ekip sohbet paneli (TeamChat bağlama, canlı müdahale)",
      "kind": "main"
     }
    ]
@@ -153,5 +141,5 @@
    ]
   }
  ],
- "count": 32
+ "count": 29
 }

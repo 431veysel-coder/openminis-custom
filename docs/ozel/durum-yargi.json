@@ -14,6 +14,16 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g87/g88 Ekip panosu ekranı: üye izleri + canlı sohbet tek ekranda; TeamBoardStore (halka tampon 600/300, taşma sayılır, diskte maskeleme)",
+   "kaynak": "dosya:ui/team/TeamBoardScreen.kt + agent/team/TeamBoardStore.kt",
+   "kanit": "APK +19 800 bayt (R8 artık ölü koda düşürmüyor); .148 CI yeşil"
+  },
+  {
+   "baslik": "g15 Log görüntüleyici filtre: üye çipleri + serbest metin (VE), '1 234 / 12 890 satır', temizle; süzme readLine üzerinde (disk her tuşta okunmaz)",
+   "kaynak": "dosya:ui/settings/LogManagementScreen.kt (LogDetailScreen)",
+   "kanit": "APK boyut artışı + .148 CI yeşil"
+  },
+  {
    "baslik": "g86 PlanPacker + paket-denetim (P1-P7) + kural belgesi; ilk koşuda gerçek dengesizliği yakaladı (Paket 0: 1 vs 10) ve Paket 0 kaldırıldı",
    "kaynak": "dosya:agent/plan/PlanPacker.kt + scripts/ozel/paket-denetim.py + docs/ozel/YONLENDIRME-VE-PAKETLEME.md",
    "kanit": "PlanPackerTest 9 vaka; 'paket' kapısı yeşil (35 iş, 5 paket 4-4-8-9-10)"
@@ -592,12 +602,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.146 / 37226",
+   "deger": "1.15-ozel.148 / 37228",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45952175 bayt",
+   "deger": "45971975 bayt (+19800)",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

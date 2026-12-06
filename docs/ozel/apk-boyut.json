@@ -130,6 +130,11 @@
    "bytes": 45952175,
    "delta": 0,
    "delta_neden": "PlanPacker+MemberTrace+TeamLeader+TeamChat+ResponseCompare+paket kapisi"
+  },
+  "1.15-ozel.148": {
+   "bytes": 45971975,
+   "delta": 19800,
+   "delta_neden": "g87/g88 TeamBoardScreen + TeamBoardStore + g15 log filtresi — ILK KEZ APK'da (onceki iki turda R8 olü koda dusuruyordu)"
   }
  },
  "gomulu_izinli": [
