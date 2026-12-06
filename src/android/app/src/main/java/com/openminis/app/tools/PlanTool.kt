@@ -188,9 +188,31 @@ object PlanTool {
      * kanıtı korunur. Böylece model planı yeniden gönderdiğinde ilerleme
      * sıfırlanmaz — listenin en can sıkıcı hatası olurdu.
      */
-    private fun buildRoots(arr: JSONArray, existing: List<PlanNode>, depth: Int): List<PlanNode> {
+    /**
+     * JSON ağacını [PlanNode] ağacına çevirir; kimlikler **ağaç genelinde** eşsiz.
+     *
+     * ## Ölçülen arıza (2026-12-06)
+     *
+     * `used` her özyineleme çağrısında `allIds(existing)`ten **yeniden**
+     * kuruluyordu. Kökler `t1..t9` aldıktan sonra her grubun çocukları da
+     * `t1..tN` alıyordu — yani **her grubun ilk çocuğu birinci kökle aynı
+     * kimliği** taşıyordu. Tek bir `done` çağrısı 9 maddeyi birden "bitti"
+     * işaretledi; kullanıcı çipte "9/47 bitti" gördü ve hiçbirini yapmamıştı.
+     * Bu, planın en temel sözünü (her satır tek iş) bozan bir hataydı.
+     *
+     * ## Kural
+     *
+     * `used` **tek** küme: kökler ve tüm torunlar ondan pay alır. Aynı başlıklı
+     * düğüm eski kimliğini korur, ama o kimlik de kümeye eklenir ki başka bir
+     * yeni düğüm onu ikinci kez alamasın.
+     */
+    private fun buildRoots(
+        arr: JSONArray,
+        existing: List<PlanNode>,
+        depth: Int,
+        used: MutableSet<String> = TaskPlan.allIds(existing).toMutableSet(),
+    ): List<PlanNode> {
         if (depth > MAX_DEPTH) return emptyList()
-        val used = TaskPlan.allIds(existing).toMutableSet()
         val out = ArrayList<PlanNode>()
         for (i in 0 until arr.length()) {
             if (out.size >= MAX_NODES) break
@@ -200,9 +222,15 @@ object PlanTool {
             val kind = PlanKind.parse(o.optString("kind", null))
             val group = o.optString("group", "").trim().take(40)
             val old = existing.firstOrNull { it.title.equals(title, ignoreCase = true) }
-            val id = old?.id ?: TaskPlan.childId(used).also { used += it }
+            val id = old?.id?.also { used += it } ?: TaskPlan.childId(used).also { used += it }
             val kids = o.optJSONArray("children")
-            val children = if (kids != null) buildRoots(kids, old?.children.orEmpty(), depth + 1) else emptyList()
+            // [g73] `used` ÖZYİNELEMEYE GEÇİRİLİR: sıfırlanırsa her seviye
+            // t1'den başlar ve kimlikler ağaç genelinde çakışır.
+            val children = if (kids != null) {
+                buildRoots(kids, old?.children.orEmpty(), depth + 1, used)
+            } else {
+                emptyList()
+            }
             out += PlanNode(
                 id = id,
                 title = title,
