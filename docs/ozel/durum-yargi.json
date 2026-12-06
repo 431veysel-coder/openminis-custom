@@ -14,6 +14,36 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g77 Konsey sohbet odası: anlık+zaman sırası ayrı; tek üyeye yazılan mesaj başkasının istemine girmez; kapasite sınırlı, düşen sayılır",
+   "kaynak": "dosya:agent/team/CouncilRoom.kt",
+   "kanit": "CouncilRoomTest 13 vaka; .135 CI yeşil"
+  },
+  {
+   "baslik": "g80 team_admin: list/add/set_model/set_rules/pause/resume/archive/restore; TeamMember'a rules/evidence/replyFormat/paused",
+   "kaynak": "dosya:agent/team/TeamAdminTool.kt",
+   "kanit": "TeamAdminToolTest 12 vaka; .135 CI yeşil"
+  },
+  {
+   "baslik": "g38 Kadro denetimi: dup-role/no-model/mono-role/no-rules/too-many; arşivli+duraklatılmış sayılmaz",
+   "kaynak": "dosya:agent/team/RosterAudit.kt",
+   "kanit": "RosterAuditTest 6 vaka; .137 CI yeşil"
+  },
+  {
+   "baslik": "g46 Bayat /tmp seçimi: 24sa eşik, symlink hedefine inilmez, beyaz liste, tur sınırı 200",
+   "kaynak": "dosya:sandbox/StaleTempSweeper.kt",
+   "kanit": "StaleTempSweeperTest 8 vaka; .137 CI yeşil"
+  },
+  {
+   "baslik": "g48 announced-tools kapısı: iki yön (istem↔şema) + kapsam bekçisi; İLK KOŞUDA team_admin'in istemde olmadığını yakaladı → TeamPrompt eklendi",
+   "kaynak": "dosya:scripts/ozel/announced-tools.py + agent/team/TeamPrompt.kt",
+   "kanit": "kapi.py duyuru yeşil; .138 CI yeşil"
+  },
+  {
+   "baslik": "Derleme dersi: RosterAudit'te eksik TeamMember import — yerel kotlin kapısı göremedi, CI yakaladı (H-029: tip denetimi yok)",
+   "kaynak": "RosterAudit.kt",
+   "kanit": ".136 kırmızı → .137 yeşil"
+  },
+  {
    "baslik": "g76 Üye sağlığı: SESSİZ→model değiştir, BOZUK→biçim düzelt, YAVAŞ→sırala; çoğunluk düşerse durdur (neden yazılır)",
    "kaynak": "dosya:agent/team/MemberHealth.kt",
    "kanit": "MemberHealthTest 10 vaka; .133 CI yeşil"
@@ -482,12 +512,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.133 / 37213",
+   "deger": "1.15-ozel.138 / 37218",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45944731 bayt",
+   "deger": "45950963 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {
