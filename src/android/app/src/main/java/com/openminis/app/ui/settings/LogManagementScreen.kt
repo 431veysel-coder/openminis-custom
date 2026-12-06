@@ -56,6 +56,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.RandomAccessFile
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.layout.Arrangement
 
 /**
  * Log management screen — adopts the SettingsSection/SettingsRow toolkit
@@ -485,11 +490,27 @@ private class LazyLogFile private constructor(
 fun LogDetailScreen(
     fileName: String,
     onBack: () -> Unit,
+    /** [g15 · 2026-12-06] Üye adları: tek dokunuşla o üyenin satırları. */
+    members: List<String> = emptyList(),
 ) {
     val context = LocalContext.current
     var lazyLog by remember(fileName) { mutableStateOf<LazyLogFile?>(null) }
     var loadError by remember(fileName) { mutableStateOf<String?>(null) }
     var loading by remember(fileName) { mutableStateOf(true) }
+    /**
+     * [g15 · 2026-12-06] **Filtre** — "üye + genel".
+     *
+     * Ölçülen eksik: 2 000 satırlık bir logda "Ayşe nerede takıldı" sorusu
+     * gözle taranıyordu. İki eksen var: **kim** (üye adı) ve **ne** (serbest
+     * metin). İkisi birleşir (VE): üye seçili + metin yazılıysa ikisini de
+     * içeren satırlar gelir.
+     *
+     * Süzme `readLine(i)` üzerinde yapılır, dosya yeniden yüklenmez — 5 MB'lık
+     * günlükte her tuşta disk okumak ekranı kilitler.
+     */
+    var filterText by remember(fileName) { mutableStateOf("") }
+    var filterMember by remember(fileName) { mutableStateOf<String?>(null) }
+    var matched by remember(fileName) { mutableStateOf(0) }
 
     LaunchedEffect(fileName) {
         loading = true
@@ -525,6 +546,12 @@ fun LogDetailScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = {
+                        filterText = ""
+                        filterMember = null
+                    }) {
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.log_filter_clear))
+                    }
                     IconButton(onClick = {
                         val file = File(File(context.filesDir, "logs"), fileName)
                         if (file.exists()) shareLogFile(context, file)
@@ -566,23 +593,74 @@ fun LogDetailScreen(
             }
             lazyLog != null -> {
                 val log = lazyLog!!
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(padding)
-                        .padding(horizontal = 12.dp, vertical = 12.dp),
-                ) {
-                    items(log.lineCount) { i ->
-                        Text(
-                            text = log.readLine(i),
-                            style = TextStyle(
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 11.sp,
-                                lineHeight = 16.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            ),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                Column(Modifier.fillMaxSize().padding(padding)) {
+                    OutlinedTextField(
+                        value = filterText,
+                        onValueChange = { filterText = it },
+                        label = { Text(stringResource(R.string.log_filter_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                    if (members.isNotEmpty()) {
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            item {
+                                FilterChip(
+                                    selected = filterMember == null,
+                                    onClick = { filterMember = null },
+                                    label = { Text(stringResource(R.string.log_filter_all)) },
+                                )
+                            }
+                            items(members.size) { i ->
+                                val m = members[i]
+                                FilterChip(
+                                    selected = filterMember == m,
+                                    onClick = { filterMember = if (filterMember == m) null else m },
+                                    label = { Text(m) },
+                                )
+                            }
+                        }
+                    }
+                    val needle = filterText.trim()
+                    val hits = remember(log, needle, filterMember) {
+                        if (needle.isEmpty() && filterMember == null) {
+                            null
+                        } else {
+                            (0 until log.lineCount).filter { i ->
+                                val line = log.readLine(i)
+                                (needle.isEmpty() || line.contains(needle, ignoreCase = true)) &&
+                                    (filterMember == null || line.contains(filterMember!!, ignoreCase = true))
+                            }
+                        }
+                    }
+                    Text(
+                        text = if (hits == null) {
+                            stringResource(R.string.log_filter_total, log.lineCount)
+                        } else {
+                            stringResource(R.string.log_filter_matched, hits.size, log.lineCount)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                    )
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        val count = hits?.size ?: log.lineCount
+                        items(count) { idx ->
+                            val i = hits?.get(idx) ?: idx
+                            Text(
+                                text = log.readLine(i),
+                                style = TextStyle(
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 11.sp,
+                                    lineHeight = 16.sp,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                ),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }

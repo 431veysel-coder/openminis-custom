@@ -28,6 +28,10 @@ package com.openminis.app.agent.team
  */
 object TeamChat {
 
+    /** Alıcı kısayolları: tek yerde, ekran bunları kullanır. */
+    const val TO_ALL = "@herkes"
+    const val TO_LEADER = "@lider"
+
     enum class Kind { QUESTION, ANSWER, TASK, REPORT, ERROR }
 
     data class Msg(

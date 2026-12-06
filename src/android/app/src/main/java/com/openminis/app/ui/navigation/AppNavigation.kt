@@ -262,6 +262,9 @@ object Routes {
     /** [MINIS-OZEL 11.5 · 37055] Every team's task board, one screen. */
     const val TASK_HALL = "task_hall"
 
+    /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti tek panoda. */
+    const val TEAM_BOARD = "team_board"
+
     /** [37064] A member's live terminal, read-only until taken over. */
     const val TEAM_MEMBER_TERMINAL = "team_member_terminal/{sessionId}"
     fun teamMemberTerminal(sessionId: String) = "team_member_terminal/$sessionId"
@@ -760,6 +763,24 @@ fun AppNavigation(
                     null
                 },
                 onOpenTasks = { navController.safeNavigate(Routes.TASK_HALL) },
+                onOpenBoard = { navController.safeNavigate(Routes.TEAM_BOARD) },
+            )
+        }
+
+        // [g87/g88 · 2026-12-06] Ekip panosu: üye izleri + canlı sohbet.
+        // Üye adları depodan gelir; koşu yoksa ekran boş durum gösterir.
+        composable(Routes.TEAM_BOARD) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val roster = androidx.compose.runtime.remember {
+                runCatching {
+                    com.openminis.app.data.team.TeamStore.list(ctx)
+                        .flatMap { t -> t.members.map { it.name } }
+                        .distinct()
+                }.getOrDefault(emptyList())
+            }
+            com.openminis.app.ui.team.TeamBoardScreen(
+                members = roster,
+                onBack = { navController.safePopBackStack() },
             )
         }
 
@@ -2000,9 +2021,20 @@ fun AppNavigation(
             arguments = listOf(navArgument("fileName") { type = NavType.StringType }),
         ) { backStackEntry ->
             val fileName = backStackEntry.arguments?.getString("fileName") ?: return@composable
+            // [g15 · 2026-12-06] Üye çipleri: log satırlarını üyeye göre
+            // süzmek için adlar ekip defterinden gelir (boşsa yalnız serbest
+            // metin filtresi kalır — çipsiz ekran yine çalışır).
+            val logMembers = androidx.compose.runtime.remember {
+                runCatching {
+                    com.openminis.app.data.team.TeamStore.list(backStackEntry.context)
+                        .flatMap { t -> t.members.map { it.name } }
+                        .distinct()
+                }.getOrDefault(emptyList())
+            }
             LogDetailScreen(
                 fileName = fileName,
                 onBack = { navController.safePopBackStack() },
+                members = logMembers,
             )
         }
 

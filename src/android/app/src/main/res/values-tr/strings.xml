@@ -3004,4 +3004,18 @@
     <string name="hw_member_idle">bekliyor</string>
     <string name="hw_note">Bu ekran açıkken 2 saniyede bir yenilenir. Ölçülemeyen satırlar bilerek ölçülemez kalır — 0 göstermek "bu ajanlar hiç CPU kullanmıyor" demek olurdu; bu bir ölçüm değil.</string>
     <string name="hw_hub_subtitle">Canlı RAM, CPU ve üye etkinliği</string>
+    <string name="team_board_title">Ekip panosu</string>
+    <string name="team_board_tab_traces">İzler</string>
+    <string name="team_board_tab_chat">Sohbet</string>
+    <string name="team_board_overflow">Tampon taştı: %1$d satır düştü</string>
+    <string name="team_board_empty">Henüz kayıt yok. Ekip koşusu başlayınca üyelerin araç çağrıları, cevapları ve hataları burada görünür.</string>
+    <string name="team_board_filter">Satırlarda ara</string>
+    <string name="team_board_message">Mesaj ya da görev</string>
+    <string name="team_board_refresh">Yenile</string>
+    <string name="team_board_hint">Üyelerin ne yaptığı, araç çağrıları, hatalar ve canlı sohbet — tek yerde.</string>
+    <string name="log_filter_hint">Satırlarda ara</string>
+    <string name="log_filter_all">Genel</string>
+    <string name="log_filter_clear">Filtreyi temizle</string>
+    <string name="log_filter_total">%1$d satır</string>
+    <string name="log_filter_matched">%1$d / %2$d satır</string>
 </resources>

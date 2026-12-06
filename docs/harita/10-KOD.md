@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Kod ağacı — 992 dosya, 341926 satır
+# Kod ağacı — 994 dosya, 342481 satır
 
 | Paket | Dosya | Satır |
 |---|---|---|
 | `accessibility/` | 4 | 897 |
-| `agent/` | 104 | 24061 |
+| `agent/` | 105 | 24251 |
 | `auth/` | 17 | 4718 |
 | `backup/` | 27 | 8567 |
 | `browser/` | 13 | 6164 |
@@ -41,12 +41,12 @@
 | `speech/` | 42 | 11106 |
 | `terminal/` | 2 | 126 |
 | `tools/` | 17 | 3737 |
-| `ui/` | 332 | 157723 |
+| `ui/` | 333 | 158088 |
 | `usage/` | 6 | 805 |
 | `util/` | 2 | 266 |
 | `webapp/` | 5 | 1316 |
 
-Ekran (`*Screen.kt`): **83** · UI paketi: **20**
+Ekran (`*Screen.kt`): **84** · UI paketi: **20**
 
 ## Nerede ne var (sabit sınırlar)
 

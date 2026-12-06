@@ -3692,4 +3692,18 @@
     <string name="hw_member_idle">waiting</string>
     <string name="hw_note">Refresh every 2 s while this screen is open. Unmeasurable rows stay unmeasurable on purpose — showing 0 would claim these agents use no CPU, which is not a measurement.</string>
     <string name="hw_hub_subtitle">Live RAM, CPU and per-member activity</string>
+    <string name="team_board_title">Ekip panosu</string>
+    <string name="team_board_tab_traces">İzler</string>
+    <string name="team_board_tab_chat">Sohbet</string>
+    <string name="team_board_overflow">Tampon taştı: %1$d satır düştü</string>
+    <string name="team_board_empty">Henüz kayıt yok. Ekip koşusu başlayınca üyelerin araç çağrıları, cevapları ve hataları burada görünür.</string>
+    <string name="team_board_filter">Satırlarda ara</string>
+    <string name="team_board_message">Mesaj ya da görev</string>
+    <string name="team_board_refresh">Yenile</string>
+    <string name="team_board_hint">Üyelerin ne yaptığı, araç çağrıları, hatalar ve canlı sohbet — tek yerde.</string>
+    <string name="log_filter_hint">Satırlarda ara</string>
+    <string name="log_filter_all">Genel</string>
+    <string name="log_filter_clear">Filtreyi temizle</string>
+    <string name="log_filter_total">%1$d satır</string>
+    <string name="log_filter_matched">%1$d / %2$d satır</string>
 </resources>

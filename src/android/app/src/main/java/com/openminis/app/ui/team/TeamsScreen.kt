@@ -53,6 +53,8 @@ fun TeamsScreen(
     onOpenRuns: (() -> Unit)? = null,
     /** [37055] Open the task hall. */
     onOpenTasks: () -> Unit = {},
+    /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti panosu. */
+    onOpenBoard: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -131,8 +133,17 @@ fun TeamsScreen(
                 SettingsRow(
                     title = stringResource(R.string.task_hall_title),
                     subtitle = stringResource(R.string.task_hall_hint),
-                    showDivider = false,
+                    showDivider = true,
                     onClick = onOpenTasks,
+                )
+                // [g87/g88 · 2026-12-06] Pano: çekirdek yazıldı ama ekrana
+                // bağlanmadığı sürece R8 onu ölü koda düşürüyordu — "çekirdek
+                // var" ≠ "kullanıcı görüyor". Satır bu yüzden burada.
+                SettingsRow(
+                    title = stringResource(R.string.team_board_title),
+                    subtitle = stringResource(R.string.team_board_hint),
+                    showDivider = false,
+                    onClick = onOpenBoard,
                 )
             }
 
