@@ -99,7 +99,7 @@ class MemberHealthTest {
             ),
         )
         assertTrue(abort)
-        assertTrue(why.contains("2/3"))
+        assertTrue("sağlıklı sayı görünmeli: $why", why.contains("1/3"))
     }
 
     @Test
