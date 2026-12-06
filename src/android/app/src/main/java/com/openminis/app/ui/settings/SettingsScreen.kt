@@ -365,7 +365,7 @@ fun SettingsScreen(
                 }
                 if (on(OzelFeatures.Feature.TOOLCHAINS)) {
                     SettingsItem(
-                        icon = Icons.Outlined.Memory,
+                        icon = Icons.Outlined.Dns,
                         iconColor = Color(0xFF0A84FF),
                         title = stringResource(R.string.guest_distro_title),
                         subtitle = stringResource(R.string.guest_distro_summary),
