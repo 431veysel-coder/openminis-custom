@@ -135,7 +135,8 @@ class TeamAdminToolTest {
         assertEquals(EvidenceRule.CommandOutput, TeamAdminTool.evidence("command_output"))
         assertEquals(EvidenceRule.Number, TeamAdminTool.evidence("sayi"))
         assertEquals(ReplyFormat.Json, TeamAdminTool.format("JSON"))
-        assertEquals(null, TeamAdminTool.evidence("saçma"))
+        // [g85] Bilinmeyen metin artık None döner (tek kaynak MemberHealth).
+        assertEquals(EvidenceRule.None, TeamAdminTool.evidence("saçma"))
         assertEquals(null, TeamAdminTool.format(""))
     }
 }

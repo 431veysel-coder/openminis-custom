@@ -48,7 +48,8 @@ class RouterTest {
 
     @Test
     fun `kucuk is bende kalir`() {
-        val d = Router.decide(profile("tek satır düzelt"))
+        // Dikkat: 'düzelt' sözcüğü M boyut işareti; S için nötr başlık.
+        val d = Router.decide(profile("oku"))
         assertEquals(Router.Who.ME, d.who)
         assertEquals(0, d.budgetMinutes)
         assertTrue(d.why.contains("S boyut"))
@@ -79,11 +80,14 @@ class RouterTest {
         val d = Router.decide(profile("kaynaklardan karşılaştır ve incele"), members = listOf("Ayşe", "Mehmet"))
         // S boyut tek başına ekip gerektirmez; S'te bende kalmalı.
         assertEquals(Router.Who.ME, d.who)
+        // Araştırma + alt görev = L/M -> alt ajan (bağlam koruması önce gelir);
+        // ekip ancak arastirma işareti olup alt ajan dalına düşmediğinde seçilir.
         val big = Router.decide(
             profile("araştır: rakip analizi", children = 1),
             members = listOf("Ayşe", "Mehmet"),
         )
         assertEquals(Router.Who.SUBAGENT, big.who)
+        assertTrue(Router.Who.MEMBER != big.who)
     }
 
     @Test
