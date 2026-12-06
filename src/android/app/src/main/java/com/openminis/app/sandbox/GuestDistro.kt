@@ -98,6 +98,10 @@ object AlpineDistro : GuestDistro {
  *
  * ## Komut farkları — ölçülmüş, tahmin değil
  *
+ * - **`/dev/pts` yoksa apt ölür** — ölçüldü (2026-12-06): apt log yazmak için
+ *   bir pty açar ve Android'de devpts `mode=600` olduğu için açamaz
+ *   ("Can not write log"). Çözüm: `-o APT::Command::Debian::No-Pty=true`.
+ *   Bu bayrakla `apt-get install jq` **5 sn**'de kuruldu.
  * - `apt-get` **kök olarak çalışmayı reddeder**: `-i <kullanıcı>` şart.
  * - `apt-get install` sessiz çalışmaz: `DEBIAN_FRONTEND=noninteractive` ve
  *   `-y` gerekir, yoksa `dpkg` soru sorup asılır.
@@ -110,16 +114,24 @@ object UbuntuDistro : GuestDistro {
     override val libc = "glibc"
     override val mirrorHost = "ports.ubuntu.com"
 
-    override fun refreshIndexSilently(): String = "apt-get update >/dev/null 2>&1"
+    /**
+     * apt'nin ortak bayrakları — **tek yer**.
+     *
+     * `No-Pty`: Android'de devpts açılamıyor; apt log için pty açmaya çalışınca
+     * kurulum düşüyor. Ölçüldü: bu bayrakla kurulum çalışıyor.
+     */
+    private const val APT_FLAGS = "-o APT::Command::Debian::No-Pty=true"
+
+    override fun refreshIndexSilently(): String = "apt-get $APT_FLAGS update >/dev/null 2>&1"
 
     override fun installCmd(packages: List<String>): String =
         "DEBIAN_FRONTEND=noninteractive " +
             "${refreshIndexSilently()}; " +
-            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends " +
+            "DEBIAN_FRONTEND=noninteractive apt-get $APT_FLAGS install -y --no-install-recommends " +
             packages.joinToString(" ") + " 2>&1"
 
     override fun removeCmd(packages: List<String>): String =
-        "DEBIAN_FRONTEND=noninteractive apt-get remove -y " +
+        "DEBIAN_FRONTEND=noninteractive apt-get $APT_FLAGS remove -y " +
             packages.joinToString(" ") + " 2>&1"
 
     override fun needsNonRootIdentity(command: String): Boolean =

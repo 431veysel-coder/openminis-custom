@@ -20,9 +20,17 @@ package com.openminis.app.sandbox
  *    `/etc/ssl/certs` var ama `/usr/share/ca-certificates/mozilla` boş —
  *    yani `https://` ile başlamak "sertifika yok" hatası verir. Çözüm: HTTP ile
  *    bir kez `apt-get update`, sonra `ca-certificates` kur, sonra HTTPS'e geç.
- * 3. **`/dev/pts` yok.** dpkg postinst `posix_openpt` çağırır ve
- *    "Can not write log (Is /dev/pts mounted?)" ile ölür; kurulum yarıda kalır.
- *    Uygulamanın PRoot yolu `/dev` bağlıyor; `/dev/pts` **ayrıca** doğrulanmalı.
+ * 3. **`/dev/pts` yok.** Ölçüldü (2026-12-06): `/dev/pts` **bağlı** ama
+ *    Android'de `mode=600` — uygulama açamıyor ("Permission denied"). apt log
+ *    için pty açmaya çalışınca "Can not write log (Is /dev/pts mounted?)" ile
+ *    ölüyor. **Çözüm ölçüldü:** `-o APT::Command::Debian::No-Pty=true` ile
+ *    `apt-get install jq` 5 sn'de kuruldu. Bu bayrak [APT_FLAGS] ile her
+ *    komuta ekleniyor.
+ *
+ * 4. **`/proc` yoksa java kurulmuyor.** Ölçüldü: `dpkg --configure
+ *    openjdk-21-jre-headless` → "the java command requires a mounted proc fs
+ *    (/proc)". Uygulamanın PRoot yolu `/proc`'u bağlıyor; bu adım **cihazda**
+ *    doğrulanmalı (g68).
  *
  * ## Kök olmayan kullanıcı
  *
@@ -35,6 +43,9 @@ object UbuntuSetup {
 
     /** Kök dosya sisteminde paket aynası — **ports**, archive değil. */
     private const val MIRROR = "http://ports.ubuntu.com/ubuntu-ports"
+
+    /** Ölçülmüş zorunlu apt bayrakları — tek yer (bkz. sınıf yorumu, arıza 3). */
+    const val APT_FLAGS = "-o APT::Command::Debian::No-Pty=true"
 
     /** Sürüm adı. Yükseltme = bilinçli karar (UbuntuImage.VERSION ile birlikte). */
     const val SERIES = "noble"
@@ -64,9 +75,10 @@ object UbuntuSetup {
     fun steps(): List<Step> = listOf(
         Step(
             id = "pts",
-            title = "/dev/pts hazır",
-            command = "test -d /dev/pts && echo ok || echo missing",
-            whyItMatters = "dpkg postinst posix_openpt çağırır; yoksa kurulum ölür",
+            title = "pty durumu ölçüldü",
+            command = "test -d /dev/pts && echo present || echo missing; " +
+                "test -d /proc/self && echo proc-ok || echo proc-missing",
+            whyItMatters = "apt pty açar (No-Pty ile atlanır), java /proc ister",
         ),
         Step(
             id = "sources",
@@ -77,13 +89,13 @@ object UbuntuSetup {
         Step(
             id = "update",
             title = "paket dizini okundu",
-            command = "DEBIAN_FRONTEND=noninteractive apt-get update",
+            command = "DEBIAN_FRONTEND=noninteractive apt-get $APT_FLAGS update",
             whyItMatters = "dizin okunmadan hiçbir paket kurulamaz",
         ),
         Step(
             id = "ca",
             title = "CA sertifikaları",
-            command = "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates",
+            command = "DEBIAN_FRONTEND=noninteractive apt-get $APT_FLAGS install -y --no-install-recommends ca-certificates",
             whyItMatters = "CA yoksa HTTPS ayna TLS doğrulamasında patlar",
         ),
         Step(
@@ -147,8 +159,12 @@ object UbuntuSetup {
         val o = output.lowercase()
         return when {
             o.contains("is /dev/pts mounted") || o.contains("posix_openpt") ->
-                "/dev/pts bağlı değil — dpkg postinst ölüyor. Kök yeniden kurulmalı " +
-                    "(/dev bağlanmadan apt çalıştırılamaz)."
+                "apt pty açamadı (Android'de devpts mode=600). " +
+                    "`-o APT::Command::Debian::No-Pty=true` bayrağı eklenmeli."
+
+            o.contains("requires a mounted proc fs") ->
+                "Konukta /proc bağlı değil — java kurulumu bu yüzden düşer. " +
+                    "PRoot argümanlarına `-b /proc` eklenmeli."
 
             o.contains("404") && o.contains("archive.ubuntu.com") ->
                 "Yanlış ayna: archive.ubuntu.com arm64 paketi vermez. " +

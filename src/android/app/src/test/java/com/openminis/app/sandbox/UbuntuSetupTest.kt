@@ -76,6 +76,26 @@ class UbuntuSetupTest {
         assertTrue("zaten varsa hata vermemeli", user.command.contains("||"))
     }
 
+    @Test
+    fun `apt komutlari pty kullanmaz`() {
+        // Ölçüldü: Android'de devpts mode=600, apt pty açamıyor -> kurulum ölüyor.
+        UbuntuSetup.steps().filter { it.command.contains("apt-get") }.forEach {
+            assertTrue("${it.id}: No-Pty bayrağı gerekli", it.command.contains("No-Pty=true"))
+        }
+        assertTrue(UbuntuDistro.installCmd(listOf("jq")).contains("No-Pty=true"))
+        assertTrue(UbuntuDistro.removeCmd(listOf("jq")).contains("No-Pty=true"))
+    }
+
+    @Test
+    fun `proc arizasi java kurulumunu adlandirir`() {
+        val why = UbuntuSetup.diagnose(
+            "the java command requires a mounted proc fs (/proc).",
+        )
+        assertNotNull(why)
+        assertTrue(why!!.contains("/proc"))
+        assertTrue("çözüm söylenmeli", why.contains("-b /proc"))
+    }
+
     // ── Teşhis ──────────────────────────────────────────────────────────────
 
     @Test

@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g68 ilk yarısı: apt'nin /dev/pts engeli ÇÖZÜLDÜ — `-o APT::Command::Debian::No-Pty=true` (ölçüm: jq 5 sn'de kuruldu); java'nın /proc engeli cihazda doğrulanacak",
+   "kaynak": "dosya:docs/ozel/OLCUM-UBUNTU-2026-12-06.md + sandbox/UbuntuSetup.kt#APT_FLAGS",
+   "kanit": "UbuntuSetupTest 14 vaka; ölçüm tablosu satır 8-12"
+  },
+  {
    "baslik": "g57 Ubuntu apt yolu: ports aynası, CA iki aşama (ölçüldü: imajda etc/ssl HİÇ yok), 7 bağlayıcı adım + çıktıdan arıza adlandırma",
    "kaynak": "dosya:sandbox/UbuntuSetup.kt",
    "kanit": "UbuntuSetupTest 12 vaka; .126 CI yeşil"

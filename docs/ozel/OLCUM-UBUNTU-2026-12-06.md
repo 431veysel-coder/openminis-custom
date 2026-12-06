@@ -41,3 +41,23 @@ Bu ölçüm **uygulamanın kendi spawn yoluyla** yapılmalı (g68).
 
 Ölçüm dosyaları (`/tmp/ubuntu`, `/tmp/jdk`, `.tar.gz`, ≈1.2 GB) silindi;
 sayılar bu belgede.
+
+---
+
+## EK ÖLÇÜM (aynı gün, g68) — iki engelin çözümü
+
+| # | Ölçüm | Sonuç |
+|---|---|---|
+| 8 | `/dev/pts` durumu (cihaz) | **BAĞLI ama açılamıyor**: devpts `mode=600`, `ls /dev/pts` → Permission denied (SELinux untrusted_app) |
+| 9 | apt + `-o APT::Command::Debian::No-Pty=true` | **ÇALIŞTI** — `apt-get install jq` **5 sn**, `jq --version` → `jq-1.7` |
+| 10 | `dpkg --configure openjdk-21-jre-headless` | **DÜŞTÜ**: "the java command requires a mounted proc fs (/proc)" |
+| 11 | chroot'ta `/proc` bağlama | **İMKÂNSIZ** — `mount --bind` → "Function not implemented" (PRoot emülasyonu) |
+| 12 | jdk paketi getir+aç (No-Pty) | 87 sn, disk 724 MB |
+
+**Sonuç:** apt'nin pty engeli **çözüldü** (No-Pty bayrağı koda işlendi). Java
+kurulumunun son engeli `/proc`; uygulamanın PRoot yolu `/proc`'u bağlıyor, bu
+yüzden doğrulama **cihazda** yapılmalı — sandbox chroot'unda mount yok, ölçüm
+burada bitiyor. "Sandbox'ta ölçüldü" demek bu adım için yanlış olurdu.
+
+**Gradle `assembleDebug` süresi hâlâ ölçülmedi** — jdk configure /proc'a takıldı.
+Sıradaki adım: cihazda misafir içinde ölçüm (g68 kalanı).
