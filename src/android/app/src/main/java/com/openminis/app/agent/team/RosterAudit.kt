@@ -1,5 +1,7 @@
 package com.openminis.app.agent.team
 
+import com.openminis.app.data.team.TeamMember
+
 /**
  * [2026-12-06 · g38] **Rol çakışması ve kadro denetimi.**
  *
