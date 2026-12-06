@@ -99,7 +99,7 @@ internal fun TaskPlanChip(
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     val label = if (hasPlan) {
-        stringResource(R.string.plan_chip_label, p.done, p.total)
+        stringResource(R.string.plan_chip_label, p.done, p.total, p.percent)
     } else {
         stringResource(R.string.plan_chip_empty)
     }
@@ -136,7 +136,9 @@ internal fun TaskPlanChip(
             )
         }
         Text(
-            text = if (hasPlan) "${p.done}/${p.total}" else "0",
+            // [g78] Yüzde: "kaç bitti" tek başına zayıf sinyal — kullanıcı çipe
+            // bakınca oranı da görmeli (istediği: "% kaç bitti, kaç kaldı").
+            text = if (hasPlan) "${p.done}/${p.total} · %${p.percent}" else "0",
             fontSize = 10.sp,
             color = tint,
             style = MaterialTheme.typography.labelSmall,
@@ -147,7 +149,7 @@ internal fun TaskPlanChip(
 
     AlertDialog(
         onDismissRequest = { open = false },
-        title = { Text(stringResource(R.string.plan_dialog_title, p.done, p.total)) },
+        title = { Text(stringResource(R.string.plan_dialog_title, p.done, p.total, p.percent)) },
         text = {
             if (!hasPlan) {
                 Text(stringResource(R.string.plan_empty_hint), style = MaterialTheme.typography.bodySmall)

@@ -2949,9 +2949,9 @@
     <string name="ctx_meter_sendable_left">Gönderilebilir kalan: %1$s</string>
     <string name="ctx_meter_unknown_window">Pencere bilinmiyor: yüzde uydurulmaz</string>
     <!-- [2026-12-05] Görev sırası -->
-    <string name="plan_chip_label">Görev sırası %1$d/%2$d</string>
+    <string name="plan_chip_label">Görev sırası %1$d/%2$d (%3$d%%)</string>
     <string name="plan_chip_empty">Görev sırası</string>
-    <string name="plan_dialog_title">Görev sırası — %1$d/%2$d</string>
+    <string name="plan_dialog_title">Görev sırası — %1$d/%2$d · %%%3$d bitti</string>
     <string name="plan_next">Sıradaki: %1$s</string>
     <string name="plan_no_next">Sırada iş yok.</string>
     <string name="plan_kind_side">yan</string>
