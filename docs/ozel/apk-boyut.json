@@ -85,6 +85,11 @@
    "bytes": 45937251,
    "delta": -1220,
    "delta_neden": "g54 GuestDistro arayuzu (-1220 bayt)"
+  },
+  "1.15-ozel.121": {
+   "bytes": 45937207,
+   "delta": -44,
+   "delta_neden": "g73 plan kimlik cakismasi duzeltmesi (-44 bayt)"
   }
  },
  "gomulu_izinli": [

@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g73 Plan kimlik çakışması: tek `done` 9 maddeyi 'bitti' işaretliyordu (ölçüldü, düzeltildi)",
+   "kaynak": "dosya:tools/PlanTool.kt#buildRoots",
+   "kanit": "PlanIdUniquenessTest 4 vaka; .121 CI yeşil"
+  },
+  {
    "baslik": "g54 GuestDistro arayüzü: 49 apk referansı tek seçim noktasından (Alpine davranışı birebir)",
    "kaynak": "dosya:sandbox/GuestDistro.kt",
    "kanit": "DistroTest 8 vaka; .119 CI yeşil"
@@ -427,12 +432,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.119 / 37199",
+   "deger": "1.15-ozel.121 / 37201",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45937251 bayt",
+   "deger": "45937207 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {
