@@ -14,6 +14,26 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g76 Üye sağlığı: SESSİZ→model değiştir, BOZUK→biçim düzelt, YAVAŞ→sırala; çoğunluk düşerse durdur (neden yazılır)",
+   "kaynak": "dosya:agent/team/MemberHealth.kt",
+   "kanit": "MemberHealthTest 10 vaka; .133 CI yeşil"
+  },
+  {
+   "baslik": "g79 Karşılaştırma raporu: üye blokları + hemfikir/ayrışan + karar/dayanak/ölçülmeyen; kanıtsız görüş dayanağa katılmaz",
+   "kaynak": "dosya:agent/team/TeamReport.kt",
+   "kanit": "TeamReportTest 9 vaka; .133 CI yeşil"
+  },
+  {
+   "baslik": "g78 Görev çipinde yüzde: '12/23 · %52' + diyalog başlığı (tr/en)",
+   "kaynak": "dosya:ui/chat/TaskPlanChip.kt",
+   "kanit": "ceviri kapısı yeşil; .129 CI yeşil"
+  },
+  {
+   "baslik": "Test dersi: (a) MemberHealth beklentisi 1/3 olmalıydı, (b) Java \\w ASCII — 'Ayşe' eşleşmiyor, [^*] kullan",
+   "kaynak": "MemberHealthTest/TeamReportTest",
+   "kanit": "2 kırmızı tur sonrası .133 yeşil"
+  },
+  {
    "baslik": "g68 ilk yarısı: apt'nin /dev/pts engeli ÇÖZÜLDÜ — `-o APT::Command::Debian::No-Pty=true` (ölçüm: jq 5 sn'de kuruldu); java'nın /proc engeli cihazda doğrulanacak",
    "kaynak": "dosya:docs/ozel/OLCUM-UBUNTU-2026-12-06.md + sandbox/UbuntuSetup.kt#APT_FLAGS",
    "kanit": "UbuntuSetupTest 14 vaka; ölçüm tablosu satır 8-12"
@@ -462,12 +482,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.126 / 37206",
+   "deger": "1.15-ozel.133 / 37213",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45944511 bayt",
+   "deger": "45944731 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

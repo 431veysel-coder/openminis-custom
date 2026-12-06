@@ -105,6 +105,11 @@
    "bytes": 45944511,
    "delta": 0,
    "delta_neden": "g57 Ubuntu apt yolu cekirdegi (+0 bayt)"
+  },
+  "1.15-ozel.133": {
+   "bytes": 45944731,
+   "delta": 220,
+   "delta_neden": "g76 uye sagligi + g79 karsilastirma raporu + g78 yuzde (+220 bayt)"
   }
  },
  "gomulu_izinli": [
