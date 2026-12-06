@@ -57,7 +57,8 @@ class TeamReportTest {
         val md = report(listOf(outcome("Ayşe"), outcome("Mehmet"))).toMarkdown()
         assertTrue(md.contains("**Ayşe** — Denetçi"))
         assertTrue(md.contains("**Mehmet** — Denetçi"))
-        assertEquals("iki blok başlığı", 2, Regex("\\*\\*\\w+\\*\\* —").findAll(md).count())
+        // \w ASCII'dir: "Ayşe" gibi adlarda ş eşleşmez. [^*] kullan.
+        assertEquals("iki blok başlığı", 2, Regex("\\*\\*[^*]+\\*\\* —").findAll(md).count())
     }
 
     @Test
