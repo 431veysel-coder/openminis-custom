@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g55 Ubuntu kök imajı: 3 kanonik URL, ölçülmüş boyut+SHA256, kısmi indirme kararı",
+   "kaynak": "dosya:sandbox/UbuntuImage.kt",
+   "kanit": "UbuntuImageTest 10 vaka; .122 CI yeşil"
+  },
+  {
    "baslik": "g73 Plan kimlik çakışması: tek `done` 9 maddeyi 'bitti' işaretliyordu (ölçüldü, düzeltildi)",
    "kaynak": "dosya:tools/PlanTool.kt#buildRoots",
    "kanit": "PlanIdUniquenessTest 4 vaka; .121 CI yeşil"
@@ -432,12 +437,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.121 / 37201",
+   "deger": "1.15-ozel.122 / 37202",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45937207 bayt",
+   "deger": "45937203 bayt",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

@@ -90,6 +90,11 @@
    "bytes": 45937207,
    "delta": -44,
    "delta_neden": "g73 plan kimlik cakismasi duzeltmesi (-44 bayt)"
+  },
+  "1.15-ozel.122": {
+   "bytes": 45937203,
+   "delta": -4,
+   "delta_neden": "g55 Ubuntu imaj cekirdegi (kaynak+SHA256+kismi devam) (-4 bayt)"
   }
  },
  "gomulu_izinli": [
