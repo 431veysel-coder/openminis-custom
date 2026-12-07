@@ -2341,6 +2341,7 @@
     <string name="teams_section_identity">Ad</string>
     <string name="teams_name_label">Ekip adı</string>
     <string name="teams_section_members">Üyeler</string>
+    <string name="team_member_detail">Üye ayrıntısı</string>
     <string name="teams_members_footer">Her üye kendi modelini korur. Orkestratör adımları dağıtır, her üye kendi adımını tam araç kemeriyle (shell, tarayıcı, dosyalar, MCP) yapar, orkestratör sonucu raporlamadan önce kontrol eder.</string>
     <string name="teams_need_members">Ekibin çalışabilmesi için en az %1$d üye gerekir.</string>
     <string name="teams_add_member">Üye ekle</string>

@@ -3175,6 +3175,7 @@
     <string name="teams_section_identity">Name</string>
     <string name="teams_name_label">Team name</string>
     <string name="teams_section_members">Members</string>
+    <string name="team_member_detail">Member details</string>
     <string name="teams_members_footer">Every member keeps its own model. The orchestrator hands out steps, each member does its own with the full tool belt (shell, browser, files, MCP), and the orchestrator checks the result before reporting.</string>
     <string name="teams_need_members">A team needs at least %1$d members before it can be run.</string>
     <string name="teams_add_member">Add member</string>

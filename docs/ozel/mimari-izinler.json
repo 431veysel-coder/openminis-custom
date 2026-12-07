@@ -23,5 +23,10 @@
   "allow": 25,
   "why": "g30/g61/g107 rotalari + g94 canli defter",
   "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/ui/team/TeamEditorScreen.kt": {
+  "allow": 60,
+  "why": "g103 kadro denetimi + g104 uye ayrinti giris noktasi",
+  "until": "2027-01-15"
  }
 }

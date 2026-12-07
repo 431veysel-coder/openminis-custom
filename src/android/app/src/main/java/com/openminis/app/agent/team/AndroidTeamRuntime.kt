@@ -339,7 +339,11 @@ object TeamRunner {
             AppLogger.info("TeamRunner", "run failed: ${e.message}")
             return@withContext Outcome(false, "Team run failed: ${e.message}", null)
         }
-        Outcome(ok = outcome.satisfied && outcome.verified, output = format(outcome), teamOutcome = outcome)
+        // [g101 · 2026-12-07] Aşama özeti rapora girer: "hangi aşamada kaldı"
+        // sorusunun cevabı raporun içinde olsun (kullanıcı ekran açmasın).
+        val pipelineLine = com.openminis.app.agent.team.PipelineStore.summary(team.name)
+        val body = format(outcome) + if (pipelineLine != null) "\nSTAGES: $pipelineLine" else ""
+        Outcome(ok = outcome.satisfied && outcome.verified, output = body, teamOutcome = outcome)
     }
 
     /**

@@ -33,7 +33,7 @@ data class TeamOutcome(
     /** Set when the loop stopped on a limit rather than on success. */
     val stoppedBy: StopReason? = null,
 ) {
-    enum class StopReason { ROUNDS, TIME, STALLS, NO_PLAN, ABORTED }
+    enum class StopReason { ROUNDS, TIME, STALLS, NO_PLAN, ABORTED, BUDGET }
 }
 
 /**
@@ -74,6 +74,16 @@ class TeamLoop(
     private val runner: TeamWorkerRunner,
     private val budget: TeamBudget = TeamBudget(),
     private val clock: () -> Long = System::currentTimeMillis,
+    /**
+     * [g102 · 2026-12-07] Jeton tavanı. Ölçülen arıza: `RunLedger` konsey
+     * yolunda vardı ama **handoff yolunda yoktu** — beş üyeli bir handoff
+     * koşusu tavan olmadan istediği kadar jeton harcayabiliyordu.
+     *
+     * Ölçüm dürüst: `MemberResult` jeton taşımıyor, bu yüzden harcama
+     * **tahmin** edilir (karakter/4). Tahmin olduğu raporda yazar;
+     * ölçülmüş sayı gibi sunulmaz.
+     */
+    private val tokenCeiling: Int = com.openminis.app.agent.team.RunLedger.DEFAULT_CEILING,
 ) {
 
     suspend fun run(
@@ -94,6 +104,8 @@ class TeamLoop(
             return TeamOutcome(answer, false, false, 0, 0, 0, events, TeamOutcome.StopReason.NO_PLAN)
         }
 
+        // [g101 · 2026-12-07] Aşama takibi — gerçek kontrol noktalarından.
+        var pipe = com.openminis.app.agent.team.PipelineStore.begin(teamName, task)
         val startedAt = clock()
         val stallTracker = StallTracker(budget.maxStalls)
         val names = members.map { it.name }
@@ -108,6 +120,12 @@ class TeamLoop(
             emit(TeamEvent.Finished(answer, rejected = true))
             return TeamOutcome(answer, false, false, 0, 0, 0, events, TeamOutcome.StopReason.NO_PLAN)
         }
+
+        pipe = com.openminis.app.agent.team.PipelineStore.plan(
+            teamName, pipe, "plan: ${ledger.plan.size} adım",
+        )
+
+        val tokenLedger = com.openminis.app.agent.team.RunLedger(ceiling = tokenCeiling)
 
         var lastInstruction: String? = null
         var lastResult: String? = null
@@ -160,7 +178,13 @@ class TeamLoop(
                 val deliverable = lastResult.orEmpty()
                 val verification = verify(task, deliverable)
                 emit(TeamEvent.Verification(verification.verified, verification.missing))
+                // [g101] TEST aşaması = gerçek doğrulama. Doğrulanmadıysa FAILED
+                // ve gerekçesi yazılır (Pipeline kuralı: gerekçesiz kırmızı yok).
+                pipe = com.openminis.app.agent.team.PipelineStore.test(
+                    teamName, pipe, verification.verified, verification.missing,
+                )
                 if (verification.verified) {
+                    pipe = com.openminis.app.agent.team.PipelineStore.report(teamName, pipe, deliverable)
                     emit(TeamEvent.Finished(deliverable, rejected = false))
                     return TeamOutcome(
                         deliverable, true, true, round, stalls, replans, events,
@@ -179,6 +203,21 @@ class TeamLoop(
                 val result = runner.run(member, lastInstruction.orEmpty(), round)
                 lastResult = result.summary.ifBlank { "(no output)" }
                 emit(TeamEvent.Answered(member.name, lastResult, round))
+            // [g102] Turun tahmini harcaması (girdi + çıktı, karakter/4).
+            val spent = (effective.length + lastResult.length) / 4
+            val decision = tokenLedger.charge(
+                com.openminis.app.agent.team.RunLedger.Spend(spent, by = "${member.name} · tur $round"),
+            )
+            if (decision.state == com.openminis.app.agent.team.RunLedger.State.WARN) {
+                emit(TeamEvent.Stalled(0, "jeton uyarısı: ${tokenLedger.spent}/$tokenCeiling", round))
+            }
+            if (decision.state == com.openminis.app.agent.team.RunLedger.State.STOP) {
+                val answer = lastResult ?: "Token ceiling reached."
+                emit(TeamEvent.Finished(answer, rejected = true))
+                return TeamOutcome(
+                    answer, false, false, round, stalls, replans, events, TeamOutcome.StopReason.BUDGET,
+                )
+            }
                 continue
             }
 
@@ -223,6 +262,16 @@ class TeamLoop(
             lastInstruction = effective
             lastResult = result.summary.ifBlank { "(no output)" }
             emit(TeamEvent.Answered(member.name, lastResult, round))
+            // [g101] Gerçek kontrol noktası: bir üye turu çalıştı ve çıktı verdi.
+            if (pipe.step(Pipeline.Stage.RESEARCH).status == Pipeline.Status.PENDING) {
+                pipe = com.openminis.app.agent.team.PipelineStore.research(
+                    teamName, pipe, "${member.name}: ${lastResult.take(80)}",
+                )
+            }
+            pipe = com.openminis.app.agent.team.PipelineStore.code(
+                teamName, pipe, "${member.name} · tur $round",
+                skipped = false,
+            )
         }
 
         val answer = lastResult ?: "Round budget reached before the task was finished."

@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Unarchive
@@ -77,6 +78,10 @@ fun TeamEditorScreen(
     var team by remember(teamId) { mutableStateOf(TeamStore.get(context, teamId)) }
     var dirty by remember(teamId) { mutableStateOf(false) }
     var memberDialog by remember { mutableStateOf<TeamMember?>(null) }
+    // [g104 · 2026-12-07] Üye ayrıntısı. Veri vardı (model, kural, araç,
+    // karne) ama yalnız konsey ekranında çiziliyordu; handoff modunda hiçbir
+    // yerde görünmüyordu.
+    var detailMember by remember { mutableStateOf<TeamMember?>(null) }
     var editingMemberIndex by remember { mutableStateOf(-1) }
     // [37060] The mode picker. A dialog rather than a dropdown because each mode
     // needs a sentence of explanation — a row that says only "Council" leaves the
@@ -112,6 +117,14 @@ fun TeamEditorScreen(
     fun persist(next: Team) {
         team = TeamStore.save(context, next)
         dirty = true
+    }
+
+    detailMember?.let { m ->
+        com.openminis.app.ui.team.MemberDetailSheet(
+            member = m,
+            score = null,
+            onDismiss = { detailMember = null },
+        )
     }
 
     SettingsScaffold(
@@ -195,6 +208,29 @@ fun TeamEditorScreen(
                 )
             }
 
+            // [g103 · 2026-12-07] Kadro denetimi. Ölçülen arıza: RosterAudit
+            // çekirdeği yazıldı (rol çakışması, model yok, kural yok) ama
+            // HİÇBİR yerden çağrılmadı — R8 attı. Ölçülen koşuda üç üye aynı
+            // roldeydi ve `unanimous 5` tek görüşü fikir birliği gibi gösterdi.
+            run {
+                val findings = remember(current.members) {
+                    com.openminis.app.agent.team.RosterAudit(current.members).run()
+                }
+                if (findings.isNotEmpty()) {
+                    SettingsSection(
+                        header = stringResource(R.string.teams_section_members),
+                    ) {
+                        findings.forEachIndexed { i, f ->
+                            SettingsRow(
+                                title = f.message,
+                                subtitle = f.suggestion,
+                                showDivider = i != findings.lastIndex,
+                            )
+                        }
+                    }
+                }
+            }
+
             SettingsSection(
                 header = stringResource(R.string.teams_section_members),
                 footer = if (current.members.size < Team.MIN_MEMBERS) {
@@ -247,6 +283,14 @@ fun TeamEditorScreen(
                             showDivider = index < current.members.lastIndex,
                             trailing = {
                                 Row {
+                                    // [g104] Ayrıntı: düzenlemeye girmeden
+                                    // "bu kim, neyle çalışıyor" cevabı.
+                                    IconButton(onClick = { detailMember = member }) {
+                                        Icon(
+                                            Icons.Outlined.Info,
+                                            contentDescription = stringResource(R.string.team_member_detail),
+                                        )
+                                    }
                                     // [EYS · §22.1] Arşivle / geri al: kayıt
                                     // korunur, kadro dışına çıkar.
                                     IconButton(onClick = {
