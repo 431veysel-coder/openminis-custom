@@ -43,7 +43,7 @@
    ]
   },
   {
-   "title": "Paket 3 — Altyapı + kalite (8)",
+   "title": "Paket 3 — Altyapı + kalite (7)",
    "kind": "main",
    "children": [
     {
@@ -72,10 +72,6 @@
     },
     {
      "title": "g71 Ceviri %87: eksik anahtar listesi + 4 dil",
-     "kind": "main"
-    },
-    {
-     "title": "g89 Hizli kapi: gate=fast (Preflight+Native+Compile ~5dk), gate=full yayin",
      "kind": "main"
     }
    ]
@@ -145,5 +141,5 @@
    ]
   }
  ],
- "count": 30
+ "count": 29
 }

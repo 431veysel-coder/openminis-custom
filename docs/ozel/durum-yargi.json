@@ -14,6 +14,11 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g89 gate=fast: Preflight+Native+Compile ~4.5dk · gate=full 16.8dk. Ölçüm: lint 669s (11dk) en pahalı iş; son 7 kırmızının 6'sı Compile'ın yakaladığı tip hatasıydı, lint hiçbirini yakalamadı.",
+   "kaynak": "dosya:.github/workflows/apk.yml",
+   "kanit": ".149 koşu 47719189602: 4dk31sn, lint/unit/apk skipped, Compile 201s yeşil"
+  },
+  {
    "baslik": "g87/g88 Ekip panosu ekranı: üye izleri + canlı sohbet tek ekranda; TeamBoardStore (halka tampon 600/300, taşma sayılır, diskte maskeleme)",
    "kaynak": "dosya:ui/team/TeamBoardScreen.kt + agent/team/TeamBoardStore.kt",
    "kanit": "APK +19 800 bayt (R8 artık ölü koda düşürmüyor); .148 CI yeşil"
@@ -544,6 +549,11 @@
   }
  ],
  "kararlar": [
+  {
+   "karar": "SIRALI TEK GOREV (T1-T6): derleme biter -> siradaki tek gorev -> yap -> derle. Toplu paket kuralinin yerine gecer.",
+   "gerekce": "Kirmizida hangi is oldugu kesin, her turda kurulabilir APK, tek commit'e revert. Bedel: ~6.3 saat CI, acikca kabul edildi.",
+   "kaynak": "docs/ozel/CALISMA-KURALI-SIRALI.md"
+  },
   {
    "karar": "Sohbet özeti yerine kaynaktan üretilen durum defteri",
    "neden": "özet olguyu yargıya karıştırıyor, sayı unutuluyor; defter her hafta yeniden üretilebilir"

@@ -19,7 +19,7 @@
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
 - Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı — `ResponseCompare: Jaccard esleme, karsi oy, sessiz, kanitli; 5 te`
 - Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
-_(+116 satır daha — DURUM.json'da)_
+_(+121 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
@@ -30,7 +30,7 @@ _(+116 satır daha — DURUM.json'da)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
 - Görev geri dönüşleri: yapılan işin geri alınabilmesi  · _(defterde açık)_
-_(+29 satır daha — DURUM.json'da)_
+_(+26 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -76,6 +76,7 @@ _(+2 satır daha — DURUM.json'da)_
 _(+2 satır daha — DURUM.json'da)_
 
 ## Kararlar
+- SIRALI TEK GOREV (T1-T6): derleme biter -> siradaki tek gorev -> yap -> derle. Toplu paket kuralinin yerine gecer. — _neden:_ 
 - Sohbet özeti yerine kaynaktan üretilen durum defteri — _neden:_ özet olguyu yargıya karıştırıyor, sayı unutuluyor; defter her hafta yeniden üretilebilir
 - Üye silinmez, arşivlenir — _neden:_ karne/görev kayıtları üye ADINA bağlı; silmek onları sahipsiz bırakır
 - Ekip çoğaltmada pano kopyalanmaz — _neden:_ eski pano eski ekibin geçmişi
