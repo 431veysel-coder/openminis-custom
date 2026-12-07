@@ -262,9 +262,9 @@ internal class FreshProcessShell(
             cmd.add("-i")
             cmd.add(com.openminis.app.sandbox.TermuxLayer.NON_ROOT_IDENTITY)
         } else {
-            cmd.add("-0")
-        }
-        cmd.add("--link2symlink")
+            }
+        // [g50 · 2026-12-06] argv TEK yerden: PRootArgv. Önce burada
+        // elle yazılıydı ve --kill-on-exit yalnız PRootKernel'e eklenmişti.\n        cmd.addAll(PRootArgv.COMMON)
         cmd.add("-r"); cmd.add(rootfsManager.rootfsDir.absolutePath)
         cmd.add("-b"); cmd.add("/dev")
         cmd.add("-b"); cmd.add("/proc")

@@ -793,8 +793,7 @@ object PRootKernel {
             cmd.add(com.openminis.app.sandbox.TermuxLayer.NON_ROOT_IDENTITY)
         } else {
             // Run as fake root (uid 0)
-            cmd.add("-0")
-        }
+            }
 
         // T141: Translate hardlink() syscalls to symlink(). Android's /data
         // (ext4/F2FS as mounted by zygote) refuses cross-directory hardlinks
@@ -804,14 +803,14 @@ object PRootKernel {
         // hardlinking ar/ld/nm/strip → busybox; without this flag every such
         // install fails with "Permission denied". Symlinks are functionally
         // equivalent for the apk consumer.
-        cmd.add("--link2symlink")
+        // [g50 · 2026-12-06] Ortak bayraklar tek kaynaktan.
+        cmd.addAll(PRootArgv.COMMON)
 
         // [g45 · 2026-12-05] Ana süreç ölürse konuğu da topla.
         // Ölçüm (aynı atadan gelen tall-1997/OpenMinis-Linux, PRootArgv.kt):
         // bayrak yoksa proot ölünce tracee'ler sahipsiz kalıyor; sonraki açılışta
         // hem bellek hem rootfs kilidi taşıyorlar. Tek bayrak, aynı semantik:
         // "proot çıkınca içindeki her şey çıkar".
-        cmd.add("--kill-on-exit")
 
         // Set rootfs
         cmd.add("-r")

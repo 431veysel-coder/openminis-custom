@@ -236,10 +236,8 @@ class PersistentShell(
 
         val cmd = mutableListOf<String>()
         cmd.add(rootfsManager.prootBinary.absolutePath)
-        cmd.add("-0")
-        // T141: see PRootKernel.buildProotCommand for rationale — translates
-        // hardlinks to symlinks so apk install of binutils/gcc works.
-        cmd.add("--link2symlink")
+        // T141+g50: argv tek yerden (PRootArgv); link2symlink + kill-on-exit birlikte.
+        cmd.addAll(PRootArgv.COMMON)
         cmd.add("-r")
         cmd.add(rootfsManager.rootfsDir.absolutePath)
         cmd.add("-b"); cmd.add("/dev")

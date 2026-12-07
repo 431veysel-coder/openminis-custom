@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Testler — 7489 birim testi
+# Testler — 7511 birim testi
 
 | | |
 |---|---|
-| Birim test dosyası | 861 |
-| Birim `@Test` | 7489 |
+| Birim test dosyası | 862 |
+| Birim `@Test` | 7511 |
 | Cihaz testi dosyası | 12 |
 | Cihaz `@Test` | 124 |
 
@@ -16,7 +16,7 @@
 | `provider` | 86 |
 | `data` | 83 |
 | `backup` | 53 |
-| `sandbox` | 51 |
+| `sandbox` | 52 |
 | `speech` | 31 |
 | `ozel` | 24 |
 | `service` | 23 |

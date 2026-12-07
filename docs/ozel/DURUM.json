@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T04:39:08Z",
+ "uretim": "2026-12-07T05:17:06Z",
  "kimlik": {
-  "surum": "1.15-ozel.153",
-  "versionCode": "37233",
+  "surum": "1.15-ozel.157",
+  "versionCode": "37237",
   "dal": "entegrasyon/urun-v2",
-  "head": "dbd2171",
-  "commit_sayisi": "495",
+  "head": "489b8f6",
+  "commit_sayisi": "499",
   "kirli": true,
-  "kirli_dosya": 16,
+  "kirli_dosya": 15,
   "apk_bayt": 45971975,
   "apk_surum": "1.15-ozel.148",
-  "test": 7489,
-  "test_dosya": 861
+  "test": 7511,
+  "test_dosya": 862
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."

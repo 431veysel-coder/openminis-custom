@@ -111,6 +111,16 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g90 · 2026-12-06] Dize dosyalari GERCEKTEN XML mi. .153'te '<' kacisi
     # yuzunden 5 dk compile yandi; 'ceviri' kapisi anahtar sayiyor, ayristirmiyor.
     "xml": ([sys.executable, "scripts/ozel/xml-kapi.py"], True),
+    # [g50 · 2026-12-06] proot argv tek kurucudan: kopya = eksik bayrak riski.
+    "proot-argv": ([sys.executable, "scripts/ozel/proot-argv-denetim.py"], True),
+    # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
+    # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
+    "ceviri-kapsam": (
+        [sys.executable, "scripts/ozel/ceviri-kapsam.py", "--min-tr", "85", "--min-other", "55"],
+        True,
+    ),
+    # [g49 · 2026-12-06] Mimari circir: yeni dosya <=800 satir, baseline kuculur.
+    "mimari": ([sys.executable, "scripts/ozel/mimari-cirici.py"], True),
     "sayi": ([sys.executable, "scripts/ozel/plan-uret.py", "--check"], True),
     # [g86 · 2026-12-06] Bolme/paketleme kurali P1-P7: sahipsiz is, kapasite,
     # denge, essiz kimlik. Kural belgesi: docs/ozel/YONLENDIRME-VE-PAKETLEME.md
