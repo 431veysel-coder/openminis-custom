@@ -1,43 +1,15 @@
 {
  "roots": [
   {
-   "title": "Paket 2 — Arayüz (9)",
+   "title": "Paket 2 — Arayüz (2)",
    "kind": "main",
    "children": [
-    {
-     "title": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
-     "kind": "main"
-    },
-    {
-     "title": "g42 Alt ajanı canlı ekip panosunda göster",
-     "kind": "main"
-    },
-    {
-     "title": "g60 U2 ChatSubAgentBar: alt ajan canli cubugu (g42 ile)",
-     "kind": "main"
-    },
     {
      "title": "g61 U3 UsageTrendChart + jeton atfi (kime kac jeton)",
      "kind": "main"
     },
     {
      "title": "g62 U4 GoalSheet: hedef + duraklat/devam",
-     "kind": "main"
-    },
-    {
-     "title": "g64 U6 ModelBrandResolver: tek renk/ikon kaynagi",
-     "kind": "main"
-    },
-    {
-     "title": "g65 U7 LogcatPanelScreen: uygulama ici logcat",
-     "kind": "main"
-    },
-    {
-     "title": "g66 U8 SoulPromptEditorScreen",
-     "kind": "main"
-    },
-    {
-     "title": "g67 U9 LifecycleHooksScreen: acilis/kapanis betigi",
      "kind": "main"
     }
    ]
@@ -141,5 +113,5 @@
    ]
   }
  ],
- "count": 29
+ "count": 22
 }

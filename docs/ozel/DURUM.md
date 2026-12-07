@@ -19,7 +19,7 @@
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
 - Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı — `ResponseCompare: Jaccard esleme, karsi oy, sessiz, kanitli; 5 te`
 - Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
-_(+121 satır daha — DURUM.json'da)_
+_(+128 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
@@ -30,7 +30,7 @@ _(+121 satır daha — DURUM.json'da)_
 - Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
 - Görev geri dönüşleri: yapılan işin geri alınabilmesi  · _(defterde açık)_
-_(+26 satır daha — DURUM.json'da)_
+_(+19 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_

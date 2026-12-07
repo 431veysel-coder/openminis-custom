@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T00:05:20Z",
+ "uretim": "2026-12-07T00:50:04Z",
  "kimlik": {
-  "surum": "1.15-ozel.149",
-  "versionCode": "37229",
+  "surum": "1.15-ozel.152",
+  "versionCode": "37232",
   "dal": "entegrasyon/urun-v2",
-  "head": "aafbc29",
-  "commit_sayisi": "490",
-  "kirli": true,
-  "kirli_dosya": 1,
+  "head": "20ea1c9",
+  "commit_sayisi": "494",
+  "kirli": false,
+  "kirli_dosya": 0,
   "apk_bayt": 45971975,
   "apk_surum": "1.15-ozel.148",
-  "test": 7450,
-  "test_dosya": 859
+  "test": 7461,
+  "test_dosya": 860
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -160,6 +160,12 @@
    "kanit": "kismi: HardwarePanelScreen uye tablosu (tur, calisan/toplam, jeton, arac adi)"
   },
   {
+   "id": "g32",
+   "baslik": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
+   "kaynak": "defter:g32",
+   "kanit": "DurumModel+DurumScreen, assets/durum.json, durum-asset kapisi; 11 test; .150 fast yesil"
+  },
+  {
    "id": "g34",
    "baslik": "g34 Alt ajan ara-not kancası: araç sonrası otomatik workspace satırı",
    "kaynak": "defter:g34",
@@ -200,6 +206,12 @@
    "baslik": "g41 HelperRunner bütçesini WorkerSpec'e taşı (%85 oranı tek yerde)",
    "kaynak": "defter:g41",
    "kanit": "ContextThresholds.WRAPUP turetiliyor; HelperRunner sabitleri WorkerSpec'ten; .143 yesil"
+  },
+  {
+   "id": "g42",
+   "baslik": "g42 Alt ajanı canlı ekip panosunda göster",
+   "kaynak": "defter:g42",
+   "kanit": "ChatSubAgentBar alt ajan seridi; .150 fast yesil"
   },
   {
    "id": "g45",
@@ -272,6 +284,36 @@
    "baslik": "U1 AgentSteeringQueue: kosarken yonlendirme (akis kesilmez)",
    "kaynak": "defter:g59",
    "kanit": "SteeringQueue 10 test + ChatViewModel turn>0 drain + bitiste kalan not kendi turu; .118 CI yesil"
+  },
+  {
+   "id": "g60",
+   "baslik": "U2 ChatSubAgentBar: alt ajan canli cubugu (g42 ile)",
+   "kaynak": "defter:g60",
+   "kanit": "AgentJobRegistry.activeChildren ile canli cubuk, sohbette bagli; .150 fast yesil"
+  },
+  {
+   "id": "g64",
+   "baslik": "U6 ModelBrandResolver: tek renk/ikon kaynagi",
+   "kaynak": "defter:g64",
+   "kanit": "ModelBrandResolver (saglayici>model, bilinmeyen NOTR); 5 test; .150 fast yesil"
+  },
+  {
+   "id": "g65",
+   "baslik": "U7 LogcatPanelScreen: uygulama ici logcat",
+   "kaynak": "defter:g65",
+   "kanit": "LogcatPanelScreen (logcat -d -t 400, iki eksen suzgec); .151 fast yesil"
+  },
+  {
+   "id": "g66",
+   "baslik": "U8 SoulPromptEditorScreen",
+   "kaynak": "defter:g66",
+   "kanit": "SoulPromptEditorScreen (tam ekran+onizleme+sini ruyarisi); .152 fast yesil"
+  },
+  {
+   "id": "g67",
+   "baslik": "U9 LifecycleHooksScreen: acilis/kapanis betigi",
+   "kaynak": "defter:g67",
+   "kanit": "LifecycleHooks+ekran+MinisApp baglantisi (8sn tavan, varsayilan kapali); .151 fast yesil"
   },
   {
    "id": "g69",
@@ -805,11 +847,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
-   "kaynak": "defter:g32",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
    "kaynak": "defter:g33",
    "neden": "defterde açık"
@@ -817,11 +854,6 @@
   {
    "baslik": "g37 Alpine/Termux denetimi (dar kapsam: TermuxLayer+RootfsManager+apk.yml)",
    "kaynak": "defter:g37",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g42 Alt ajanı canlı ekip panosunda göster",
-   "kaynak": "defter:g42",
    "neden": "defterde açık"
   },
   {
@@ -850,11 +882,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "U2 ChatSubAgentBar: alt ajan canli cubugu (g42 ile)",
-   "kaynak": "defter:g60",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "U3 UsageTrendChart + jeton atfi (kime kac jeton)",
    "kaynak": "defter:g61",
    "neden": "defterde açık"
@@ -867,26 +894,6 @@
   {
    "baslik": "U5 ProgressiveTrim: kademeli budama",
    "kaynak": "defter:g63",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U6 ModelBrandResolver: tek renk/ikon kaynagi",
-   "kaynak": "defter:g64",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U7 LogcatPanelScreen: uygulama ici logcat",
-   "kaynak": "defter:g65",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U8 SoulPromptEditorScreen",
-   "kaynak": "defter:g66",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U9 LifecycleHooksScreen: acilis/kapanis betigi",
-   "kaynak": "defter:g67",
    "neden": "defterde açık"
   },
   {
