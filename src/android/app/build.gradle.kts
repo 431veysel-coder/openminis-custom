@@ -63,7 +63,7 @@ android {
         // anything at or below 37013 would leave those installs unable to
         // update, forever.
         // 37030, not 37029. 11.2 shipped with 37029 (release
-        // v1.15-ozel.11.2, asset build37029), so the merged release has to sit
+        // v1.15-ozel.12.2, asset build37029), so the merged release has to sit
         // above it: a number must never describe two binaries, and an install
         // carrying 37029 can only ever update upward. The earlier assumption
         // that 37029 was free came from the branch, before main's release was
@@ -112,7 +112,7 @@ android {
         // [37176] Koşular ekranı: "şu anda çalışan" bitmiş koşuyu da listeliyordu.
         // [37177] Üye metni tur içinde aranır — araçla biten tur "boş cevap" sayılmaz.
         // [37178] Ekip: eşzamanlılık ayarı + rol kataloğu + kurallar.
-        versionCode = 37242
+        versionCode = 37243
         versionName = "1.15-ozel.162"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

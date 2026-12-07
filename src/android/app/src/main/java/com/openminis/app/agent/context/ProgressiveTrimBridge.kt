@@ -1,7 +1,7 @@
 package com.openminis.app.agent.context
 
 import com.openminis.app.data.model.LLMMessage
-import com.openminis.app.data.model.Role
+
 
 /**
  * [2026-12-07 · g93] **Kademeli budama → mevcut planlayıcıya köprü.**
@@ -56,7 +56,7 @@ object ProgressiveTrimBridge {
         val seen = HashSet<String>()
         var changed = 0
         val out = messages.map { m ->
-            val isTool = m.role == Role.TOOL || m.content.startsWith("<tool_result")
+            val isTool = m.role == LLMMessage.Role.TOOL || m.content.startsWith("<tool_result")
             if (!isTool || m.content.length <= headKeep * 2) return@map m
 
             // Kademe 2: aynı aracın aynı sonucu tekrar geldiyse gövde tekrarı.
