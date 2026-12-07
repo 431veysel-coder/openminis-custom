@@ -265,6 +265,7 @@ object Routes {
     /** [g32 · 2026-12-06] DURUM defteri (assets anlık görüntüsü). */
     const val DURUM = "durum"
     const val LOGCAT = "logcat"
+    const val SOUL_EDITOR = "soul_editor"
     const val LIFECYCLE_HOOKS = "lifecycle_hooks"
 
     /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti tek panoda. */
@@ -1759,6 +1760,7 @@ fun AppNavigation(
         composable(Routes.SOUL) {
             com.openminis.app.ui.settings.SoulSettingsScreen(
                 onBack = { navController.safePopBackStack() },
+                onOpenEditor = { navController.safeNavigate(Routes.SOUL_EDITOR) },
             )
         }
 
@@ -2018,6 +2020,13 @@ fun AppNavigation(
             val auditId = backStackEntry.arguments?.getString("auditId") ?: return@composable
             com.openminis.app.ui.settings.ConfigAuditDetailScreen(
                 entryId = auditId,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g66 · 2026-12-06] SOUL gövdesi tam ekran düzenleyici.
+        composable(Routes.SOUL_EDITOR) {
+            com.openminis.app.ui.settings.SoulPromptEditorScreen(
                 onBack = { navController.safePopBackStack() },
             )
         }

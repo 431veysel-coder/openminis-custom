@@ -3723,4 +3723,11 @@
     <string name="hooks_test">Test et</string>
     <string name="hooks_output">Son çıktı</string>
     <string name="hooks_stop_caveat">Kapanış kancası "en iyi gayret"tir: Android süreci öldürebilir, bu yüzden çalıştı garantisi yoktur.</string>
+    <string name="soul_editor_title">SOUL metni</string>
+    <string name="soul_editor_body">Kişilik gövdesi (Markdown)</string>
+    <string name="soul_editor_counts">%1$d satır · %2$d karakter</string>
+    <string name="soul_editor_long">Uzun metin: %1$d karakter fazla — her turda jeton ödenir</string>
+    <string name="soul_editor_saved">Kaydedildi</string>
+    <string name="soul_editor_preview">İsteme giren ilk satırlar</string>
+    <string name="soul_editor_open">Metni düzenle (tam ekran)</string>
 </resources>

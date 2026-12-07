@@ -93,7 +93,11 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SoulSettingsScreen(onBack: () -> Unit) {
+fun SoulSettingsScreen(
+    onBack: () -> Unit,
+    /** [g66 · 2026-12-06] Tam ekran metin düzenleyici. */
+    onOpenEditor: () -> Unit = {},
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -373,6 +377,11 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
                     minHeight = 240.dp,
                 )
                 Spacer(Modifier.height(6.dp))
+                // [g66 · 2026-12-06] Küçük alanda 40 satırlık kişilik yazmak
+                // işkence; tam ekran düzenleyiciye köprü.
+                androidx.compose.material3.TextButton(onClick = onOpenEditor) {
+                    Text(stringResource(R.string.soul_editor_open))
+                }
                 val isOverLimit = bodyLimitCheck.isOverLimit
                 val warnColor: Color =
                     if (isOverLimit) Color(0xFFFF3B30)
