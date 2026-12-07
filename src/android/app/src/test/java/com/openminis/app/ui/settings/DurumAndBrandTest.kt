@@ -59,7 +59,7 @@ class DurumAndBrandTest {
 
     @Test
     fun `uzun bolum kirpilir ve kirpma gorunur`() {
-        val many = (1..60).joinToString(",") { "\"i$i\"" }
+        val many = (1..60).joinToString(",") { i -> "\"i$i\"" }
         val d = DurumModel.parse("""{"testler":[$many]}""", maxLines = 5)
         val s = d.sections.first { it.key == "testler" }
         assertEquals(60, s.total)
@@ -69,7 +69,7 @@ class DurumAndBrandTest {
 
     @Test
     fun `ilk bes bolum daha az kirpilir`() {
-        val many = (1..60).joinToString(",") { "\"i$i\"" }
+        val many = (1..60).joinToString(",") { i -> "\"i$i\"" }
         val d = DurumModel.parse("""{"bitti":[$many]}""", maxLines = 5)
         val s = d.sections.first { it.key == "bitti" }
         assertTrue("bitti asla 5 satıra inmez", s.lines.size >= 40)

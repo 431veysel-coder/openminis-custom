@@ -64,7 +64,9 @@ class Package4Test {
         val J = com.openminis.app.agent.undo.UndoJournal
         val entries = listOf(
             J.record("/a", null, "x", "w", 1),
-            J.Entry("/b", J.Kind.DELETE, null, "x", 2, "d"),
+            com.openminis.app.agent.undo.UndoJournal.Entry(
+                "/b", J.Kind.DELETE, null, "x", 2, "d",
+            ),
         )
         assertTrue(J.summary(entries).contains("1 geri alınabilir"))
         assertEquals("bu turda yazma yok", J.summary(emptyList()))
