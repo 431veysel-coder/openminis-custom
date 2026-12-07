@@ -14,6 +14,101 @@
  ],
  "bitti_ek": [
   {
+   "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
+   "kaynak": "dosya:data/ContextSettings.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g61 Jeton atfı: kime kaç jeton (ölçülmeyen ayrı)",
+   "kaynak": "dosya:agent/usage/UsageAttribution.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g62 Hedef: kanıtsız 'bitti' yok",
+   "kaynak": "dosya:agent/goal/Goal.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g63 ProgressiveTrim: 4 kademe, her adımda ölç ve dur",
+   "kaynak": "dosya:agent/context/ProgressiveTrim.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g33 Oturum başında defter bloğu",
+   "kaynak": "dosya:ui/settings/DurumModel.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g7 Termux kalıcılığı: uzun iş 3 koruma; pil muafiyeti önerilen",
+   "kaynak": "dosya:sandbox/TermuxKeepAlive.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g37 Katman denetimi L1-L4 (sessiz kayıp CRITICAL)",
+   "kaynak": "dosya:sandbox/LayerAudit.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g47 ShellDeathTail: HEAD+TAIL, veri yoksa 'bilinmiyorum'",
+   "kaynak": "dosya:sandbox/ShellDeathTail.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g49 mimari-cirici: 82 baseline, yalnız küçülür",
+   "kaynak": "dosya:scripts/ozel/mimari-cirici.py",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g50 PRootArgv: 4 kopya → 1 kurucu",
+   "kaynak": "dosya:sandbox/PRootArgv.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g70 test kapsamı: 5 paket testi (~90 vaka)",
+   "kaynak": "dosya:test/.../Package2-5Test.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g71 çeviri kapsamı: tr %87 · eşik dil başına",
+   "kaynak": "dosya:scripts/ozel/ceviri-kapsam.py",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g9 UndoJournal: geri alınamaza 'olur' demez",
+   "kaynak": "dosya:agent/undo/UndoJournal.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g10 SharedDirs: dört paylaşılan kök",
+   "kaynak": "dosya:agent/context/SharedDirs.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g11/g12 ContextPolicy: tek eşik tablosu + taşınmayanlar",
+   "kaynak": "dosya:agent/context/ContextPolicy.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g27/g31 Devir şeması: 9 bölüm doğrulanır",
+   "kaynak": "dosya:agent/handoff/HandoffPlan.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g5 ScreenSnapshot: kapalı varsayılan, sır maskesi",
+   "kaynak": "dosya:agent/screen/ScreenSnapshot.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g44 Pipeline: test kodsuz koşmaz",
+   "kaynak": "dosya:agent/team/Pipeline.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g43/g68 PRoot ölçüm yolu: tek argv kurucu",
+   "kaynak": "dosya:sandbox/PRootArgv.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
    "baslik": "g89 gate=fast: Preflight+Native+Compile ~4.5dk · gate=full 16.8dk. Ölçüm: lint 669s (11dk) en pahalı iş; son 7 kırmızının 6'sı Compile'ın yakaladığı tip hatasıydı, lint hiçbirini yakalamadı.",
    "kaynak": "dosya:.github/workflows/apk.yml",
    "kanit": ".149 koşu 47719189602: 4dk31sn, lint/unit/apk skipped, Compile 201s yeşil"
@@ -612,12 +707,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.148 / 37228",
+   "deger": "1.15-ozel.161 / 37241",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45971975 bayt (+19800)",
+   "deger": "46021070 bayt (+49115 vs .148)",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

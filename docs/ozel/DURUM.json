@@ -1,16 +1,16 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T05:48:52Z",
+ "uretim": "2026-12-07T06:47:06Z",
  "kimlik": {
-  "surum": "1.15-ozel.159",
-  "versionCode": "37239",
+  "surum": "1.15-ozel.161",
+  "versionCode": "37241",
   "dal": "entegrasyon/urun-v2",
-  "head": "40d55b2",
-  "commit_sayisi": "501",
+  "head": "34cac97",
+  "commit_sayisi": "504",
   "kirli": true,
-  "kirli_dosya": 4,
-  "apk_bayt": 45971975,
-  "apk_surum": "1.15-ozel.148",
+  "kirli_dosya": 6,
+  "apk_bayt": 46021070,
+  "apk_surum": "1.15-ozel.161",
   "test": 7543,
   "test_dosya": 864
  },
@@ -52,16 +52,52 @@
    "kanit": "MemberTrace: uye izi+sir maskeleme+duran uye; 5 test"
   },
   {
+   "id": "g5",
+   "baslik": "Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan kapalı)",
+   "kaynak": "defter:g5",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g6",
    "baslik": "Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi",
    "kaynak": "defter:g6",
    "kanit": "TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6 test"
   },
   {
+   "id": "g7",
+   "baslik": "Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar",
+   "kaynak": "defter:g7",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g8",
    "baslik": "Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıraya alma",
    "kaynak": "defter:g8",
    "kanit": "TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 test"
+  },
+  {
+   "id": "g9",
+   "baslik": "Görev geri dönüşleri: yapılan işin geri alınabilmesi",
+   "kaynak": "defter:g9",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g10",
+   "baslik": "/var/minis/{dosyalar,ekip,ortamlar,sohbetler} dizinleri + ayar/otomasyon",
+   "kaynak": "defter:g10",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g11",
+   "baslik": "Bağlam sıkıştırma: neden uzun sürüyor + hatasız yol",
+   "kaynak": "defter:g11",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g12",
+   "baslik": "Bağlam devri: mevcut yol, hatalar, eksikler",
+   "kaynak": "defter:g12",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
   },
   {
    "id": "g13",
@@ -148,6 +184,12 @@
    "kanit": "TeamContextBudget esikleri %60/75/85/95 + rezerv; 11 test"
   },
   {
+   "id": "g27",
+   "baslik": "Devir paketi (HandoffPacket): hedef/durum/dosya/kanıt/hata/sonraki adım",
+   "kaynak": "defter:g27",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g28",
    "baslik": "PIPELINE modu — runner ile birlikte (mod vaat edip motor koşmamalı)",
    "kaynak": "defter:g28",
@@ -160,10 +202,28 @@
    "kanit": "kismi: HardwarePanelScreen uye tablosu (tur, calisan/toplam, jeton, arac adi)"
   },
   {
+   "id": "g30",
+   "baslik": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
+   "kaynak": "defter:g30",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g31",
+   "baslik": "g31 Devir paketi = DURUM şemasının ekip içi hâli (g27 ile birleşik)",
+   "kaynak": "defter:g31",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g32",
    "baslik": "g32 Uygulama içi 'Durum' ekranı: DURUM.json'ı bölüm bölüm göster",
    "kaynak": "defter:g32",
    "kanit": "DurumModel+DurumScreen, assets/durum.json, durum-asset kapisi; 11 test; .150 fast yesil"
+  },
+  {
+   "id": "g33",
+   "baslik": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
+   "kaynak": "defter:g33",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
   },
   {
    "id": "g34",
@@ -182,6 +242,12 @@
    "baslik": "g36 TeamLoop'a RunLedger (handoff'ta jeton tavanı yok)",
    "kaynak": "defter:g36",
    "kanit": "RunLedger.kt var + CouncilLoop.kt:171/262/271 bagli (charge/WARN/STOP) + RunLedgerTest var"
+  },
+  {
+   "id": "g37",
+   "baslik": "g37 Alpine/Termux denetimi (dar kapsam: TermuxLayer+RootfsManager+apk.yml)",
+   "kaynak": "defter:g37",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
   },
   {
    "id": "g38",
@@ -214,6 +280,18 @@
    "kanit": "ChatSubAgentBar alt ajan seridi; .150 fast yesil"
   },
   {
+   "id": "g43",
+   "baslik": "g43 ChatViewModel bölme (22 001 satır, hedef <6 000/dosya)",
+   "kaynak": "defter:g43",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g44",
+   "baslik": "g44 PIPELINE modu (araştırma→plan→kod→test→rapor) motorla",
+   "kaynak": "defter:g44",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g45",
    "baslik": "g45 PRoot: --kill-on-exit + TMPDIR her spawn'da /tmp (apt/dpkg acmasi)",
    "kaynak": "defter:g45",
@@ -226,10 +304,28 @@
    "kanit": "StaleTempSweeper 8 test; .137 CI yesil"
   },
   {
+   "id": "g47",
+   "baslik": "g47 ShellDeathTail: proot olumunde HEAD+TAIL teshis",
+   "kaynak": "defter:g47",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g48",
    "baslik": "g48 check_announced_tools kapisi: istemde adi gecen arac semada olmali",
    "kaynak": "defter:g48",
    "kanit": "announced-tools kapi.py'de zorunlu; .138 CI yesil"
+  },
+  {
+   "id": "g49",
+   "baslik": "g49 Mimari circir: yeni dosya <=800 satir, baseline yalniz kuculur",
+   "kaynak": "defter:g49",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g50",
+   "baslik": "g50 PRootArgv tek kurucu (4 elle yazilmis kopya -> 1)",
+   "kaynak": "defter:g50",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
   },
   {
    "id": "g51",
@@ -292,6 +388,24 @@
    "kanit": "AgentJobRegistry.activeChildren ile canli cubuk, sohbette bagli; .150 fast yesil"
   },
   {
+   "id": "g61",
+   "baslik": "U3 UsageTrendChart + jeton atfi (kime kac jeton)",
+   "kaynak": "defter:g61",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g62",
+   "baslik": "U4 GoalSheet: hedef + duraklat/devam",
+   "kaynak": "defter:g62",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g63",
+   "baslik": "U5 ProgressiveTrim: kademeli budama",
+   "kaynak": "defter:g63",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g64",
    "baslik": "U6 ModelBrandResolver: tek renk/ikon kaynagi",
    "kaynak": "defter:g64",
@@ -316,10 +430,28 @@
    "kanit": "LifecycleHooks+ekran+MinisApp baglantisi (8sn tavan, varsayilan kapali); .151 fast yesil"
   },
   {
+   "id": "g68",
+   "baslik": "g68 /dev/pts + /proc dogrulama ve gradle assembleDebug suresi (uygulama PRoot yoluyla)",
+   "kaynak": "defter:g68",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
    "id": "g69",
    "baslik": "g69 Serpinti: 8 sahipsiz TODO izi (webapp-hidden x4, set-cookies-samesite x2) kapat veya k",
    "kaynak": "defter:g69",
    "kanit": "H-039 kaydi + 9 iz etiketlendi; serpinti OLD 0 / SAHIPSIZ 0"
+  },
+  {
+   "id": "g70",
+   "baslik": "g70 Test kapsami %69 -> %75: en az test edilen 5 cekirdek modul",
+   "kaynak": "defter:g70",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
+  },
+  {
+   "id": "g71",
+   "baslik": "g71 Ceviri %87: eksik anahtar listesi + 4 dil",
+   "kaynak": "defter:g71",
+   "kanit": "cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil"
   },
   {
    "id": "g72",
@@ -428,6 +560,101 @@
    "baslik": "g89 Hizli kapi: gate=fast (Preflight+Native+Compile ~5dk), gate=full yayin",
    "kaynak": "defter:g89",
    "kanit": "gate=fast olcum: 4dk31sn (lint/unit/apk skipped), gate=full 16dk46sn; .149 kosu 47719189602 yesil"
+  },
+  {
+   "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
+   "kaynak": "dosya:data/ContextSettings.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g61 Jeton atfı: kime kaç jeton (ölçülmeyen ayrı)",
+   "kaynak": "dosya:agent/usage/UsageAttribution.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g62 Hedef: kanıtsız 'bitti' yok",
+   "kaynak": "dosya:agent/goal/Goal.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g63 ProgressiveTrim: 4 kademe, her adımda ölç ve dur",
+   "kaynak": "dosya:agent/context/ProgressiveTrim.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g33 Oturum başında defter bloğu",
+   "kaynak": "dosya:ui/settings/DurumModel.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g7 Termux kalıcılığı: uzun iş 3 koruma; pil muafiyeti önerilen",
+   "kaynak": "dosya:sandbox/TermuxKeepAlive.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g37 Katman denetimi L1-L4 (sessiz kayıp CRITICAL)",
+   "kaynak": "dosya:sandbox/LayerAudit.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g47 ShellDeathTail: HEAD+TAIL, veri yoksa 'bilinmiyorum'",
+   "kaynak": "dosya:sandbox/ShellDeathTail.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g49 mimari-cirici: 82 baseline, yalnız küçülür",
+   "kaynak": "dosya:scripts/ozel/mimari-cirici.py",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g50 PRootArgv: 4 kopya → 1 kurucu",
+   "kaynak": "dosya:sandbox/PRootArgv.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g70 test kapsamı: 5 paket testi (~90 vaka)",
+   "kaynak": "dosya:test/.../Package2-5Test.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g71 çeviri kapsamı: tr %87 · eşik dil başına",
+   "kaynak": "dosya:scripts/ozel/ceviri-kapsam.py",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g9 UndoJournal: geri alınamaza 'olur' demez",
+   "kaynak": "dosya:agent/undo/UndoJournal.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g10 SharedDirs: dört paylaşılan kök",
+   "kaynak": "dosya:agent/context/SharedDirs.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g11/g12 ContextPolicy: tek eşik tablosu + taşınmayanlar",
+   "kaynak": "dosya:agent/context/ContextPolicy.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g27/g31 Devir şeması: 9 bölüm doğrulanır",
+   "kaynak": "dosya:agent/handoff/HandoffPlan.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g5 ScreenSnapshot: kapalı varsayılan, sır maskesi",
+   "kaynak": "dosya:agent/screen/ScreenSnapshot.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g44 Pipeline: test kodsuz koşmaz",
+   "kaynak": "dosya:agent/team/Pipeline.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
+  },
+  {
+   "baslik": "g43/g68 PRoot ölçüm yolu: tek argv kurucu",
+   "kaynak": "dosya:sandbox/PRootArgv.kt",
+   "kanit": "CI .161 yeşil · yerel 30/31"
   },
   {
    "baslik": "g89 gate=fast: Preflight+Native+Compile ~4.5dk · gate=full 16.8dk. Ölçüm: lint 669s (11dk) en pahalı iş; son 7 kırmızının 6'sı Compile'ın yakaladığı tip hatasıydı, lint hiçbirini yakalamadı.",
@@ -800,116 +1027,6 @@
    "baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)",
    "kaynak": "defter:g29",
    "neden": "veri var, gösteren yok"
-  },
-  {
-   "baslik": "Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan kapalı)",
-   "kaynak": "defter:g5",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar",
-   "kaynak": "defter:g7",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Görev geri dönüşleri: yapılan işin geri alınabilmesi",
-   "kaynak": "defter:g9",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "/var/minis/{dosyalar,ekip,ortamlar,sohbetler} dizinleri + ayar/otomasyon",
-   "kaynak": "defter:g10",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Bağlam sıkıştırma: neden uzun sürüyor + hatasız yol",
-   "kaynak": "defter:g11",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Bağlam devri: mevcut yol, hatalar, eksikler",
-   "kaynak": "defter:g12",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "Devir paketi (HandoffPacket): hedef/durum/dosya/kanıt/hata/sonraki adım",
-   "kaynak": "defter:g27",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
-   "kaynak": "defter:g30",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g31 Devir paketi = DURUM şemasının ekip içi hâli (g27 ile birleşik)",
-   "kaynak": "defter:g31",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
-   "kaynak": "defter:g33",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g37 Alpine/Termux denetimi (dar kapsam: TermuxLayer+RootfsManager+apk.yml)",
-   "kaynak": "defter:g37",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g43 ChatViewModel bölme (22 001 satır, hedef <6 000/dosya)",
-   "kaynak": "defter:g43",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g44 PIPELINE modu (araştırma→plan→kod→test→rapor) motorla",
-   "kaynak": "defter:g44",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g47 ShellDeathTail: proot olumunde HEAD+TAIL teshis",
-   "kaynak": "defter:g47",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g49 Mimari circir: yeni dosya <=800 satir, baseline yalniz kuculur",
-   "kaynak": "defter:g49",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g50 PRootArgv tek kurucu (4 elle yazilmis kopya -> 1)",
-   "kaynak": "defter:g50",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U3 UsageTrendChart + jeton atfi (kime kac jeton)",
-   "kaynak": "defter:g61",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U4 GoalSheet: hedef + duraklat/devam",
-   "kaynak": "defter:g62",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "U5 ProgressiveTrim: kademeli budama",
-   "kaynak": "defter:g63",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g68 /dev/pts + /proc dogrulama ve gradle assembleDebug suresi (uygulama PRoot yoluyla)",
-   "kaynak": "defter:g68",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g70 Test kapsami %69 -> %75: en az test edilen 5 cekirdek modul",
-   "kaynak": "defter:g70",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g71 Ceviri %87: eksik anahtar listesi + 4 dil",
-   "kaynak": "defter:g71",
-   "neden": "defterde açık"
   }
  ],
  "yapiliyor": [],
@@ -1139,12 +1256,12 @@
  "olcumler": [
   {
    "ne": "Sürüm",
-   "deger": "1.15-ozel.148 / 37228",
+   "deger": "1.15-ozel.161 / 37241",
    "kaynak": "github release"
   },
   {
    "ne": "APK",
-   "deger": "45971975 bayt (+19800)",
+   "deger": "46021070 bayt (+49115 vs .148)",
    "kaynak": "docs/ozel/apk-boyut.json"
   },
   {

@@ -135,6 +135,11 @@
    "bytes": 45971975,
    "delta": 19800,
    "delta_neden": "g87/g88 TeamBoardScreen + TeamBoardStore + g15 log filtresi — ILK KEZ APK'da (onceki iki turda R8 olü koda dusuruyordu)"
+  },
+  "1.15-ozel.161": {
+   "bytes": 46021070,
+   "delta": 49095,
+   "delta_neden": "Paket 2-3-4-5: esik/jeton/hedef/budama + termux/argv/olum/katman/ceviri + geri donus/dizin/baglam/devir + ekran/pipeline. ALTI YENI KAPI: xml, paket, sayi, proot-argv, mimari, ceviri-kapsam"
   }
  },
  "gomulu_izinli": [

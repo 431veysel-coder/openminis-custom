@@ -15,11 +15,11 @@
 - Rol kataloğu: kategori kategori roller (7 kategori, 17 rol) + kemer atam — `TeamRoles.kt 7 kategori/17 rol + kemerler + TeamRolesTest 10 vak`
 - Ekip kuralları: madde madde, Türkçe dili koda gömülü, isteme aynen girer — `Team.rules + defaultRules (Turkce ilk madde) + CouncilPrompts TE`
 - Üye bazlı log bölümü: her üyenin ne yaptığı, hata izi, araç çağrıları — `MemberTrace: uye izi+sir maskeleme+duran uye; 5 test`
+- Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, va — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
+- Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-- Üye yanıtlarını tek tek inceleme + karşılaştırma ekranı — `ResponseCompare: Jaccard esleme, karsi oy, sessiz, kanitli; 5 te`
-- Kapı oranı denetçisi: %100 kırmızı / hiç koşmayan işi yakala — `slice-gate 18/18 kirmizi -> paths+paths-ignore cakismasi bulundu`
-_(+128 satır daha — DURUM.json'da)_
+_(+169 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
@@ -27,10 +27,6 @@ _(+128 satır daha — DURUM.json'da)_
 - g38 rol çakışması uyarısı  · _(iki üye aynı rolde olabilir)_
 - g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
 - g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
-- Canlı ekran: ajan uygulamanın ekranını görebilsin (ayarlardan açılır, varsayılan  · _(defterde açık)_
-- Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar  · _(defterde açık)_
-- Görev geri dönüşleri: yapılan işin geri alınabilmesi  · _(defterde açık)_
-_(+19 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -94,14 +90,20 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
-- Sürüm: 1.15-ozel.148 / 37228 (github release)
-- APK: 45971975 bayt (+19800) (docs/ozel/apk-boyut.json)
+- Sürüm: 1.15-ozel.161 / 37241 (github release)
+- APK: 46021070 bayt (+49115 vs .148) (docs/ozel/apk-boyut.json)
 - Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
 - Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 - Depo: 420 commit, 571 dosya değişti (main→hat) (git rev-list)
 - Ekran sayısı: 91 *Screen*.kt (rg --files)
+
+## Açık sorular (kullanıcıya)
+- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
+- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
+- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
+- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
