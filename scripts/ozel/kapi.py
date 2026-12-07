@@ -116,6 +116,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g91 · 2026-12-07] Olu cekirdek: yazilan ama HIC baglanmamis tip = R8 atar.
     # Iki kez olculdu (.143/.146 ayni bayt; 13 cekirdekten 7'si olu).
     "olu-cekirdek": ([sys.executable, "scripts/ozel/olu-cekirdek.py"], True),
+    # [2026-12-07] Hata defteri YERELDE denetlenmiyordu → .163'te CI'da kırmızı
+    # oldu: H-039 'Kural' alanı yoktu ve kayıt sayı sırasında değildi. Oysa
+    # belge bu depoda her turda okunuyor; biçimi yerelde ölçülmeli.
+    "defter": ([sys.executable, "scripts/ozel/hata-defteri.py"], True),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (

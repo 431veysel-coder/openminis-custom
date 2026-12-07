@@ -811,21 +811,6 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
   sorusu **her iki eksende** sorulur: hangi kapsamda (dosya/sınıf) ve hangi
   ad (alıcı tipi mi, üye adı mı).
 
-## H-039 · Sahipsiz TODO izleri (serpinti kapısı yeşil kalsın)
-- **Sürüm / tarih:** 1.15-ozel.119 (2026-12-06)
-- **Belirti:** `serpinti.py` 8 izi SAHİPSİZ sayıyordu; kapı kırmızı. İzlerin
-  yedisi **bilerek** açılmış TODO (WebApp girişi gizli; SameSite uygulanmıyor),
-  biri iOS tarafında çevrimdışı çözülemez not.
-- **Kök neden:** bilinçli erteleme, kayda bağlanmadığı için "sahipsiz" görünüyor.
-  Sahipsiz iz = ajanın nereye gideceğini bilmediği iz.
-- **Kanıt:** `scripts/ozel/serpinti.py` çıktısı 2026-12-06: 1 ÖLÜ + 8 SAHİPSİZ.
-- **Neden hiçbir kapı görmedi:** kapı **vardı** (serpinti) ve tam da bunu yakaladı;
-  eksik olan kayıttı, ölçüm değil.
-- **Düzeltme:** her iz bu kayda bağlandı (H-039). WebApp girişi açıldığında /
-  SameSite yazıldığında iz kaldırılır; kayıt kapanır.
-- **Kapı:** `scripts/ozel/serpinti.py` (CI: `kapi.py serpinti`).
-- **Durum:** açık (bilinçli erteleme) — KAPSIZ değil.
-
 ## H-035 · Kaynak dosyada HAM NUL baytı (2 dosya)
 
 - **Sürüm / tarih:** `1.15-ozel.83` (37163), 2026-12-03
@@ -910,3 +895,21 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
   (2) "Tanım satırını sil" elle yapılan bir işlemse gözle doğrula; yerel kapı
   bunu görmez, CI derlemesi görür. (3) Yeşil `kapi.py` derleme demek değil.
 - **Kapı:** yeni kapı yok (bilinçli, yanlış pozitif oranı yüksek). Yakalayan mevcut kapı: `.github/workflows/apk.yml` → `:app:kspGithubDebugKotlin`.
+
+## H-039 · Sahipsiz TODO izleri (serpinti kapısı yeşil kalsın)
+- **Sürüm / tarih:** 1.15-ozel.119 (2026-12-06)
+- **Belirti:** `serpinti.py` 8 izi SAHİPSİZ sayıyordu; kapı kırmızı. İzlerin
+  yedisi **bilerek** açılmış TODO (WebApp girişi gizli; SameSite uygulanmıyor),
+  biri iOS tarafında çevrimdışı çözülemez not.
+- **Kök neden:** bilinçli erteleme, kayda bağlanmadığı için "sahipsiz" görünüyor.
+  Sahipsiz iz = ajanın nereye gideceğini bilmediği iz.
+- **Kanıt:** `scripts/ozel/serpinti.py` çıktısı 2026-12-06: 1 ÖLÜ + 8 SAHİPSİZ.
+- **Neden hiçbir kapı görmedi:** kapı **vardı** (serpinti) ve tam da bunu yakaladı;
+  eksik olan kayıttı, ölçüm değil.
+- **Düzeltme:** her iz bu kayda bağlandı (H-039). WebApp girişi açıldığında /
+  SameSite yazıldığında iz kaldırılır; kayıt kapanır.
+- **Kapı:** `scripts/ozel/serpinti.py` (CI: `kapi.py serpinti`).
+- **Kural:** Bilerek ertelenen her iz **kayda bağlanır**. Bir TODO'nun kimliği
+  (H-nnn) yoksa ajan onu ya siler ya sonsuza erteler; ikisi de kayıp.
+- **Durum:** açık (bilinçli erteleme) — KAPSIZ değil.
+
