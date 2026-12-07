@@ -19,17 +19,13 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+181 satır daha — DURUM.json'da)_
+_(+186 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)  · _(defterde açık)_
-- g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı  · _(defterde açık)_
-- g103 Rol çakışması uyarısı (iki üye aynı rolde)  · _(defterde açık)_
-- g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş  · _(defterde açık)_
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
 
 ## Yapılıyor
-- g106 Yerel tip denetimi: Termux JDK17 + kotlinc + android.jar → kapi.py tip
+_(yok)_
 
 ## Yapılmadı / ertelendi
 - com.minis.x.test ikinci kimlik hattı — kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman
@@ -104,6 +100,8 @@ _(+2 satır daha — DURUM.json'da)_
 - PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
 - Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
 - Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
+- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
+
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

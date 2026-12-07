@@ -1,41 +1,15 @@
 {
  "roots": [
   {
-   "title": "Paket 3 — Ekip (4)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)",
-     "kind": "main"
-    },
-    {
-     "title": "g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı",
-     "kind": "main"
-    },
-    {
-     "title": "g103 Rol çakışması uyarısı (iki üye aynı rolde)",
-     "kind": "main"
-    },
-    {
-     "title": "g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş",
-     "kind": "main"
-    }
-   ]
-  },
-  {
-   "title": "Paket 4 — Büyük işler (2)",
+   "title": "Paket 4 — Büyük işler (1)",
    "kind": "main",
    "children": [
     {
      "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
      "kind": "main"
-    },
-    {
-     "title": "g106 Ubuntu yerel derleme ölçümü (Shizuku artık AÇIK, kurulum yapılabilir)",
-     "kind": "main"
     }
    ]
   }
  ],
- "count": 6
+ "count": 1
 }

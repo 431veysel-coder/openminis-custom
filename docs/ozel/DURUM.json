@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T22:48:39Z",
+ "uretim": "2026-12-07T23:08:20Z",
  "kimlik": {
-  "surum": "1.15-ozel.166",
-  "versionCode": "37246",
+  "surum": "1.15-ozel.167",
+  "versionCode": "37247",
   "dal": "entegrasyon/urun-v2",
-  "head": "2e6f00a",
-  "commit_sayisi": "514",
+  "head": "608e463",
+  "commit_sayisi": "516",
   "kirli": true,
-  "kirli_dosya": 11,
+  "kirli_dosya": 1,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -628,6 +628,36 @@
    "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
   },
   {
+   "id": "g101",
+   "baslik": "g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)",
+   "kaynak": "defter:g101",
+   "kanit": "baglandi + test + yerel kapi + CI .167 yesil"
+  },
+  {
+   "id": "g102",
+   "baslik": "g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı",
+   "kaynak": "defter:g102",
+   "kanit": "baglandi + test + yerel kapi + CI .167 yesil"
+  },
+  {
+   "id": "g103",
+   "baslik": "g103 Rol çakışması uyarısı (iki üye aynı rolde)",
+   "kaynak": "defter:g103",
+   "kanit": "baglandi + test + yerel kapi + CI .167 yesil"
+  },
+  {
+   "id": "g104",
+   "baslik": "g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş",
+   "kaynak": "defter:g104",
+   "kanit": "baglandi + test + yerel kapi + CI .167 yesil"
+  },
+  {
+   "id": "g106",
+   "baslik": "g106 Yerel tip denetimi: Termux JDK17 + kotlinc + android.jar → kapi.py tip",
+   "kaynak": "defter:g106",
+   "kanit": "F1 JDK 17.0.21.1 (2M dongu 0.35s) + javac + kotlinc 7.5s OLDU; F4 tam sinif yolu ~1GB bagimlilik gerektirdigi icin AYNI HATA SINIFINI derlemesiz yakalayan kapi yazildi: uye-denetim.py (243 enum, 0 yanlis pozitif, kendini sinadi). CI .167 yesil."
+  },
+  {
    "id": "g107",
    "baslik": "g107 Dev sunucu yasam dongusu: on planda yeniden kur + status/stop/arm RPC (30dk omur koru",
    "kaynak": "defter:g107",
@@ -1076,39 +1106,12 @@
  ],
  "siradaki": [
   {
-   "baslik": "g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)",
-   "kaynak": "defter:g101",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı",
-   "kaynak": "defter:g102",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g103 Rol çakışması uyarısı (iki üye aynı rolde)",
-   "kaynak": "defter:g103",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş",
-   "kaynak": "defter:g104",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
    "neden": "defterde açık"
   }
  ],
- "yapiliyor": [
-  {
-   "id": "g106",
-   "baslik": "g106 Yerel tip denetimi: Termux JDK17 + kotlinc + android.jar → kapi.py tip",
-   "kaynak": "defter:g106",
-   "kanit": ""
-  }
- ],
+ "yapiliyor": [],
  "yapilmadi": [
   {
    "baslik": "com.minis.x.test ikinci kimlik hattı",
