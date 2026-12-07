@@ -64,7 +64,7 @@ object Goal {
         val t = text.trim()
         if (t.isEmpty()) return Result.Rejected("hedef boş olamaz")
         if (t.length > 300) return Result.Rejected("hedef çok uzun (${t.length} > 300)")
-        return Result.Ok(Goal(text = t, createdAtMs = nowMs, updatedAtMs = nowMs))
+        return Result.Ok(Item(text = t, createdAtMs = nowMs, updatedAtMs = nowMs))
     }
 
     fun pause(g: Item, nowMs: Long): Result = when (g.state) {
