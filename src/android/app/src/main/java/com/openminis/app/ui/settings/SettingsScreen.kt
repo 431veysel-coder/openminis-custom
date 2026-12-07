@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Web
 import androidx.compose.material.icons.outlined.Lan
 import androidx.compose.material.icons.outlined.Dns
@@ -147,6 +148,8 @@ fun SettingsScreen(
     // passes it to the About entry, AppNavigation maps it to Routes.ABOUT.
     // The default no-op only keeps older callers and tests compiling.
     onAboutClick: () -> Unit = {},
+    /** [g32 · 2026-12-06] Durum defteri ekranı (assets'teki anlık görüntü). */
+    onDurumClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var showFeedbackSheet by remember { mutableStateOf(false) }
@@ -486,6 +489,15 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_about_subtitle),
                     onClick = onAboutClick,
                     badge = updateBadge,
+                )
+                // [g32 · 2026-12-06] "Ne bitti, ne kaldı" — defterin kopyası
+                // APK'nın içinde; kullanıcı sohbete sormadan görebilir.
+                SettingsItem(
+                    icon = Icons.Outlined.Checklist,
+                    iconColor = Color(0xFF34C759),
+                    title = stringResource(R.string.durum_title),
+                    subtitle = stringResource(R.string.durum_settings_subtitle),
+                    onClick = onDurumClick,
                 )
                 SettingsItem(
                     icon = Icons.Outlined.FrontHand,

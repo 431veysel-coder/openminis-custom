@@ -3809,6 +3809,8 @@ fun ChatScreen(
             // its id on the first message, while `sessionId` here stays the
             // draft id - so the pill matched no task in a chat started fresh.
             ScheduledTaskPill(currentSessionId = { viewModel.currentSessionId })
+            // [g60/g42 · 2026-12-06] Alt ajan çalışırken görünür şerit.
+            ChatSubAgentBar(parentSessionId = viewModel.currentSessionId)
         } },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->

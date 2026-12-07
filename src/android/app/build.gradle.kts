@@ -112,8 +112,8 @@ android {
         // [37176] Koşular ekranı: "şu anda çalışan" bitmiş koşuyu da listeliyordu.
         // [37177] Üye metni tur içinde aranır — araçla biten tur "boş cevap" sayılmaz.
         // [37178] Ekip: eşzamanlılık ayarı + rol kataloğu + kurallar.
-        versionCode = 37229
-        versionName = "1.15-ozel.149"
+        versionCode = 37230
+        versionName = "1.15-ozel.150"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

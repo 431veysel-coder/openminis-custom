@@ -262,6 +262,9 @@ object Routes {
     /** [MINIS-OZEL 11.5 · 37055] Every team's task board, one screen. */
     const val TASK_HALL = "task_hall"
 
+    /** [g32 · 2026-12-06] DURUM defteri (assets anlık görüntüsü). */
+    const val DURUM = "durum"
+
     /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti tek panoda. */
     const val TEAM_BOARD = "team_board"
 
@@ -973,6 +976,7 @@ fun AppNavigation(
                 onBackgroundClick = { navController.safeNavigate(Routes.BACKGROUND) },
                 onLogsClick = { navController.safeNavigate(Routes.LOGS) },
                 onAboutClick = { navController.safeNavigate(Routes.ABOUT) },
+                onDurumClick = { navController.safeNavigate(Routes.DURUM) },
                 onMountedFoldersClick = { navController.safeNavigate(Routes.MOUNTED_FOLDERS) },
                 onSharedFoldersClick = { navController.safeNavigate(Routes.SHARED_FOLDERS) },
             )
@@ -2012,6 +2016,13 @@ fun AppNavigation(
             val auditId = backStackEntry.arguments?.getString("auditId") ?: return@composable
             com.openminis.app.ui.settings.ConfigAuditDetailScreen(
                 entryId = auditId,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g32 · 2026-12-06] Durum defteri: bölüm bölüm, tarihiyle.
+        composable(Routes.DURUM) {
+            com.openminis.app.ui.settings.DurumScreen(
                 onBack = { navController.safePopBackStack() },
             )
         }
