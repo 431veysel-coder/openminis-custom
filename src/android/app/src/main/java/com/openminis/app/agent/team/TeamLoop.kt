@@ -203,21 +203,6 @@ class TeamLoop(
                 val result = runner.run(member, lastInstruction.orEmpty(), round)
                 lastResult = result.summary.ifBlank { "(no output)" }
                 emit(TeamEvent.Answered(member.name, lastResult, round))
-            // [g102] Turun tahmini harcaması (girdi + çıktı, karakter/4).
-            val spent = (effective.length + lastResult.length) / 4
-            val decision = tokenLedger.charge(
-                com.openminis.app.agent.team.RunLedger.Spend(spent, by = "${member.name} · tur $round"),
-            )
-            if (decision.state == com.openminis.app.agent.team.RunLedger.State.WARN) {
-                emit(TeamEvent.Stalled(0, "jeton uyarısı: ${tokenLedger.spent}/$tokenCeiling", round))
-            }
-            if (decision.state == com.openminis.app.agent.team.RunLedger.State.STOP) {
-                val answer = lastResult ?: "Token ceiling reached."
-                emit(TeamEvent.Finished(answer, rejected = true))
-                return TeamOutcome(
-                    answer, false, false, round, stalls, replans, events, TeamOutcome.StopReason.BUDGET,
-                )
-            }
                 continue
             }
 
@@ -272,6 +257,23 @@ class TeamLoop(
                 teamName, pipe, "${member.name} · tur $round",
                 skipped = false,
             )
+            // [g102] Turun TAHMİNİ harcaması (girdi + çıktı, karakter/4):
+            // MemberResult jeton taşımıyor, ölçülmüş sayı gibi sunulmaz.
+            val decision = tokenLedger.charge(
+                com.openminis.app.agent.team.RunLedger.Spend(
+                    (effective.length + lastResult.length) / 4,
+                    by = "${member.name} · tur $round",
+                ),
+            )
+            if (decision.state == com.openminis.app.agent.team.RunLedger.State.WARN) {
+                emit(TeamEvent.Stalled(0, "jeton uyarısı: ${tokenLedger.spent}/$tokenCeiling", round))
+            }
+            if (decision.state == com.openminis.app.agent.team.RunLedger.State.STOP) {
+                emit(TeamEvent.Finished(lastResult, rejected = true))
+                return TeamOutcome(
+                    lastResult, false, false, round, stalls, replans, events, TeamOutcome.StopReason.BUDGET,
+                )
+            }
         }
 
         val answer = lastResult ?: "Round budget reached before the task was finished."
