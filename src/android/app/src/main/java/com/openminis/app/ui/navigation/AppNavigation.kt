@@ -266,6 +266,8 @@ object Routes {
     const val DURUM = "durum"
     const val LOGCAT = "logcat"
     const val SOUL_EDITOR = "soul_editor"
+    const val CONTEXT_THRESHOLDS = "context_thresholds"
+    const val USAGE_ATTR = "usage_attr"
     const val LIFECYCLE_HOOKS = "lifecycle_hooks"
 
     /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti tek panoda. */
@@ -980,6 +982,8 @@ fun AppNavigation(
                 onLogsClick = { navController.safeNavigate(Routes.LOGS) },
                 onAboutClick = { navController.safeNavigate(Routes.ABOUT) },
                 onDurumClick = { navController.safeNavigate(Routes.DURUM) },
+                onUsageAttributionClick = { navController.safeNavigate(Routes.USAGE_ATTR) },
+                onContextThresholdsClick = { navController.safeNavigate(Routes.CONTEXT_THRESHOLDS) },
                 onMountedFoldersClick = { navController.safeNavigate(Routes.MOUNTED_FOLDERS) },
                 onSharedFoldersClick = { navController.safeNavigate(Routes.SHARED_FOLDERS) },
             )
@@ -2020,6 +2024,23 @@ fun AppNavigation(
             val auditId = backStackEntry.arguments?.getString("auditId") ?: return@composable
             com.openminis.app.ui.settings.ConfigAuditDetailScreen(
                 entryId = auditId,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g30 · 2026-12-06] Bağlam eşikleri ayarlanabilir.
+        composable(Routes.CONTEXT_THRESHOLDS) {
+            com.openminis.app.ui.settings.ContextThresholdsScreen(
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g61 · 2026-12-06] Jeton atfı. Çağrılar bugün bellek içi toplanmıyor
+        // (sağlayıcı katmanı henüz yazmıyor) — ekran boş listeyle açılır ve
+        // bunu AÇIKÇA yazar; uydurma veri çizmez.
+        composable(Routes.USAGE_ATTR) {
+            com.openminis.app.ui.settings.UsageAttributionScreen(
+                calls = emptyList(),
                 onBack = { navController.safePopBackStack() },
             )
         }

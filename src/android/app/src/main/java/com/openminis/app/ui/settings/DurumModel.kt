@@ -98,6 +98,36 @@ object DurumModel {
         else -> v.toString()
     }
 
+    /**
+     * [g33 · 2026-12-06] **Oturum başında isteme giren blok.**
+     *
+     * Kural: yalnız **kısa** üç bölüm girer (amaç, sıradaki, riskler) — tam
+     * defter 44 KB, her turda göndermek bağlamı yakar. Kırpma yazılır.
+     * Kullanıcı GLOBAL iznini kapatırsa [enabled] false döner ve hiç girmez.
+     */
+    fun promptBlock(json: String, enabled: Boolean, maxNext: Int = 8): String? {
+        if (!enabled) return null
+        val d = parse(json, maxLines = maxNext)
+        if (d.rawError != null) return null
+        val amac = d.sections.firstOrNull { it.key == "amac" }?.lines?.firstOrNull()
+        val siradaki = d.sections.firstOrNull { it.key == "siradaki" }?.lines.orEmpty()
+        val riskler = d.sections.firstOrNull { it.key == "riskler" }?.lines.orEmpty()
+        if (amac == null && siradaki.isEmpty()) return null
+        return buildString {
+            append("## DEFTER (oturum başı anlık görüntüsü")
+            if (d.generatedAt.isNotBlank()) append(": ").append(d.generatedAt)
+            append(")\n")
+            amac?.let { append("AMAÇ: ").append(it.take(240)).append('\n') }
+            if (siradaki.isNotEmpty()) {
+                append("SIRADAKİ (").append(siradaki.size).append("):\n")
+                siradaki.take(maxNext).forEach { append("- ").append(it.take(120)).append('\n') }
+            }
+            if (riskler.isNotEmpty()) {
+                append("RİSK: ").append(riskler.first().take(200)).append('\n')
+            }
+        }
+    }
+
     /** Tek satır özet — ayarlar satırının alt metni. */
     fun summary(doc: Doc): String {
         if (doc.rawError != null) return doc.rawError

@@ -1,15 +1,27 @@
 {
  "roots": [
   {
-   "title": "Paket 2 — Arayüz (2)",
+   "title": "Paket 2 — Arayüz (5)",
    "kind": "main",
    "children": [
+    {
+     "title": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
+     "kind": "main"
+    },
+    {
+     "title": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
+     "kind": "main"
+    },
     {
      "title": "g61 U3 UsageTrendChart + jeton atfi (kime kac jeton)",
      "kind": "main"
     },
     {
      "title": "g62 U4 GoalSheet: hedef + duraklat/devam",
+     "kind": "main"
+    },
+    {
+     "title": "g63 U5 ProgressiveTrim: kademeli budama",
      "kind": "main"
     }
    ]
@@ -49,7 +61,7 @@
    ]
   },
   {
-   "title": "Paket 4 — Bağlam + düzen (9)",
+   "title": "Paket 4 — Bağlam + düzen (6)",
    "kind": "main",
    "children": [
     {
@@ -73,19 +85,7 @@
      "kind": "main"
     },
     {
-     "title": "g30 Bağlam eşiklerini ayarlanabilir yap (ekran: %60/75/85/95 + rezerv)",
-     "kind": "main"
-    },
-    {
      "title": "g31 Devir paketi = DURUM şemasının ekip içi hâli (g27 ile birleşik)",
-     "kind": "main"
-    },
-    {
-     "title": "g33 Oturum başında DURUM.md otomatik yükleme (GLOBAL izni)",
-     "kind": "main"
-    },
-    {
-     "title": "g63 U5 ProgressiveTrim: kademeli budama",
      "kind": "main"
     }
    ]

@@ -110,3 +110,42 @@ class DurumAndBrandTest {
         assertTrue(b.contains("GPT-4o mini"))
     }
 }
+
+/**
+ * [g33 · 2026-12-06] Oturum başında defter bloğu — 4 vaka.
+ */
+class DurumPromptBlockTest {
+
+    private val json = """
+    {"uretim":"2026-12-06 23:10","kimlik":{"surum":"1.15-ozel.152"},
+     "amac":["Yeşil tut"],"siradaki":["g61","g62","g30"],"riskler":["yedek yok"]}
+    """.trimIndent()
+
+    @Test
+    fun `izin kapaliysa hic girmez`() {
+        assertNull(DurumModel.promptBlock(json, enabled = false))
+    }
+
+    @Test
+    fun `amac siradaki risk girer`() {
+        val b = DurumModel.promptBlock(json, enabled = true)!!
+        assertTrue(b.contains("AMAÇ: Yeşil tut"))
+        assertTrue(b.contains("SIRADAKİ (3)"))
+        assertTrue(b.contains("g61"))
+        assertTrue(b.contains("RİSK: yedek yok"))
+        assertTrue(b.contains("2026-12-06 23:10"))
+    }
+
+    @Test
+    fun `siradaki kirpilir ve sayi yazilir`() {
+        val many = (1..30).joinToString(",") { "\"i$it\"" }
+        val b = DurumModel.promptBlock("""{"siradaki":[$many]}""", enabled = true, maxNext = 5)!!
+        assertTrue(b.contains("SIRADAKİ (30)"))
+        assertTrue(b.lines().count { it.startsWith("- ") } <= 5)
+    }
+
+    @Test
+    fun `bos defter sessiz kalir`() {
+        assertNull(DurumModel.promptBlock("{}", enabled = true))
+    }
+}

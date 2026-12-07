@@ -51,6 +51,7 @@ import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Settings
@@ -132,6 +133,9 @@ fun SettingsScreen(
     onSoulClick: () -> Unit = {},
     onPermissionsClick: () -> Unit = {},
     onUsageClick: () -> Unit = {},
+    /** [g61/g30 · 2026-12-06] Jeton atfı ve bağlam eşikleri. */
+    onUsageAttributionClick: () -> Unit = {},
+    onContextThresholdsClick: () -> Unit = {},
     onAppearanceClick: () -> Unit = {},
     onLogsClick: () -> Unit = {},
     // T219-2: Mount External Folders entry. Default no-op for any caller
@@ -208,6 +212,22 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_token_usage),
                     subtitle = stringResource(R.string.settings_token_usage_subtitle),
                     onClick = onUsageClick,
+                    showDivider = true,
+                )
+                SettingsItem(
+                    icon = Icons.Outlined.PieChart,
+                    iconColor = Color(0xFF007AFF),
+                    title = stringResource(R.string.usage_attr_title),
+                    subtitle = stringResource(R.string.settings_usage_attr_subtitle),
+                    onClick = onUsageAttributionClick,
+                    showDivider = true,
+                )
+                SettingsItem(
+                    icon = Icons.Outlined.Tune,
+                    iconColor = Color(0xFF007AFF),
+                    title = stringResource(R.string.ctx_title),
+                    subtitle = stringResource(R.string.ctx_intro),
+                    onClick = onContextThresholdsClick,
                     showDivider = false,
                 )
             }
