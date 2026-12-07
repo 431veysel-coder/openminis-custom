@@ -63,12 +63,37 @@ object ShellExecutor {
                     command.take(60),
             )
         }
+        // [g96 · 2026-12-07] Uzun iş koruması. Ölçülen arıza: TermuxKeepAlive
+        // çekirdeği yazıldı, hiçbir yerden çağrılmadı — R8 attı. Uzun bir
+        // `apk add` arka plana geçince yarıda kesiliyor, kullanıcı "yarım
+        // kurulmuş" ortam buluyordu; sebep hiçbir yerde yazmıyordu.
+        // Kural: koruma EKSİKSE bunu logla ve sonucu bildir (sessiz kalma).
+        val keepPlan = TermuxKeepAlive.plan(
+            estimatedMs = timeout,
+            killOnExit = true,        // PRootArgv.COMMON her yolda taşıyor (g50)
+            foreground = false,       // ön plan servisi yok: uzun iş arka planda ölebilir
+            batteryExempt = false,    // ölçülmedi — uydurmuyoruz
+        )
+        if (keepPlan.needed.isNotEmpty()) {
+            com.openminis.app.logging.AppLogger.info(
+                TAG,
+                "[keepalive] ${keepPlan.verdict()} · ${keepPlan.note} · cmd=${command.take(50)}",
+            )
+        }
+
         val first = runOnce(context, command, timeout, environment, lineCallback, noSeccomp = false)
 
         // [T-android-seccomp-selfheal / GH#186] If the child died on an early
         // fatal signal with no output at all, the host kernel's seccomp fast
         // path is the prime suspect — retry once without it. Gated hard so a
         // normal failing command is never re-run; see SeccompFallbackPolicy.
+        // [g97 · 2026-12-07] Başarısız sonucu teşhis için hatırla. Ölçülen
+        // arıza: ShellDeathTail yazıldı, hiçbir yerden çağrılmadı — kullanıcı
+        // "komut başarısız" görüyordu, sebep hiçbir yerde görünmüyordu.
+        if (first.exitCode != 0) {
+            runCatching { ShellDeathTailStore.record(first.output, first.exitCode) }
+        }
+
         if (!SeccompFallbackPolicy.shouldRetryWithoutSeccomp(
                 exitCode = first.exitCode,
                 durationMs = first.durationMs,

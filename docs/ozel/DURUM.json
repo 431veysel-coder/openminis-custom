@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T15:43:18Z",
+ "uretim": "2026-12-07T18:53:04Z",
  "kimlik": {
-  "surum": "1.15-ozel.162",
-  "versionCode": "37242",
+  "surum": "1.15-ozel.165",
+  "versionCode": "37245",
   "dal": "entegrasyon/urun-v2",
-  "head": "866c02b",
-  "commit_sayisi": "506",
+  "head": "1b034ea",
+  "commit_sayisi": "511",
   "kirli": true,
-  "kirli_dosya": 16,
+  "kirli_dosya": 12,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7553,
-  "test_dosya": 865
+  "test": 7562,
+  "test_dosya": 866
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -568,6 +568,42 @@
    "kanit": "scripts/ozel/xml-kapi.py + kapi.py 'xml' kapısı; 484 XML dosyası ayrıştırıldı, .154 yeşil"
   },
   {
+   "id": "g91",
+   "baslik": "g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)",
+   "kaynak": "defter:g91",
+   "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
+  },
+  {
+   "id": "g92",
+   "baslik": "g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)",
+   "kaynak": "defter:g92",
+   "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
+  },
+  {
+   "id": "g93",
+   "baslik": "g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın)",
+   "kaynak": "defter:g93",
+   "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
+  },
+  {
+   "id": "g94",
+   "baslik": "g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)",
+   "kaynak": "defter:g94",
+   "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
+  },
+  {
+   "id": "g95",
+   "baslik": "g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)",
+   "kaynak": "defter:g95",
+   "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
+  },
+  {
+   "id": "g107",
+   "baslik": "g107 Dev sunucu yasam dongusu: on planda yeniden kur + status/stop/arm RPC (30dk omur koru",
+   "kaynak": "defter:g107",
+   "kanit": "DebugRPCHandler debug.server.status/stop/arm + ProcessLifecycleOwner re-arm; CI .164 yesil"
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1009,31 +1045,6 @@
   }
  ],
  "siradaki": [
-  {
-   "baslik": "g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)",
-   "kaynak": "defter:g91",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)",
-   "kaynak": "defter:g92",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın)",
-   "kaynak": "defter:g93",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)",
-   "kaynak": "defter:g94",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)",
-   "kaynak": "defter:g95",
-   "neden": "defterde açık"
-  },
   {
    "baslik": "g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansın)",
    "kaynak": "defter:g96",

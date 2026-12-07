@@ -1213,6 +1213,15 @@ class MinisApp : Application(), ImageLoaderFactory {
             }.onFailure { Log.w("MinisApp", "Dev server start failed: ${it.message}") }
         }
 
+        // [g98 · 2026-12-07] Dört paylaşılan kök açılışta hazırlanır. Ölçülen
+        // arıza: SharedDirs çekirdeği yazıldı, çağıranı yoktu — `/var/minis/
+        // {dosyalar,ekip,ortamlar,sohbetler}` hiç oluşmuyordu ve her özellik
+        // kendi yolunu uyduruyordu.
+        runCatching {
+            val r = com.openminis.app.agent.context.SharedDirs.ensure()
+            if (!r.ok) Log.w("MinisApp", "SharedDirs: ${r.line()}")
+        }
+
         // T268: one-shot migration of pre-T266 internal alarms into the
         // system Clock app. Pre-T266 builds wrote alarms into Minis's own
         // SharedPreferences + AlarmManager; T266 retired that path but old

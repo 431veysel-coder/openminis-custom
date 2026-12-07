@@ -120,6 +120,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # oldu: H-039 'Kural' alanı yoktu ve kayıt sayı sırasında değildi. Oysa
     # belge bu depoda her turda okunuyor; biçimi yerelde ölçülmeli.
     "defter": ([sys.executable, "scripts/ozel/hata-defteri.py"], True),
+    # [g100 · 2026-12-07] Arsiv kurali: kurulu surum + 2 alt surum. Olculdu:
+    # arsivde .95/.97/.98 vardi, cihazda .161 kuruluydu — kurulu surumun
+    # kopyasi YOKTU.
+    "apk-arsiv": ([sys.executable, "scripts/ozel/apk-arsiv.py"], False),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (

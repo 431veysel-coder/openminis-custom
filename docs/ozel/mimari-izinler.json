@@ -1,12 +1,12 @@
 {
  "src/android/app/src/main/java/com/openminis/app/MinisApp.kt": {
-  "allow": 20,
-  "why": "g107: dev sunucu on planda yeniden kurma (ProcessLifecycleOwner)",
+  "allow": 40,
+  "why": "g107 dev sunucu on planda yeniden kurma + g98 SharedDirs.ensure()",
   "until": "2027-01-15"
  },
  "src/android/app/src/main/java/com/openminis/app/debug/DebugRPCHandler.kt": {
-  "allow": 120,
-  "why": "g95: geri alinabilir yazma + debug.undo.list/apply; g107: server status/stop/arm",
+  "allow": 150,
+  "why": "g95 undo.list/apply + g107 server.* + g99 screenSummary",
   "until": "2027-01-15"
  },
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatScreen.kt": {

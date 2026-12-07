@@ -95,6 +95,15 @@ fun ToolchainScreen(onBack: () -> Unit) {
                     // `bash` konukta yoksa bootstrap yarım açılmıştır; bu
                     // kontrol yalnız dosyaya bakar, konuğu çalıştırmaz.
                     guestToolsOk = File(prefix, "bin/bash").exists(),
+                    // [g97 · 2026-12-07] Katman çapraz denetimi (L1–L4) ve son
+                    // proot ölümü artık ekranda: iki çekirdek de yazıldı ama
+                    // hiçbir yerden çağrılmıyordu (R8 attı).
+                    pathEntries = System.getenv("PATH")?.split(':')?.filter { it.isNotBlank() }.orEmpty(),
+                    termuxPresent = prefix.isDirectory,
+                    rootfsReinstalled = false,
+                    termuxSurvivedRootfs = prefix.isDirectory,
+                    lastDeathOutput = com.openminis.app.sandbox.ShellDeathTailStore.lastOutput,
+                    lastDeathExit = com.openminis.app.sandbox.ShellDeathTailStore.lastExit,
                 ),
             )
         }

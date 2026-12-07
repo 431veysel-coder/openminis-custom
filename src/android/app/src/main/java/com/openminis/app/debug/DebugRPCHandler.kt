@@ -188,6 +188,11 @@ class DebugRPCHandler(private val context: Context) {
 
             // UI introspection (Layer A parity with iOS)
             "debug.viewTree" -> handleViewTree(params)
+            // [g99 · 2026-12-07] Ekranın YAPISAL özeti. Ölçülen arıza:
+            // ScreenSnapshot çekirdeği yazıldı, hiçbir yerden çağrılmadı (R8
+            // attı). viewTree 3000 satır JSON döndürüyor; bu metot 60 düğüm /
+            // 2000 karaktere indiriyor, sırları maskeliyor.
+            "debug.screenSummary" -> handleScreenSummary(params)
             "debug.search" -> handleSearch(params)
             "debug.inspect" -> handleInspect(params)
             "debug.highlight" -> handleHighlight(params)
@@ -1168,6 +1173,55 @@ class DebugRPCHandler(private val context: Context) {
     }
 
     // ── UI introspection (Layer A) ───────────────────────────────────────────
+
+    /**
+     * [g99 · 2026-12-07] Yapısal ekran özeti.
+     *
+     * `debug.viewTree` zaten var ama **insan için** — ajan için fazla büyük
+     * (ölçüldü: 81 düğüm, tek ekran 3k+ karakter). Bu metot
+     * `ScreenSnapshot`ın üç kuralını uygular: düğüm/karakter tavanı, sır
+     * maskesi, yalnız metin+dokunulabilirlik.
+     */
+    private suspend fun handleScreenSummary(params: JSONObject): JSONObject {
+        val enabled = params.optBoolean("enabled", true)
+        val maxDepth = params.optInt("maxDepth", 40).coerceIn(1, 200)
+        val activity = currentActivity?.get() ?: throw RPCException(-32000, "No active Activity")
+        val tree = DebugInspectorMethods.viewTree(activity, maxDepth)
+
+        val nodes = mutableListOf<com.openminis.app.agent.screen.ScreenSnapshot.Node>()
+        fun walk(o: Any?) {
+            when (o) {
+                is org.json.JSONObject -> {
+                    val text = o.optString("text").ifEmpty { o.optString("contentDescription") }
+                    val clickable = o.optBoolean("clickable")
+                    if (text.isNotBlank() || clickable) {
+                        nodes += com.openminis.app.agent.screen.ScreenSnapshot.Node(
+                            text = text,
+                            role = o.optString("className").substringAfterLast('.').ifEmpty { "node" },
+                            clickable = clickable,
+                        )
+                    }
+                    o.optJSONArray("children")?.let { arr ->
+                        for (i in 0 until arr.length()) walk(arr.opt(i))
+                    }
+                }
+                is org.json.JSONArray -> for (i in 0 until o.length()) walk(o.opt(i))
+            }
+        }
+        walk(tree)
+
+        val snap = com.openminis.app.agent.screen.ScreenSnapshot.build(
+            screen = activity.localClassName.ifBlank { activity.javaClass.simpleName },
+            nodes = nodes,
+            enabled = enabled,
+        ) ?: return JSONObject().put("enabled", false).put("reason", "screen reads disabled")
+
+        return JSONObject()
+            .put("screen", snap.screen)
+            .put("count", snap.nodes.size)
+            .put("truncated", snap.truncated)
+            .put("summary", snap.render())
+    }
 
     private suspend fun handleViewTree(params: JSONObject): Any {
         val maxDepth = params.optInt("maxDepth", 50).coerceIn(1, 200)

@@ -19,18 +19,18 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+170 satır daha — DURUM.json'da)_
+_(+176 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)  · _(defterde açık)_
-- g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)  · _(defterde açık)_
-- g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın  · _(defterde açık)_
-- g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)  · _(defterde açık)_
-- g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)  · _(defterde açık)_
 - g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansı  · _(defterde açık)_
 - g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)  · _(defterde açık)_
 - g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)  · _(defterde açık)_
-_(+8 satır daha — DURUM.json'da)_
+- g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)  · _(defterde açık)_
+- g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)  · _(defterde açık)_
+- g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)  · _(defterde açık)_
+- g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı  · _(defterde açık)_
+- g103 Rol çakışması uyarısı (iki üye aynı rolde)  · _(defterde açık)_
+_(+3 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_

@@ -1,32 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Kapı + sohbet bağlama (5)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)",
-     "kind": "main"
-    },
-    {
-     "title": "g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)",
-     "kind": "main"
-    },
-    {
-     "title": "g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın)",
-     "kind": "main"
-    },
-    {
-     "title": "g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)",
-     "kind": "main"
-    },
-    {
-     "title": "g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket 2 — Sandbox bağlama (5)",
    "kind": "main",
    "children": [
@@ -89,5 +63,5 @@
    ]
   }
  ],
- "count": 16
+ "count": 11
 }

@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Kod ağacı — 1021 dosya, 346094 satır
+# Kod ağacı — 1022 dosya, 346294 satır
 
 | Paket | Dosya | Satır |
 |---|---|---|
 | `accessibility/` | 4 | 897 |
-| `agent/` | 115 | 25492 |
+| `agent/` | 115 | 25496 |
 | `auth/` | 17 | 4718 |
 | `backup/` | 27 | 8567 |
 | `browser/` | 13 | 6164 |
@@ -13,7 +13,7 @@
 | `config/` | 28 | 8707 |
 | `crash/` | 6 | 1713 |
 | `data/` | 102 | 25566 |
-| `debug/` | 17 | 7625 |
+| `debug/` | 17 | 7679 |
 | `deeplink/` | 2 | 327 |
 | `device/` | 3 | 430 |
 | `diagnostics/` | 13 | 2718 |
@@ -32,7 +32,7 @@
 | `quota/` | 6 | 4397 |
 | `remote/` | 2 | 214 |
 | `replay/` | 1 | 129 |
-| `sandbox/` | 72 | 26217 |
+| `sandbox/` | 73 | 26350 |
 | `scheduled/` | 15 | 3557 |
 | `screen/` | 6 | 1063 |
 | `service/` | 15 | 6752 |
@@ -41,7 +41,7 @@
 | `speech/` | 42 | 11106 |
 | `terminal/` | 2 | 126 |
 | `tools/` | 17 | 3737 |
-| `ui/` | 343 | 159580 |
+| `ui/` | 343 | 159589 |
 | `usage/` | 6 | 805 |
 | `util/` | 2 | 266 |
 | `webapp/` | 5 | 1316 |

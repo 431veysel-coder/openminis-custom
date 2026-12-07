@@ -43,6 +43,22 @@ object TermuxDoctor {
         val freeBytes: Long,
         /** Bash/apt gibi temel araçları görebildi mi (kuruluysa). */
         val guestToolsOk: Boolean = true,
+        /**
+         * [g97 · 2026-12-07] PATH + katman denetimi. Ölçülen arıza: LayerAudit
+         * çekirdeği yazıldı, hiçbir yerden çağrılmadı — R8 attı. Bugün katman
+         * çapraz denetimi (L1–L4) ekranın hiçbir yerinde görünmüyordu.
+         */
+        val pathEntries: List<String> = emptyList(),
+        val termuxPresent: Boolean = false,
+        val rootfsReinstalled: Boolean = false,
+        val termuxSurvivedRootfs: Boolean = true,
+        /**
+         * [g97] Son proot ölümü (çıktı + çıkış kodu) — ShellDeathTail bağlandı.
+         * Ölçülen arıza: teşhis çekirdeği vardı, ölüm sebebi kullanıcıya
+         * "komut başarısız" olarak görünüyordu.
+         */
+        val lastDeathOutput: String? = null,
+        val lastDeathExit: Int? = null,
     )
 
     enum class Severity { BLOCKING, WARNING, INFO }
@@ -108,6 +124,38 @@ object TermuxDoctor {
         // 6. Probe uyarıları en sonda: bilgi, engel değil.
         s.probe.warnings.forEach {
             out += Finding("termux_probe_warning", Severity.INFO, it)
+        }
+
+        // 7. [g97] Katman çapraz denetimi — sessiz kayıp CRITICAL.
+        val layers = LayerAudit.audit(
+            LayerAudit.Env(
+                path = s.pathEntries,
+                termuxPresent = s.termuxPresent,
+                rootfsReinstalled = s.rootfsReinstalled,
+                termuxSurvivedRootfs = s.termuxSurvivedRootfs,
+            ),
+        )
+        layers.forEach { f ->
+            if (f.code == "OK") return@forEach
+            out += Finding(
+                code = "layer_" + f.code.lowercase(),
+                severity = when (f.level) {
+                    LayerAudit.Finding.Level.CRITICAL -> Severity.BLOCKING
+                    LayerAudit.Finding.Level.WARN -> Severity.WARNING
+                    else -> Severity.INFO
+                },
+                detail = f.message,
+            )
+        }
+
+        // 8. [g97] Son ölüm — teşhis edilebilir mi, "komut başarısız" mı.
+        val death = s.lastDeathOutput?.let { ShellDeathTail.diagnose(it, s.lastDeathExit) }
+        if (death != null && death.confident && (s.lastDeathExit ?: 0) != 0) {
+            out += Finding(
+                code = "shell_death",
+                severity = Severity.WARNING,
+                detail = death.reason,
+            )
         }
 
         if (out.isEmpty()) {
