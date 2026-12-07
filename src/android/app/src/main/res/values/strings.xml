@@ -3711,4 +3711,16 @@
     <string name="durum_generated">Anlık görüntü: %1$s</string>
     <string name="durum_truncated">… %1$d satır daha var (kırpıldı)</string>
     <string name="durum_settings_subtitle">Ne bitti, ne kaldı — defterin son hâli</string>
+    <string name="logcat_title">Logcat</string>
+    <string name="logcat_count">%1$d / %2$d satır</string>
+    <string name="logcat_error">logcat okunamadı: %1$s</string>
+    <string name="hooks_title">Açılış/kapanış betiği</string>
+    <string name="hooks_intro">Uygulama açılırken ya da kapanırken bir kabuk komutu çalıştırabilirsiniz. Varsayılan kapalıdır; 8 saniyede bitmezse süreç öldürülür.</string>
+    <string name="hooks_start_title">Açılışta çalıştır</string>
+    <string name="hooks_stop_title">Kapanışta çalıştır</string>
+    <string name="hooks_command">Komut (sh -c)</string>
+    <string name="hooks_never">hiç çalıştırılmadı</string>
+    <string name="hooks_test">Test et</string>
+    <string name="hooks_output">Son çıktı</string>
+    <string name="hooks_stop_caveat">Kapanış kancası "en iyi gayret"tir: Android süreci öldürebilir, bu yüzden çalıştı garantisi yoktur.</string>
 </resources>

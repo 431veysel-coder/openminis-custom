@@ -277,6 +277,17 @@ class MinisApp : Application(), ImageLoaderFactory {
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
     override fun onCreate() {
         super.onCreate()
+        // [g67 · 2026-12-06] Açılış kancası — varsayılan kapalı, 8 sn tavanlı.
+        // Ana iş parçacığında KOŞMAZ: açılışta betik beklemek ANR demek.
+        runCatching {
+            val hook = com.openminis.app.data.LifecycleHooks.start(this)
+            if (hook.enabled && hook.command.isNotBlank()) {
+                Thread({
+                    val (code, out) = com.openminis.app.data.LifecycleHooks.run(this, "start", hook)
+                    logging.AppLogger.info("LifecycleHook", "start exit=$code ${out.take(200)}")
+                }, "lifecycle-hook-start").start()
+            }
+        }
         // [T-oauth-wait-fgs] Before anything can start an OAuth callback server:
         // gives it a context to keep the process out of the freezer with.
         com.openminis.app.service.OAuthWaitKeepAlive.install(this)

@@ -264,6 +264,8 @@ object Routes {
 
     /** [g32 · 2026-12-06] DURUM defteri (assets anlık görüntüsü). */
     const val DURUM = "durum"
+    const val LOGCAT = "logcat"
+    const val LIFECYCLE_HOOKS = "lifecycle_hooks"
 
     /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti tek panoda. */
     const val TEAM_BOARD = "team_board"
@@ -2016,6 +2018,20 @@ fun AppNavigation(
             val auditId = backStackEntry.arguments?.getString("auditId") ?: return@composable
             com.openminis.app.ui.settings.ConfigAuditDetailScreen(
                 entryId = auditId,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g65 · 2026-12-06] Uygulama içi logcat (kök/Shizuku gerekmez).
+        composable(Routes.LOGCAT) {
+            com.openminis.app.ui.settings.LogcatPanelScreen(
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [g67 · 2026-12-06] Açılış/kapanış betiği.
+        composable(Routes.LIFECYCLE_HOOKS) {
+            com.openminis.app.ui.settings.LifecycleHooksScreen(
                 onBack = { navController.safePopBackStack() },
             )
         }
