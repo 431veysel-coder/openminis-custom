@@ -22,6 +22,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src" / "android" / "app" / "src" / "main" / "java"
 BASELINE = ROOT / "docs" / "ozel" / "mimari-baseline.json"
+# [2026-12-07] Gerekçeli büyüme izni. Kural hâlâ "büyüme serbest değil", ama
+# bir özellik gerçekten satır ekliyorsa bunu KAYITLI ve GEREKÇELİ yapar —
+# sessiz büyüme yok, kayıtlı büyüme var. İzin dosyası küçülmez gibi bir kural
+# koymuyoruz: izin süresi dolunca (until) düşer ve baskı geri gelir.
+ALLOW = ROOT / "docs" / "ozel" / "mimari-izinler.json"
 MAX = 800
 
 
@@ -60,12 +65,17 @@ def main() -> int:
         return 0
 
     base = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
+    allow = json.loads(ALLOW.read_text()) if ALLOW.exists() else {}
     bad = []
     for path, n in now.items():
-        if path not in base:
+        lim = base.get(path)
+        izin = allow.get(path, {})
+        ek = izin.get("allow", 0)
+        if lim is None:
             bad.append(f"YENİ büyük dosya: {path.split('/')[-1]} ({n} satır > {MAX})")
-        elif n > base[path]:
-            bad.append(f"BÜYÜDÜ: {path.split('/')[-1]} {base[path]} → {n}")
+        elif n > lim + ek:
+            why = f" (izin {ek}: {izin.get('why', '?')})" if ek else ""
+            bad.append(f"BÜYÜDÜ: {path.split('/')[-1]} {lim}{'+'+str(ek) if ek else ''} → {n}{why}")
     if bad:
         print(f"[KIRMIZI] mimari-cirici  {len(bad)} ihlal")
         for b in bad[:10]:

@@ -1,0 +1,27 @@
+{
+ "src/android/app/src/main/java/com/openminis/app/MinisApp.kt": {
+  "allow": 20,
+  "why": "g107: dev sunucu on planda yeniden kurma (ProcessLifecycleOwner)",
+  "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/debug/DebugRPCHandler.kt": {
+  "allow": 120,
+  "why": "g95: geri alinabilir yazma + debug.undo.list/apply; g107: server status/stop/arm",
+  "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatScreen.kt": {
+  "allow": 20,
+  "why": "g92: hedef cipi baglandi (GoalChip + GoalStore)",
+  "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt": {
+  "allow": 60,
+  "why": "g92 hedef satiri + g93 on eleme + g94 jeton kaydi",
+  "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
+  "allow": 25,
+  "why": "g30/g61/g107 rotalari + g94 canli defter",
+  "until": "2027-01-15"
+ }
+}

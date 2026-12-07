@@ -74,6 +74,73 @@ class DebugRPCHandler(private val context: Context) {
         return when (method) {
             "rpc.discover" -> DebugMethodRegistry.discover()
             "debug.appInfo" -> handleAppInfo()
+
+            // [g107 · 2026-12-07] Sunucunun kendi yaşam döngüsü. Neden RPC:
+            // sunucu 30 dk sonra kapanıyor ve "işim bitti, kapat" demenin
+            // başka yolu yoktu (yalnız Ayarlar anahtarı).
+            // [g95 · 2026-12-07] Geri alma yüzeyi.
+            "debug.undo.list" -> {
+                val dir = File(context.filesDir, "undo")
+                val entries = com.openminis.app.agent.undo.UndoJournal.load(dir)
+                org.json.JSONArray().apply {
+                    com.openminis.app.agent.undo.UndoJournal.undoableStack(entries).forEach { e ->
+                        put(
+                            JSONObject()
+                                .put("path", e.path)
+                                .put("kind", e.kind.name)
+                                .put("atMs", e.atMs)
+                                .put("chars", e.previous?.length ?: 0),
+                        )
+                    }
+                }.let { arr ->
+                    JSONObject().put("count", arr.length()).put("items", arr)
+                        .put("summary", com.openminis.app.agent.undo.UndoJournal.summary(entries))
+                }
+            }
+            "debug.undo.apply" -> {
+                val dir = File(context.filesDir, "undo")
+                val entries = com.openminis.app.agent.undo.UndoJournal.load(dir)
+                val wanted = params.optString("path")
+                val target = com.openminis.app.agent.undo.UndoJournal.undoableStack(entries)
+                    .firstOrNull { wanted.isEmpty() || it.path == wanted }
+                    ?: throw RPCException(-32000, "geri alınacak kayıt yok")
+                val f = File(target.path)
+                val current = runCatching { if (f.isFile) f.readText() else null }.getOrNull()
+                when (val r = com.openminis.app.agent.undo.UndoJournal.undo(target, current)) {
+                    is com.openminis.app.agent.undo.UndoJournal.Result.Refused ->
+                        throw RPCException(-32000, r.why)
+                    is com.openminis.app.agent.undo.UndoJournal.Result.Ok -> {
+                        when (target.kind) {
+                            com.openminis.app.agent.undo.UndoJournal.Kind.CREATE -> f.delete()
+                            com.openminis.app.agent.undo.UndoJournal.Kind.OVERWRITE ->
+                                target.previous?.let { f.writeText(it) }
+                            com.openminis.app.agent.undo.UndoJournal.Kind.DELETE -> Unit
+                        }
+                        com.openminis.app.agent.undo.UndoJournal.save(
+                            dir, entries.filterNot { it.path == target.path && it.atMs == target.atMs },
+                        )
+                        JSONObject().put("ok", true).put("path", target.path).put("action", r.action)
+                    }
+                }
+            }
+            "debug.server.status" -> {
+                val st = DevServerController.snapshot()
+                JSONObject()
+                    .put("running", st.running)
+                    .put("address", st.address)
+                    .put("closesAtMs", st.closesAt ?: 0L)
+                    .put("remainingMs", (st.closesAt ?: 0L).let { if (it > 0) it - System.currentTimeMillis() else 0L })
+                    .put("ttlMinutes", DevServerController.TIMEOUT_MINUTES)
+                    .put("error", st.error ?: JSONObject.NULL)
+            }
+            "debug.server.stop" -> {
+                DevServerController.stop(reason = "rpc")
+                JSONObject().put("stopped", true)
+            }
+            "debug.server.arm" -> {
+                val ok = DevServerController.rearmIfEnabled(context)
+                JSONObject().put("armed", ok).put("already", !ok && DevServerController.snapshot().running)
+            }
             // [T-loadtest-limits] Load-test caps and process sampling (DEV_TOOLS).
             "debug.limits.get" -> LoadTestDebugMethods.limitsGet()
             "debug.limits.set" -> LoadTestDebugMethods.limitsSet(params)
@@ -1198,6 +1265,25 @@ class DebugRPCHandler(private val context: Context) {
             }
             else -> throw RPCException(-32602, "Invalid encoding: '$encoding' (must be utf8 or base64)")
         }
+
+        // [g95 · 2026-12-07] Geri alınabilir yazma. Ölçülen arıza: UndoJournal
+        // çekirdeği yazıldı, hiçbir yerden çağrılmadı — R8 attı. Yazmadan ÖNCE
+        // eski içerik kaydedilir; `debug.undo.list` / `debug.undo.apply` ile
+        // geri alınır. Geri alma, dosya kayıttan sonra değişmişse REDDEDİLİR
+        // (kullanıcının son düzeltmesini ezmek geri almaktan kötü).
+        val previousText = runCatching {
+            if (hostFile.isFile && hostFile.length() <= 2_000_000) hostFile.readText() else null
+        }.getOrNull()
+        val journalDir = File(context.filesDir, "undo")
+        val journal = com.openminis.app.agent.undo.UndoJournal.load(journalDir)
+        val entry = com.openminis.app.agent.undo.UndoJournal.record(
+            path = hostFile.absolutePath,
+            previousBefore = previousText,
+            after = String(bytes, Charsets.UTF_8),
+            tool = "debug.writeFile",
+            atMs = System.currentTimeMillis(),
+        )
+        com.openminis.app.agent.undo.UndoJournal.save(journalDir, journal + entry)
 
         hostFile.parentFile?.mkdirs()
         hostFile.writeBytes(bytes)

@@ -2040,7 +2040,9 @@ fun AppNavigation(
         // bunu AÇIKÇA yazar; uydurma veri çizmez.
         composable(Routes.USAGE_ATTR) {
             com.openminis.app.ui.settings.UsageAttributionScreen(
-                calls = emptyList(),
+                // [g94 · 2026-12-07] Canlı defter. Önce `emptyList()` idi ve
+                // ekran boş açılıyordu; artık gerçek çağrılar.
+                calls = com.openminis.app.agent.usage.UsageLedger.snapshot(),
                 onBack = { navController.safePopBackStack() },
             )
         }

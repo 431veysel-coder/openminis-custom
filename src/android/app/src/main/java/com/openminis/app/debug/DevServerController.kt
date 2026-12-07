@@ -118,4 +118,33 @@ object DevServerController {
 
     /** Mirrors [state] for a caller that cannot collect a Flow. */
     fun snapshot(): State = _state.value
+
+    /**
+     * [g107 · 2026-12-07] **Kendini yeniden kur.**
+     *
+     * ## Ölçülen arıza
+     * 30 dakikalık ömür bittiğinde soket kapanıyor ve **bir daha açılmıyordu**:
+     * yeniden kurma yalnız `onCreate`'de oluyordu. Yani "açık bıraktım" diyen
+     * kullanıcı, uygulamayı yeniden başlatmadan sunucuyu geri getiremiyordu.
+     * Ölçüm: 14:44'te çalışıyordu, 15:15'te `curl` bağlanamadı, log temizdi.
+     *
+     * ## Neden güvenlik tabanı bozulmuyor
+     * - Yalnız **kullanıcı anahtarı açıksa** çalışır (`OzelFeatures.devServerEnabled`).
+     * - Yalnız **uygulama ön plandayken** denenir (arka planda port açmak istemiyoruz).
+     * - Ömür yine [TIMEOUT_MINUTES]; her yeniden kurma yeni bir 30 dk başlatır.
+     * - Kullanıcı kapatırsa anahtar kapanır → bu yol da susar.
+     *
+     * @return yeniden kurulduysa true
+     */
+    @Synchronized
+    fun rearmIfEnabled(context: Context): Boolean {
+        if (server != null) return false
+        val on = runCatching {
+            com.openminis.app.data.OzelFeatures.devServerEnabled(context.applicationContext)
+        }.getOrDefault(false)
+        if (!on) return false
+        start(context)
+        Log.i(TAG, "re-armed after timeout (switch still on)")
+        return server != null
+    }
 }

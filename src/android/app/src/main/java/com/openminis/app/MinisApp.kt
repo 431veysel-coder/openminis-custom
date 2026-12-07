@@ -1198,6 +1198,18 @@ class MinisApp : Application(), ImageLoaderFactory {
                     this,
                     com.openminis.app.data.OzelFeatures.devServerEnabled(this),
                 )
+                // [g107 · 2026-12-07] Ömür 30 dk; süre dolunca soket kapanıyordu ve
+                // yalnız onCreate yeniden kuruyordu → "açık bıraktım" 30 dk sonra yalan
+                // oluyordu (ölçüldü: 14:44 açık, 15:15 bağlanamadı). Ön plana her
+                // dönüşte, anahtar hâlâ açıksa yeniden kur.
+                androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(
+                    object : androidx.lifecycle.DefaultLifecycleObserver {
+                        override fun onStart(owner: androidx.lifecycle.LifecycleOwner) {
+                            runCatching { com.openminis.app.debug.DevServerController.rearmIfEnabled(this@MinisApp) }
+                                .onFailure { Log.w("MinisApp", "Dev server re-arm failed: ${it.message}") }
+                        }
+                    },
+                )
             }.onFailure { Log.w("MinisApp", "Dev server start failed: ${it.message}") }
         }
 

@@ -5860,6 +5860,21 @@ fun ChatScreen(
                             modifier = Modifier.padding(start = 2.dp, bottom = 4.dp),
                         )
                     }
+                    // [g92 · 2026-12-07] Hedef çipi — Ekip çipinin hemen yanında.
+                    // Açık hedef yokken de görünür: "özellik görünmezse özellik yok".
+                    run {
+                        val ctx = LocalContext.current
+                        LaunchedEffect(Unit) { com.openminis.app.data.GoalStore.ensureLoaded(ctx) }
+                        val goalState by com.openminis.app.data.GoalStore.goal.collectAsState()
+                        GoalChip(
+                            goal = goalState,
+                            onSet = { com.openminis.app.data.GoalStore.set(ctx, it) },
+                            onPause = { com.openminis.app.data.GoalStore.pause(ctx) },
+                            onResume = { com.openminis.app.data.GoalStore.resume(ctx) },
+                            onDone = { com.openminis.app.data.GoalStore.done(ctx, it) },
+                            onAbandon = { com.openminis.app.data.GoalStore.abandon(ctx, it) },
+                        )
+                    }
                     val openTeams = onOpenTeams
                     if (openTeams != null) {
                         TeamEntryChip(

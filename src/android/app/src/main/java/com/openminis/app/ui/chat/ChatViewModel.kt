@@ -2124,7 +2124,32 @@ class ChatViewModel(
             keepRecentIterations = if (tight) 1 else 3,
             allowCollapse = collapse,
         )
-        val result = ContextTrimPlanner.plan(compacted, wm.target, options, measure, trimOffloader)
+        // [g93 · 2026-12-07] ÖN ELEME: kademeli budama (kademe 1–2). Araç
+        // gövdesini kırpmak ve tekrar eden araç sonucunu işaretlemek geri
+        // dönüşsüz değil; yeterli olursa planlayıcı HİÇ çağrılmaz ve eski
+        // turlar silinmez — konu kaybı en sık bu yoldan oluyordu.
+        val pre = com.openminis.app.agent.context.ProgressiveTrimBridge.trim(
+            messages = compacted,
+            targetChars = com.openminis.app.agent.context.ProgressiveTrimBridge
+                .targetCharsFor(wm.target),
+        )
+        if (pre.changed > 0) {
+            AppLogger.info(TAG, "[ctx-trim] progressive site=$site ${pre.summary}")
+        }
+        val trimmedInput = pre.messages
+        val result = if (pre.reached && pre.changed > 0) {
+            // Ön eleme yetti: planlayıcı durumu boş, ölçüm gerçek.
+            ContextTrimPlanner.Result(
+                state = ContextTrimPlanner.State(),
+                messages = trimmedInput,
+                before = measure(compacted),
+                after = measure(trimmedInput),
+                target = wm.target,
+                steps = listOf("progressive:${pre.changed} mesaj, ${pre.removedChars} karakter"),
+            )
+        } else {
+            ContextTrimPlanner.plan(trimmedInput, wm.target, options, measure, trimOffloader)
+        }
         trimState = result.state.takeUnless { it.isEmpty }
         trimStateSid = activeSessionId
         trimStateWindow = wm.window
@@ -2721,6 +2746,14 @@ class ChatViewModel(
                 usage.outputTokens.toLong() +
                 (usage.cacheReadInputTokens?.toLong() ?: 0L) +
                 (usage.cacheCreationInputTokens?.toLong() ?: 0L)
+            // [g94 · 2026-12-07] Jeton atfı: bu, jetonun geçtiği GERÇEK nokta.
+            // Ölçülen arıza: UsageAttribution çekirdeği + ekranı yazıldı ama
+            // hiçbir çağrı kaydı üretilmediği için ekran boş açılıyordu.
+            com.openminis.app.agent.usage.UsageLedger.record(
+                who = com.openminis.app.agent.usage.UsageAttribution.MAIN,
+                modelId = currentModelSnapshot()?.modelId,
+                tokens = tokens.toInt(),
+            )
             com.openminis.app.provider.FreeTierLimits.UsageCounter.record(
                 context = context,
                 instanceId = instanceId,
@@ -18200,6 +18233,12 @@ Memory system (currently DISABLED):
             plan = planStore.plan.value,
             enabled = true,
         )
+        // [g92 · 2026-12-07] Hedef satırı. Ölçülen arıza: Goal çekirdeği yazıldı,
+        // hiçbir yerden çağrılmadı → R8 attı, kullanıcı özelliği görmedi.
+        // Kapalı hedef BUraya girmez (model eski hedefe takılmasın).
+        val goalSection = com.openminis.app.data.GoalStore.promptLine(context)
+            ?.let { "\n\n$it" }
+            .orEmpty()
         // [T-tools-granular-switches] The prompt must not advertise a tool the
         // schema does not carry. With browser_use switched off, the model would
         // otherwise be told it has a browser, find none in the schema, and
@@ -18341,7 +18380,7 @@ Environment variables:
 - Shell environment variables may contain sensitive API keys, tokens, or passwords. NEVER echo, print, cat, or otherwise output their values to stdout/stderr. Always reference them by variable name (e.g. ${'$'}API_KEY) inside scripts or commands — never inline the literal value.
 - When a skill or task requires an environment variable that is not set, tell the user which variable is missing and provide a tappable deep link to create it: [Set ENV_NAME](minis://settings/environments?create_key=ENV_NAME&create_value=) — the user can tap it to open the Environment Variables page with the key pre-filled.
 - Settings deep links: when you tell the user "go to Settings → X" or want to point them at a specific setting, prefer a Markdown link `[Label](minis://settings/<path>)` over plain prose. Available paths: providers (list), providers/<instanceId> (one provider), model-groups (incl. Agent Loop), model-groups/<groupId>, usage (token usage), skills, memory, storage, shared-folders (Shared Folders: /var/minis/{shared,skills,memory}), mount-external (Mount External Folders), logs, appearance, background, about, permissions, environments[?create_key=K&create_value=V[&create_note=N]], rootfs (also reachable as mirrors), network (Network Routing: Restore Direct Connections, Diagnose Network, default route, per-feature and per-provider routes), tailscale, proxy (upstream proxies), dns (Shell Container DNS). Unknown paths fall back to Settings home, but prefer the exact path so users land where they want. These settings/action links are app deep links — render them as Markdown links in chat (same action-vs-resource rule as the minis:// section above: only /var/minis resource URLs may go to browser_use).
-- To check if a variable is set, use `[ -n "${'$'}VAR" ] && echo 'set' || echo 'not set'`. NEVER use echo ${'$'}VAR, printenv VAR, or any command that would output the actual value into the conversation context.${memorySystemSection}${notesSection}${termuxSection}${virtualScreenSection}${planSection}${teamSection}
+- To check if a variable is set, use `[ -n "${'$'}VAR" ] && echo 'set' || echo 'not set'`. NEVER use echo ${'$'}VAR, printenv VAR, or any command that would output the actual value into the conversation context.${memorySystemSection}${notesSection}${termuxSection}${virtualScreenSection}${planSection}${goalSection}${teamSection}
 
 Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended, so in-app scheduled scripts may not run as expected. For follow-ups and recurring prompts, run `minis-scheduled create …` via shell_execute: it fires through a system alarm, so it runs a new turn even when Minis is in the background or closed (a force-stop cancels pending tasks until the app is next opened). For a plain reminder that only needs to notify the user, running `android-alarm` via shell_execute (the system Clock app) or a system-level schedule (Google Calendar event, Tasker automation, etc.) also works. (Waiting or polling WITHIN the current turn is different — that is what shell_execute `delay` chains are for, per the shell_execute notes above.)"""
 

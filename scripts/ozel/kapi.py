@@ -113,6 +113,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "xml": ([sys.executable, "scripts/ozel/xml-kapi.py"], True),
     # [g50 · 2026-12-06] proot argv tek kurucudan: kopya = eksik bayrak riski.
     "proot-argv": ([sys.executable, "scripts/ozel/proot-argv-denetim.py"], True),
+    # [g91 · 2026-12-07] Olu cekirdek: yazilan ama HIC baglanmamis tip = R8 atar.
+    # Iki kez olculdu (.143/.146 ayni bayt; 13 cekirdekten 7'si olu).
+    "olu-cekirdek": ([sys.executable, "scripts/ozel/olu-cekirdek.py"], True),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (
