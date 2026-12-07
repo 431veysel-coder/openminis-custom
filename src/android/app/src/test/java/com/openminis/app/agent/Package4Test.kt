@@ -65,7 +65,7 @@ class Package4Test {
         val entries = listOf(
             J.record("/a", null, "x", "w", 1),
             com.openminis.app.agent.undo.UndoJournal.Entry(
-                "/b", J.Kind.DELETE, null, "x", 2, "d",
+                "/b", com.openminis.app.agent.undo.UndoJournal.Kind.DELETE, null, "x", 2, "d",
             ),
         )
         assertTrue(J.summary(entries).contains("1 geri alınabilir"))
