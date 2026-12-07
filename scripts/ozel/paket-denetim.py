@@ -40,12 +40,18 @@ MAX_PER = 12
 MAX_PACKETS = 8
 BALANCE = 3.0
 ALLOWED = [
-    "Paket 1 — Ekip görünürlüğü",
-    "Paket 2 — Arayüz",
-    "Paket 3 — Altyapı + kalite",
-    "Paket 4 — Bağlam + düzen",
-    "Paket 5 — Büyük işler",
+    # Tur 3 (2026-12-07): 15 iş. Gerekçe: tur 2'de 7 çekirdek hiç bağlanmadı
+    # (R8 ölü koda atar) — yeni turun ağırlığı BAĞLAMA, yeni çekirdek değil.
+    "Paket 1 — Kapı + sohbet bağlama",
+    "Paket 2 — Sandbox bağlama",
+    "Paket 3 — Ekip",
+    "Paket 4 — Büyük işler",
 ]
+
+
+# [g91 · 2026-12-07] Tek sözlük — ölçülen arıza: deftere "sirada" yazıldı
+# (tanımsız) ve DURUM 16 açık işi 0 gördü. Sessiz kayıp en kötü sınıf.
+BILINEN_DURUM = {"bitti", "acik", "bekliyor", "dustu", "yapiliyor"}
 
 
 def load_open():
@@ -60,6 +66,13 @@ def main():
 
     tasks = load_open()
     errors = []
+
+    # 8 | Durum sözlüğü: tanımsız durum sessizce kaybolur
+    from json import loads as _loads
+    tum = _loads(LEDGER.read_text(encoding="utf-8"))
+    bilinmeyen_durum = sorted({t.get("durum") for t in tum if t.get("durum") not in BILINEN_DURUM})
+    if bilinmeyen_durum:
+        errors.append(f"tanımsız durum: {bilinmeyen_durum} (geçerli: {sorted(BILINEN_DURUM)})")
 
     # 1 + 2
     sahipsiz = [t["id"] for t in tasks if not t.get("paket")]

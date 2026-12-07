@@ -1,12 +1,12 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T06:47:06Z",
+ "uretim": "2026-12-07T11:42:05Z",
  "kimlik": {
   "surum": "1.15-ozel.161",
   "versionCode": "37241",
   "dal": "entegrasyon/urun-v2",
-  "head": "34cac97",
-  "commit_sayisi": "504",
+  "head": "d607bbe",
+  "commit_sayisi": "505",
   "kirli": true,
   "kirli_dosya": 6,
   "apk_bayt": 46021070,
@@ -562,6 +562,12 @@
    "kanit": "gate=fast olcum: 4dk31sn (lint/unit/apk skipped), gate=full 16dk46sn; .149 kosu 47719189602 yesil"
   },
   {
+   "id": "g90",
+   "baslik": "g90 XML kapısı: dize dosyaları gerçekten ayrıştırılır",
+   "kaynak": "defter:g90",
+   "kanit": "scripts/ozel/xml-kapi.py + kapi.py 'xml' kapısı; 484 XML dosyası ayrıştırıldı, .154 yeşil"
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1004,29 +1010,84 @@
  ],
  "siradaki": [
   {
-   "baslik": "g37 Alpine/Termux denetimi (dar kapsam)",
-   "kaynak": "defter:g37",
-   "neden": "ilk denetim süre doldu, doğrulanmadı"
+   "baslik": "g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)",
+   "kaynak": "defter:g91",
+   "neden": "defterde açık"
   },
   {
-   "baslik": "g36 TeamLoop'a RunLedger",
-   "kaynak": "defter:g36",
-   "neden": "handoff'ta jeton tavanı yok"
+   "baslik": "g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)",
+   "kaynak": "defter:g92",
+   "neden": "defterde açık"
   },
   {
-   "baslik": "g38 rol çakışması uyarısı",
-   "kaynak": "defter:g38",
-   "neden": "iki üye aynı rolde olabilir"
+   "baslik": "g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın)",
+   "kaynak": "defter:g93",
+   "neden": "defterde açık"
   },
   {
-   "baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı",
-   "kaynak": "defter:g27",
-   "neden": "uzun koşuların gerçek sorunu"
+   "baslik": "g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)",
+   "kaynak": "defter:g94",
+   "neden": "defterde açık"
   },
   {
-   "baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)",
-   "kaynak": "defter:g29",
-   "neden": "veri var, gösteren yok"
+   "baslik": "g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)",
+   "kaynak": "defter:g95",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansın)",
+   "kaynak": "defter:g96",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)",
+   "kaynak": "defter:g97",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)",
+   "kaynak": "defter:g98",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)",
+   "kaynak": "defter:g99",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)",
+   "kaynak": "defter:g100",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)",
+   "kaynak": "defter:g101",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı",
+   "kaynak": "defter:g102",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g103 Rol çakışması uyarısı (iki üye aynı rolde)",
+   "kaynak": "defter:g103",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş",
+   "kaynak": "defter:g104",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
+   "kaynak": "defter:g105",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g106 Ubuntu yerel derleme ölçümü (Shizuku artık AÇIK, kurulum yapılabilir)",
+   "kaynak": "defter:g106",
+   "neden": "defterde açık"
   }
  ],
  "yapiliyor": [],
@@ -1254,6 +1315,16 @@
   }
  ],
  "olcumler": [
+  {
+   "ne": "Açık iş",
+   "deger": "16 (4 paket: 5·5·4·2)",
+   "kaynak": "gorevler.json"
+  },
+  {
+   "ne": "Tur planı",
+   "deger": "Tur 3 — 3 fast + 1 full derleme tahmini",
+   "kaynak": "CALISMA-KURALI-SIRALI.md"
+  },
   {
    "ne": "Sürüm",
    "deger": "1.15-ozel.161 / 37241",

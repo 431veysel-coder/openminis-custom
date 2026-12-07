@@ -19,14 +19,18 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+169 satır daha — DURUM.json'da)_
+_(+170 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g37 Alpine/Termux denetimi (dar kapsam)  · _(ilk denetim süre doldu, doğrulanmadı)_
-- g36 TeamLoop'a RunLedger  · _(handoff'ta jeton tavanı yok)_
-- g38 rol çakışması uyarısı  · _(iki üye aynı rolde olabilir)_
-- g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı  · _(uzun koşuların gerçek sorunu)_
-- g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)  · _(veri var, gösteren yok)_
+- g91 Ölü çekirdek kapısı: hiç bağlanmamış public nesneyi yakala (R8 dersi)  · _(defterde açık)_
+- g92 Hedef çipini sohbete bağla (GoalChip yazıldı, ChatScreen'de yok)  · _(defterde açık)_
+- g93 ProgressiveTrim'i ContextTrimPlanner'a bağla (4 kademe gerçekten kullanılsın  · _(defterde açık)_
+- g94 UsageAttribution: sağlayıcı jeton kaydı yazsın (ekran şu an boş liste)  · _(defterde açık)_
+- g95 UndoJournal'ı dosya araçlarına bağla (yazma öncesi kayıt + geri al)  · _(defterde açık)_
+- g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansı  · _(defterde açık)_
+- g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)  · _(defterde açık)_
+- g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)  · _(defterde açık)_
+_(+8 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -90,21 +94,13 @@ _(+2 satır daha — DURUM.json'da)_
 - ozel/** push ile APK tetikleme → İlk denemede yalnız Secret Scan + Slice Gate koştu; workflow_dispatch güvenilir
 
 ## Ölçümler
+- Açık iş: 16 (4 paket: 5·5·4·2) (gorevler.json)
+- Tur planı: Tur 3 — 3 fast + 1 full derleme tahmini (CALISMA-KURALI-SIRALI.md)
 - Sürüm: 1.15-ozel.161 / 37241 (github release)
-- APK: 46021070 bayt (+49115 vs .148) (docs/ozel/apk-boyut.json)
-- Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
-- Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
-- Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
-- En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
-- Depo: 420 commit, 571 dosya değişti (main→hat) (git rev-list)
-- Ekran sayısı: 91 *Screen*.kt (rg --files)
-
 ## Açık sorular (kullanıcıya)
 - PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
 - Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
 - Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
-- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
-
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

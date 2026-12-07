@@ -454,33 +454,7 @@
    "kanit": ".101 CI yeşil"
   }
  ],
- "siradaki": [
-  {
-   "baslik": "g37 Alpine/Termux denetimi (dar kapsam)",
-   "kaynak": "defter:g37",
-   "neden": "ilk denetim süre doldu, doğrulanmadı"
-  },
-  {
-   "baslik": "g36 TeamLoop'a RunLedger",
-   "kaynak": "defter:g36",
-   "neden": "handoff'ta jeton tavanı yok"
-  },
-  {
-   "baslik": "g38 rol çakışması uyarısı",
-   "kaynak": "defter:g38",
-   "neden": "iki üye aynı rolde olabilir"
-  },
-  {
-   "baslik": "g27 Devir paketi (HandoffPacket) — DURUM şemasıyla aynı",
-   "kaynak": "defter:g27",
-   "neden": "uzun koşuların gerçek sorunu"
-  },
-  {
-   "baslik": "g29 Üye ayrıntı ekranı (jeton, görev, bağlam, geçmiş)",
-   "kaynak": "defter:g29",
-   "neden": "veri var, gösteren yok"
-  }
- ],
+ "siradaki": [],
  "yapilmadi": [
   {
    "baslik": "com.minis.x.test ikinci kimlik hattı",
@@ -705,6 +679,16 @@
   }
  ],
  "olcumler": [
+  {
+   "ne": "Açık iş",
+   "deger": "16 (4 paket: 5·5·4·2)",
+   "kaynak": "gorevler.json"
+  },
+  {
+   "ne": "Tur planı",
+   "deger": "Tur 3 — 3 fast + 1 full derleme tahmini",
+   "kaynak": "CALISMA-KURALI-SIRALI.md"
+  },
   {
    "ne": "Sürüm",
    "deger": "1.15-ozel.161 / 37241",
