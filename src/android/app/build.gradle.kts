@@ -113,7 +113,7 @@ android {
         // [37177] Üye metni tur içinde aranır — araçla biten tur "boş cevap" sayılmaz.
         // [37178] Ekip: eşzamanlılık ayarı + rol kataloğu + kurallar.
         versionCode = 37243
-        versionName = "1.15-ozel.162"
+        versionName = "1.15-ozel.163"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
