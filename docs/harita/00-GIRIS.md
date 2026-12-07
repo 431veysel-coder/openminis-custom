@@ -33,12 +33,12 @@ python3 scripts/ozel/harita.py --check  # bayat mı?
 
 | | |
 |---|---|
-| Kotlin dosyası (main) | 1016 · 345 375 satır |
+| Kotlin dosyası (main) | 1018 · 345 628 satır |
 | Ekran | 90 · UI paketi 20 |
 | Dilim | 13 |
 | Risk kuralı | 43 (DENY 5 · karta düşen 38) |
 | Özellik anahtarı | 25 (açık 21) |
 | İzin | 27 Android + 2 özel |
-| Test | 7 527 birim (863 dosya) + 124 cihaz |
+| Test | 7 543 birim (864 dosya) + 124 cihaz |
 | Çeviri | en 3442 · tr 3002 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |
