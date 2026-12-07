@@ -108,6 +108,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g84 · 2026-12-06] Defter ile gorev sirasi AYNI sayiyi vermeli.
     # Olculen uyusmazlik: defter 36, cip 31 — planda alti cift sessizce
     # birlestirilmis, deftere yazilmamis. Kullanici yakaladi.
+    # [g90 · 2026-12-06] Dize dosyalari GERCEKTEN XML mi. .153'te '<' kacisi
+    # yuzunden 5 dk compile yandi; 'ceviri' kapisi anahtar sayiyor, ayristirmiyor.
+    "xml": ([sys.executable, "scripts/ozel/xml-kapi.py"], True),
     "sayi": ([sys.executable, "scripts/ozel/plan-uret.py", "--check"], True),
     # [g86 · 2026-12-06] Bolme/paketleme kurali P1-P7: sahipsiz is, kapasite,
     # denge, essiz kimlik. Kural belgesi: docs/ozel/YONLENDIRME-VE-PAKETLEME.md

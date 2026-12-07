@@ -3731,7 +3731,7 @@
     <string name="soul_editor_preview">İsteme giren ilk satırlar</string>
     <string name="soul_editor_open">Metni düzenle (tam ekran)</string>
     <string name="ctx_title">Bağlam eşikleri</string>
-    <string name="ctx_intro">Uyarı < kritik < budama. Sıra korunur: kritik uyarıyı, budama kritiği geçemez.</string>
+    <string name="ctx_intro">Uyarı &lt; kritik &lt; budama. Sıra korunur: kritik uyarıyı, budama kritiği geçemez.</string>
     <string name="ctx_reserve_title">Cevap rezervi</string>
     <string name="ctx_reserve_hint">Cevap için ayrılan jeton. Yüzde rahat olsa da bu kadar yer kalmadıysa budama gerekir (128k/32k modelde ölçülen hata).</string>
     <string name="ctx_reserve_label">Rezerv (jeton)</string>
