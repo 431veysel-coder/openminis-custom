@@ -284,7 +284,7 @@ class MinisApp : Application(), ImageLoaderFactory {
             if (hook.enabled && hook.command.isNotBlank()) {
                 Thread({
                     val (code, out) = com.openminis.app.data.LifecycleHooks.run(this, "start", hook)
-                    logging.AppLogger.info("LifecycleHook", "start exit=$code ${out.take(200)}")
+                    AppLogger.info("LifecycleHook", "start exit=$code ${out.take(200)}")
                 }, "lifecycle-hook-start").start()
             }
         }

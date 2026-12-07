@@ -30,7 +30,7 @@ import com.openminis.app.agent.goal.Goal
  */
 @Composable
 internal fun GoalChip(
-    goal: Goal?,
+    goal: Goal.Item?,
     onSet: (String) -> Unit,
     onPause: () -> Unit,
     onResume: () -> Unit,
@@ -71,7 +71,7 @@ internal fun GoalChip(
 
 @Composable
 private fun GoalSheet(
-    goal: Goal?,
+    goal: Goal.Item?,
     onDismiss: () -> Unit,
     onSet: (String) -> Unit,
     onPause: () -> Unit,

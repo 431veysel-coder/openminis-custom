@@ -32,7 +32,7 @@ object Goal {
 
     enum class State { ACTIVE, PAUSED, DONE, ABANDONED }
 
-    data class Goal(
+    data class Item(
         val text: String,
         val state: State = State.ACTIVE,
         val createdAtMs: Long = 0,
@@ -55,7 +55,7 @@ object Goal {
     }
 
     sealed class Result {
-        data class Ok(val goal: Goal) : Result()
+        data class Ok(val goal: Item) : Result()
         data class Rejected(val why: String) : Result()
     }
 
@@ -67,20 +67,20 @@ object Goal {
         return Result.Ok(Goal(text = t, createdAtMs = nowMs, updatedAtMs = nowMs))
     }
 
-    fun pause(g: Goal, nowMs: Long): Result = when (g.state) {
+    fun pause(g: Item, nowMs: Long): Result = when (g.state) {
         State.ACTIVE -> Result.Ok(g.copy(state = State.PAUSED, updatedAtMs = nowMs, pauses = g.pauses + 1))
         State.PAUSED -> Result.Rejected("zaten duraklatılmış")
         else -> Result.Rejected("kapalı hedef duraklatılamaz")
     }
 
-    fun resume(g: Goal, nowMs: Long): Result = when (g.state) {
+    fun resume(g: Item, nowMs: Long): Result = when (g.state) {
         State.PAUSED -> Result.Ok(g.copy(state = State.ACTIVE, updatedAtMs = nowMs))
         State.ACTIVE -> Result.Rejected("zaten çalışıyor")
         else -> Result.Rejected("kapalı hedefe dönülmez — yeni hedef aç")
     }
 
     /** Bitti — kanıt zorunlu. */
-    fun done(g: Goal, proof: String, nowMs: Long): Result {
+    fun done(g: Item, proof: String, nowMs: Long): Result {
         if (!g.open) return Result.Rejected("hedef zaten kapalı")
         val p = proof.trim()
         if (p.isEmpty()) return Result.Rejected("kanıtsız 'bitti' yok — tek satır kanıt yaz")
@@ -88,7 +88,7 @@ object Goal {
     }
 
     /** Bırakıldı — neden zorunlu. */
-    fun abandon(g: Goal, why: String, nowMs: Long): Result {
+    fun abandon(g: Item, why: String, nowMs: Long): Result {
         if (!g.open) return Result.Rejected("hedef zaten kapalı")
         val w = why.trim()
         if (w.isEmpty()) return Result.Rejected("bırakma nedeni yazılmalı")
@@ -101,7 +101,7 @@ object Goal {
      * Kapalı hedef isteme **girmez** (model eski hedefe takılmasın); ama
      * rapor için [chip] kalır.
      */
-    fun promptLine(g: Goal?): String? = when {
+    fun promptLine(g: Item?): String? = when {
         g == null -> null
         g.state == State.ACTIVE -> "HEDEF: ${g.text}"
         g.state == State.PAUSED -> "HEDEF (duraklatıldı): ${g.text}"
@@ -112,7 +112,7 @@ object Goal {
 
     private const val FILE = "goal.json"
 
-    fun save(dir: File, g: Goal?) {
+    fun save(dir: File, g: Item?) {
         runCatching {
             dir.mkdirs()
             val f = File(dir, FILE)
@@ -130,12 +130,12 @@ object Goal {
         }
     }
 
-    fun load(dir: File): Goal? {
+    fun load(dir: File): Item? {
         val f = File(dir, FILE)
         if (!f.exists()) return null
         return runCatching {
             val o = JSONObject(f.readText())
-            Goal(
+            Item(
                 text = o.optString("text"),
                 state = runCatching { State.valueOf(o.optString("state")) }.getOrDefault(State.ACTIVE),
                 createdAtMs = o.optLong("created"),
