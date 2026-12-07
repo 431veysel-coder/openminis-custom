@@ -120,6 +120,13 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # oldu: H-039 'Kural' alanı yoktu ve kayıt sayı sırasında değildi. Oysa
     # belge bu depoda her turda okunuyor; biçimi yerelde ölçülmeli.
     "defter": ([sys.executable, "scripts/ozel/hata-defteri.py"], True),
+    # [g106 · 2026-12-07] Yanlis uye/enum erisimi (Role.TOOL sinifi). Derleme
+    # gerektirmez; bu turda 5 kirmizinin 4'u bu sinifti. Kendini sinadi:
+    # uydurma ThinkingLevel.NOT_A_REAL_LEVEL yakalandi, kaldirilinca yesil.
+    "uye": ([sys.executable, "scripts/ozel/uye-denetim.py"], True),
+    # [g100 · 2026-12-07] GitHub yayin/artefakt hacmi. Olculdu: 102 yayin
+    # 4,66 GB + 1400 artefakt 6,9 GB. Simdi son 10 yayin + 0 artefakt.
+    "depo": ([sys.executable, "scripts/ozel/depo-temizlik.py", "--keep", "10"], False),
     # [g100 · 2026-12-07] Arsiv kurali: kurulu surum + 2 alt surum. Olculdu:
     # arsivde .95/.97/.98 vardi, cihazda .161 kuruluydu — kurulu surumun
     # kopyasi YOKTU.

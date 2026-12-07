@@ -27,10 +27,9 @@ _(+181 satır daha — DURUM.json'da)_
 - g103 Rol çakışması uyarısı (iki üye aynı rolde)  · _(defterde açık)_
 - g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş  · _(defterde açık)_
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
-- g106 Ubuntu yerel derleme ölçümü (Shizuku artık AÇIK, kurulum yapılabilir)  · _(defterde açık)_
 
 ## Yapılıyor
-_(yok)_
+- g106 Yerel tip denetimi: Termux JDK17 + kotlinc + android.jar → kapi.py tip
 
 ## Yapılmadı / ertelendi
 - com.minis.x.test ikinci kimlik hattı — kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman
@@ -101,6 +100,10 @@ _(+2 satır daha — DURUM.json'da)_
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 _(+2 satır daha — DURUM.json'da)_
 
+## Açık sorular (kullanıcıya)
+- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
+- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
+- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

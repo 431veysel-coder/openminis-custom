@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T20:41:47Z",
+ "uretim": "2026-12-07T20:45:42Z",
  "kimlik": {
   "surum": "1.15-ozel.165",
   "versionCode": "37245",
   "dal": "entegrasyon/urun-v2",
-  "head": "099dc05",
-  "commit_sayisi": "512",
-  "kirli": true,
-  "kirli_dosya": 1,
+  "head": "0d92e5c",
+  "commit_sayisi": "513",
+  "kirli": false,
+  "kirli_dosya": 0,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7562,
@@ -1099,14 +1099,16 @@
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
    "neden": "defterde açık"
-  },
-  {
-   "baslik": "g106 Ubuntu yerel derleme ölçümü (Shizuku artık AÇIK, kurulum yapılabilir)",
-   "kaynak": "defter:g106",
-   "neden": "defterde açık"
   }
  ],
- "yapiliyor": [],
+ "yapiliyor": [
+  {
+   "id": "g106",
+   "baslik": "g106 Yerel tip denetimi: Termux JDK17 + kotlinc + android.jar → kapi.py tip",
+   "kaynak": "defter:g106",
+   "kanit": ""
+  }
+ ],
  "yapilmadi": [
   {
    "baslik": "com.minis.x.test ikinci kimlik hattı",
