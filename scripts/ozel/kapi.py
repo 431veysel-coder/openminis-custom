@@ -124,6 +124,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # gerektirmez; bu turda 5 kirmizinin 4'u bu sinifti. Kendini sinadi:
     # uydurma ThinkingLevel.NOT_A_REAL_LEVEL yakalandi, kaldirilinca yesil.
     "uye": ([sys.executable, "scripts/ozel/uye-denetim.py"], True),
+    # [g105 · 2026-12-07] Eksik import = CI'nin 1 numarali kirmizi sebebi
+    # ("unresolved reference"). Derleme gerekmez: ad bir yerde tanimli mi?
+    # Kendini sinadi: import edilmemis TeamMember + uydurma MadeUpResolver yakalandi.
+    "import": ([sys.executable, "scripts/ozel/import-denetim.py"], True),
     # [g100 · 2026-12-07] GitHub yayin/artefakt hacmi. Olculdu: 102 yayin
     # 4,66 GB + 1400 artefakt 6,9 GB. Simdi son 10 yayin + 0 artefakt.
     "depo": ([sys.executable, "scripts/ozel/depo-temizlik.py", "--keep", "10"], False),
