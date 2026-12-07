@@ -19,7 +19,8 @@ import org.junit.Test
  */
 class Package1WiringTest {
 
-    private fun tool(s: String, len: Int) = LLMMessage(LLMMessage.Role.TOOL, s + "x".repeat(len))
+    private fun tool(s: String, len: Int) =
+        LLMMessage(LLMMessage.Role.ASSISTANT, "<tool_result>" + s + "x".repeat(len))
 
     // ── g93: ProgressiveTrimBridge ────────────────────────────────────────
 
@@ -35,7 +36,7 @@ class Package1WiringTest {
     @Test
     fun `arac govdesi kirpilir ve bas son korunur`() {
         val body = "BAŞ" + "x".repeat(4_000) + "SON"
-        val m = listOf(LLMMessage(LLMMessage.Role.TOOL, body))
+        val m = listOf(LLMMessage(LLMMessage.Role.ASSISTANT, "<tool_result>" + body))
         val o = ProgressiveTrimBridge.trim(m, targetChars = 1_000, headKeep = 50)
         assertEquals(1, o.changed)
         assertTrue(o.messages[0].content.startsWith("BAŞ"))
@@ -46,7 +47,7 @@ class Package1WiringTest {
     @Test
     fun `ayni arac sonucu tekrari govdesiz kalir`() {
         val head = "ayni-sonuc-" + "y".repeat(500)
-        val m = listOf(LLMMessage(LLMMessage.Role.TOOL, head), LLMMessage(LLMMessage.Role.TOOL, head))
+        val m = listOf(LLMMessage(LLMMessage.Role.ASSISTANT, "<tool_result>" + head), LLMMessage(LLMMessage.Role.ASSISTANT, "<tool_result>" + head))
         val o = ProgressiveTrimBridge.trim(m, targetChars = 400, headKeep = 300)
         assertEquals(2, o.changed)
         assertTrue(o.messages[1].content.contains("tekrarlandı"))

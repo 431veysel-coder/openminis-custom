@@ -56,7 +56,11 @@ object ProgressiveTrimBridge {
         val seen = HashSet<String>()
         var changed = 0
         val out = messages.map { m ->
-            val isTool = m.role == LLMMessage.Role.TOOL || m.content.startsWith("<tool_result")
+            // LLMMessage.Role yalnız USER/ASSISTANT taşır — araç sonucu ayrı bir
+            // rol değil, içerikte `ToolResult` parçası. Bu yüzden tespit
+            // role değil PARÇAYA ve metin imzasına bakar.
+            val hasToolPart = m.contentParts.any { it is com.openminis.app.data.model.AgentContentPart.ToolResult }
+            val isTool = hasToolPart || m.content.startsWith("<tool_result")
             if (!isTool || m.content.length <= headKeep * 2) return@map m
 
             // Kademe 2: aynı aracın aynı sonucu tekrar geldiyse gövde tekrarı.
