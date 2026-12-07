@@ -79,3 +79,93 @@ fix(F6 test): iki vaka yanlisti
 ##[error]Process completed with exit code 1.
 ```
 
+
+## 2026-12-07 15:29 — son 30 koşu
+### ❌ Ozel Guard · failure · 2026-12-07 11:42 · `entegrasyon/urun-v2`
+
+plan(tur3): 16 is, 4 paket (5-5-4-2) + IKI YENI KURAL
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Ozel Guard · failure · 2026-12-07 06:47 · `entegrasyon/urun-v2`
+
+docs(durum): .161 — 22 gorev kapandi, defter 0 acik, tur kapandi
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Slice Gate · failure · 2026-12-07 06:26 · `entegrasyon/urun-v2`
+
+fix(test): J.Kind -> tam ad (object uzerinden nested enum)
+
+```
+^[[36;1m# and then dies with NoClassDefFoundError: kotlin/jvm/internal/Intrinsics^[[0m
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Ozel Guard · failure · 2026-12-07 06:26 · `entegrasyon/urun-v2`
+
+fix(test): J.Kind -> tam ad (object uzerinden nested enum)
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Build APK · failure · 2026-12-07 06:07 · `ozel/160-fix`
+
+Build APK
+
+```
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/test/java/com/openminis/app/agent/Package4Test.kt:68:25 Unresolved reference 'Kind'.
+> Task :app:compileGithubDebugUnitTestKotlin FAILED
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileGithubDebugUnitTestKotlin'.
+at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+BUILD FAILED in 2m 23s
+· ^e: file://
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Slice Gate · failure · 2026-12-07 06:07 · `entegrasyon/urun-v2`
+
+fix(test): joinToString lambda parametresi (i) + object uzerinden nes…
+
+```
+^[[36;1m# and then dies with NoClassDefFoundError: kotlin/jvm/internal/Intrinsics^[[0m
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Ozel Guard · failure · 2026-12-07 06:07 · `entegrasyon/urun-v2`
+
+fix(test): joinToString lambda parametresi (i) + object uzerinden nes…
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Build APK · failure · 2026-12-07 05:50 · `ozel/159-p5`
+
+Build APK
+
+```
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/test/java/com/openminis/app/agent/Package4Test.kt:67:15 Unresolved reference 'Entry'.
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/test/java/com/openminis/app/agent/Package4Test.kt:67:29 Unresolved reference 'Kind'.
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/test/java/com/openminis/app/ui/settings/DurumAndBrandTest.kt:62:53 Unresolved reference 'i'.
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/test/java/com/openminis/app/ui/settings/DurumAndBrandTest.kt:72:53 Unresolved reference 'i'.
+> Task :app:compileGithubDebugUnitTestKotlin FAILED
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileGithubDebugUnitTestKotlin'.
+at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+```
+
