@@ -19,18 +19,15 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+176 satır daha — DURUM.json'da)_
+_(+181 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansı  · _(defterde açık)_
-- g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)  · _(defterde açık)_
-- g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)  · _(defterde açık)_
-- g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)  · _(defterde açık)_
-- g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)  · _(defterde açık)_
 - g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)  · _(defterde açık)_
 - g102 TeamLoop'a RunLedger: handoff'ta jeton tavanı  · _(defterde açık)_
 - g103 Rol çakışması uyarısı (iki üye aynı rolde)  · _(defterde açık)_
-_(+3 satır daha — DURUM.json'da)_
+- g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş  · _(defterde açık)_
+- g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
+- g106 Ubuntu yerel derleme ölçümü (Shizuku artık AÇIK, kurulum yapılabilir)  · _(defterde açık)_
 
 ## Yapılıyor
 _(yok)_
@@ -97,10 +94,13 @@ _(+2 satır daha — DURUM.json'da)_
 - Açık iş: 16 (4 paket: 5·5·4·2) (gorevler.json)
 - Tur planı: Tur 3 — 3 fast + 1 full derleme tahmini (CALISMA-KURALI-SIRALI.md)
 - Sürüm: 1.15-ozel.161 / 37241 (github release)
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
+- APK: 46021070 bayt (+49115 vs .148) (docs/ozel/apk-boyut.json)
+- Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
+- Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
+- Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
+- En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
+_(+2 satır daha — DURUM.json'da)_
+
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T18:53:04Z",
+ "uretim": "2026-12-07T20:41:47Z",
  "kimlik": {
   "surum": "1.15-ozel.165",
   "versionCode": "37245",
   "dal": "entegrasyon/urun-v2",
-  "head": "1b034ea",
-  "commit_sayisi": "511",
+  "head": "099dc05",
+  "commit_sayisi": "512",
   "kirli": true,
-  "kirli_dosya": 12,
+  "kirli_dosya": 1,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7562,
@@ -598,6 +598,36 @@
    "kanit": "baglandi + test + yerel kapi yesil + CI .164 yesil"
   },
   {
+   "id": "g96",
+   "baslik": "g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansın)",
+   "kaynak": "defter:g96",
+   "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
+  },
+  {
+   "id": "g97",
+   "baslik": "g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)",
+   "kaynak": "defter:g97",
+   "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
+  },
+  {
+   "id": "g98",
+   "baslik": "g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)",
+   "kaynak": "defter:g98",
+   "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
+  },
+  {
+   "id": "g99",
+   "baslik": "g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)",
+   "kaynak": "defter:g99",
+   "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
+  },
+  {
+   "id": "g100",
+   "baslik": "g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)",
+   "kaynak": "defter:g100",
+   "kanit": "baglandi + test + yerel kapi + CI .165 yesil"
+  },
+  {
    "id": "g107",
    "baslik": "g107 Dev sunucu yasam dongusu: on planda yeniden kur + status/stop/arm RPC (30dk omur koru",
    "kaynak": "defter:g107",
@@ -1045,31 +1075,6 @@
   }
  ],
  "siradaki": [
-  {
-   "baslik": "g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansın)",
-   "kaynak": "defter:g96",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)",
-   "kaynak": "defter:g97",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)",
-   "kaynak": "defter:g98",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)",
-   "kaynak": "defter:g99",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)",
-   "kaynak": "defter:g100",
-   "neden": "defterde açık"
-  },
   {
    "baslik": "g101 Pipeline'ı team_run'a bağla (5 adım gerçekten koşsun)",
    "kaynak": "defter:g101",

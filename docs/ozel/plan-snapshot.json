@@ -1,32 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket 2 — Sandbox bağlama (5)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g96 TermuxKeepAlive'ı kabuk yoluna bağla (uzun iş korumaları gerçekten uygulansın)",
-     "kind": "main"
-    },
-    {
-     "title": "g97 LayerAudit + ShellDeathTail'i TermuxDoctor'a bağla (teşhis ekranda görünsün)",
-     "kind": "main"
-    },
-    {
-     "title": "g98 SharedDirs.ensure() açılışa bağla (dört kök gerçekten oluşsun)",
-     "kind": "main"
-    },
-    {
-     "title": "g99 ScreenSnapshot'ı screen_read aracına bağla (izin + sır maskesi ile)",
-     "kind": "main"
-    },
-    {
-     "title": "g100 APK arşiv düzeni: kurulu + 2 alt sürüm (şu an .95/.97/.98 var, .161 yok)",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket 3 — Ekip (4)",
    "kind": "main",
    "children": [
@@ -63,5 +37,5 @@
    ]
   }
  ],
- "count": 11
+ "count": 6
 }
