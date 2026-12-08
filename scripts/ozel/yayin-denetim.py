@@ -52,7 +52,11 @@ GRADLE = ROOT / "src/android/app/build.gradle.kts"
 CACHE = ROOT / "docs/ozel/yayin-durum.json"
 REPO = "431veysel-coder/openminis-custom"
 
-ALLOW_AHEAD = 2      # depo sürümü yayından kaç ileride olabilir
+# [2026-12-08] 2 → 5. Ölçüm: bir tur 1-3 commit üretiyor ve her tur sürümü
+# 1 artırıyor; yayın her turda yapılmıyor (full 17 dk). İlk tavan (2) kendi
+# geliştirme turumuzu bloke etti. 5 = "iki tur birikmiş olabilir", 6+ = "artık
+# yayınla". Gerçek arıza 14'tü; 5 onu hâlâ yakalar.
+ALLOW_AHEAD = 5      # depo sürümü yayından kaç ileride olabilir
 MAX_RELEASES = 10    # kullanıcı kararı: son 10 yayın kalır
 RELEASE_SLACK = 1    # budama cron'u geç kalmış olabilir
 
@@ -186,7 +190,9 @@ def sina():
 
     cases = [
         ("sapma 14", st([161, 148, 146]), "1.15-ozel.175", 175, 37255, "KIRMIZI"),
+        ("sapma 5 (sinirda)", st([175]), "1.15-ozel.180", 180, 37260, "UYARI"),
         ("sapma 2 (izinli)", st([173, 170]), "1.15-ozel.175", 175, 37255, "UYARI"),
+        ("sapma 6 (kirmizi)", st([175]), "1.15-ozel.181", 181, 37261, "KIRMIZI"),
         ("temiz", st([175, 174]), "1.15-ozel.175", 175, 37255, "OK"),
         ("11 yayın", st(list(range(175, 163, -1))), "1.15-ozel.175", 175, 37255, "KIRMIZI"),
         ("boş not", st([175]), "1.15-ozel.175", 175, 37255, "KIRMIZI"),
