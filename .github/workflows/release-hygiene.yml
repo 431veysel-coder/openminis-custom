@@ -57,6 +57,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # [2026-12-08] İlk koşu KIRMIZI: `workflow_run` varsayılan olarak
+          # VARSAYILAN DALIN (main) kodunu checkout eder; main eski olduğu için
+          # `scripts/ozel/yayin-buda.py` bulunamadı ("No such file or directory").
+          # Doğru ref: yayını yapan koşunun dalı. Zamanlanmış/cron koşusunda
+          # workflow_run yok → varsayılan dal.
+          ref: ${{ github.event.workflow_run.head_branch || '' }}
           fetch-depth: 0      # etiket doğrulaması için etiketler gerekli
           fetch-tags: true
 

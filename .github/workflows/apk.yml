@@ -31,7 +31,12 @@ on:
         default: true
   push:
     branches:
-      - main
+      # [2026-12-08] `main` ÇIKARILDI. Ölçülen: varsayılan dal 164+ commit geride
+      # (upstream 11.2'de takılı). Oraya bakım push'u (workflow/script) yapınca
+      # apk.yml tetiklendi ve ESKİ kodu derlemeye çalıştı:
+      #   CouncilLoop.kt:445 Unresolved reference 'budgetFor' — g39 düzeltmesi
+      #   main'de yok. 17 dk CI yandı, tek satır bile değişmemişti.
+      # Geliştirme `entegrasyon/urun-v2`'de; main yalnız varsayılan dal.
       # [37124] GERCEK BOSLUK: bu filtre yalniz `ozel-*` (tire) desenini
       # tasiyordu, ama calisma dali `ozel/16-duzeltmeler` (SLASH). Yani
       # `.35`-`.43` arasindaki DOKUZ surumun hicbiri CI'da **derlenmedi**:

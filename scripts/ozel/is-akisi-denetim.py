@@ -51,6 +51,27 @@ GEREKCE = re.compile(r"(\[g\d+\]|yayın|yayin|sil|publish|prune|delete|budama)",
 SHA = re.compile(r"@[0-9a-f]{40}$")
 
 
+def varsayilan_dal_eksik(workflow_adlari):
+    """Varsayılan dalda olmayan yeni workflow → HİÇ KAYITLI DEĞİL.
+
+    Ölçülen arıza (2026-12-08): `release.yml` + `release-hygiene.yml` çalışma
+    dalında vardı ama Actions listesinde yoktu; dispatch 404 döndü. GitHub
+    `workflow_dispatch` için workflow'un VARSAYILAN DALDA bulunmasını istiyor.
+    Yani dosyayı yazmak yetmiyor — K9'un iş akışı hâli.
+    """
+    import subprocess
+    try:
+        subprocess.run(["git", "-C", str(ROOT), "fetch", "origin", "main", "--depth=1"],
+                       capture_output=True, timeout=60)
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only",
+                              "origin/main", ".github/workflows/"],
+                             capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return []
+    var = {Path(l.strip()).name for l in out.splitlines() if l.strip()}
+    return [a for a in workflow_adlari if a not in var]
+
+
 def scan(paths=None):
     """→ (hatalar, bilgiler). Saf; dosya sistemi dışında girdi almaz."""
     paths = paths if paths is not None else sorted(WF.glob("*.yml"))
@@ -139,6 +160,9 @@ def main():
     if a.sina:
         return sina()
     hatalar, bilgi = scan()
+    eksik = varsayilan_dal_eksik([p.name for p in WF.glob("*.yml")])
+    for e in eksik:
+        bilgi.append(f"   ~ {e}: varsayilan dalda (main) YOK — dispatch 404 verir")
     for h in hatalar:
         print(f"   - {h}")
     print(f"[{'KIRMIZI' if hatalar else '   OK  '}] is-akisi  "
