@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T04:07:41Z",
+ "uretim": "2026-12-08T04:29:11Z",
  "kimlik": {
-  "surum": "1.15-ozel.178",
-  "versionCode": "37258",
+  "surum": "1.15-ozel.179",
+  "versionCode": "37259",
   "dal": "entegrasyon/urun-v2",
-  "head": "d1d63aa",
-  "commit_sayisi": "528",
+  "head": "6c5d44c",
+  "commit_sayisi": "529",
   "kirli": true,
-  "kirli_dosya": 3,
+  "kirli_dosya": 12,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -802,6 +802,72 @@
    "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
   },
   {
+   "id": "g140",
+   "baslik": "g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kirilir",
+   "kaynak": "defter:g140",
+   "kanit": "yayin-denetim.py yazildi + kapiya bagli; 6 senaryo; gercek olcum SAPMA 14 buldu"
+  },
+  {
+   "id": "g141",
+   "baslik": "g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)",
+   "kaynak": "defter:g141",
+   "kanit": "release.yml (tek komut) + apk.yml concurrency DUZELTILDI (kok neden: push kosulari iptal ediliyordu)"
+  },
+  {
+   "id": "g142",
+   "baslik": "g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk cron)",
+   "kaynak": "defter:g142",
+   "kanit": "yayin-buda.py (4 senaryo) + release-hygiene.yml (yayin sonrasi + gunluk cron)"
+  },
+  {
+   "id": "g143",
+   "baslik": "g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir",
+   "kaynak": "defter:g143",
+   "kanit": "apk-arsiv kapiya bagli; CI'da cihaz yok -> 'kurulu ?' der (K3)"
+  },
+  {
+   "id": "g151",
+   "baslik": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
+   "kaynak": "defter:g151",
+   "kanit": "is-akisi-denetim.py; ILK KOSUDA 7 GERCEK SORUN buldu, hepsi duzeltildi"
+  },
+  {
+   "id": "g152",
+   "baslik": "g152 derleme-suresi.py — CI süre bütçesi: son koşuların regresyonu",
+   "kaynak": "defter:g152",
+   "kanit": "derleme-saglik.py --sure; baseline yazildi (Compile 191 sn, Lint 533 sn)"
+  },
+  {
+   "id": "g153",
+   "baslik": "g153 onbellek-denetim.py — Gradle cache boyutu/ishabeti, boşa akan önbellek",
+   "kaynak": "defter:g153",
+   "kanit": "onbellek orani 1.5x (olculdu), 50x uzeri kirmizi"
+  },
+  {
+   "id": "g154",
+   "baslik": "g154 derleme-maliyet.py — plan/kota: aylık koşu dakikası ve sürüm başına maliyet",
+   "kaynak": "defter:g154",
+   "kanit": "maliyet: 200 kosu = 200 dk; gunde 1 kosu ~30 dk/ay (tavan 2000)"
+  },
+  {
+   "id": "g155",
+   "baslik": "g155 io-denetim.py — offloads/attachments/workspace büyümesi + yetim dosya",
+   "kaynak": "defter:g155",
+   "kanit": "io-denetim.py --butce; 556 MB / 1500 MB butce, 4 senaryo"
+  },
+  {
+   "id": "g156",
+   "baslik": "g156 yazma-atomik.py — SharedDirs/yazma yollarında yarım dosya denetimi",
+   "kaynak": "defter:g156",
+   "kanit": "bozuk JSON + .tmp izi denetimi; gorevler.json kirmizi"
+  },
+  {
+   "id": "g157",
+   "baslik": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
+   "kaynak": "defter:g157",
+   "kanit": "disk butcesi en buyuk 10 dosya; korunacak zip 121 MB isaretli"
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1259,26 +1325,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kirilir",
-   "kaynak": "defter:g140",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)",
-   "kaynak": "defter:g141",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk cron)",
-   "kaynak": "defter:g142",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir",
-   "kaynak": "defter:g143",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
    "kaynak": "defter:g144",
    "neden": "defterde açık"
@@ -1311,41 +1357,6 @@
   {
    "baslik": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
    "kaynak": "defter:g150",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
-   "kaynak": "defter:g151",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g152 derleme-suresi.py — CI süre bütçesi: son koşuların regresyonu",
-   "kaynak": "defter:g152",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g153 onbellek-denetim.py — Gradle cache boyutu/ishabeti, boşa akan önbellek",
-   "kaynak": "defter:g153",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g154 derleme-maliyet.py — plan/kota: aylık koşu dakikası ve sürüm başına maliyet",
-   "kaynak": "defter:g154",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g155 io-denetim.py — offloads/attachments/workspace büyümesi + yetim dosya",
-   "kaynak": "defter:g155",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g156 yazma-atomik.py — SharedDirs/yazma yollarında yarım dosya denetimi",
-   "kaynak": "defter:g156",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
-   "kaynak": "defter:g157",
    "neden": "defterde açık"
   },
   {

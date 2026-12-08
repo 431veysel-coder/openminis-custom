@@ -138,7 +138,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [2026-12-08 · g140] Yayın sayfası depodan 14 sürüm geride kaldı ve bunu
     # hiçbir adım söylemedi. Bu kapı sapmayı ölçer; önbellek yoksa "ölçülmedi"
     # der (uydurmaz). Tazeleme: yayin-denetim.py --refresh
-    "yayin": ([sys.executable, "scripts/ozel/yayin-denetim.py"], False),
+    # [g140] BLOKLAYICI. Ölçülen arıza: yayın sayfası 14 sürüm geride kaldı ve
+    # kimse görmedi. Uyarı olsaydı yine görülmezdi; sapma tavanı (2) bir karardır,
+    # uyarı değil. Sapmayı kapatmanın tek yolu yayınlamak — ya da sürümü düşürmek.
+    "yayin": ([sys.executable, "scripts/ozel/yayin-denetim.py"], True),
     # [g151] İş akışı güvenliği: bozuk YAML sessizce hiç koşmaz; sabitlenmemiş
     # action, APK yayınlayan kodu değiştirilebilir yapar.
     "is-akisi": ([sys.executable, "scripts/ozel/is-akisi-denetim.py"], True),
@@ -150,6 +153,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "ayristirma": ([sys.executable, "scripts/ozel/ayristirma-denetim.py"], True),
     "ayristirma-sina": ([sys.executable, "scripts/ozel/ayristirma-denetim.py",
                         "--kendini-sina"], True),
+    # [g150] Tek sayfa sağlık özeti — rapor işi, hiçbir kapıyı bloke etmez.
+    "sessiz": ([sys.executable, "scripts/ozel/sessiz-bozulma.py"], False),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (

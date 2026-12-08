@@ -1,28 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket A — Yayın hattı (4)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kirilir",
-     "kind": "main"
-    },
-    {
-     "title": "g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)",
-     "kind": "main"
-    },
-    {
-     "title": "g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk cron)",
-     "kind": "main"
-    },
-    {
-     "title": "g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket B — Otomasyon merkezi (4)",
    "kind": "main",
    "children": [
@@ -45,7 +23,7 @@
    ]
   },
   {
-   "title": "Paket C — GitHub otomasyonu (4)",
+   "title": "Paket C — GitHub otomasyonu (3)",
    "kind": "main",
    "children": [
     {
@@ -58,10 +36,6 @@
     },
     {
      "title": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
-     "kind": "main"
-    },
-    {
-     "title": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
      "kind": "main"
     }
    ]
@@ -85,42 +59,6 @@
    ]
   },
   {
-   "title": "Paket E — Derleme akışı (3)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g152 derleme-suresi.py — CI süre bütçesi: son koşuların regresyonu",
-     "kind": "main"
-    },
-    {
-     "title": "g153 onbellek-denetim.py — Gradle cache boyutu/ishabeti, boşa akan önbellek",
-     "kind": "main"
-    },
-    {
-     "title": "g154 derleme-maliyet.py — plan/kota: aylık koşu dakikası ve sürüm başına maliyet",
-     "kind": "main"
-    }
-   ]
-  },
-  {
-   "title": "Paket F — Okuma/yazma akışı (3)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g155 io-denetim.py — offloads/attachments/workspace büyümesi + yetim dosya",
-     "kind": "main"
-    },
-    {
-     "title": "g156 yazma-atomik.py — SharedDirs/yazma yollarında yarım dosya denetimi",
-     "kind": "main"
-    },
-    {
-     "title": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket G — Bağlam düzeni (3)",
    "kind": "main",
    "children": [
@@ -139,5 +77,5 @@
    ]
   }
  ],
- "count": 24
+ "count": 13
 }

@@ -1,0 +1,53 @@
+# [2026-12-08 · g149] Bağımlılık sürüm takibi — bilinçli güncelleme, sürüklenme değil.
+#
+# ## Neden sınırlı
+# Bu depo GPL-3.0 bir çatal ve `apk.yml` tek bir üçüncü taraf action'a
+# (`action-gh-release`, SHA'ya sabit) yazma yetkisi veriyor. Serbest bırakılmış
+# bir dependabot, o SHA'yı sessizce değiştirebilir → kullanıcının kurduğu APK'yı
+# yayınlayan kod değişir (SERT-KURALLAR K6).
+#
+# Bu yüzden:
+#   - **actions**: önerilir ama OTOMATİK BİRLEŞTİRİLMEZ; her SHA değişimi ayrı
+#     commit + gerekçe yorumu ister. `is-akisi-denetim.py` sabitlenmemiş action'ı
+#     kırmızı sayar, yani yanlışlıkla `@v2`'ye dönmek kapıdan geçmez.
+#   - **gradle**: önerilir, birleştirme insan kararı (AGP/Kotlin sürümü derlemeyi
+#     bozabilir; yerelde derleme yok, CI'da 17 dk).
+#   - **android SDK / NDK**: kapalı — aapt2 yalnız linux-x86_64 ve sürüm
+#     yükseltmesi bu cihazda doğrulanamaz.
+#
+# Grubu tek: haftada bir PR, 10 açık PR tavanı. Gürültü değil, imza.
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "05:00"
+      timezone: "Europe/Istanbul"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(actions)"
+    labels: ["bağımlılık", "güvenlik"]
+    # [g149] SHA güncellemesi geldiğinde açıklamada NEDEN yazılı olsun:
+    # gelecekteki okuyucu "kim bunu değiştirdi" diye git blame'e bakmasın.
+    reviewers: []
+
+  - package-ecosystem: "gradle"
+    directory: "/src/android"
+    schedule:
+      interval: "monthly"
+      time: "05:30"
+      timezone: "Europe/Istanbul"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels: ["bağımlılık"]
+    ignore:
+      # [37094] Bu ikisi kırılgan: AGP aapt2 sürümü ve Kotlin, CI'da 17 dk
+      # sürüyor ve yerelde doğrulanamıyor. Elle, ayrı turda yükseltilir.
+      - dependency-name: "com.android.tools.build:gradle"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.jetbrains.kotlin:*"
+        update-types: ["version-update:semver-major"]

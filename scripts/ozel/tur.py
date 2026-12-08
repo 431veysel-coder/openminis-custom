@@ -108,7 +108,12 @@ def kapi(kisa=None):
                        timeout=GATE_TIMEOUT)
     cikti = (p.stdout or "") + (p.stderr or "")
     kirmizi = [l for l in cikti.splitlines() if l.startswith("[KIRMIZI]")]
-    return p.returncode, kirmizi, cikti
+    # kapı.py uyarılarda da rc=1 döner ("taban aşıldı") — bu GÖNDERMEYİ
+    # engellemez. Karar ölçütü tek: KIRMIZI satırı var mı, ve özet "push
+    # edilebilir" diyor mu.
+    gonderilebilir = "push edilebilir" in cikti
+    rc = 0 if (gonderilebilir and not kirmizi) else (p.returncode or 1)
+    return rc, kirmizi, cikti
 
 
 def durum_yaz():
