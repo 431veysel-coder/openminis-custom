@@ -60,12 +60,12 @@ import org.json.JSONObject
 internal suspend fun ChatViewModel.runAgentLoopBody(
     provider: LLMProvider,
     systemPrompt: String?,
-    fallbackProviders: List<FallbackCandidate>,
+    fallbackProviders: List<ChatViewModel.FallbackCandidate>,
     fallbackStrategy: com.openminis.app.data.model.FallbackStrategy,
     prefill: List<com.openminis.app.scheduled.PrefilledToolCall>,
     turnGen: Long,
 ) {
-    AppLogger.info(TAG_STREAM, "runAgentLoop ENTER provider=${provider.javaClass.simpleName} historySize=${agentHistory.size}")
+    AppLogger.info(ChatViewModel.TAG_STREAM, "runAgentLoop ENTER provider=${provider.javaClass.simpleName} historySize=${agentHistory.size}")
     // [T-android-mem-probe-trust] Send-path context shape. The existing
     // `messages-shape` probe only runs on session LOAD, so the 2026-08-15
     // log described the session as it was opened, never as it was sent —
@@ -105,7 +105,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             if (perMsg > maxOne) { maxOne = perMsg; biggestRole = m.role.name }
         }
         AppLogger.info(
-            TAG_STREAM,
+            ChatViewModel.TAG_STREAM,
             "[CtxShape] historySize=${agentHistory.size} totalChars=$chars " +
                 "maxMsgChars=$maxOne maxMsgRole=$biggestRole toolResultParts=$toolResults " +
                 "imageParts=$images imageBytes=$imageBytes audioB64Chars=$audioChars " +
@@ -138,7 +138,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // be easy to get subtly wrong for no measurable gain.
     val allToolBlocks = java.util.Collections.synchronizedList(mutableListOf<AssistantBlock>())
     // Per-tool ring of the most recent `accumulated` JSON snapshots emitted
-    // by `LLMStreamChunk.ToolInputDelta`. Capped at TOOL_INPUT_CHUNK_RING_MAX
+    // by `LLMStreamChunk.ToolInputDelta`. Capped at ChatViewModel.TOOL_INPUT_CHUNK_RING_MAX
     // entries per tool id so memory stays bounded even on long streams.
     // The preflight validator below drains this on a blocked call so we
     // can reconstruct how the model assembled (or failed to assemble) the
@@ -286,7 +286,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // Tracks whether the loop was exited via a `break` (any reason — no
     // tool calls, msgIdx safety, etc.) or fell off the end of the range.
     // Set false by every break path that *isn't* "the model wanted to
-    // keep going past MAX_AGENT_TURNS". Without this flag the post-loop
+    // keep going past ChatViewModel.MAX_AGENT_TURNS". Without this flag the post-loop
     // tail can't tell the runaway path apart from a normal turn ending,
     // which previously slapped a fake "MAX_AGENT_TURNS hit" error on every
     // ordinary completion.
@@ -328,7 +328,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // its own speech mid-sentence.
     var didStopStaleReadAloud = false
     // [T-p1-delegate-task] Helpers get a much tighter ceiling (design §4.3).
-    val turnCap = helperConfig?.maxTurns ?: MAX_AGENT_TURNS
+    val turnCap = helperConfig?.maxTurns ?: ChatViewModel.MAX_AGENT_TURNS
     // [T-agent-wrapup-turn] Once true the tool list is withdrawn for the
     // rest of this run: a model with no tools can only answer in text.
     var helperWrapUpInjected = false
@@ -347,7 +347,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     for (turn in 0 until turnCap) {
         // [stop-diag] Every iteration is one model request; turn>0 means the
         // previous turn's tool results were judged worth sending on.
-        AppLogger.info(TAG_STREAM, "[stop-diag] turn=$turn START sid=$activeSessionId — requesting the model")
+        AppLogger.info(ChatViewModel.TAG_STREAM, "[stop-diag] turn=$turn START sid=$activeSessionId — requesting the model")
 
         // [g59] TUR SINIRI: bekleyen yönlendirmeleri düz kullanıcı sözü
         // olarak geçmişe ekle. Tur 0'da drain YOK: kuyruk ancak koşu
@@ -364,7 +364,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     )
                 )
                 val sidForSteer = activeSessionId
-                AppLogger.info(TAG_STREAM, "[g59] steering injected at turn=$turn (${steered.size} not)")
+                AppLogger.info(ChatViewModel.TAG_STREAM, "[g59] steering injected at turn=$turn (${steered.size} not)")
                 // Kalıcı: kullanıcının yazdığı söz sohbet geçmişinde de
                 // durmalı, yalnız modele giden kopyada değil.
                 viewModelScope.launch(Dispatchers.IO) {
@@ -399,7 +399,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             // activeGroupId on the switch for the same reason.
             val switched = withContext(Dispatchers.Main) {
                 val c = this@ChatViewModel.currentProvider
-                if (c != null && modelSwitchToApply(pendingModelSwitch, c, currentProvider)) {
+                if (c != null && ChatViewModel.modelSwitchToApply(pendingModelSwitch, c, currentProvider)) {
                     pendingModelSwitch = false
                     val strategy = _selectedGroupId.value
                         ?.let { gid -> providerRepository.config.value.modelGroups.find { it.id == gid }?.fallbackStrategy }
@@ -422,7 +422,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 emptyStreakEntryIds.clear()
                 loopSystemPrompt = systemPromptFor(chosen, loopSystemPrompt)
                 AppLogger.info(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "[SwitchModel] applied at next request: $from → ${chosen.model.displayName} turn=${turn + 1}",
                 )
             }
@@ -449,7 +449,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             } else {
                 agentHistory.add(LLMMessage(role = LLMMessage.Role.USER, content = note))
             }
-            AppLogger.info(TAG, "[delegate_task] wrap-up turn injected reason=$reason turn=${turn + 1}/$turnCap")
+            AppLogger.info(ChatViewModel.TAG, "[delegate_task] wrap-up turn injected reason=$reason turn=${turn + 1}/$turnCap")
         }
         // [T-subagent-turn-countdown] Warn BEFORE the tools are gone.
         //
@@ -478,7 +478,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 } else {
                     agentHistory.add(LLMMessage(role = LLMMessage.Role.USER, content = note))
                 }
-                AppLogger.info(TAG, "[subagent_task] turn budget warning injected remaining=$remaining turn=${turn + 1}/$turnCap")
+                AppLogger.info(ChatViewModel.TAG, "[subagent_task] turn budget warning injected remaining=$remaining turn=${turn + 1}/$turnCap")
             }
         }
         // [37099b] Saat uyarısı — tur uyarısının ikizi.
@@ -504,7 +504,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     } else {
                         agentHistory.add(LLMMessage(role = LLMMessage.Role.USER, content = note))
                     }
-                    AppLogger.info(TAG, "[subagent_task] time budget warning injected remainingMin=$remainingMin turn=${turn + 1}/$turnCap")
+                    AppLogger.info(ChatViewModel.TAG, "[subagent_task] time budget warning injected remainingMin=$remainingMin turn=${turn + 1}/$turnCap")
                 }
             }
         }
@@ -547,7 +547,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         """[{"type":"text","value":${escapeJson(note)}}]""",
                     )
                 }.onFailure {
-                    AppLogger.warning(TAG, "[subagent_task] steer persist failed: ${it.message}")
+                    AppLogger.warning(ChatViewModel.TAG, "[subagent_task] steer persist failed: ${it.message}")
                 }.getOrNull()
                 agentHistory.add(LLMMessage(role = LLMMessage.Role.USER, content = note, dbMessageId = steerRow?.id))
                 val steerUi = ChatMessage(
@@ -571,7 +571,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         cur + steerUi
                     }
                 }
-                AppLogger.info(TAG, "[subagent_task] steer delivered count=${steers.size} turn=${turn + 1}/$turnCap")
+                AppLogger.info(ChatViewModel.TAG, "[subagent_task] steer delivered count=${steers.size} turn=${turn + 1}/$turnCap")
             }
         }
 
@@ -613,15 +613,15 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         //
         // Runs AFTER offload so it judges the post-offload size.
         when (inLoopContextCheck(inLoopCompactions)) {
-            InLoopContextAction.PROCEED -> {}
-            InLoopContextAction.COMPACTED -> {
+            ChatViewModel.InLoopContextAction.PROCEED -> {}
+            ChatViewModel.InLoopContextAction.COMPACTED -> {
                 // The next API call reads the freshly-compacted
                 // effectiveAgentHistory automatically — compaction already
                 // re-appends the recent turns, so no resume handoff is
                 // needed. A compaction iteration is space management, not
                 // task progress, so it must NOT consume a turn slot:
                 // decrementing cancels this iteration's advance. The
-                // MAX_AGENT_TURNS ceiling is never reset, and
+                // ChatViewModel.MAX_AGENT_TURNS ceiling is never reset, and
                 // maxInLoopCompactions bounds compact-thrash within a turn,
                 // so a loop that keeps compacting cannot defeat the runaway
                 // backstop.
@@ -678,7 +678,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     ) {
                         _messages.value = _messages.value.filterNot { it.id == sealedId }
                         AppLogger.info(
-                            TAG,
+                            ChatViewModel.TAG,
                             "[Compact] in-loop: dropped empty sealed bubble $sealedId",
                         )
                     }
@@ -705,17 +705,17 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 allToolInputs.clear()
                 toolInputChunkRings.clear()
                 AppLogger.info(
-                    TAG,
+                    ChatViewModel.TAG,
                     "[Compact] in-loop: sealed $sealedId, continuing in $freshAssistantId below the divider",
                 )
                 continue
             }
-            InLoopContextAction.STOP -> {
+            ChatViewModel.InLoopContextAction.STOP -> {
                 // The loop cannot present a modal mid-flight, so stop
                 // safely: user-visible notice + resumable, without the
                 // turn-limit error overwrite.
                 AppLogger.warning(
-                    TAG,
+                    ChatViewModel.TAG,
                     "[AutoCompact] stopping turn: context exhausted and compaction cannot recover",
                 )
                 // [T-android-inloop-stop-thinking-orphan] Finalize the
@@ -882,7 +882,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             dedupeStartCounts[raw] = n
             val renamed = if (n == 1) raw else "$raw-$n"
             if (n > 1) {
-                AppLogger.warning(TAG_STREAM, "[ToolDedupe] duplicate tool_call id on stream start: '$raw' #$n -> renamed '$renamed'")
+                AppLogger.warning(ChatViewModel.TAG_STREAM, "[ToolDedupe] duplicate tool_call id on stream start: '$raw' #$n -> renamed '$renamed'")
             }
             inFlightRenamedId[raw] = renamed
             return renamed
@@ -917,7 +917,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             if (liveProblem != null) {
                 val id = currentIdentity!!
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "[ProviderLiveCheck] ${id.modelName} (${id.instanceLabel}) $liveProblem — " +
                         "group=${_selectedGroupId.value != null}",
                 )
@@ -1009,7 +1009,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 pendingScriptedTurn = null
                 val turnChunks: kotlinx.coroutines.flow.Flow<LLMStreamChunk> = if (scriptedTurn != null) {
                     AppLogger.info(
-                        TAG_STREAM,
+                        ChatViewModel.TAG_STREAM,
                         "[ScheduledPrefill] turn=$turn streaming ${scriptedTurn.calls.size} prefilled tool call(s) " +
                             "[${scriptedTurn.calls.joinToString { it.toolName + ":" + it.id }}] in place of a model request",
                     )
@@ -1048,7 +1048,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     val requestContext = RequestContextBuilder.build(requestContextInput()) { outboundHistory ->
                         dispatchInputTokens = recordContextDispatch(outboundHistory, currentProvider.model)
                         AppLogger.info(
-                            TAG,
+                            ChatViewModel.TAG,
                             "[CtxMeter] dispatch model=${currentModel?.id ?: "?"} estimate=$lastDispatchEstimate " +
                                 "ratio=${"%.3f".format(lastDispatchRatio)} predicted=$dispatchInputTokens " +
                                 "maxTokens=${dynamicMaxTokens(currentProvider, dispatchInputTokens)}",
@@ -1065,7 +1065,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         val withReminder = reminder?.let { QueuedCallbackReminder.inject(requestMessages, it.text) }
                         if (reminder != null && withReminder != null) {
                             AppLogger.info(
-                                TAG_STREAM,
+                                ChatViewModel.TAG_STREAM,
                                 "[CallbackReminder] turn=$turn request carries a reminder for ${reminder.promptIds.size} queued " +
                                     "sub agent result(s)${if (callbackReminder != null) " (retry, same text)" else ""}",
                             )
@@ -1101,7 +1101,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 // the main thread at this moment must not be overwritten.
                 callbackReminder?.let { sent ->
                     _promptQueue.update { QueuedCallbackReminder.markSent(it, sent) }
-                    AppLogger.info(TAG_STREAM, "[CallbackReminder] turn=$turn marked ${sent.promptIds.size} queued sub agent result(s) as reminded")
+                    AppLogger.info(ChatViewModel.TAG_STREAM, "[CallbackReminder] turn=$turn marked ${sent.promptIds.size} queued sub agent result(s) as reminded")
                 }
                 // [T-switch-model-retry-counter-reset] The retried attempt is
                 // producing output, so the ladder is done. isBoundToAbandonedModel()
@@ -1185,7 +1185,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         ) {
                             loggedPostToolTextMerge = true
                             AppLogger.info(
-                                TAG_STREAM,
+                                ChatViewModel.TAG_STREAM,
                                 "[T-android-tool-splits-reply-fix] post-tool_calls content delta merged into pre-tool text block (model=${currentProvider.model.id})",
                             )
                         }
@@ -1341,9 +1341,9 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     // every delta lands here.
                     val ring = toolInputChunkRings.getOrPut(toolInputId) { mutableListOf() }
                     ring.add(chunk.accumulated)
-                    if (ring.size > TOOL_INPUT_CHUNK_RING_MAX) {
+                    if (ring.size > ChatViewModel.TOOL_INPUT_CHUNK_RING_MAX) {
                         // Drop from the front so we keep the most recent N.
-                        ring.subList(0, ring.size - TOOL_INPUT_CHUNK_RING_MAX).clear()
+                        ring.subList(0, ring.size - ChatViewModel.TOOL_INPUT_CHUNK_RING_MAX).clear()
                     }
                     val idx = allToolBlocks.indexOfFirst { it.id == toolInputId }
                     if (idx >= 0) {
@@ -1608,17 +1608,17 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 // same-model retries that its own body says are pointless.
                 val isTransient = actual is com.openminis.app.data.model.LLMError.NetworkError ||
                     actual is com.openminis.app.data.model.LLMError.TransientError
-                if (isTransient && retryAttempt < AUTO_RETRY_DELAYS_SEC.size) {
+                if (isTransient && retryAttempt < ChatViewModel.AUTO_RETRY_DELAYS_SEC.size) {
                     // [T-android-stop-retry-countdown] A stopped turn must
                     // not start a countdown: the failure it would show is
                     // most likely the Stop itself (OkHttp reports a
                     // cancelled call as an IOException, i.e. NetworkError).
                     // Mirrors iOS streamWithAutoRetry's checkCancellation.
                     if (!kotlin.coroutines.coroutineContext.isActive) throw CancellationException("stopped before retry countdown")
-                    val delaySec = AUTO_RETRY_DELAYS_SEC[retryAttempt]
+                    val delaySec = ChatViewModel.AUTO_RETRY_DELAYS_SEC[retryAttempt]
                     retryAttempt += 1
                     val errDesc = actual.message ?: actual.javaClass.simpleName
-                    Log.w(TAG, "🔁 Transient error on ${currentProvider.model.displayName}, retry $retryAttempt/${AUTO_RETRY_DELAYS_SEC.size} in ${delaySec}s: $errDesc")
+                    Log.w(ChatViewModel.TAG, "🔁 Transient error on ${currentProvider.model.displayName}, retry $retryAttempt/${ChatViewModel.AUTO_RETRY_DELAYS_SEC.size} in ${delaySec}s: $errDesc")
                     withContext(Dispatchers.Main) {
                         _autoRetryAttempt.value = retryAttempt
                         // [T-android-retry-badge] No red "<error> — retrying (n/3)…"
@@ -1631,7 +1631,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         _retryLog.value = RetryLog.append(
                             _retryLog.value,
                             attempt = retryAttempt,
-                            maxAttempts = AUTO_RETRY_DELAYS_SEC.size,
+                            maxAttempts = ChatViewModel.AUTO_RETRY_DELAYS_SEC.size,
                             atMs = System.currentTimeMillis(),
                             error = errDesc,
                             model = currentProvider.model.displayName,
@@ -1782,7 +1782,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     val healed = offloadLargestPartForOverflow()
                     if (healed) {
                         AppLogger.warning(
-                            TAG,
+                            ChatViewModel.TAG,
                             "[OverflowSelfHeal] GH#352 context-length 400 — offloaded the " +
                                 "largest history part and retrying. detail=" +
                                 (overflowErr?.detail?.take(200) ?: ""),
@@ -1799,7 +1799,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                         continue
                     }
                     AppLogger.warning(
-                        TAG,
+                        ChatViewModel.TAG,
                         "[OverflowSelfHeal] GH#352 context-length 400 but nothing was " +
                             "offloadable — surfacing the original error.",
                     )
@@ -1841,7 +1841,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                             ?.also {
                                 triedEntryIds.add(it.entryId)
                                 Log.i(
-                                    TAG,
+                                    ChatViewModel.TAG,
                                     "🔁 fallback chain refilled — retrying ${it.provider.model.displayName} " +
                                         "(tried=${triedEntryIds.size} this streak)",
                                 )
@@ -1855,7 +1855,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     actual.message?.startsWith("Server returned an empty response") == true
                 ) {
                     AppLogger.warning(
-                        TAG_STREAM,
+                        ChatViewModel.TAG_STREAM,
                         "[B13-diag] silent empty stream after ${retryAttempt} same-model retries strategy=$loopFallbackStrategy " +
                             "model=${currentProvider.model.displayName} shouldFallback=$shouldFallback " +
                             "next=${next?.model?.displayName ?: "none"} queued=${remainingFallbacks.size} tried=${triedEntryIds.size}",
@@ -1880,7 +1880,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     // only change must not surface to the UI.
                     val isRealModelChange = next.model.id != currentProvider.model.id
                     fallbackReasons.add("⚠️ ${currentProvider.model.displayName}: $reason")
-                    Log.i(TAG, "🔀 $reason on ${currentProvider.model.displayName}, switching to ${next.model.displayName} (realModelChange=$isRealModelChange)")
+                    Log.i(ChatViewModel.TAG, "🔀 $reason on ${currentProvider.model.displayName}, switching to ${next.model.displayName} (realModelChange=$isRealModelChange)")
                     currentProvider = next
                     currentIdentity = providerIdentity(nextCandidate.entryId)
                     // [T-fallback-5xx-status] Fresh same-model budget for the
@@ -1972,7 +1972,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         if (com.openminis.app.provider.StopReasons.isRefusal(turnFinishReason) && toolCalls.isNotEmpty()) {
             val refusedIds = toolCalls.map { it.first }.toSet()
             AppLogger.warning(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 "Refused response carried ${toolCalls.size} tool call(s) " +
                     "[${toolCalls.joinToString(",") { it.second }}] — dropped, not executed",
             )
@@ -2023,7 +2023,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         // logs to triage server-empty vs parser-drop vs swallowed-exception.
         if (turnText.isEmpty() && toolCalls.isEmpty()) {
             AppLogger.warning(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 "empty turn detected: turn=$turn finishReason=$turnFinishReason " +
                     "reasoningLen=${turnThinking.length} reasoningBlobLen=${turnReasoningBlob?.length ?: -1} " +
                     "model=${provider.model.id} provider=${provider.name}"
@@ -2032,7 +2032,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
 
         // If no tool calls, we're done
         if (toolCalls.isEmpty()) {
-            AppLogger.info(TAG_STREAM, "runAgentLoop turn=$turn no tool calls → break (finishReason=$turnFinishReason)")
+            AppLogger.info(ChatViewModel.TAG_STREAM, "runAgentLoop turn=$turn no tool calls → break (finishReason=$turnFinishReason)")
             // [T-android-dsml-leak] DeepSeek wrote its tool call while still
             // thinking: the markup and the argument body landed in
             // reasoning_content, tool_calls is empty and the turn "stopped".
@@ -2059,7 +2059,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     is DsmlLeak.Step.Retry -> {
                         dsmlLeakRetries = step.attempt
                         AppLogger.warning(
-                            TAG_STREAM,
+                            ChatViewModel.TAG_STREAM,
                             "[dsml-leak] turn=$turn retry=${step.attempt}/${DsmlLeak.MAX_RETRIES} marker=$dsmlMarker " +
                                 "completion=$completionTokens reasoning=$reasoningTokens gap=$gap " +
                                 "reasoningLen=${dsmlReasoning.length} finishReason=$turnFinishReason " +
@@ -2072,7 +2072,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     }
                     DsmlLeak.Step.GiveUp -> {
                         AppLogger.warning(
-                            TAG_STREAM,
+                            ChatViewModel.TAG_STREAM,
                             "[dsml-leak] turn=$turn retries exhausted (${DsmlLeak.MAX_RETRIES}) marker=$dsmlMarker " +
                                 "completion=$completionTokens reasoning=$reasoningTokens gap=$gap " +
                                 "model=${provider.model.id} — stopping with a notice, Resume offered",
@@ -2147,7 +2147,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             // the same bubble does not make an empty turn partial.
             if (turnFinishReason == null && turnHasText && !closingRequestDue) {
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "stream closed without a finish reason after ${accumulatedText.length} chars — " +
                         "surfacing as an interrupted reply (turn=$turn)",
                 )
@@ -2181,7 +2181,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             // say so on the reply and let the user rephrase or switch model.
             if (com.openminis.app.provider.StopReasons.isRefusal(turnFinishReason)) {
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "Agent loop ended with stop_reason=$turnFinishReason — model declined the request " +
                         "(turn=$turn model=${provider.model.id} provider=${provider.name} textLen=${accumulatedText.length})",
                 )
@@ -2219,7 +2219,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             // platforms send it for "a max_tokens cut inside reasoning").
             if (com.openminis.app.provider.StopReasons.isMaxTokens(turnFinishReason) && !closingRequestDue) {
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "Agent loop ended at max_tokens with no tool calls " +
                         "(stop_reason=$turnFinishReason turn=$turn textLen=${accumulatedText.length} " +
                         "reasoningLen=${turnThinking.length} model=${provider.model.id})",
@@ -2268,7 +2268,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 // "empty turn detected" line above logs the loop's STARTING
                 // provider, which differs after a fallback or a model switch.
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "[B13-diag] empty turn turn=$turn strategy=$loopFallbackStrategy " +
                         "group=${_selectedGroupId.value?.take(8) ?: "none"} entry=${_activeEntryId.value?.take(8) ?: "?"} " +
                         "model=${currentProvider.model.displayName} startModel=${provider.model.displayName} " +
@@ -2299,7 +2299,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 fun injectEmptyTurnReminder(): Boolean = when (plan) {
                     is EmptyTurnRecovery.Plan.NudgeExistingPart -> {
                         didInjectEmptyToolReminder = true
-                        AppLogger.warning(TAG_STREAM, "empty turn — nudging tail part (isToolResult=${plan.isToolResult}) and retrying one round (turn=$turn)")
+                        AppLogger.warning(ChatViewModel.TAG_STREAM, "empty turn — nudging tail part (isToolResult=${plan.isToolResult}) and retrying one round (turn=$turn)")
                         // Drop the empty assistant turn we just appended.
                         agentHistory.removeAt(agentHistory.size - 1)
                         val tail = agentHistory[plan.tailIndex]
@@ -2314,7 +2314,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     }
                     is EmptyTurnRecovery.Plan.AppendStandalone -> {
                         didInjectEmptyToolReminder = true
-                        AppLogger.warning(TAG_STREAM, "empty turn (user tail, no appendable part) — appending standalone <system-reminder> and retrying (turn=$turn)")
+                        AppLogger.warning(ChatViewModel.TAG_STREAM, "empty turn (user tail, no appendable part) — appending standalone <system-reminder> and retrying (turn=$turn)")
                         agentHistory.removeAt(agentHistory.size - 1)
                         agentHistory.add(
                             LLMMessage(
@@ -2363,7 +2363,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     val isRealModelChange = next.model.id != currentProvider.model.id
                     fallbackReasons.add("⚠️ ${currentProvider.model.displayName}: $reason")
                     AppLogger.warning(
-                        TAG_STREAM,
+                        ChatViewModel.TAG_STREAM,
                         "🔀 empty turn on ${currentProvider.model.displayName}, switching to ${next.model.displayName} " +
                             "(route=$emptyRoute strategy=$loopFallbackStrategy reasoningOnly=$reasoningOnly " +
                             "spent=${emptyStreakEntryIds.size} turn=$turn)",
@@ -2394,7 +2394,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 // error hint below.
                 // [B13-diag] Logging only.
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "[B13-diag] empty turn give-up turn=$turn strategy=$loopFallbackStrategy " +
                         "model=${currentProvider.model.displayName} reminderSpent=$didInjectEmptyToolReminder " +
                         "queued=${remainingFallbacks.size} spent=${emptyStreakEntryIds.size} closingDue=$closingRequestDue " +
@@ -2461,7 +2461,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                 }
                 _canResume.value = false
                 AppLogger.warning(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "[subagent_term] empty turn end (stopReason=$turnFinishReason) — sent the one-shot closing request, tools withdrawn, turn=${turn + 1}/$turnCap",
                 )
                 continue
@@ -2498,7 +2498,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     updateAssistantMessage(assistantId, accumulatedText, true, allToolBlocks)
                 }
                 AppLogger.info(
-                    TAG_STREAM,
+                    ChatViewModel.TAG_STREAM,
                     "⏰[ScheduledPreempt] model stopped after an inserted scheduled fire — sent the one-shot resume nudge (turn=$turn)",
                 )
                 continue
@@ -2525,7 +2525,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     pendingSteers = pendingSteerMessages.size,
                 )
             ) {
-                AppLogger.info(TAG, "[subagent_task] steer arrived at loop end — continuing for another turn (turn=${turn + 1}/$turnCap)")
+                AppLogger.info(ChatViewModel.TAG, "[subagent_task] steer arrived at loop end — continuing for another turn (turn=${turn + 1}/$turnCap)")
                 // The no-tool-call path above already marked the bubble
                 // finished; the next turn streams into the same bubble.
                 withContext(Dispatchers.Main) {
@@ -2540,7 +2540,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             loopExitedNormally = true
             break
         }
-        AppLogger.info(TAG_STREAM, "runAgentLoop turn=$turn dispatching ${toolCalls.size} tool call(s), continuing")
+        AppLogger.info(ChatViewModel.TAG_STREAM, "runAgentLoop turn=$turn dispatching ${toolCalls.size} tool call(s), continuing")
 
         // [T-android-session-last-message-live-tool-call] Push a live
         // preview to the session list NOW, before the (possibly long-
@@ -2585,10 +2585,10 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         // completion time. The three early-exit paths inside the body
         // return their error result the same way.
         //
-        // MAX_CONCURRENT_TOOLS bounds the fan-out: iSH/PRoot forks and
+        // ChatViewModel.MAX_CONCURRENT_TOOLS bounds the fan-out: iSH/PRoot forks and
         // WebView tabs both compete for a phone's scheduler, and an
         // unbounded turn could start a dozen shells at once.
-        val slots = kotlinx.coroutines.sync.Semaphore(MAX_CONCURRENT_TOOLS)
+        val slots = kotlinx.coroutines.sync.Semaphore(ChatViewModel.MAX_CONCURRENT_TOOLS)
         val slotResults = arrayOfNulls<List<AgentContentPart>>(toolCalls.size)
         // [T-tool-title-reminder] Tools whose schema declares tool_title
         // (built once per batch; agentTools rebuilds its list on each read).
@@ -2837,7 +2837,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     // batch's boundary, so it means "stopped during this
                     // batch": do not start the call.
                     if (toolOnlyStopTurn == turnGen) {
-                        AppLogger.info(TAG_STREAM, "[stop-tool] turn=$turn $name ${id.take(16)} not started: tools were stopped while it waited")
+                        AppLogger.info(ChatViewModel.TAG_STREAM, "[stop-tool] turn=$turn $name ${id.take(16)} not started: tools were stopped while it waited")
                         val blockIdxStop = allToolBlocks.indexOfFirst { it.id == id }
                         if (blockIdxStop >= 0) {
                             allToolBlocks[blockIdxStop] = allToolBlocks[blockIdxStop].copy(
@@ -2874,7 +2874,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     } else {
                         toolRun.value
                     }
-                    if (toolInterrupted) AppLogger.info(TAG_STREAM, "[stop-tool] turn=$turn $name ${id.take(16)} stopped by the user (tool only)")
+                    if (toolInterrupted) AppLogger.info(ChatViewModel.TAG_STREAM, "[stop-tool] turn=$turn $name ${id.take(16)} stopped by the user (tool only)")
                     android.util.Log.d("ToolChain[VM]", "[turn=$turn] executeTool END name=$name success=${result.success} title=${result.toolTitle} outputLen=${result.output.length} output=${result.output.take(200)}")
 
                     // Record post-execution. WARNING text is appended to the tool
@@ -2940,7 +2940,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                             )
                             runCatching {
                                 if (!com.openminis.app.agent.jobs.WorkNoteLog.append(dir, note)) {
-                                    AppLogger.debug(TAG, "[g34] ara-not yazılamadı tool=$name")
+                                    AppLogger.debug(ChatViewModel.TAG, "[g34] ara-not yazılamadı tool=$name")
                                 }
                             }
                         }
@@ -2963,7 +2963,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     // the detector counts titled calls with no tool_title and
                     // hands back the soft reminder on the 1st, 11th, 21st… of them.
                     val outputForLLM = if (toolLoopDetector.recordToolTitle(args, name in titledTools) != null) {
-                        Log.i(TAG, "[ToolTitleReminder] $name came back without tool_title — soft reminder appended")
+                        Log.i(ChatViewModel.TAG, "[ToolTitleReminder] $name came back without tool_title — soft reminder appended")
                         ToolTitleReminder.appending(outputWithLoopWarning)
                     } else {
                         outputWithLoopWarning
@@ -3067,7 +3067,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                             outputForLLMWithNote   // yazılamadı: tam metni koru
                         } else {
                             AppLogger.info(
-                                TAG,
+                                ChatViewModel.TAG,
                                 "[F11 offload] $name ${outputForLLMWithNote.length}B → $lp",
                             )
                             ToolResultOffload.preview(outputForLLMWithNote, lp)
@@ -3143,7 +3143,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         // [stop-diag] The post-tool decision, logged whether or not it stops.
         val stopDiagMuted = com.openminis.app.agent.jobs.AgentJobRegistry.mutedSnapshot().contains(activeSessionId)
         AppLogger.info(
-            TAG_STREAM,
+            ChatViewModel.TAG_STREAM,
             "[stop-diag] post-tools turn=$turn sid=$activeSessionId muted=$stopDiagMuted " +
                 "mutedSet=${com.openminis.app.agent.jobs.AgentJobRegistry.mutedSnapshot()} tools=${toolCalls.map { it.second }} " +
                 "activeChildJobs=${com.openminis.app.agent.jobs.AgentJobRegistry.activeChildCount(activeSessionId)} " +
@@ -3155,7 +3155,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     it.text.contains("<agent_callback")
             }
             AppLogger.info(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 "[delegate_task] turn=$turn parent stops here — its sub agents were stopped by the user; " +
                     "results kept, not sent (dropped ${stale.size} queued delegation notice(s))",
             )
@@ -3221,7 +3221,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         if (toolStopHere) toolOnlyStopTurn = null
         if (StopScopePolicy.endsTurnAtBoundary(toolStopHere, insertPending = insertBatch.isNotEmpty())) {
             AppLogger.info(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 "[stop-tool] turn=$turn tools stopped by the user and nothing queued to insert — " +
                     "ending the turn (queue=${_promptQueue.value.size}, activeChildJobs=" +
                     "${com.openminis.app.agent.jobs.AgentJobRegistry.activeChildCount(activeSessionId)})",
@@ -3238,14 +3238,14 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         }
         if (insertBatch.isEmpty() && _promptQueue.value.isNotEmpty()) {
             AppLogger.info(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 "📨[QueueHold] turn=$turn ${_promptQueue.value.size} programmatic prompt(s) queued — holding until the loop converges",
             )
         }
         if (insertBatch.isNotEmpty()) {
             val scheduledFire = insertBatch.singleOrNull()?.takeIf { it.isScheduledFire }
             AppLogger.info(
-                TAG_STREAM,
+                ChatViewModel.TAG_STREAM,
                 if (scheduledFire != null) {
                     "📨[ScheduledInsert] turn=$turn inserting scheduled task ${scheduledFire.scheduledTaskId} " +
                         "between tool calls (prefill=${scheduledFire.prefill.size}, queue=${_promptQueue.value.size})"
@@ -3261,7 +3261,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
                     batch = insertBatch,
                 )
             } catch (e: Exception) {
-                Log.e(TAG, "injectQueuedPromptsAsNewTurn failed", e)
+                Log.e(ChatViewModel.TAG, "injectQueuedPromptsAsNewTurn failed", e)
                 null
             }
             if (handled != null) {
@@ -3298,7 +3298,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
         val leftoverSteering = steering.drain()
         if (leftoverSteering.isNotEmpty()) {
             val merged = steering.format(leftoverSteering)
-            AppLogger.info(TAG_STREAM, "[g59] run bitti, ${leftoverSteering.size} not kendi turuna gönderiliyor")
+            AppLogger.info(ChatViewModel.TAG_STREAM, "[g59] run bitti, ${leftoverSteering.size} not kendi turuna gönderiliyor")
             sendMessage(merged)
         }
     }
@@ -3306,12 +3306,12 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // Two ways to leave the for-loop above:
     //   (a) `break` from the "no tool calls" happy-path → loopExitedNormally=true,
     //       updateAssistantMessage(...false...) already cleared streaming state.
-    //   (b) `for (turn in 0 until MAX_AGENT_TURNS)` exhausted → flag stays false,
+    //   (b) `for (turn in 0 until ChatViewModel.MAX_AGENT_TURNS)` exhausted → flag stays false,
     //       which means the model kept asking for tool calls past the ceiling.
     //
     // (b) is the only case that needs the inline-error/Resume hand-holding;
     // (a) must NOT be touched or every normal completion gets a fake "hit
-    // MAX_AGENT_TURNS" sticker (the bug user hit at v1.4.0-dev tip).
+    // ChatViewModel.MAX_AGENT_TURNS" sticker (the bug user hit at v1.4.0-dev tip).
     // [stop-diag] One labelled line per loop end.
     // [H-031] Çıkış nedeni sınıf alanına taşınıyor: kısmi stream düşmesinden
     // sonra OTOMATİK devam kararı, ancak "neden bitti" bilinirse verilebilir.
@@ -3319,19 +3319,19 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // ve o ikisinde otomatik devam YANLIŞ olur (kullanıcı durdurdu / kaçak koşu).
     _lastRunExit.value = if (loopExitedNormally) stopDiagExit else "turn-cap"
     AppLogger.info(
-        TAG_STREAM,
+        ChatViewModel.TAG_STREAM,
         "[stop-diag] runAgentLoop EXIT reason=${if (loopExitedNormally) stopDiagExit else "turn-cap"} " +
             "sid=$activeSessionId muted=${com.openminis.app.agent.jobs.AgentJobRegistry.mutedSnapshot().contains(activeSessionId)}",
     )
     if (!loopExitedNormally) {
         AppLogger.warning(
-            TAG_STREAM,
+            ChatViewModel.TAG_STREAM,
             "runAgentLoop EXIT — hit turn cap=$turnCap${if (helperConfig != null) " (helper)" else ""}, finalizing as resumable",
         )
         withContext(Dispatchers.Main) {
             finalizeAtTurnLimit(assistantId, accumulatedText, allToolBlocks)
         }
     } else {
-        AppLogger.info(TAG_STREAM, "runAgentLoop EXIT (loop body ended naturally)")
+        AppLogger.info(ChatViewModel.TAG_STREAM, "runAgentLoop EXIT (loop body ended naturally)")
     }
 }
