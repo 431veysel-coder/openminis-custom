@@ -1,7 +1,7 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (8)",
+   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (5)",
    "kind": "main",
    "children": [
     {
@@ -10,18 +10,6 @@
     },
     {
      "title": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
-     "kind": "main"
-    },
-    {
-     "title": "g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)",
-     "kind": "main"
-    },
-    {
-     "title": "g126 ContentPartSerializer → parça serileştirme tek yol",
-     "kind": "main"
-    },
-    {
-     "title": "g127 StaleTempSweeper → konuk /tmp sızıntı temizliği",
      "kind": "main"
     },
     {
@@ -61,5 +49,5 @@
    ]
   }
  ],
- "count": 12
+ "count": 9
 }

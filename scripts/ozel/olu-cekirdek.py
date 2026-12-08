@@ -93,9 +93,36 @@ def _build():
 
 
 def referenced(name: str, own: list) -> int:
-    """Adın geçtiği, `own` dışındaki dosya sayısı."""
+    """Adın geçtiği, `own` dışındaki dosya sayısı.
+
+    [2026-12-08] `X::class` de bir KULLANIMDIR. Ölçülen arıza:
+    `@Serializable(with = ContentPartSerializer::class)` — serializer annotation
+    içinde yaşıyor, kelime indeksi onu görüyordu ama ilk sürüm `::class`
+    biçimini ayrı saymıyordu (bu sürümde indeks zaten kelime bazlı, ek koruma).
+    """
     _build()
-    return len(_INDEX.get(name, set()) - set(own))
+    hits = set(_INDEX.get(name, set())) - set(own)
+    if hits:
+        return len(hits)
+    # Aynı dosyada `with = X::class` ya da `@Annotation(X)` biçiminde REFERANS
+    # varsa tip canlıdır: tanımı ile kullanımı aynı dosyada yaşıyor olabilir
+    # (`@Serializable(with = ContentPartSerializer::class)` tam bu durum; R8 atamaz).
+    for rel in own:
+        pth = MAIN / rel
+        if not pth.exists():
+            continue
+        txt = pth.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"with\s*=\s*" + re.escape(name) + r"\b", txt) or \
+           re.search(r"@\w+\(" + re.escape(name) + r"\b", txt):
+            return 1
+    # Sınıf-referansı biçimi (`X::class`, `X::class.java`) — indeks dışında kalan
+    # (`$` ile ayrılmış) yazımlar için yedek arama.
+    for rel, ws in _WORDS.items():
+        if rel in own:
+            continue
+        if re.search(r"\b" + re.escape(name) + r"::class\b", open(MAIN / rel, encoding="utf-8", errors="ignore").read()):
+            return 1
+    return 0
 
 
 def scan():

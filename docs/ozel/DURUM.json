@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T01:08:08Z",
+ "uretim": "2026-12-08T01:29:06Z",
  "kimlik": {
-  "surum": "1.15-ozel.172",
-  "versionCode": "37252",
+  "surum": "1.15-ozel.173",
+  "versionCode": "37253",
   "dal": "entegrasyon/urun-v2",
-  "head": "3163597",
-  "commit_sayisi": "522",
+  "head": "22d5e76",
+  "commit_sayisi": "523",
   "kirli": true,
-  "kirli_dosya": 8,
+  "kirli_dosya": 6,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -667,13 +667,13 @@
    "id": "g110",
    "baslik": "g110 SyntaxHighlighter → markdown kod bloğu renklendirmesi",
    "kaynak": "defter:g110",
-   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+   "kanit": "SyntaxHighlighter markdown kod bloguna baglandi; her kod blogu tek renkti"
   },
   {
    "id": "g111",
    "baslik": "g111 ModelBrandResolver → model ikonu/renk tek kaynak",
    "kaynak": "defter:g111",
-   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+   "kanit": "providerDotColor iki dosyada -> tek kaynak (ModelBrandResolver); 8 cagri"
   },
   {
    "id": "g113",
@@ -728,6 +728,24 @@
    "baslik": "g124 MinisMenuDefaults → menü varsayılanları",
    "kaynak": "defter:g124",
    "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g125",
+   "baslik": "g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)",
+   "kaynak": "defter:g125",
+   "kanit": "tools/BrowserUseTool.kt ESKI+OLU sema kopyasi silindi (AgentTools.browserUseDefinition canli ve guncel)"
+  },
+  {
+   "id": "g126",
+   "baslik": "g126 ContentPartSerializer → parça serileştirme tek yol",
+   "kaynak": "defter:g126",
+   "kanit": "YANLIS POZITIF — @Serializable(with = ContentPartSerializer::class) ayni dosyada kullaniyor; kapiya ::class referansi eklendi"
+  },
+  {
+   "id": "g127",
+   "baslik": "g127 StaleTempSweeper → konuk /tmp sızıntı temizliği",
+   "kaynak": "defter:g127",
+   "kanit": "StaleTempSweeper PRootKernel.boot'a baglandi; /tmp sizintisi artik temizleniyor"
   },
   {
    "id": "g130",
@@ -1212,21 +1230,6 @@
   {
    "baslik": "g121 TerminalNativeView → terminal yerel görünüm",
    "kaynak": "defter:g121",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)",
-   "kaynak": "defter:g125",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g126 ContentPartSerializer → parça serileştirme tek yol",
-   "kaynak": "defter:g126",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g127 StaleTempSweeper → konuk /tmp sızıntı temizliği",
-   "kaynak": "defter:g127",
    "neden": "defterde açık"
   },
   {

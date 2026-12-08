@@ -137,15 +137,14 @@ object PRootKernel {
         // Refresh DNS from system (mirrors iOS ISHKernel.configureDns)
         rootfsManager.refreshDns()
 
-        // LD_LIBRARY_PATH for the extracted native libs. talloc used to be
-        // staged here under a versioned name; deps/build_proot.sh now links it
-        // statically, so only the native lib dir is needed.
+        runCatching { sweepStaleTemp(rootfsManager.rootfsDir) }
+
+        // LD_LIBRARY_PATH for the extracted native libs (talloc is linked
+        // statically by deps/build_proot.sh).
         nativeLibDir = rootfsManager.nativeLibDir.absolutePath
 
-        // PROOT_LOADER / PROOT_LOADER_32 overrides. The loader is bundled into
-        // the proot binary (extracted via /proc/self/fd at runtime), so these
-        // files normally do not exist — kept only to honour a side-loaded
-        // loader if one is present.
+        // PROOT_LOADER overrides — the loader is bundled into the proot binary,
+        // so these files normally do not exist; kept for side-loaded ones.
         val loaderPath = File(rootfsManager.nativeLibDir, "libproot-loader.so")
         val loader32Path = File(rootfsManager.nativeLibDir, "libproot-loader32.so")
         if (loaderPath.exists()) prootLoaderPath = loaderPath.absolutePath
@@ -1215,4 +1214,6 @@ object PRootKernel {
         tmpDir.mkdirs()
         return tmpDir
     }
+
+
 }
