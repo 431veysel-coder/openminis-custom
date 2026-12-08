@@ -153,8 +153,22 @@ fun ScheduledTasksScreen(
             contentPadding = PaddingValues(vertical = 8.dp),
         ) {
             items(tasks, key = { it.id }) { task ->
+                // [g145 · 2026-12-08] Otomasyon sağlığı. Ölçülen arıza: görevler
+                // `enabled:false` doğuyor ve force-stop sonrası alarmlar ölüyor;
+                // ekran hiçbir şey söylemiyordu — kullanıcı "çalışmıyor" der,
+                // sistem "sorun yok" der. Artık satır kendi durumunu söylüyor.
+                val automation = com.openminis.app.scheduled.AutomationSpec.status(
+                    label = task.label,
+                    enabled = task.enabled,
+                    lastFiredAt = task.lastFiredAt,
+                    expectedAfter = null,   // kaçırma ölçümü alarm tarafında; burada yaş
+                    nowMs = System.currentTimeMillis(),
+                )
                 ScheduledTaskRow(
                     task = task,
+                    automationLine = automation.line.takeIf {
+                        automation.health != com.openminis.app.scheduled.AutomationSpec.Health.ACTIVE
+                    },
                     onClick = { onEditTask(task.id) },
                     onToggle = { vm.setEnabled(task.id, it) },
                     onEdit = { onEditTask(task.id) },
@@ -218,6 +232,8 @@ private fun EmptyState(padding: PaddingValues) {
 @Composable
 private fun ScheduledTaskRow(
     task: ScheduledTask,
+    /** Yalnız ACTIVE DEĞİLKEN dolu: "4g koşmadı — durmuş olabilir" gibi. */
+    automationLine: String? = null,
     onClick: () -> Unit,
     onToggle: (Boolean) -> Unit,
     onEdit: () -> Unit,
@@ -258,6 +274,17 @@ private fun ScheduledTaskRow(
             }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
+                if (automationLine != null) {
+                    // SEO/erişilebilirlik: uyarı rengi + açık Türkçe cümle.
+                    // Yalnız renge güvenilmez — TalkBack cümleyi okur.
+                    Text(
+                        text = automationLine,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Text(
                     text = task.label.ifBlank { task.prompt.take(40) },
                     fontWeight = FontWeight.Medium,

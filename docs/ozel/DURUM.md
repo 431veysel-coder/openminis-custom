@@ -19,7 +19,7 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+220 satır daha — DURUM.json'da)_
+_(+223 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
@@ -29,8 +29,8 @@ _(+220 satır daha — DURUM.json'da)_
 - g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)  · _(defterde açık)_
 - g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur  · _(defterde açık)_
 - g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama  · _(defterde açık)_
-- g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama  · _(defterde açık)_
-_(+5 satır daha — DURUM.json'da)_
+- g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu  · _(defterde açık)_
+_(+2 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_

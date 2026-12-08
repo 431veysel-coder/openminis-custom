@@ -49,7 +49,6 @@ ALLOWED = [
     # Ağırlık "elle yapılan tekrarları otomatiğe bağla".
     "Paket A — Yayın hattı",
     "Paket B — Otomasyon merkezi",
-    "Paket C — GitHub otomasyonu",
     "Paket D — Kalan borç",
     # Tur 5b (2026-12-08, kullanıcı kararı): kapsam genişledi — derleme,
     # okuma/yazma ve bağlam düzeni akışları da otomatiğe bağlanır.

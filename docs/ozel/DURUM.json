@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T05:10:24Z",
+ "uretim": "2026-12-08T10:06:27Z",
  "kimlik": {
-  "surum": "1.15-ozel.179",
-  "versionCode": "37259",
+  "surum": "1.15-ozel.180",
+  "versionCode": "37260",
   "dal": "entegrasyon/urun-v2",
-  "head": "e66c26d",
-  "commit_sayisi": "531",
+  "head": "13380ec",
+  "commit_sayisi": "532",
   "kirli": true,
-  "kirli_dosya": 2,
+  "kirli_dosya": 14,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7570,
-  "test_dosya": 867
+  "test": 7579,
+  "test_dosya": 868
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -826,6 +826,24 @@
    "kanit": "apk-arsiv kapiya bagli; CI'da cihaz yok -> 'kurulu ?' der (K3)"
   },
   {
+   "id": "g148",
+   "baslik": "g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama",
+   "kaynak": "defter:g148",
+   "kanit": "release-hygiene.yml 'Etiket -> commit dogrula' adimi: son 12 etiket, targetCommitish vs git rev-parse; kayma varsa ::error"
+  },
+  {
+   "id": "g149",
+   "baslik": "g149 bagimlilik/action surum takibi",
+   "kaynak": "defter:g149",
+   "kanit": "dependabot.yml — actions SHA otomatik birlesmez (K6), AGP/Kotlin major atlandi"
+  },
+  {
+   "id": "g150",
+   "baslik": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
+   "kaynak": "defter:g150",
+   "kanit": "sessiz-bozulma.py + build-digest'e bagli; ILK KOSUDA 2 bulgu (sapma 17, Upstream Tests kapali)"
+  },
+  {
    "id": "g151",
    "baslik": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
    "kaynak": "defter:g151",
@@ -1342,21 +1360,6 @@
   {
    "baslik": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
    "kaynak": "defter:g147",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama",
-   "kaynak": "defter:g148",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g149 bagimlilik/action surum takibi",
-   "kaynak": "defter:g149",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
-   "kaynak": "defter:g150",
    "neden": "defterde açık"
   },
   {

@@ -1,11 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Testler — 7570 birim testi
+# Testler — 7579 birim testi
 
 | | |
 |---|---|
-| Birim test dosyası | 867 |
-| Birim `@Test` | 7570 |
+| Birim test dosyası | 868 |
+| Birim `@Test` | 7579 |
 | Cihaz testi dosyası | 12 |
 | Cihaz `@Test` | 124 |
 
@@ -20,7 +20,7 @@
 | `speech` | 31 |
 | `ozel` | 24 |
 | `service` | 23 |
-| `scheduled` | 15 |
+| `scheduled` | 16 |
 | `auth` | 14 |
 | `config` | 14 |
 
