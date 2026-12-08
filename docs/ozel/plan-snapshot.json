@@ -1,9 +1,79 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (2)",
+   "title": "Paket A — Yayın hattı (4)",
    "kind": "main",
    "children": [
+    {
+     "title": "g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kirilir",
+     "kind": "main"
+    },
+    {
+     "title": "g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)",
+     "kind": "main"
+    },
+    {
+     "title": "g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk cron)",
+     "kind": "main"
+    },
+    {
+     "title": "g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket B — Otomasyon merkezi (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
+     "kind": "main"
+    },
+    {
+     "title": "g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)",
+     "kind": "main"
+    },
+    {
+     "title": "g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur",
+     "kind": "main"
+    },
+    {
+     "title": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket C — GitHub otomasyonu (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama",
+     "kind": "main"
+    },
+    {
+     "title": "g149 bagimlilik/action surum takibi",
+     "kind": "main"
+    },
+    {
+     "title": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
+     "kind": "main"
+    },
+    {
+     "title": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket D — Kalan borç (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
+     "kind": "main"
+    },
     {
      "title": "g129 SessionForkManager → oturum çatallama",
      "kind": "main"
@@ -15,15 +85,59 @@
    ]
   },
   {
-   "title": "Paket 2 — Terminal + mimari (1)",
+   "title": "Paket E — Derleme akışı (3)",
    "kind": "main",
    "children": [
     {
-     "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
+     "title": "g152 derleme-suresi.py — CI süre bütçesi: son koşuların regresyonu",
+     "kind": "main"
+    },
+    {
+     "title": "g153 onbellek-denetim.py — Gradle cache boyutu/ishabeti, boşa akan önbellek",
+     "kind": "main"
+    },
+    {
+     "title": "g154 derleme-maliyet.py — plan/kota: aylık koşu dakikası ve sürüm başına maliyet",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket F — Okuma/yazma akışı (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g155 io-denetim.py — offloads/attachments/workspace büyümesi + yetim dosya",
+     "kind": "main"
+    },
+    {
+     "title": "g156 yazma-atomik.py — SharedDirs/yazma yollarında yarım dosya denetimi",
+     "kind": "main"
+    },
+    {
+     "title": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket G — Bağlam düzeni (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu",
+     "kind": "main"
+    },
+    {
+     "title": "g159 baglam-devri.py — devir paketinin bütünlüğü (OZET+state+dosyalar)",
+     "kind": "main"
+    },
+    {
+     "title": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
      "kind": "main"
     }
    ]
   }
  ],
- "count": 3
+ "count": 24
 }

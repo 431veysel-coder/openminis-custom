@@ -1,0 +1,9 @@
+{
+ "Compile gate (fast)": 191.2,
+ "Native dependencies": 63.3,
+ "Android lint": 533.5,
+ "Android APK (release)": 488.0,
+ "Unit tests": 214.5,
+ "Preflight (fast gate)": 20.2,
+ "Version gate (fast)": 9.1
+}

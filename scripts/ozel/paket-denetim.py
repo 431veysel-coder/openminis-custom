@@ -45,8 +45,17 @@ ALLOWED = [
     # Tur 4 (2026-12-08): 25 iş. Gerekçe: tur 3'te ölçüldü — sınıfta kalan
     # iş mimari (ChatState), ama KULLANICIYA GÖRÜNEN eksik 38 ölü çekirdekti.
     # Bu turun ağırlığı "yazılmış ama görünmeyen özelliği görünür yapmak".
-    "Paket 1 — Gerçek borç (görünür + teşhis)",
-    "Paket 2 — Terminal + mimari",
+    # Tur 5 (2026-12-08): kullanıcı kararı — yayın sayfası 14 sürüm gerideydi.
+    # Ağırlık "elle yapılan tekrarları otomatiğe bağla".
+    "Paket A — Yayın hattı",
+    "Paket B — Otomasyon merkezi",
+    "Paket C — GitHub otomasyonu",
+    "Paket D — Kalan borç",
+    # Tur 5b (2026-12-08, kullanıcı kararı): kapsam genişledi — derleme,
+    # okuma/yazma ve bağlam düzeni akışları da otomatiğe bağlanır.
+    "Paket E — Derleme akışı",
+    "Paket F — Okuma/yazma akışı",
+    "Paket G — Bağlam düzeni",
 ]
 
 

@@ -135,6 +135,19 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # arsivde .95/.97/.98 vardi, cihazda .161 kuruluydu — kurulu surumun
     # kopyasi YOKTU.
     "apk-arsiv": ([sys.executable, "scripts/ozel/apk-arsiv.py"], False),
+    # [2026-12-08 · g140] Yayın sayfası depodan 14 sürüm geride kaldı ve bunu
+    # hiçbir adım söylemedi. Bu kapı sapmayı ölçer; önbellek yoksa "ölçülmedi"
+    # der (uydurmaz). Tazeleme: yayin-denetim.py --refresh
+    "yayin": ([sys.executable, "scripts/ozel/yayin-denetim.py"], False),
+    # [g151] İş akışı güvenliği: bozuk YAML sessizce hiç koşmaz; sabitlenmemiş
+    # action, APK yayınlayan kodu değiştirilebilir yapar.
+    "is-akisi": ([sys.executable, "scripts/ozel/is-akisi-denetim.py"], True),
+    # [g152] Derleme süresi baseline'a göre %25'ten fazla büyürse kırmızı.
+    "derleme-sure": ([sys.executable, "scripts/ozel/derleme-saglik.py", "--sure", "20"], False),
+    # [g155] Okuma/yazma bütçesi: /var/minis şişmesi ve bozuk JSON.
+    "io": ([sys.executable, "scripts/ozel/io-denetim.py"], True),
+    # [K11] Her açık görev 15 eksende taranmış mı (7 çekirdek + tetiklenen 8).
+    "ayristirma": ([sys.executable, "scripts/ozel/ayristirma-denetim.py"], True),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (

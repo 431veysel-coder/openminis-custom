@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T02:35:40Z",
+ "uretim": "2026-12-08T03:52:50Z",
  "kimlik": {
-  "surum": "1.15-ozel.175",
-  "versionCode": "37255",
+  "surum": "1.15-ozel.177",
+  "versionCode": "37257",
   "dal": "entegrasyon/urun-v2",
-  "head": "5cb4f1c",
-  "commit_sayisi": "525",
+  "head": "8ba8871",
+  "commit_sayisi": "526",
   "kirli": true,
-  "kirli_dosya": 4,
+  "kirli_dosya": 26,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -1256,6 +1256,111 @@
   {
    "baslik": "g133 RoomContract → oda sözleşmesi görünümü",
    "kaynak": "defter:g133",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kirilir",
+   "kaynak": "defter:g140",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)",
+   "kaynak": "defter:g141",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk cron)",
+   "kaynak": "defter:g142",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir",
+   "kaynak": "defter:g143",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
+   "kaynak": "defter:g144",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)",
+   "kaynak": "defter:g145",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur",
+   "kaynak": "defter:g146",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
+   "kaynak": "defter:g147",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama",
+   "kaynak": "defter:g148",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g149 bagimlilik/action surum takibi",
+   "kaynak": "defter:g149",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g150 haftalik sessiz bozulma ozeti (yayin geride, kirmizi kosu, artefakt)",
+   "kaynak": "defter:g150",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g151 is-akisi-denetim.py — YAML geçerliliği + action SHA sabitleme + izin en-az",
+   "kaynak": "defter:g151",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g152 derleme-suresi.py — CI süre bütçesi: son koşuların regresyonu",
+   "kaynak": "defter:g152",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g153 onbellek-denetim.py — Gradle cache boyutu/ishabeti, boşa akan önbellek",
+   "kaynak": "defter:g153",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g154 derleme-maliyet.py — plan/kota: aylık koşu dakikası ve sürüm başına maliyet",
+   "kaynak": "defter:g154",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g155 io-denetim.py — offloads/attachments/workspace büyümesi + yetim dosya",
+   "kaynak": "defter:g155",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g156 yazma-atomik.py — SharedDirs/yazma yollarında yarım dosya denetimi",
+   "kaynak": "defter:g156",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
+   "kaynak": "defter:g157",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu",
+   "kaynak": "defter:g158",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g159 baglam-devri.py — devir paketinin bütünlüğü (OZET+state+dosyalar)",
+   "kaynak": "defter:g159",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
+   "kaynak": "defter:g160",
    "neden": "defterde açık"
   }
  ],

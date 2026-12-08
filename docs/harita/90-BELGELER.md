@@ -1,10 +1,11 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 102 dosya
+# Belgeler — 128 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
 | `docs/ozel/37094-YAYIN-HATTI-DENETIMI.md` | 37094 — yayın hattı denetimi (push öncesi) | `pipefail` eklemeden önce dosyada 10 `| head` ve 8 `| grep -q` vardı. |
+| `docs/ozel/AYRISTIRMA-EKSENLERI.md` | Ayrıştırma eksenleri — 7 çekirdek + 8 koşullu | `scripts/ozel/ayristirma-denetim.py` — her açık görev için dosya arar, eksenleri |
 | `docs/ozel/BUILD-GECMISI.md` | DERLEME GEÇMİŞİ | `python3 scripts/build_digest.py` ile üretilir. **Elle düzenlemeyin.** |
 | `docs/ozel/CALISMA-KURALI-SIRALI.md` | Çalışma Kuralı — toplu, kesintisiz döngü (2026-12-06 · DÜZELTİLDİ) | karar vermesi gereken bir çatal. Onun dışında döngü kendiliğinden ilerler. |
 | `docs/ozel/DEGISIKLIK-GUNLUGU-11-16.md` | Değişiklik günlüğü — `.11.3.1` → `.18` | `.17` hiç yayınlanmadı; bu sürüm onun üstüne binen düzeltme turunu taşıyor. |
@@ -28,7 +29,9 @@
 | `docs/ozel/PLAN-48-53.md` | YOL HARİTASI — .48 → .53 (37128 → 37133) | Yol haritasını yazarken kodu okurken çıktılar; planı **değiştiriyorlar**. |
 | `docs/ozel/PLAN-57-64-OFIS-OLCEK.md` | PLAN — Konsey Ofisi · Adım Adım Koşu · Bellek Disiplini | Konsey **çalışıyor** ama **izlenemiyor**: altı oda aynı anı (koşunun sonunu) |
 | `docs/ozel/PLAN-KONSEY-OFIS-DONANIM.md` | PLAN — Konsey · Sanal Ofis · Odalar · Donanım Farkındalığı | Bu depoda tekrar eden "yazılmış ama bağlanmamış" sınıfının üç yeni örneği. |
+| `docs/ozel/ROLLER-VE-BAKIS-ACILARI.md` | Roller ve bakış açıları | (GLOBAL: "sabit ≠ kapı".) |
 | `docs/ozel/SANAL-EKRAN.md` | SANAL EKRAN — ne mümkün, ne değil | <!-- ELLE YAZILDI: tasarım kararı. Ölçüm bloğu OTO ile tazelenir. --> |
+| `docs/ozel/SERT-KURALLAR.md` | SERT KURALLAR | Bir görev "bitti" diyorsa yanında **bir yabancının doğrulayabileceği** kanıt var: |
 | `docs/ozel/SIRADAKI-ISLER.md` | SIRADAKİ İŞLER — tek tek tanımlı (2026-12-06 · .118 sonrası) | CI turu". Bu kısıt libc seçiminden doğuyor (Alpine musl). Ubuntu glibc ile |
 | `docs/ozel/SIRADAKI-SURUM.md` | SIRADAKİ SÜRÜM — `37098` / `1.15-ozel.17` · iş listesi | seferde yapılacak, iki ayrı bekleyen sürüm tutmak yanıltıcı. |
 | `docs/ozel/SOHBET-SAGLIK-GOSTERGESI.md` | Sohbet sağlık göstergesi — plan (37095) | Sohbet ekranında yanıt beklerken kullanıcının elinde tek bir işaret var: üç nokta. |
@@ -74,6 +77,29 @@
 | `docs/ozel/arsiv/ROTA-HARITASI.md` | ROTA HARİTASI — Minis Özel | Kural: yeni özellik için yeni `composable()` uydurma. Hub'a satır ekle. |
 | `docs/ozel/arsiv/SAGLAYICI-DUVARLARI.md` | SAĞLAYICI DUVARLARI — her örnek kendi hesabı | Bu doğrudur ve kasıtlıdır: |
 | `docs/ozel/arsiv/TOPLAMA-DEFTERI.md` | TOPLAMA DEFTERİ — hangi oturum ne üretti | Son güncelleme: 2026-11-18 · kaynak ağaç `/root/om` · **hiçbiri derlenmedi / push edilmedi** |
+| `docs/ozel/ayristirma/g129.md` | g129.md |  |
+| `docs/ozel/ayristirma/g133.md` | g133.md |  |
+| `docs/ozel/ayristirma/g140.md` | g140.md |  |
+| `docs/ozel/ayristirma/g141.md` | g141.md |  |
+| `docs/ozel/ayristirma/g142.md` | g142.md |  |
+| `docs/ozel/ayristirma/g143.md` | g143.md |  |
+| `docs/ozel/ayristirma/g144.md` | g144.md |  |
+| `docs/ozel/ayristirma/g145.md` | g145.md |  |
+| `docs/ozel/ayristirma/g146.md` | g146.md |  |
+| `docs/ozel/ayristirma/g147.md` | g147.md |  |
+| `docs/ozel/ayristirma/g148.md` | g148.md |  |
+| `docs/ozel/ayristirma/g149.md` | g149.md |  |
+| `docs/ozel/ayristirma/g150.md` | g150.md |  |
+| `docs/ozel/ayristirma/g151.md` | g151.md |  |
+| `docs/ozel/ayristirma/g152.md` | g152.md |  |
+| `docs/ozel/ayristirma/g153.md` | g153.md |  |
+| `docs/ozel/ayristirma/g154.md` | g154.md |  |
+| `docs/ozel/ayristirma/g155.md` | g155.md |  |
+| `docs/ozel/ayristirma/g156.md` | g156.md |  |
+| `docs/ozel/ayristirma/g157.md` | g157.md |  |
+| `docs/ozel/ayristirma/g158.md` | g158.md |  |
+| `docs/ozel/ayristirma/g159.md` | g159.md |  |
+| `docs/ozel/ayristirma/g160.md` | g160.md |  |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |

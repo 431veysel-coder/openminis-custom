@@ -23,6 +23,12 @@ on:
         type: choice
         options: [full, fast]
         default: full
+      # [2026-12-08 · g141] Kullanıcı kararı: "tek komut + kapı".
+      # Yayın artık bilinçli bir eylem; push yalnız derleme denetimi yapar.
+      publish:
+        description: "Publish a GitHub release (needs gate=full)"
+        type: boolean
+        default: true
   push:
     branches:
       - main
@@ -55,6 +61,9 @@ on:
       - '**.md'
       - 'docs/**'
 
+  # [2026-12-08 · is-akisi kapısı] Bu blok `contents: write` İÇERMEZ — bilinçli.
+  # Yayın yapan tek iş kendi iznini ayrıca ister (aşağıda, gerekçesiyle).
+
 permissions:
   # [MINIS-X least-privilege 37094] Was `contents: write` for the WHOLE
   # workflow, which handed a write token to preflight, compile, tests and
@@ -65,8 +74,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: apk-${{ github.ref }}
-  cancel-in-progress: true
+  # [2026-12-08 · g141] KÖK SEBEP — "14 sürüm yayınlanmamış" gizemi.
+  #
+  # Grup `apk-${{ github.ref }}` idi ve aynı dala önce push, saniyeler sonra
+  # `workflow_dispatch` yapıyorduk. İkisi de aynı gruba düştüğü için
+  # `cancel-in-progress` **birini iptal ediyordu** — ve iptal edilen hep
+  # YAYINLAYACAK olan (push → gate=full) koşu oluyordu; dispatch `fast`
+  # geldiği için ~4 dk'da bitiyor ve grubu o tutuyordu.
+  # Ölçüm (Actions API): apk.yml'in push koşuları `cancelled` —
+  # ozel/163-fix (2 kez), ozel/102-plan (2 kez), ozel/101-baglam…
+  # 146 push koşusunun son 5'i de iptal. Yayın sayfası .161'de dondu.
+  #
+  # Düzeltme: grup gate'i de içerir; ayrıca yayın (full) hiçbir zaman iptal
+  # EDİLMEZ — yarıda kesilen bir yayın, hiç yayınlamamaktan kötüdür.
+  group: apk-${{ github.ref }}-${{ inputs.gate || 'fast' }}
+  cancel-in-progress: ${{ (inputs.gate || 'fast') != 'full' }}
 
 # [MINIS-X run-logs 37094] Every `run:` block is a bash script, and the long
 # commands below are piped into `tee` so the log survives the runner.
@@ -269,7 +291,7 @@ jobs:
     needs: [preflight, native]
     # [g89] gate=fast yalnız derlemeyi ölçer; lint 11 dk sürüyor ve bu turda
     # yakaladığı hiçbir hata Compile'ın kaçırdığı bir hata değildi.
-    if: ${{ (inputs.gate || 'full') == 'full' }}
+    if: ${{ (inputs.gate || 'fast') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -488,7 +510,7 @@ jobs:
     # Starting after the native layer costs ~2 min of the parallel window and
     # buys a tests job that does not rebuild Go.
     needs: [native, compile]
-    if: ${{ (inputs.gate || 'full') == 'full' }}
+    if: ${{ (inputs.gate || 'fast') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -809,7 +831,7 @@ jobs:
     # A red `tests` still stops the build, which is the rule that matters.
     # [g89] gate=fast'te APK üretilmez — hızlı kapı yalnız "derleniyor mu"
     # sorusunu cevaplar, yayınlanabilir bir şey iddia etmez.
-    if: ${{ !cancelled() && !failure() && (inputs.gate || 'full') == 'full' }}
+    if: ${{ !cancelled() && !failure() && (inputs.gate || 'fast') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -1288,7 +1310,10 @@ jobs:
         # tag_name is derived from the versionName (v1.15-ozel.2), so repeated
         # builds of the same version replace the same release instead of piling
         # up entries the updater would have to choose between.
-        if: ${{ (inputs.build_type || 'release') == 'release' }}
+        # [2026-12-08 · g141] Yayın ÜÇ şartın hepsini ister: release türü,
+        # full kapı (fast APK üretmez) ve `publish` açık. Kullanıcı kararı:
+        # "tek komut + kapı" — yayın bilinçli eylem, push yan etkisi değil.
+        if: ${{ (inputs.build_type || 'release') == 'release' && (inputs.gate || 'fast') == 'full' && inputs.publish != false }}
         # [37094] Pinned to a commit, not `@v2`. This is the only THIRD-PARTY
         # action in the repo and it is handed `contents: write` — a moving tag
         # means whoever controls that tag can rewrite the publisher of every

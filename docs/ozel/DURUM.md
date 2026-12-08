@@ -25,6 +25,12 @@ _(+209 satır daha — DURUM.json'da)_
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
 - g129 SessionForkManager → oturum çatallama  · _(defterde açık)_
 - g133 RoomContract → oda sözleşmesi görünümü  · _(defterde açık)_
+- g140 yayin kapisi — release ile build.gradle surumu arasindaki farki olcer, kiri  · _(defterde açık)_
+- g141 release.yml — tek dispatch: derle+yayinla+buda (gate=fast dokunmaz)  · _(defterde açık)_
+- g142 otomatik budama — son 10 yayin + 7 gun artefakt (release sonrasi + gunluk c  · _(defterde açık)_
+- g143 apk-arsiv.py CI'a tasinir, --check modu kapiya baglanir  · _(defterde açık)_
+- g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)  · _(defterde açık)_
+_(+16 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -97,12 +103,6 @@ _(+2 satır daha — DURUM.json'da)_
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 _(+2 satır daha — DURUM.json'da)_
-
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
-- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı

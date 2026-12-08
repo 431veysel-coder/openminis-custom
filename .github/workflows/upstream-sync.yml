@@ -34,6 +34,9 @@ on:
         options: [merge, report]
         default: merge
 
+# [g151] `contents: write` + `pull-requests: write` GEREKLİ: upstream değişiklikleri
+# dal açıp PR açar (insan onayı olmadan birleştirmez).
+
 permissions:
   contents: write
   issues: write

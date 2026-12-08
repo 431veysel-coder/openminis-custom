@@ -1,0 +1,116 @@
+name: Release hygiene
+
+# [2026-12-08 · g142/g148] Yayın hijyeni — otomatik budama + etiket doğrulama.
+#
+# ## Ölçülen arıza
+# "Son 10 sürüm kalır" bir niyetti: onu okuyan hiçbir adım yoktu. 102 yayın /
+# 4,66 GB ve 1 400 artefakt / 6,9 GB birikti. Elle temizlendikten sonra yeni
+# koşular 54 artefakt daha üretti — yani basınç sürekli, tek seferlik silme
+# yetmiyor. Bu iş akışı basıncı sürekli tutar.
+#
+# ## Ne yapar
+# 1. **Her yayından sonra** (workflow_run): son 10 yayın kalır, gerisi silinir;
+#    7 günden eski CI artefaktları silinir.
+# 2. **Her gün 04:40 UTC** (cron): aynı budama, yayın olmayan günlerde de.
+# 3. **Etiket doğrulama**: her yayının etiketi kendi commit'ini göstermeli.
+#    Bu hata bir kez yaşandı (5 etiket `ffeb948`'i gösteriyordu, .161'de
+#    `target_commitish` ile düzeldi). Bir daha sessizce dönmesin.
+#
+# ## Neden yayında değil, AYRI iş akışında
+# `apk.yml` yalnız derleme+yayınla yapar. Silme yetkisi (`contents: write`,
+# `actions: write`) yayın işine değil bu işe verilir: derleme işi bir gün
+# yanlışlıkla eski bir sürümü silmesin.
+
+on:
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
+  schedule:
+    - cron: '40 4 * * *'   # günlük 04:40 UTC — artefakt tavanı
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Gerçekten sil (kapalıysa yalnız rapor)"
+        type: boolean
+        default: true
+      keep:
+        description: "Kaç yayın kalsın"
+        type: string
+        default: "10"
+
+permissions:
+  contents: write     # release silme
+  actions: write      # artefakt silme
+
+concurrency:
+  group: release-hygiene
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: Buda + doğrula
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # workflow_run: yalnız BAŞARILI yayın derlemesinden sonra. Başarısız bir
+    # derleme yayın üretmedi, budama için sebep de yok.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # etiket doğrulaması için etiketler gerekli
+          fetch-tags: true
+
+      - name: Yayın budama (son 10 + 7 gün artefakt)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          KEEP="${{ inputs.keep || '10' }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.apply }}" != "true" ]; then
+            RUN=""
+            echo "kuru çalışma"
+          else
+            RUN="--apply"
+          fi
+          python3 scripts/ozel/yayin-buda.py --keep "$KEEP" --artifact-days 7 $RUN
+
+      - name: Yayın durumunu tazele (kapı önbelleği)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ozel/yayin-denetim.py --refresh || true
+
+      - name: Etiket → commit doğrula
+        id: tags
+        run: |
+          set -e
+          BAD=0
+          # Yalnız yerelde etiketi olan yayınlar doğrulanabilir; olmayanı
+          # "yanlış" saymak uydurma olur.
+          for tag in $(git tag --list 'v*' --sort=-v:refname | head -12); do
+            TARGET=$(gh release view "$tag" --json targetCommitish -q .targetCommitish 2>/dev/null || true)
+            [ -z "$TARGET" ] && continue
+            GOT=$(git rev-parse "${tag}^{commit}" | cut -c1-7)
+            WANT=$(echo "$TARGET" | cut -c1-7)
+            if [ "$GOT" != "$WANT" ]; then
+              echo "::error::ETİKET KAYMASI $tag: yayın $WANT diyor, etiket $GOT"
+              BAD=$((BAD+1))
+            fi
+          done
+          echo "kayması olan etiket: $BAD"
+          [ "$BAD" -eq 0 ]
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+
+      - name: Sonuç özeti
+        run: |
+          {
+            echo "### Yayın hijyeni"
+            echo ""
+            echo "| ölçüm | değer |"
+            echo "|---|---|"
+            echo "| yayın | $(gh release list -L 100 | wc -l) |"
+            echo "| artefakt | $(gh api 'repos/${{ github.repository }}/actions/artifacts?per_page=1' -q .total_count) |"
+            echo "| etiket kayması | ${{ steps.tags.outcome == 'failure' && 'VAR' || 'yok' }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

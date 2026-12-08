@@ -31,6 +31,10 @@ on:
         type: boolean
         default: false
 
+# [g151] `contents: write` + `actions: write` GEREKLİ: bu iş akışı bir sürümü
+# GERİ ALIR — yayın siler/kurar, artefaktları temizler. Geri dönüşü olmayan
+# tek akış, bu yüzden elle tetikleniyor ve timeout'u var.
+
 permissions:
   contents: write
   actions: write
@@ -43,6 +47,7 @@ jobs:
   rollback:
     name: Republish ${{ inputs.source }} with a higher versionCode
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # [g151] yarıda kalan geri alma, kilidi bırakmaz
     steps:
       - name: Checkout full history
         uses: actions/checkout@v4

@@ -1,0 +1,93 @@
+name: Release (one command)
+
+# [2026-12-08 · g141] Kullanıcı kararı: **"tek komut + kapı"**.
+#
+# ## Ölçülen arıza — neden bu dosya var
+# Yayın sayfası **14 sürüm gerideydi** (v1.15-ozel.161 vs depo .175) ve hiçbir
+# adım bunu söylemedi. Kök sebep `apk.yml`'in concurrency grubuydu: aynı dala
+# push (gate=full) + dispatch (fast) yapınca `cancel-in-progress` yayınlayacak
+# koşuyu iptal ediyordu. Ölçüm: apk.yml'in son 5 push koşusu `cancelled`.
+#
+# ## Bu akış ne yapar
+# Tek düğme: önce **yayin kapısı** (sapma ≤ 2), sonra `apk.yml` `full` +
+# `publish=true` ile çağrılır ve **bitene kadar beklenir**. Böylece "yayınla"
+# tek ve bilinçli bir eylem olur; hiçbir push yan etkisi APK yayınlamaz.
+#
+# Yayın sonrası budama `release-hygiene.yml`'in işi (workflow_run ile tetiklenir).
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Kapıyı yok say (sapma > 2 olsa da yayınla)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write     # apk.yml'i dispatch + koşuyu izleme
+
+concurrency:
+  group: release-one
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Yerel kapılar (yayin + surum)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          python3 scripts/ozel/yayin-denetim.py --refresh || {
+            if [ "${{ inputs.force }}" = "true" ]; then
+              echo "::warning::yayin kapisi kirmizi ama force acik — devam"
+            else
+              echo "::error::yayin kapisi kirmizi. Sapmayi kapat (yayinla) ya da force kullan."
+              exit 1
+            fi
+          }
+          python3 scripts/ozel/yayin-buda.py --kendini-sina
+
+      - name: APK derle + yayınla (full, publish)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh workflow run apk.yml --ref "$GITHUB_REF_NAME" \
+            -f build_type=release -f gate=full -f publish=true
+          echo "koşu başladı; izleniyor…"
+
+      - name: Koşuyu bekle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          sleep 15
+          RUN_ID=$(gh run list --workflow=apk.yml --branch "$GITHUB_REF_NAME" \
+                     --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "koşu: $RUN_ID"
+          gh run watch "$RUN_ID" --exit-status --interval 20
+
+      - name: Sonucu özetle
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### Yayın"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| sürüm | $(grep -oP 'versionName = \"\\K[^\"]+' src/android/app/build.gradle.kts) |"
+            echo "| yayın sayısı | $(gh release list -L 100 | wc -l) |"
+            echo "| en yeni | $(gh release list -L 1 --json tagName -q '.[0].tagName' 2>/dev/null || echo '-') |"
+          } >> "$GITHUB_STEP_SUMMARY"
