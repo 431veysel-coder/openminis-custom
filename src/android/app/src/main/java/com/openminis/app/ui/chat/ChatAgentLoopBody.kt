@@ -209,7 +209,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // has already moved on) is kept, and applied before the first request
     // (the iOS d6e475a35 turn-start race).
     withContext(Dispatchers.Main) {
-        if (this@ChatViewModel.currentProvider === provider) pendingModelSwitch = false
+        if (this@runAgentLoopBody.currentProvider === provider) pendingModelSwitch = false
     }
 
     // Fallback state — mirrors iOS streamWithGroupFallback
@@ -219,7 +219,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
     // session binding ONLY while the class-level provider is still this one;
     // if the user picked another model mid-turn, the fallback must not
     // overwrite that choice (class provider, top bar, persisted binding).
-    var classProviderAtSend = this@ChatViewModel.currentProvider
+    var classProviderAtSend = this@runAgentLoopBody.currentProvider
     val remainingFallbacks = fallbackProviders.toMutableList()
     // [T-android-switch-model-fallback-rebind] The strategy follows a
     // mid-turn model switch, like the fallback queue (see where the switch
@@ -398,7 +398,7 @@ internal suspend fun ChatViewModel.runAgentLoopBody(
             // with a model they had moved away from. iOS 86a045284 moves
             // activeGroupId on the switch for the same reason.
             val switched = withContext(Dispatchers.Main) {
-                val c = this@ChatViewModel.currentProvider
+                val c = this@runAgentLoopBody.currentProvider
                 if (c != null && ChatViewModel.modelSwitchToApply(pendingModelSwitch, c, currentProvider)) {
                     pendingModelSwitch = false
                     val strategy = _selectedGroupId.value

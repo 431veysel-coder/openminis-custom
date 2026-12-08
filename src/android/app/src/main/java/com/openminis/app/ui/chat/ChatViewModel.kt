@@ -890,7 +890,7 @@ class ChatViewModel(
      * user stopped. Its loop ends at the next post-tool boundary unless a user
      * message is waiting to go in ([StopScopePolicy.endsTurnAtBoundary]).
      */
-    @Volatile private var toolOnlyStopTurn: Long? = null
+    @Volatile internal var toolOnlyStopTurn: Long? = null
 
     /**
      * [T-stop-choice] Bumped by "Stop Current Tool Only": a delegation the
@@ -913,10 +913,10 @@ class ChatViewModel(
      * [T-user-ask-deferred] This run offers user_ask in DEFERRED mode (no one
      * can answer while it runs): a call returns at once and the card stays open.
      */
-    @Volatile private var userAskDeferredThisRun = false
+    @Volatile internal var userAskDeferredThisRun = false
 
     /** [T-user-ask-deferred] A deferred card was shown in this run (its silent end is right). */
-    @Volatile private var userAskAskedThisRun = false
+    @Volatile internal var userAskAskedThisRun = false
 
     /**
      * [T-port-user-ask-recovery] The current tool batch's assistant row (parts
@@ -925,7 +925,7 @@ class ChatViewModel(
      * batch's results - after a kill mid-question nothing else would hold the
      * call the answer belongs to.
      */
-    @Volatile private var userAskBatchSnapshot: Pair<String, List<String>>? = null
+    @Volatile internal var userAskBatchSnapshot: Pair<String, List<String>>? = null
 
     /** [T-port-user-ask-recovery] Persistence + recovery hooks; idempotent. */
     internal fun ensureUserAskRecovery() {
@@ -1924,7 +1924,7 @@ class ChatViewModel(
     internal fun measureOutboundContextTokens(ratio: Double? = null): Int = contextMeasurement(ratio).measured
 
     /** The measurement with its parts, for the [CtxMeter] logs. */
-    private data class ContextMeasurement(val history: Int, val fixed: Int, val ratio: Double, val source: String, val measured: Int)
+    internal data class ContextMeasurement(val history: Int, val fixed: Int, val ratio: Double, val source: String, val measured: Int)
 
     private fun contextMeasurement(override: Double? = null): ContextMeasurement {
         val history = ContextSizeMeter.estimateTokens(effectiveAgentHistoryUncounted(), reasoningEchoed())
@@ -6356,7 +6356,7 @@ class ChatViewModel(
      * Blocks until the compaction attempt settles, because the next API call
      * must read the freshly-compacted history.
      */
-    private suspend fun inLoopContextCheck(compactionsSoFar: Int): InLoopContextAction {
+    internal suspend fun inLoopContextCheck(compactionsSoFar: Int): InLoopContextAction {
         // [T-ctx-measure-outbound] Judge the request this iteration will send.
         // The provider's count for the previous one is stale the moment a
         // compaction or offload changes the history, and the one-shot "stale"
@@ -9800,14 +9800,14 @@ class ChatViewModel(
             ?.copy(insertedMidTask = true)?.xml
             ?: envelopeText
 
-    private data class InjectedTurn(
+    internal data class InjectedTurn(
         val newAssistantId: String,
         /** [T-scheduled-tool-prefill] Prefills of the injected prompts; the
          *  loop runs them as its next turn instead of asking the model. */
         val prefill: List<com.openminis.app.scheduled.PrefilledToolCall> = emptyList(),
     )
 
-    private suspend fun injectQueuedPromptsAsNewTurn(
+    internal suspend fun injectQueuedPromptsAsNewTurn(
         finishedAssistantId: String,
         finishedAccumulatedText: String,
         finishedAllToolBlocks: List<AssistantBlock>,
@@ -10013,7 +10013,7 @@ class ChatViewModel(
      * appended to agentHistory, persisted, and re-runs the agent loop.
      * Mirrors iOS AIChatViewModel.drainQueuedPrompts().
      */
-    private suspend fun drainQueuedPrompts(
+    internal suspend fun drainQueuedPrompts(
         provider: LLMProvider,
         systemPrompt: String?,
         fallbackProviders: List<FallbackCandidate>,
@@ -11756,7 +11756,7 @@ class ChatViewModel(
         }
     }
 
-    private suspend fun runAgentLoop(
+    internal suspend fun runAgentLoop(
         provider: LLMProvider,
         systemPrompt: String?,
         fallbackProviders: List<FallbackCandidate> = emptyList(),
@@ -11852,7 +11852,7 @@ class ChatViewModel(
         tools: List<AgentToolDefinition>,
     ): String? = preflightValidateToolCallImpl(name, args, tools)
 
-    private suspend fun executeTool(
+    internal suspend fun executeTool(
         name: String,
         argsJson: String,
         toolId: String,
@@ -14696,7 +14696,7 @@ class ChatViewModel(
         append("]")
     }
 
-    private suspend fun persistAssistantTurn(
+    internal suspend fun persistAssistantTurn(
         parts: List<AgentContentPart>,
         usage: LLMUsage?,
         reasoningContent: String? = null,
@@ -14801,7 +14801,7 @@ class ChatViewModel(
      * [durationsMs] by tool_use id: written as iOS's `snapshot.duration`
      * (seconds) so the pill and fold times survive a reload.
      */
-    private suspend fun persistToolResultMessage(parts: List<AgentContentPart>, durationsMs: Map<String, Long> = emptyMap()): String? =
+    internal suspend fun persistToolResultMessage(parts: List<AgentContentPart>, durationsMs: Map<String, Long> = emptyMap()): String? =
         ToolResultWrap.persist(parts, durationsMs, { realSessionId.ifEmpty { sessionId } }) { sid, role, partsJson ->
             chatRepository.appendMessage(sid, role, partsJson).id
         }
@@ -17177,7 +17177,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
         }
     }
 
-    private data class ToolResultData(val output: String, val success: Boolean, val durationMs: Long = 0L)
+    internal data class ToolResultData(val output: String, val success: Boolean, val durationMs: Long = 0L)
 
     private fun MessageEntity.toLLMMessage(): LLMMessage =
         ChatHistoryRebuild.toLLMMessage(this, mediaStore.mediaBaseDir, ::visionPlaceholderFor)
