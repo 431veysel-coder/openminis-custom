@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import com.openminis.app.ui.settings.SettingsSwitch
 import com.openminis.app.R
 import com.openminis.app.scheduled.ScheduledRepeatMode
+import kotlinx.coroutines.launch
 import com.openminis.app.scheduled.ReadyAutomations
 import com.openminis.app.scheduled.ScheduledTask
 import java.text.SimpleDateFormat
