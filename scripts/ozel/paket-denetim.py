@@ -55,6 +55,15 @@ ALLOWED = [
     "Paket E — Derleme akışı",
     "Paket F — Okuma/yazma akışı",
     "Paket G — Bağlam düzeni",
+    # Tur 6 (2026-12-08, kullanıcı listesi): yol, parametre, uzantı, dürüstlük,
+    # uyum, MCP, yetenek — her biri ÖLÇÜLDÜ ve 46 kapı arasında BOŞ çıktı.
+    "Paket H — Eksen otomasyonu",
+    # Tur 7-10 (2026-12-08, kullanıcı): "sürekli aynı yerleri tekrar yapıyoruz,
+    # bölümleri sabitleyelim, çakışma/hata azalsın". Sabitleme önce gelir.
+    "Paket I — Sabitleme (kilit + bölge + değişim)",
+    "Paket J — Kırılganlık ailesi",
+    "Paket K — Bağımlılık ve kök ailesi",
+    "Paket L — Ayıklama ve sıkılaştırma",
 ]
 
 

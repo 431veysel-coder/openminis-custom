@@ -1,28 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket B — Otomasyon merkezi (4)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
-     "kind": "main"
-    },
-    {
-     "title": "g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)",
-     "kind": "main"
-    },
-    {
-     "title": "g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur",
-     "kind": "main"
-    },
-    {
-     "title": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket D — Kalan borç (3)",
    "kind": "main",
    "children": [
@@ -41,23 +19,107 @@
    ]
   },
   {
-   "title": "Paket G — Bağlam düzeni (3)",
+   "title": "Paket H — Eksen otomasyonu (6)",
    "kind": "main",
    "children": [
     {
-     "title": "g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu",
+     "title": "g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti",
      "kind": "main"
     },
     {
-     "title": "g159 baglam-devri.py — devir paketinin bütünlüğü (OZET+state+dosyalar)",
+     "title": "g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi",
      "kind": "main"
     },
     {
-     "title": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
+     "title": "g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)",
+     "kind": "main"
+    },
+    {
+     "title": "g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum",
+     "kind": "main"
+    },
+    {
+     "title": "g166 mcp-denetim — MCP sunucu/arac kaydi, yetenek beyani",
+     "kind": "main"
+    },
+    {
+     "title": "g167 yetenek-denetim — ilan edilen arac/yetenek gercekten var mi",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket I — Sabitleme (kilit + bölge + değişim) (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g170 bolge-denetim — bölge sahipliği + yazma kilidi (çakışma önler)",
+     "kind": "main"
+    },
+    {
+     "title": "g171 dokunulmaz.json — sabitlenmiş bölge, değişirse kırmızı",
+     "kind": "main"
+    },
+    {
+     "title": "g172 degisim-denetim — içerik özeti: değişmeyeni yeniden işleme",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket J — Kırılganlık ailesi (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API",
+     "kind": "main"
+    },
+    {
+     "title": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
+     "kind": "main"
+    },
+    {
+     "title": "g174 sabitleyici-denetim — pinned bağımlılık/SHA/versiyon envanteri",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket K — Bağımlılık ve kök ailesi (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği",
+     "kind": "main"
+    },
+    {
+     "title": "g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı",
+     "kind": "main"
+    },
+    {
+     "title": "g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket L — Ayıklama ve sıkılaştırma (3)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
+     "kind": "main"
+    },
+    {
+     "title": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
+     "kind": "main"
+    },
+    {
+     "title": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
      "kind": "main"
     }
    ]
   }
  ],
- "count": 10
+ "count": 21
 }

@@ -1,0 +1,36 @@
+{
+ "_aciklama": [
+  "Sabitlenmiş bölgeler: bu dosyalara yazmak KIRMIZI yakar.",
+  "Kural (kullanıcı, 2026-12-08): çalışan bir bölüme dokunmak onu kırar; yeni işi",
+  "YANINA yeni dosya açarak yap. Her bölgenin gerekçesi ölçülmüş bir arızadır.",
+  "Küçük bir düzeltme gerçekten gerekiyorsa: izin listesindeki işareti koda yaz",
+  "(`// allow-touch: gerekçe`). Sessiz istisna yok, yazılı istisna var.",
+  "Sahibi bitince bölge serbest kalır: `sahip` alanındaki iş kapanınca buradan sil."
+ ],
+ "bolgeler": [
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt",
+   "neden": "22 318 satırdan 17 281'e indi; 3 kez bölünmeye çalışıldı, ikisi yarım kaldı. Yeni iş ChatState/*.kt gibi YENİ dosyaya.",
+   "izin": ["allow-touch"],
+   "sahip": "g105 (ChatState çıkarma)"
+  },
+  {
+   "yol": "src/android/app/src/main/java/com/openminis/app/sandbox/PRootKernel.kt",
+   "neden": "1 219 satır, mimari tavanının üstünde; g127'de bir temizlik yardımcısı eklemek bile tavanı aştı (TempSweep.kt ayrı dosyaya taşındı).",
+   "izin": ["allow-touch"],
+   "sahip": "bölme (gelecek tur)"
+  },
+  {
+   "yol": ".github/workflows/apk.yml",
+   "neden": "1 300+ satır; concurrency düzeltmesi yayın işini etkiledi ve 14 sürüm yayınlanmadan birikti. Yeni CI işi AYRI workflow dosyası olarak açılır (release.yml örneği).",
+   "izin": ["allow-touch"],
+   "sahip": "yok — bu bölge kalıcı"
+  },
+  {
+   "yol": "scripts/ozel/kapi.py",
+   "neden": "49 kapının tek kayıt noktası; her tur ona satır ekleniyor ve bir turda iki kez bozuldu. Yeni kapı KENDİ dosyasını getirir; kayıt tek satırdır ve bu satır izinlidir.",
+   "izin": ["allow-touch"],
+   "sahip": "yok — bu bölge kalıcı"
+  }
+ ]
+}

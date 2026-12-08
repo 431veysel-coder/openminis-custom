@@ -155,6 +155,28 @@ GATES: dict[str, tuple[list[str], bool]] = {
                         "--kendini-sina"], True),
     # [g150] Tek sayfa sağlık özeti — rapor işi, hiçbir kapıyı bloke etmez.
     "sessiz": ([sys.executable, "scripts/ozel/sessiz-bozulma.py"], False),
+    # [g158/g159/g160] Bağlam bütçesi, devir paketi bütünlüğü, hafızada sır.
+    # GLOBAL <=120 satır kuralı yazılıydı ama okuyan adım YOKTU (K2).
+    "baglam": ([sys.executable, "scripts/ozel/baglam-denetim.py"], True),
+    "baglam-sina": ([sys.executable, "scripts/ozel/baglam-denetim.py",
+                     "--kendini-sina"], True),
+    # [g163] Extension fonksiyonu import eksikliği. CI .182'de 'Unresolved
+    # reference launch' ile kırmızı yaktı; import/uye/kotlin kapılarının HİÇBİRİ
+    # görmedi (H-029'un en pahalı biçimi).
+    "uzanti": ([sys.executable, "scripts/ozel/uzanti-denetim.py"], True),
+    # [g161] Sert `parents[N]`, korumasız `relative_to` — ikisi de bugün
+    # sessizce yanlış cevap verdi.
+    "yol": ([sys.executable, "scripts/ozel/yol-denetim.py"], True),
+    # [g162/g164/g165/g166/g167] beş eksen: parametre, dürüstlük, uyum,
+    # yetenek, MCP.
+    "eksen": ([sys.executable, "scripts/ozel/eksen-denetim.py"], True),
+    # [g171] Sabitlenmiş bölgeye yazma → KIRMIZI. Kullanıcı kararı: "belli
+    # başlı bölümleri sabitleyelim, yeni işi yanına açalım".
+    "bolge": ([sys.executable, "scripts/ozel/bolge-denetim.py"], True),
+    "dokunulmaz": ([sys.executable, "scripts/ozel/dokunulmaz-denetim.py", "--git"], True),
+    # [g172] Değişim oranı — KAPI DEĞİL, uyarı: değişmemek hata değil.
+    # Bu turda 2 055 dosya okundu ve %0'ı değişmişti: pahalı iş boşa gitti.
+    "degisim": ([sys.executable, "scripts/ozel/degisim-denetim.py", "--denetle"], False),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (

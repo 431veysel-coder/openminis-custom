@@ -94,6 +94,12 @@ def _build():
 def referenced(name: str, own: list) -> int:
     """Adın geçtiği, `own` dışındaki dosya sayısı.
 
+    [2026-12-08 · g133] 5. YANLIŞ POZİTİF SINIFI: bir çekirdeğin tüketicisi
+    Kotlin değil bir KAPI BETİĞİ olabilir. Ölçülen: `RoomContract` "ölü" sayıldı
+    ama `scripts/ozel/kural_oda_sozlesmesi.py` onun `EVENT_TYPES` ve `ROOMS[].feeds`
+    listelerini okuyup karşılaştırıyor — ve kapı gerçekten çalışıyor (temiz).
+    Kotlin dışı tüketiciler de sayılır.
+
     [2026-12-08] `X::class` de bir KULLANIMDIR. Ölçülen arıza:
     `@Serializable(with = ContentPartSerializer::class)` — serializer annotation
     içinde yaşıyor, kelime indeksi onu görüyordu ama ilk sürüm `::class`
@@ -106,6 +112,19 @@ def referenced(name: str, own: list) -> int:
     # Aynı dosyada `with = X::class` ya da `@Annotation(X)` biçiminde REFERANS
     # varsa tip canlıdır: tanımı ile kullanımı aynı dosyada yaşıyor olabilir
     # (`@Serializable(with = ContentPartSerializer::class)` tam bu durum; R8 atamaz).
+    # Kotlin dışı tüketici: repo kökündeki script'ler ve docs'ta ad geçiyor mu.
+    # Sert `parents[N]` YANLIŞ yol verdi (dizin derinliği değişince sessizce
+    # 0 döner). Doğrusu: `scripts/` dizinini içeren en yakın üst dizin.
+    tools_root = next((p for p in MAIN.parents if (p / "scripts").is_dir()), None)
+    if tools_root is not None:
+        for py in tools_root.glob("scripts/**/*.py"):
+            try:
+                if re.search(r"\b" + re.escape(name) + r"\b",
+                             py.read_text(encoding="utf-8", errors="ignore")):
+                    return 1
+            except Exception:
+                continue
+
     for rel in own:
         pth = MAIN / rel
         if not pth.exists():

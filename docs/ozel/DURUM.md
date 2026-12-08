@@ -19,18 +19,18 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+223 satır daha — DURUM.json'da)_
+_(+230 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
 - g129 SessionForkManager → oturum çatallama  · _(defterde açık)_
 - g133 RoomContract → oda sözleşmesi görünümü  · _(defterde açık)_
-- g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)  · _(defterde açık)_
-- g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)  · _(defterde açık)_
-- g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur  · _(defterde açık)_
-- g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama  · _(defterde açık)_
-- g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu  · _(defterde açık)_
-_(+2 satır daha — DURUM.json'da)_
+- g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti  · _(defterde açık)_
+- g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi  · _(defterde açık)_
+- g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)  · _(defterde açık)_
+- g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum  · _(defterde açık)_
+- g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API  · _(defterde açık)_
+_(+13 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_

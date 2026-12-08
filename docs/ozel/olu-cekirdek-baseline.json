@@ -12,6 +12,5 @@
  "com/openminis/app/providers/MinisDocumentsProvider.kt": "MinisDocumentsProvider",
  "com/openminis/app/sandbox/UbuntuSetup.kt": "UbuntuSetup",
  "com/openminis/app/service/BackgroundInterruptionTracker.kt": "BackgroundInterruptionTracker",
- "com/openminis/app/service/MinisTileService.kt": "MinisTileService",
- "com/openminis/app/ui/team/RoomContract.kt": "RoomContract"
+ "com/openminis/app/service/MinisTileService.kt": "MinisTileService"
 }

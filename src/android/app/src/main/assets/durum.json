@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T14:02:10Z",
+ "uretim": "2026-12-08T19:15:22Z",
  "kimlik": {
-  "surum": "1.15-ozel.183",
-  "versionCode": "37263",
+  "surum": "1.15-ozel.184",
+  "versionCode": "37264",
   "dal": "entegrasyon/urun-v2",
-  "head": "eb2c4cf",
-  "commit_sayisi": "534",
+  "head": "4f6253c",
+  "commit_sayisi": "535",
   "kirli": true,
-  "kirli_dosya": 2,
+  "kirli_dosya": 38,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -826,6 +826,30 @@
    "kanit": "apk-arsiv kapiya bagli; CI'da cihaz yok -> 'kurulu ?' der (K3)"
   },
   {
+   "id": "g144",
+   "baslik": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
+   "kaynak": "defter:g144",
+   "kanit": "AutomationSpec.kt (6291 b) + 9 JUnit vakasi; saf karar katmani, ikinci model degil"
+  },
+  {
+   "id": "g145",
+   "baslik": "g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)",
+   "kaynak": "defter:g145",
+   "kanit": "ScheduledTasksScreen satiri automationLine ile durum soyluyor (yalniz ACTIVE degilken)"
+  },
+  {
+   "id": "g146",
+   "baslik": "g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur",
+   "kaynak": "defter:g146",
+   "kanit": "Bos durum 4 sablon karti + liste basinda ozet satiri; CI .183 yesil"
+  },
+  {
+   "id": "g147",
+   "baslik": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
+   "kaynak": "defter:g147",
+   "kanit": "ReadyAutomations.kt — 4 sablon, her biri gercek komuta dayali"
+  },
+  {
    "id": "g148",
    "baslik": "g148 release-hygiene.yml — son 10 + artefakt + etiket->commit dogrulama",
    "kaynak": "defter:g148",
@@ -884,6 +908,24 @@
    "baslik": "g157 disk-butce.py — /var/minis toplam bütçesi + en büyük 10 dosya",
    "kaynak": "defter:g157",
    "kanit": "disk butcesi en buyuk 10 dosya; korunacak zip 121 MB isaretli"
+  },
+  {
+   "id": "g158",
+   "baslik": "g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu",
+   "kaynak": "defter:g158",
+   "kanit": "baglam-denetim.py --butce: GLOBAL 104/120 satir OK"
+  },
+  {
+   "id": "g159",
+   "baslik": "g159 baglam-devri.py — devir paketinin bütünlüğü (OZET+state+dosyalar)",
+   "kaynak": "defter:g159",
+   "kanit": "devir denetimi: 12 GERCEK EKSIK bulundu (state.json + OZET 5/9 bolum), kapi BLOKLAYICI"
+  },
+  {
+   "id": "g160",
+   "baslik": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
+   "kaynak": "defter:g160",
+   "kanit": "hafiza denetimi: 0 sir, 0 uyarı; sir deseni 4 senaryoda sinandi"
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
@@ -1343,38 +1385,93 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g144 AutomationSpec saf cekirdek (tetik+eylem+koruma, testli)",
-   "kaynak": "defter:g144",
+   "baslik": "g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti",
+   "kaynak": "defter:g161",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g145 AutomationSpec -> ScheduledTaskManager (ikinci zamanlayici YOK)",
-   "kaynak": "defter:g145",
+   "baslik": "g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi",
+   "kaynak": "defter:g162",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g146 AutomationScreen — mevcut zamanlanmis gorev ekrani buyutulur",
-   "kaynak": "defter:g146",
+   "baslik": "g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)",
+   "kaynak": "defter:g163",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g147 hazir otomasyonlar: /tmp, yedek, surum kontrolu, log budama",
-   "kaynak": "defter:g147",
+   "baslik": "g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum",
+   "kaynak": "defter:g164",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g158 baglam-butce.py — GLOBAL.md satır, INDEX, günlük log, devir paketi boyutu",
-   "kaynak": "defter:g158",
+   "baslik": "g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API",
+   "kaynak": "defter:g165",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g159 baglam-devri.py — devir paketinin bütünlüğü (OZET+state+dosyalar)",
-   "kaynak": "defter:g159",
+   "baslik": "g166 mcp-denetim — MCP sunucu/arac kaydi, yetenek beyani",
+   "kaynak": "defter:g166",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
-   "kaynak": "defter:g160",
+   "baslik": "g167 yetenek-denetim — ilan edilen arac/yetenek gercekten var mi",
+   "kaynak": "defter:g167",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g170 bolge-denetim — bölge sahipliği + yazma kilidi (çakışma önler)",
+   "kaynak": "defter:g170",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g171 dokunulmaz.json — sabitlenmiş bölge, değişirse kırmızı",
+   "kaynak": "defter:g171",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g172 degisim-denetim — içerik özeti: değişmeyeni yeniden işleme",
+   "kaynak": "defter:g172",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
+   "kaynak": "defter:g173",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g174 sabitleyici-denetim — pinned bağımlılık/SHA/versiyon envanteri",
+   "kaynak": "defter:g174",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği",
+   "kaynak": "defter:g175",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı",
+   "kaynak": "defter:g176",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği",
+   "kaynak": "defter:g177",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
+   "kaynak": "defter:g178",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
+   "kaynak": "defter:g179",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
+   "kaynak": "defter:g180",
    "neden": "defterde açık"
   }
  ],
