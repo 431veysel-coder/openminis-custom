@@ -143,9 +143,14 @@ def git(*args, env_ek=None):
 
 
 def push(dal, force=False):
+    """`dal` yalnız yerelde varsa `HEAD:dal` gerekir — ilk turda tam bu kırıldı
+    (`src refspec ozel/177-tur does not match any`). Var olan dalla aynı adı
+    taşıyorsa düz ad yeterli."""
     ap = askpass_dosyasi()
     url = f"https://x-access-token@github.com/{REPO}.git"
-    args = ["push"] + (["-f"] if force else []) + [url, dal]
+    yerel = git("rev-parse", "--verify", "--quiet", f"refs/heads/{dal}")
+    refspec = dal if yerel.returncode == 0 else f"HEAD:{dal}"
+    args = ["push"] + (["-f"] if force else []) + [url, refspec]
     try:
         p = git(*args, env_ek={"GIT_ASKPASS": str(ap), "GIT_TERMINAL_PROMPT": "0"})
     finally:
