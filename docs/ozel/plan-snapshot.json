@@ -1,13 +1,9 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (3)",
+   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (2)",
    "kind": "main",
    "children": [
-    {
-     "title": "g128 ApprovalQueue → onay kuyruğu",
-     "kind": "main"
-    },
     {
      "title": "g129 SessionForkManager → oturum çatallama",
      "kind": "main"
@@ -19,27 +15,15 @@
    ]
   },
   {
-   "title": "Paket 2 — Terminal + mimari (4)",
+   "title": "Paket 2 — Terminal + mimari (1)",
    "kind": "main",
    "children": [
     {
      "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
      "kind": "main"
-    },
-    {
-     "title": "g120 TerminalInputController → terminal giriş denetleyicisi",
-     "kind": "main"
-    },
-    {
-     "title": "g121 TerminalNativeView → terminal yerel görünüm",
-     "kind": "main"
-    },
-    {
-     "title": "g132 ReportText → rapor metni biçimi",
-     "kind": "main"
     }
    ]
   }
  ],
- "count": 7
+ "count": 3
 }

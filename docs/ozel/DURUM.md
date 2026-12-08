@@ -19,15 +19,11 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+205 satır daha — DURUM.json'da)_
+_(+209 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
-- g120 TerminalInputController → terminal giriş denetleyicisi  · _(defterde açık)_
-- g121 TerminalNativeView → terminal yerel görünüm  · _(defterde açık)_
-- g128 ApprovalQueue → onay kuyruğu  · _(defterde açık)_
 - g129 SessionForkManager → oturum çatallama  · _(defterde açık)_
-- g132 ReportText → rapor metni biçimi  · _(defterde açık)_
 - g133 RoomContract → oda sözleşmesi görünümü  · _(defterde açık)_
 
 ## Yapılıyor
@@ -101,6 +97,12 @@ _(+2 satır daha — DURUM.json'da)_
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 _(+2 satır daha — DURUM.json'da)_
+
+## Açık sorular (kullanıcıya)
+- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
+- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
+- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
+- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı

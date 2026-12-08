@@ -58,7 +58,18 @@ fun ApprovalSheet() {
     val pending by PolicyGate.pending.collectAsState()
     if (pending.isEmpty()) return
 
-    val request = remember(pending) { pending.first() }
+    // [g128 · 2026-12-08] Onay kartlarını GRUPLA. Ölçülen arıza: bu ekran
+    // `pending.first()` çiziyor ve altına "… ve N bekleyen istek daha" yazıyordu
+    // — yani 3 dosya silme onayı 3 ayrı kart olarak tek tek geliyordu. Okunmadan
+    // geçilen onay, onay değildir. `ApprovalQueue` tam bunun için yazılmıştı
+    // (aynı kural+hedef birleşir, farklı sorular birleşmez, en tehlikeli üstte)
+    // ama hiçbir yerden çağrılmıyordu — R8 attı.
+    val queue = remember(pending) {
+        com.openminis.app.policy.ApprovalQueue().apply { addAll(pending.toList()) }
+    }
+    val card = remember(queue, pending) { queue.cards().firstOrNull() }
+    val request = remember(card, pending) { card?.items?.firstOrNull() ?: pending.first() }
+    val grouped = card?.items?.size ?: 1
     var showScopeMenu by remember(request.id) { mutableStateOf(false) }
 
     AlertDialog(
@@ -70,10 +81,19 @@ fun ApprovalSheet() {
         title = {
             Column {
                 Text(request.title, fontWeight = FontWeight.SemiBold)
-                if (pending.size > 1) {
+                if (grouped > 1) {
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "… ve ${pending.size - 1} bekleyen istek daha",
+                        // Grup başlığı toplu soruyu söyler ("3 işlem").
+                        card?.headline ?: "",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (pending.size > grouped) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "… ve ${pending.size - grouped} bekleyen istek daha",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

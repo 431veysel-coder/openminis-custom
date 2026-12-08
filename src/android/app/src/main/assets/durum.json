@@ -1,12 +1,12 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T02:14:36Z",
+ "uretim": "2026-12-08T02:35:40Z",
  "kimlik": {
-  "surum": "1.15-ozel.174",
-  "versionCode": "37254",
+  "surum": "1.15-ozel.175",
+  "versionCode": "37255",
   "dal": "entegrasyon/urun-v2",
-  "head": "a9e5ad6",
-  "commit_sayisi": "524",
+  "head": "5cb4f1c",
+  "commit_sayisi": "525",
   "kirli": true,
   "kirli_dosya": 4,
   "apk_bayt": 46021070,
@@ -724,6 +724,18 @@
    "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
   },
   {
+   "id": "g120",
+   "baslik": "g120 TerminalInputController → terminal giriş denetleyicisi",
+   "kaynak": "defter:g120",
+   "kanit": "YANLIS POZITIF — dosya canli: TerminalNativeViewCompose TerminalScreen.kt:236'dan cagriliyor. Onceki kapi 'ayni ad iki dosyada' kuraliyla bildirimi hic saymiyordu."
+  },
+  {
+   "id": "g121",
+   "baslik": "g121 TerminalNativeView → terminal yerel görünüm",
+   "kaynak": "defter:g121",
+   "kanit": "YANLIS POZITIF — dosya canli: TerminalNativeViewCompose TerminalScreen.kt:236'dan cagriliyor. Onceki kapi 'ayni ad iki dosyada' kuraliyla bildirimi hic saymiyordu."
+  },
+  {
    "id": "g122",
    "baslik": "g122 FileIconKind → dosya tarayıcı ikonları",
    "kaynak": "defter:g122",
@@ -760,6 +772,12 @@
    "kanit": "StaleTempSweeper PRootKernel.boot'a baglandi; /tmp sizintisi artik temizleniyor"
   },
   {
+   "id": "g128",
+   "baslik": "g128 ApprovalQueue → onay kuyruğu",
+   "kaynak": "defter:g128",
+   "kanit": "ApprovalSheet'e baglandi: onay kartlari artik ApprovalQueue.cards() ile GRUPLANIYOR (ayni kural+hedef tek kart, en tehlikeli ustte). Once 'pending.first()' ciziliyordu — 3 dosya silme onayi 3 ayri kart olarak tek tek geliyordu."
+  },
+  {
    "id": "g130",
    "baslik": "g130 FitOrWrapRules → sığdır/sar kuralı",
    "kaynak": "defter:g130",
@@ -770,6 +788,12 @@
    "baslik": "g131 DecorativeClock → dekoratif saat",
    "kaynak": "defter:g131",
    "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g132",
+   "baslik": "g132 ReportText → rapor metni biçimi",
+   "kaynak": "defter:g132",
+   "kanit": "YANLIS POZITIF — ReportBody CouncilScreens.kt:655'te kullaniliyor; kapi 4. duzeltmeyle gordü"
   },
   {
    "id": "g134",
@@ -1225,28 +1249,8 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g120 TerminalInputController → terminal giriş denetleyicisi",
-   "kaynak": "defter:g120",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g121 TerminalNativeView → terminal yerel görünüm",
-   "kaynak": "defter:g121",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g128 ApprovalQueue → onay kuyruğu",
-   "kaynak": "defter:g128",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g129 SessionForkManager → oturum çatallama",
    "kaynak": "defter:g129",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g132 ReportText → rapor metni biçimi",
-   "kaynak": "defter:g132",
    "neden": "defterde açık"
   },
   {

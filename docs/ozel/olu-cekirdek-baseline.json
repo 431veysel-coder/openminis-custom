@@ -8,7 +8,6 @@
  "com/openminis/app/data/model/ModelContextWindowHeuristic.kt": "inferContextWindowTokens",
  "com/openminis/app/offload/CalendarManager.kt": "CalendarManager",
  "com/openminis/app/offload/HealthManager.kt": "HealthManager",
- "com/openminis/app/policy/ApprovalQueue.kt": "ApprovalQueue",
  "com/openminis/app/provider/antigravity/AntigravityModelsApi.kt": "AntigravityModelsApi",
  "com/openminis/app/providers/MinisDocumentsProvider.kt": "MinisDocumentsProvider",
  "com/openminis/app/sandbox/UbuntuSetup.kt": "UbuntuSetup",
