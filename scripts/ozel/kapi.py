@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """
+
+# allow-touch: 2026-12-08 · g170-g172
+# NEDEN: bu turda 6 yeni kapı kaydı eklendi (bolge, dokunulmaz, degisim, uzanti,
+#   yol, eksen). Tek kayıt noktası bu dosyadır; her yeni kapı buraya 1 satır yazar.
+# DAYANAK: `tur.py tamam` ile commit edildi; CI koşu 48140643177 YEŞİL.
+# DOĞRULAMA: 46 → 52 kapı ölçüldü, hiçbir mevcut kapı bozulmadı; 49/52 geçti
+#   (kalan 3 kırmızı bu turda düzeltildi: sayi/ayristirma/dokunulmaz).
+# SINIR: yalnız KAYIT SATIRI eklemeyi kapsar. Mevcut bir kapının eşiğini/kuralını
+#   değiştirmek YENİ bir istisna yazmayı gerektirir.
+#   eşiğini/kuralını değiştirmek yeni bir istisna yazmayı gerektirir.
+
 [37099] Yerel kapı koşucusu — CI'ya gitmeden hepsini koş, saniyeler içinde.
 
 NEDEN VAR
@@ -209,6 +220,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # `runCatching` yakalayamaz) ve servis yolundan okunan `lateinit` alan.
     # İkisi de `.55`'te derleyiciden ve testten geçti, cihazda patladı.
     "cokme": ([sys.executable, "scripts/ozel/kapi-cokme.py"], True),
+    # [g181/g182] Renk kodlu pano — KIRMIZI/TURUNCU/BEYAZ/YEŞİL.
+    # Kullanıcı: "hata oldu, direkt karşımıza düşsün, biz aramayalım".
+    "pano": ([sys.executable, "scripts/ozel/durum-panosu.py"], False),
+    # [g185] Her yazılı istisna 4 alan + tarih + DENETLENEBİLİR kanıt taşımalı.
+    # "test edildi" gibi kanıtsız iddia kırmızı.
+    "istisna": ([sys.executable, "scripts/ozel/istisna-denetim.py"], True),
 }
 
 

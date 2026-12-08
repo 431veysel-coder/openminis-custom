@@ -64,6 +64,12 @@ ALLOWED = [
     "Paket J — Kırılganlık ailesi",
     "Paket K — Bağımlılık ve kök ailesi",
     "Paket L — Ayıklama ve sıkılaştırma",
+    # Tur 8 (2026-12-08, kullanıcı): "hata veren kırmızı, yarım turuncu — hatalar
+    # biz aramadan karşımıza çıksın" + "kural defterini denetle" + "defter/plan/
+    # hedef birbiriyle haberli mi".
+    "Paket M — Durum panosu ve renk",
+    "Paket N — Kural denetimi ve iddia",
+    "Paket O — Bağ zinciri (defter↔plan↔hedef)",
 ]
 
 

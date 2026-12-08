@@ -19,18 +19,18 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+230 satır daha — DURUM.json'da)_
+_(+244 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
 - g129 SessionForkManager → oturum çatallama  · _(defterde açık)_
-- g133 RoomContract → oda sözleşmesi görünümü  · _(defterde açık)_
-- g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti  · _(defterde açık)_
-- g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi  · _(defterde açık)_
-- g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)  · _(defterde açık)_
-- g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum  · _(defterde açık)_
-- g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API  · _(defterde açık)_
-_(+13 satır daha — DURUM.json'da)_
+- g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler  · _(defterde açık)_
+- g174 sabitleyici-denetim — pinned bağımlılık/SHA/versiyon envanteri  · _(defterde açık)_
+- g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği  · _(defterde açık)_
+- g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı  · _(defterde açık)_
+- g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği  · _(defterde açık)_
+- g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil  · _(defterde açık)_
+_(+8 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -97,13 +97,10 @@ _(+2 satır daha — DURUM.json'da)_
 - Açık iş: 16 (4 paket: 5·5·4·2) (gorevler.json)
 - Tur planı: Tur 3 — 3 fast + 1 full derleme tahmini (CALISMA-KURALI-SIRALI.md)
 - Sürüm: 1.15-ozel.161 / 37241 (github release)
-- APK: 46021070 bayt (+49115 vs .148) (docs/ozel/apk-boyut.json)
-- Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
-- Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
-- Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
-- En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
-_(+2 satır daha — DURUM.json'da)_
-
+## Açık sorular (kullanıcıya)
+- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
+- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
+- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

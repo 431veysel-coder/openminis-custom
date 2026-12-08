@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T19:15:22Z",
+ "uretim": "2026-12-08T21:38:20Z",
  "kimlik": {
-  "surum": "1.15-ozel.184",
-  "versionCode": "37264",
+  "surum": "1.15-ozel.185",
+  "versionCode": "37265",
   "dal": "entegrasyon/urun-v2",
-  "head": "4f6253c",
-  "commit_sayisi": "535",
+  "head": "71e722d",
+  "commit_sayisi": "536",
   "kirli": true,
-  "kirli_dosya": 38,
+  "kirli_dosya": 20,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -796,6 +796,12 @@
    "kanit": "YANLIS POZITIF — ReportBody CouncilScreens.kt:655'te kullaniliyor; kapi 4. duzeltmeyle gordü"
   },
   {
+   "id": "g133",
+   "baslik": "g133 RoomContract → oda sözleşmesi görünümü",
+   "kaynak": "defter:g133",
+   "kanit": "RoomContract OLU DEGIL — tuketicisi kural_oda_sozlesmesi.py (kapi temiz gecer); 5. yanlis pozitif sinifi: Kotlin disi tuketici"
+  },
+  {
    "id": "g134",
    "baslik": "g134 FormatChoice → biçim seçimi",
    "kaynak": "defter:g134",
@@ -926,6 +932,84 @@
    "baslik": "g160 hafiza-denetim.py — günlük log yaşlandırma, mükerrer kayıt, sır taraması",
    "kaynak": "defter:g160",
    "kanit": "hafiza denetimi: 0 sir, 0 uyarı; sir deseni 4 senaryoda sinandi"
+  },
+  {
+   "id": "g161",
+   "baslik": "g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti",
+   "kaynak": "defter:g161",
+   "kanit": "yol-denetim.py; bugun MAIN.parents[4] sessizce yanlis yol verdi; 0 kirilgan · 41 uyari"
+  },
+  {
+   "id": "g162",
+   "baslik": "g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi",
+   "kaynak": "defter:g162",
+   "kanit": "eksen-denetim --uzanti parametre; veri dosyalari (mimari-baseline) muaf"
+  },
+  {
+   "id": "g163",
+   "baslik": "g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)",
+   "kaynak": "defter:g163",
+   "kanit": "uzanti-denetim.py 10 kural; 1036 dosya 0 eksik; CI .182'yi yakan sinif kapandi"
+  },
+  {
+   "id": "g164",
+   "baslik": "g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum",
+   "kaynak": "defter:g164",
+   "kanit": "25 kapi tabani capilar-sina-taban.json'da (BUYUYEMEZ) — borc kayitli"
+  },
+  {
+   "id": "g165",
+   "baslik": "g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API",
+   "kaynak": "defter:g165",
+   "kanit": "uyum: elma-armut ayni SATIRDA aranir; Json ignoreUnknownKeys kotlinx-only"
+  },
+  {
+   "id": "g166",
+   "baslik": "g166 mcp-denetim — MCP sunucu/arac kaydi, yetenek beyani",
+   "kaynak": "defter:g166",
+   "kanit": "mcp: config yoksa 'olculecek sey yok' der (uydurmuyor)"
+  },
+  {
+   "id": "g167",
+   "baslik": "g167 yetenek-denetim — ilan edilen arac/yetenek gercekten var mi",
+   "kaynak": "defter:g167",
+   "kanit": "yetenek: 14 arac adi, 0 tek gecisli"
+  },
+  {
+   "id": "g170",
+   "baslik": "g170 bolge-denetim — bölge sahipliği + yazma kilidi (çakışma önler)",
+   "kaynak": "defter:g170",
+   "kanit": "bolge-denetim.py 4 senaryo; cift sahiplik + bayat sahiplik"
+  },
+  {
+   "id": "g171",
+   "baslik": "g171 dokunulmaz.json — sabitlenmiş bölge, değişirse kırmızı",
+   "kaynak": "defter:g171",
+   "kanit": "dokunulmaz.json 4 bolge kilitli + 4 senaryo; istisna YAZILI (allow-touch)"
+  },
+  {
+   "id": "g172",
+   "baslik": "g172 degisim-denetim — içerik özeti: değişmeyeni yeniden işleme",
+   "kaynak": "defter:g172",
+   "kanit": "degisim-denetim.py; olcum 3/2056 dosya degisti (%0.1)"
+  },
+  {
+   "id": "g181",
+   "baslik": "g181 durum-panosu — renk kodlu tek sayfa: KIRMIZI hata / TURUNCU yarim / YESIL OK",
+   "kaynak": "defter:g181",
+   "kanit": "durum-panosu.py 4 senaryo; 34 yesil / 3 kirmizi buldu. KAPI DEGIL: tur sonunda karar satiri."
+  },
+  {
+   "id": "g182",
+   "baslik": "g182 sidiyet-denetim — her bulgunun onem derecesi + renk sabiti tek kaynak",
+   "kaynak": "defter:g182",
+   "kanit": "SIDIYET tablosu tek kaynak; BEYAZ(olculmedi) != YESIL(temiz) senaryoyla sinandi"
+  },
+  {
+   "id": "g185",
+   "baslik": "g185 istisna-gerekce — her izin/allow-touch/force gercekten test edilmis mi",
+   "kaynak": "defter:g185",
+   "kanit": "istisna-denetim.py 4 senaryo; kapi.py'deki 6-kapi istisnasini KENDISI denetledi ve DOGRULAMA eksigini yakaladi"
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
@@ -1380,61 +1464,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g133 RoomContract → oda sözleşmesi görünümü",
-   "kaynak": "defter:g133",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti",
-   "kaynak": "defter:g161",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi",
-   "kaynak": "defter:g162",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)",
-   "kaynak": "defter:g163",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum",
-   "kaynak": "defter:g164",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API",
-   "kaynak": "defter:g165",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g166 mcp-denetim — MCP sunucu/arac kaydi, yetenek beyani",
-   "kaynak": "defter:g166",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g167 yetenek-denetim — ilan edilen arac/yetenek gercekten var mi",
-   "kaynak": "defter:g167",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g170 bolge-denetim — bölge sahipliği + yazma kilidi (çakışma önler)",
-   "kaynak": "defter:g170",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g171 dokunulmaz.json — sabitlenmiş bölge, değişirse kırmızı",
-   "kaynak": "defter:g171",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g172 degisim-denetim — içerik özeti: değişmeyeni yeniden işleme",
-   "kaynak": "defter:g172",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
    "kaynak": "defter:g173",
    "neden": "defterde açık"
@@ -1472,6 +1501,36 @@
   {
    "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
    "kaynak": "defter:g180",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g183 kural-denetim — K1-K13'un her biri icin UYGULAYAN kapi var mi",
+   "kaynak": "defter:g183",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g184 iddia-denetim — yazilan iddia/kural kanitli mi (onay/curutme/yakalama)",
+   "kaynak": "defter:g184",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
+   "kaynak": "defter:g186",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
+   "kaynak": "defter:g187",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
+   "kaynak": "defter:g188",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
+   "kaynak": "defter:g189",
    "neden": "defterde açık"
   }
  ],

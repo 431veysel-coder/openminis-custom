@@ -1,7 +1,7 @@
 {
  "roots": [
   {
-   "title": "Paket D — Kalan borç (3)",
+   "title": "Paket D — Kalan borç (2)",
    "kind": "main",
    "children": [
     {
@@ -11,69 +11,13 @@
     {
      "title": "g129 SessionForkManager → oturum çatallama",
      "kind": "main"
-    },
-    {
-     "title": "g133 RoomContract → oda sözleşmesi görünümü",
-     "kind": "main"
     }
    ]
   },
   {
-   "title": "Paket H — Eksen otomasyonu (6)",
+   "title": "Paket J — Kırılganlık ailesi (2)",
    "kind": "main",
    "children": [
-    {
-     "title": "g161 yol-denetim — sert parents[N], olmayan dizin, mutlak yol sabiti",
-     "kind": "main"
-    },
-    {
-     "title": "g162 parametre-denetim — tavan/taban sayilari + her birinin tuketicisi",
-     "kind": "main"
-    },
-    {
-     "title": "g163 uzanti-denetim — extension fonksiyonu import eksigi (CI'yi 1 kez yaktı)",
-     "kind": "main"
-    },
-    {
-     "title": "g164 durustluk-denetim — 'olculmedi' politikasi, iddia vs olcum",
-     "kind": "main"
-    },
-    {
-     "title": "g166 mcp-denetim — MCP sunucu/arac kaydi, yetenek beyani",
-     "kind": "main"
-    },
-    {
-     "title": "g167 yetenek-denetim — ilan edilen arac/yetenek gercekten var mi",
-     "kind": "main"
-    }
-   ]
-  },
-  {
-   "title": "Paket I — Sabitleme (kilit + bölge + değişim) (3)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g170 bolge-denetim — bölge sahipliği + yazma kilidi (çakışma önler)",
-     "kind": "main"
-    },
-    {
-     "title": "g171 dokunulmaz.json — sabitlenmiş bölge, değişirse kırmızı",
-     "kind": "main"
-    },
-    {
-     "title": "g172 degisim-denetim — içerik özeti: değişmeyeni yeniden işleme",
-     "kind": "main"
-    }
-   ]
-  },
-  {
-   "title": "Paket J — Kırılganlık ailesi (3)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g165 uyum-denetim — geri uyum: veri bicimi, surum, ceviri, API",
-     "kind": "main"
-    },
     {
      "title": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
      "kind": "main"
@@ -119,7 +63,43 @@
      "kind": "main"
     }
    ]
+  },
+  {
+   "title": "Paket N — Kural denetimi ve iddia (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g183 kural-denetim — K1-K13'un her biri icin UYGULAYAN kapi var mi",
+     "kind": "main"
+    },
+    {
+     "title": "g184 iddia-denetim — yazilan iddia/kural kanitli mi (onay/curutme/yakalama)",
+     "kind": "main"
+    },
+    {
+     "title": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
+     "kind": "main"
+    },
+    {
+     "title": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket O — Bağ zinciri (defter↔plan↔hedef) (2)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
+     "kind": "main"
+    },
+    {
+     "title": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
+     "kind": "main"
+    }
+   ]
   }
  ],
- "count": 21
+ "count": 16
 }
