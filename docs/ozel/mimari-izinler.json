@@ -28,5 +28,10 @@
   "allow": 60,
   "why": "g103 kadro denetimi + g104 uye ayrinti giris noktasi",
   "until": "2027-01-15"
+ },
+ "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownText.kt": {
+  "allow": 15,
+  "why": "g110 kod blogu renklendirmesi baglandi",
+  "until": "2027-01-15"
  }
 }

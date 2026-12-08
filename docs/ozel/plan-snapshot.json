@@ -1,15 +1,65 @@
 {
  "roots": [
   {
-   "title": "Paket 4 — Büyük işler (1)",
+   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (8)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "g112 FallbackPulseGate → model değişimi kırmızı nabız",
+     "kind": "main"
+    },
+    {
+     "title": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
+     "kind": "main"
+    },
+    {
+     "title": "g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)",
+     "kind": "main"
+    },
+    {
+     "title": "g126 ContentPartSerializer → parça serileştirme tek yol",
+     "kind": "main"
+    },
+    {
+     "title": "g127 StaleTempSweeper → konuk /tmp sızıntı temizliği",
+     "kind": "main"
+    },
+    {
+     "title": "g128 ApprovalQueue → onay kuyruğu",
+     "kind": "main"
+    },
+    {
+     "title": "g129 SessionForkManager → oturum çatallama",
+     "kind": "main"
+    },
+    {
+     "title": "g133 RoomContract → oda sözleşmesi görünümü",
+     "kind": "main"
+    }
+   ]
+  },
+  {
+   "title": "Paket 2 — Terminal + mimari (4)",
    "kind": "main",
    "children": [
     {
      "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
      "kind": "main"
+    },
+    {
+     "title": "g120 TerminalInputController → terminal giriş denetleyicisi",
+     "kind": "main"
+    },
+    {
+     "title": "g121 TerminalNativeView → terminal yerel görünüm",
+     "kind": "main"
+    },
+    {
+     "title": "g132 ReportText → rapor metni biçimi",
+     "kind": "main"
     }
    ]
   }
  ],
- "count": 1
+ "count": 12
 }

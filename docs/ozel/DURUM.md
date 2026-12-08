@@ -19,13 +19,21 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+186 satır daha — DURUM.json'da)_
+_(+200 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-_(yok)_
+- g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
+- g112 FallbackPulseGate → model değişimi kırmızı nabız  · _(defterde açık)_
+- g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma  · _(defterde açık)_
+- g120 TerminalInputController → terminal giriş denetleyicisi  · _(defterde açık)_
+- g121 TerminalNativeView → terminal yerel görünüm  · _(defterde açık)_
+- g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)  · _(defterde açık)_
+- g126 ContentPartSerializer → parça serileştirme tek yol  · _(defterde açık)_
+- g127 StaleTempSweeper → konuk /tmp sızıntı temizliği  · _(defterde açık)_
+_(+4 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
-- g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil
+_(yok)_
 
 ## Yapılmadı / ertelendi
 - com.minis.x.test ikinci kimlik hattı — kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman
@@ -95,12 +103,6 @@ _(+2 satır daha — DURUM.json'da)_
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 _(+2 satır daha — DURUM.json'da)_
-
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
-- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı

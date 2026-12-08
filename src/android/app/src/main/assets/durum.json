@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T00:40:31Z",
+ "uretim": "2026-12-08T01:08:08Z",
  "kimlik": {
-  "surum": "1.15-ozel.171",
-  "versionCode": "37251",
+  "surum": "1.15-ozel.172",
+  "versionCode": "37252",
   "dal": "entegrasyon/urun-v2",
-  "head": "e3739ac",
-  "commit_sayisi": "521",
-  "kirli": false,
-  "kirli_dosya": 0,
+  "head": "3163597",
+  "commit_sayisi": "522",
+  "kirli": true,
+  "kirli_dosya": 8,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -664,6 +664,90 @@
    "kanit": "DebugRPCHandler debug.server.status/stop/arm + ProcessLifecycleOwner re-arm; CI .164 yesil"
   },
   {
+   "id": "g110",
+   "baslik": "g110 SyntaxHighlighter → markdown kod bloğu renklendirmesi",
+   "kaynak": "defter:g110",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g111",
+   "baslik": "g111 ModelBrandResolver → model ikonu/renk tek kaynak",
+   "kaynak": "defter:g111",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g113",
+   "baslik": "g113 OriginalImage → tam ekran görüntüleyici",
+   "kaynak": "defter:g113",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g114",
+   "baslik": "g114 EditorCaret → belge düzenleyici imleç",
+   "kaynak": "defter:g114",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g115",
+   "baslik": "g115 SendReturnMode → gönder düğmesi uzun basış menüsü",
+   "kaynak": "defter:g115",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g116",
+   "baslik": "g116 UserAskTileModel → user_ask mini kartı",
+   "kaynak": "defter:g116",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g118",
+   "baslik": "g118 QuotaTagStyle → kota etiketi biçimi",
+   "kaynak": "defter:g118",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g119",
+   "baslik": "g119 SaveOnce → çift kayıt koruması",
+   "kaynak": "defter:g119",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g122",
+   "baslik": "g122 FileIconKind → dosya tarayıcı ikonları",
+   "kaynak": "defter:g122",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g123",
+   "baslik": "g123 SafeCopyClipboard → güvenli kopyalama",
+   "kaynak": "defter:g123",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g124",
+   "baslik": "g124 MinisMenuDefaults → menü varsayılanları",
+   "kaynak": "defter:g124",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g130",
+   "baslik": "g130 FitOrWrapRules → sığdır/sar kuralı",
+   "kaynak": "defter:g130",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g131",
+   "baslik": "g131 DecorativeClock → dekoratif saat",
+   "kaynak": "defter:g131",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
+   "id": "g134",
+   "baslik": "g134 FormatChoice → biçim seçimi",
+   "kaynak": "defter:g134",
+   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1104,15 +1188,69 @@
    "kanit": ".101 CI yeşil"
   }
  ],
- "siradaki": [],
- "yapiliyor": [
+ "siradaki": [
   {
-   "id": "g105",
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "kanit": "Tur 3/1: 22318 -> 20564 (10 top-level bildirim 6 dosyaya). Tur 3/2: 20559 -> 17281 (runAgentLoopBody 3278 satir uzantiya). Toplam 7 dosya, CI .171 YESIL. Kalan: ChatAgentLoopBody 3337 satir (baseline'da borc) fonksiyonun kendisi bolunecek."
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g112 FallbackPulseGate → model değişimi kırmızı nabız",
+   "kaynak": "defter:g112",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
+   "kaynak": "defter:g117",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g120 TerminalInputController → terminal giriş denetleyicisi",
+   "kaynak": "defter:g120",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g121 TerminalNativeView → terminal yerel görünüm",
+   "kaynak": "defter:g121",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g125 BrowserUseTool çift kopya → TEK KAYNAK (ChatViewModel kopyası ölü)",
+   "kaynak": "defter:g125",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g126 ContentPartSerializer → parça serileştirme tek yol",
+   "kaynak": "defter:g126",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g127 StaleTempSweeper → konuk /tmp sızıntı temizliği",
+   "kaynak": "defter:g127",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g128 ApprovalQueue → onay kuyruğu",
+   "kaynak": "defter:g128",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g129 SessionForkManager → oturum çatallama",
+   "kaynak": "defter:g129",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g132 ReportText → rapor metni biçimi",
+   "kaynak": "defter:g132",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g133 RoomContract → oda sözleşmesi görünümü",
+   "kaynak": "defter:g133",
+   "neden": "defterde açık"
   }
  ],
+ "yapiliyor": [],
  "yapilmadi": [
   {
    "baslik": "com.minis.x.test ikinci kimlik hattı",

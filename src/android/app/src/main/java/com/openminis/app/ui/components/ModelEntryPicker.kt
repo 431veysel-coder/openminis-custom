@@ -517,24 +517,20 @@ fun ModelActiveBadge() {
     )
 }
 
-/** Provider color dot — same RGB across ChatScreen, AddModelsToGroup, and
- *  the agent-loop sheets so the visual cue stays consistent everywhere. */
-fun providerDotColor(providerType: ProviderType?): Color = when (providerType) {
-    ProviderType.anthropic -> Color(0xFFAB47BC)
-    ProviderType.gemini -> Color(0xFF42A5F5)
-    ProviderType.openAI -> Color(0xFF4CAF50)
-    ProviderType.openRouter -> Color(0xFF00BCD4)
-    ProviderType.xAI -> Color(0xFFFF7043)
-    ProviderType.kimiCode -> Color(0xFF5C6BC0) // indigo — Kimi accent
-    ProviderType.githubCopilot -> Color(0xFF6E5494) // purple — GitHub accent
-    // [T-android-provider-type-parity] Responses API instances are
-    // OpenAI under the hood — same green dot. Undrivable types share
-    // the neutral gray used for "no provider".
-    ProviderType.openAIResponses -> Color(0xFF4CAF50)
-    ProviderType.antigravity,
-    ProviderType.unsupported -> Color(0xFF8E8E93)
-    null -> Color(0xFF8E8E93)
-}
+/**
+ * Provider renk noktası — **tek kaynak**: [com.openminis.app.ui.util.ModelBrandResolver].
+ *
+ * [g111 · 2026-12-08] Ölçülen arıza: bu fonksiyon **iki dosyada** ayrı ayrı
+ * `when` bloğu olarak yaşıyordu (`ModelEntryPicker` + `ChatModelPickerSheet`,
+ * 8 çağrı). Aynı sağlayıcı iki ekranda iki renk gösterebiliyordu ve
+ * `ModelBrandResolver` (94 satır, marka tablosu, testli) hiçbir yerden
+ * çağrılmıyordu — R8 attı.
+ *
+ * Renkler artık marka tablosundan geliyor: Anthropic turuncu (#D97757),
+ * OpenAI yeşil (#10A37F). Önceki mor/lacivert tonlar marka rengi değildi.
+ */
+fun providerDotColor(providerType: ProviderType?): Color =
+    Color(com.openminis.app.ui.util.ModelBrandResolver.of(providerType?.name, null).color)
 
 /**
  * [T-picker-search-debounce] The [modelEntryPickerItems] search, debounced and

@@ -33,6 +33,11 @@ MAIN = ROOT / "src" / "android" / "app" / "src" / "main" / "java"
 BASELINE = ROOT / "docs" / "ozel" / "olu-cekirdek-baseline.json"
 
 DECL = re.compile(r"^(?:public |internal )?(?:object|class|interface|enum class)\s+([A-Z][A-Za-z0-9_]*)")
+# [2026-12-08] TOP-LEVEL FUN de bir kullanım yüzeyidir. Ölçülen arıza:
+# `SendReturnModeMenu.kt`'de `object SendReturnMode` kullanılmıyor ama dosyadaki
+# `rememberReturnKeySendsMessage` ChatScreen'den çağrılıyor — kapı dosyayı
+# "ölü" sandı. Dosya canlıysa borç değildir.
+TOPFUN = re.compile(r"^(?:public |internal )?(?:suspend )?fun\s+(?:<[^>]+>\s+)?([a-zA-Z][A-Za-z0-9_]*)")
 # Top-level fun: sütun 0'da `fun`
 TOPFUN = re.compile(r"^fun\s+([a-zA-Z][A-Za-z0-9_]*)\s*\(")
 # Referanslar: bu isimler gürültü (Compose/standart)
@@ -57,7 +62,7 @@ def decls():
                 # [g91] Yalnız TİPLER. Yerel yardımcı fonksiyon kendi dosyasında
                 # kullanılıyorsa ölü değildir; ilk sürüm bunları da sayıp 30+
                 # yanlış pozitif verdi (fmtRate, isDraftSessionId...).
-                m = DECL.match(line)
+                m = DECL.match(line) or TOPFUN.match(line)
                 if m:
                     names.add(m.group(1))
         for n in names:

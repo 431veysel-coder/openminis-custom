@@ -42,10 +42,11 @@ BALANCE = 3.0
 ALLOWED = [
     # Tur 3 (2026-12-07): 15 iş. Gerekçe: tur 2'de 7 çekirdek hiç bağlanmadı
     # (R8 ölü koda atar) — yeni turun ağırlığı BAĞLAMA, yeni çekirdek değil.
-    "Paket 1 — Kapı + sohbet bağlama",
-    "Paket 2 — Sandbox bağlama",
-    "Paket 3 — Ekip",
-    "Paket 4 — Büyük işler",
+    # Tur 4 (2026-12-08): 25 iş. Gerekçe: tur 3'te ölçüldü — sınıfta kalan
+    # iş mimari (ChatState), ama KULLANICIYA GÖRÜNEN eksik 38 ölü çekirdekti.
+    # Bu turun ağırlığı "yazılmış ama görünmeyen özelliği görünür yapmak".
+    "Paket 1 — Gerçek borç (görünür + teşhis)",
+    "Paket 2 — Terminal + mimari",
 ]
 
 

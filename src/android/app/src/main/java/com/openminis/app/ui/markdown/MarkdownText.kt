@@ -255,7 +255,12 @@ private fun CodeBlockView(block: MarkdownParser.Block.CodeBlock) {
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             Text(
-                text = block.code,
+                // [g110 · 2026-12-08] Kod bloğu renklendirmesi. Ölçülen arıza:
+                // `SyntaxHighlighter` yazılmış (94 satır, 6 renk, 20+ dil) ve
+                // HİÇBİR yerden çağrılmıyordu — R8 attı; her kod bloğu tek
+                // renk (yeşil) görünüyordu. Okunabilirlik en çok burada.
+                text = com.openminis.app.ui.markdown.SyntaxHighlighter
+                    .highlight(block.code, block.language),
                 style = TextStyle(
                     fontFamily = FontFamily.Monospace,
                     fontSize = 13.sp,
