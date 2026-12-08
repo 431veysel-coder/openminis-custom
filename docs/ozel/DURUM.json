@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-07T23:59:44Z",
+ "uretim": "2026-12-08T00:40:31Z",
  "kimlik": {
-  "surum": "1.15-ozel.169",
-  "versionCode": "37249",
+  "surum": "1.15-ozel.171",
+  "versionCode": "37251",
   "dal": "entegrasyon/urun-v2",
-  "head": "f1b3e6c",
-  "commit_sayisi": "518",
-  "kirli": true,
-  "kirli_dosya": 6,
+  "head": "e3739ac",
+  "commit_sayisi": "521",
+  "kirli": false,
+  "kirli_dosya": 0,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -1104,14 +1104,15 @@
    "kanit": ".101 CI yeşil"
   }
  ],
- "siradaki": [
+ "siradaki": [],
+ "yapiliyor": [
   {
+   "id": "g105",
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
+   "kanit": "Tur 3/1: 22318 -> 20564 (10 top-level bildirim 6 dosyaya). Tur 3/2: 20559 -> 17281 (runAgentLoopBody 3278 satir uzantiya). Toplam 7 dosya, CI .171 YESIL. Kalan: ChatAgentLoopBody 3337 satir (baseline'da borc) fonksiyonun kendisi bolunecek."
   }
  ],
- "yapiliyor": [],
  "yapilmadi": [
   {
    "baslik": "com.minis.x.test ikinci kimlik hattı",

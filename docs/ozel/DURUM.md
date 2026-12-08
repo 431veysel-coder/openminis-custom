@@ -22,10 +22,10 @@
 _(+186 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
+_(yok)_
 
 ## Yapılıyor
-_(yok)_
+- g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil
 
 ## Yapılmadı / ertelendi
 - com.minis.x.test ikinci kimlik hattı — kullanıcı 'mevcut hat' dedi; ikinci hat = ikinci imza + iki kez 46 MB native katman
