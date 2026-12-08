@@ -40,6 +40,7 @@
  "src/android/app/src/main/java/com/openminis/app/speech/ProviderSpeechRecognitionEngine.kt": 870,
  "src/android/app/src/main/java/com/openminis/app/speech/SystemSpeechRecognitionEngine.kt": 1261,
  "src/android/app/src/main/java/com/openminis/app/speech/VoiceActivityDetector.kt": 841,
+ "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatAgentLoopBody.kt": 3337,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatAssistantMessageUI.kt": 1614,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatComposerWidgets.kt": 1400,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatFlatItems.kt": 1111,
