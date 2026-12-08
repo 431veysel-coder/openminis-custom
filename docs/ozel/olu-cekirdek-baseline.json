@@ -5,6 +5,7 @@
  "com/openminis/app/agent/team/TeamLeader.kt": "TeamLeader",
  "com/openminis/app/auth/AntigravityOAuthManager.kt": "AntigravityOAuthManager",
  "com/openminis/app/data/SessionForkManager.kt": "SessionForkManager",
+ "com/openminis/app/data/model/ModelContextWindowHeuristic.kt": "inferContextWindowTokens",
  "com/openminis/app/offload/CalendarManager.kt": "CalendarManager",
  "com/openminis/app/offload/HealthManager.kt": "HealthManager",
  "com/openminis/app/policy/ApprovalQueue.kt": "ApprovalQueue",
@@ -13,8 +14,5 @@
  "com/openminis/app/sandbox/UbuntuSetup.kt": "UbuntuSetup",
  "com/openminis/app/service/BackgroundInterruptionTracker.kt": "BackgroundInterruptionTracker",
  "com/openminis/app/service/MinisTileService.kt": "MinisTileService",
- "com/openminis/app/ui/chat/FallbackPulseGate.kt": "PulseAlpha",
- "com/openminis/app/ui/chat/ScheduledTaskPill.kt": "ScheduledPillDismissals",
- "com/openminis/app/ui/chat/UserAskTile.kt": "UserAskTileModel",
  "com/openminis/app/ui/team/RoomContract.kt": "RoomContract"
 }

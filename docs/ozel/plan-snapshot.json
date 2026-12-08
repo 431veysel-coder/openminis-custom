@@ -1,17 +1,9 @@
 {
  "roots": [
   {
-   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (5)",
+   "title": "Paket 1 — Gerçek borç (görünür + teşhis) (3)",
    "kind": "main",
    "children": [
-    {
-     "title": "g112 FallbackPulseGate → model değişimi kırmızı nabız",
-     "kind": "main"
-    },
-    {
-     "title": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
-     "kind": "main"
-    },
     {
      "title": "g128 ApprovalQueue → onay kuyruğu",
      "kind": "main"
@@ -49,5 +41,5 @@
    ]
   }
  ],
- "count": 9
+ "count": 7
 }

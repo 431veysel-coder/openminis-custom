@@ -19,18 +19,16 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+203 satır daha — DURUM.json'da)_
+_(+205 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
-- g112 FallbackPulseGate → model değişimi kırmızı nabız  · _(defterde açık)_
-- g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma  · _(defterde açık)_
 - g120 TerminalInputController → terminal giriş denetleyicisi  · _(defterde açık)_
 - g121 TerminalNativeView → terminal yerel görünüm  · _(defterde açık)_
 - g128 ApprovalQueue → onay kuyruğu  · _(defterde açık)_
 - g129 SessionForkManager → oturum çatallama  · _(defterde açık)_
 - g132 ReportText → rapor metni biçimi  · _(defterde açık)_
-_(+1 satır daha — DURUM.json'da)_
+- g133 RoomContract → oda sözleşmesi görünümü  · _(defterde açık)_
 
 ## Yapılıyor
 _(yok)_

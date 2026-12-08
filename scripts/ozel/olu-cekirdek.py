@@ -39,7 +39,6 @@ DECL = re.compile(r"^(?:public |internal )?(?:object|class|interface|enum class)
 # "ölü" sandı. Dosya canlıysa borç değildir.
 TOPFUN = re.compile(r"^(?:public |internal )?(?:suspend )?fun\s+(?:<[^>]+>\s+)?([a-zA-Z][A-Za-z0-9_]*)")
 # Top-level fun: sütun 0'da `fun`
-TOPFUN = re.compile(r"^fun\s+([a-zA-Z][A-Za-z0-9_]*)\s*\(")
 # Referanslar: bu isimler gürültü (Compose/standart)
 STOP = {
     "Main", "Composable", "Preview", "Unit", "Result", "Entry", "Item", "State",
@@ -135,15 +134,22 @@ def scan():
     d = decls()
     by_file = {}
     for name, files in d.items():
-        if len(files) > 1:
-            continue
+        # [2026-12-08] Aynı ad iki dosyada tanımlıysa O BİLDİRİM atlanır (belirsiz),
+        # ama dosyaya hiç eklenmezse "dosyadaki hiçbir şey canlı değil" yanlışı
+        # doğuyor. Ölçüldü: ScheduledTaskPill ve ReportText tam bu yüzden borç
+        # listesindeydi — oysa ChatScreen'den çağrılıyorlar.
         by_file.setdefault(files[0], []).append(name)
     dead = {}
     for rel, names in by_file.items():
-        if all(referenced(n, [rel]) == 0 for n in names):
-            # Anahtar DOSYA YOLU: isim seçimi kararsızdı (dosyadaki ilk ölü tip
-            # bağlanınca ikincisi "yeni borç" gibi görünüyordu — 2 yanlış alarm).
-            dead[rel] = names[0]
+        # [2026-12-08] ÖLÇÜT DÜZELTİLDİ: dosya ölüdür ancak HİÇBİR top-level
+        # bildirimi dışarıdan kullanılmıyorsa. Önceki kural "HEPSİ kullanılmıyor"
+        # idi; o yüzden tek canlı giriş noktası + dosya içi yardımcı taşıyan
+        # dosyalar (ScheduledTaskPill: canlı composable + dosya içi
+        # ScheduledPillDismissals) yanlışlıkla borç sayıldı.
+        live = [n for n in names if referenced(n, [rel]) > 0]
+        if live:
+            continue
+        dead[rel] = names[0]
     return dead
 
 

@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T01:29:06Z",
+ "uretim": "2026-12-08T02:14:36Z",
  "kimlik": {
-  "surum": "1.15-ozel.173",
-  "versionCode": "37253",
+  "surum": "1.15-ozel.174",
+  "versionCode": "37254",
   "dal": "entegrasyon/urun-v2",
-  "head": "22d5e76",
-  "commit_sayisi": "523",
+  "head": "a9e5ad6",
+  "commit_sayisi": "524",
   "kirli": true,
-  "kirli_dosya": 6,
+  "kirli_dosya": 4,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7570,
@@ -676,6 +676,12 @@
    "kanit": "providerDotColor iki dosyada -> tek kaynak (ModelBrandResolver); 8 cagri"
   },
   {
+   "id": "g112",
+   "baslik": "g112 FallbackPulseGate → model değişimi kırmızı nabız",
+   "kaynak": "defter:g112",
+   "kanit": "YANLIS POZITIF (4. kapi duzeltmesi). Iki hata vardi: (1) ayni ad iki dosyada tanimliysa bildirim dosyaya hic eklenmiyordu, (2) olcut 'HEPSI kullanilmiyor' idi — tek canli giris noktasi + dosya ici yardimci tasiyan dosya borc sayiliyordu. Ayrica cift TOPFUN tanimi ikincisi ilkini eziyor ve 'internal fun'i gormuyordu."
+  },
+  {
    "id": "g113",
    "baslik": "g113 OriginalImage → tam ekran görüntüleyici",
    "kaynak": "defter:g113",
@@ -697,7 +703,13 @@
    "id": "g116",
    "baslik": "g116 UserAskTileModel → user_ask mini kartı",
    "kaynak": "defter:g116",
-   "kanit": "YANLIS POZITIF — dosyada CANLI top-level fun vardi; kapiya TOPFUN eklendi, borc listesinden dustu. Kod degisikligi gerekmedi."
+   "kanit": "YANLIS POZITIF — UserAskTile dosyasi canli (top-level fun kullaniliyor)"
+  },
+  {
+   "id": "g117",
+   "baslik": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
+   "kaynak": "defter:g117",
+   "kanit": "YANLIS POZITIF — ScheduledTaskPill ChatScreen:3811'den canli; dosya ici yardimci yuzunden borc sayilmis"
   },
   {
    "id": "g118",
@@ -1210,16 +1222,6 @@
   {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g112 FallbackPulseGate → model değişimi kırmızı nabız",
-   "kaynak": "defter:g112",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g117 ScheduledPillDismissals → zamanlanmış görev çipi kapatma",
-   "kaynak": "defter:g117",
    "neden": "defterde açık"
   },
   {
