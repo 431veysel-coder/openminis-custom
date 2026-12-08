@@ -35,6 +35,9 @@ on:
         description: "Kaç koşu taranacak"
         default: "30"
 
+# [g151] `contents: write` GEREKLİ: haftalık derleme özeti repoya commit'lenir.
+# Başka yazma işi yok.
+
 permissions:
   contents: write
 
@@ -53,6 +56,14 @@ jobs:
         with:
           submodules: false
           fetch-depth: 1
+
+      - name: Sessiz bozulma özeti
+        # [g150] Tek sayfa: yayın sapması, iş akışı sorunları, süre regresyonu,
+        # sessizce kapanmış iş akışları. Başlık "SORUN VAR" ise okunmadan geçilmez.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/ozel/sessiz-bozulma.py --markdown >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Build the digest
         env:
