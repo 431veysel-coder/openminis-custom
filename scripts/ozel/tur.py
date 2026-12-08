@@ -299,13 +299,22 @@ def cmd_gonder(a):
 def cmd_bekle(a):
     dal = a.dal
     if not dal:
-        p = git("rev-parse", "--abbrev-ref", "HEAD")
-        dal = p.stdout.strip()
+        # Önce SON DISPATCH'in dalı: `HEAD` her zaman `entegrasyon/urun-v2`
+        # olduğu için ilk sürüm yanlış dala bakıp "koşu bulunamadı" dedi.
+        try:
+            dal = json.loads(Path("/tmp/.tur-last-dispatch").read_text()).get("dal")
+        except Exception:
+            dal = None
+    if not dal:
+        dal = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     en_erken = None
     try:
         d = json.loads(Path("/tmp/.tur-last-dispatch").read_text())
         if d.get("dal") == dal:
-            en_erken = d.get("at")
+            # 120 sn geriye: dispatch ile run kaydı arasında saniye farkı var
+            # ve "koşu bulunamadı" yanlış sonucunu doğurdu (araç kendini yakaladı).
+            t = time.mktime(time.strptime(d["at"], "%Y-%m-%dT%H:%M:%SZ"))
+        en_erken = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t - 120))
     except Exception:
         pass
     sonuc = bekle(dal, en_erken=en_erken)

@@ -148,6 +148,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "io": ([sys.executable, "scripts/ozel/io-denetim.py"], True),
     # [K11] Her açık görev 15 eksende taranmış mı (7 çekirdek + tetiklenen 8).
     "ayristirma": ([sys.executable, "scripts/ozel/ayristirma-denetim.py"], True),
+    "ayristirma-sina": ([sys.executable, "scripts/ozel/ayristirma-denetim.py",
+                        "--kendini-sina"], True),
     # [g71 · 2026-12-06] Ceviri KAPSAMI (yalniz anahtar varligi degil):
     # tr >= %85, de/es/fr >= %55. Dusus kirmizi, yukseltme ayri is.
     "ceviri-kapsam": (
