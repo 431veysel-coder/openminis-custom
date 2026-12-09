@@ -235,6 +235,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "cokme-veri": ([sys.executable, "scripts/ozel/cokme-topla.py"], False),
     # [g194] Aile tablosu: 20 ailenin üyeleri + karar kapısı + sahiplik.
     # Ölçüldü: 60 kapı vardı, hangisinin hangi aileye ait olduğu YAZILI DEĞİLDİ.
+    # [g184] İddia defteri: 'ölçtüm' dediğim her cümlenin kanıtı. Yapı hızlı,
+    # --calistir gerçek doğrulama (iddia çürümüşse kırmızı).
+    "iddia": ([sys.executable, "scripts/ozel/iddia-denetim.py"], True),
     "aile": ([sys.executable, "scripts/ozel/aile-denetim.py"], True),
     # [g195] Bağlantı durumu — kapı DEĞİL (çevrimdışılık hata değil), uyarı.
     "baglanti": ([sys.executable, "scripts/ozel/baglanti-dene.py"], False),

@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T14:53:58Z",
+ "uretim": "2026-12-09T17:10:00Z",
  "kimlik": {
-  "surum": "1.15-ozel.189",
-  "versionCode": "37269",
+  "surum": "1.15-ozel.190",
+  "versionCode": "37270",
   "dal": "entegrasyon/urun-v2",
-  "head": "9c31630f",
-  "commit_sayisi": "542",
+  "head": "0a813bac",
+  "commit_sayisi": "543",
   "kirli": true,
-  "kirli_dosya": 3,
+  "kirli_dosya": 10,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1018,6 +1018,12 @@
    "kanit": "kural-denetim.py: 13 kural -> 13 kapi eslemesi, 0 bosluk. Ilk kosuda K12'nin kapisi olmadigini, K13'un metinde yazilmadigini buldu"
   },
   {
+   "id": "g184",
+   "baslik": "g184 iddia-denetim — yazilan iddia/kural kanitli mi (onay/curutme/yakalama)",
+   "kaynak": "defter:g184",
+   "kanit": "iddia-denetim.py: 6 iddia, --calistir ile 6 kanit GERCEKTEN calistirildi ve tuttu. 5 senaryo. Kapida yapi denetimi (0,1sn), --calistir ayri."
+  },
+  {
    "id": "g185",
    "baslik": "g185 istisna-gerekce — her izin/allow-touch/force gercekten test edilmis mi",
    "kaynak": "defter:g185",
@@ -1556,11 +1562,6 @@
   {
    "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
    "kaynak": "defter:g180",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g184 iddia-denetim — yazilan iddia/kural kanitli mi (onay/curutme/yakalama)",
-   "kaynak": "defter:g184",
    "neden": "defterde açık"
   },
   {
