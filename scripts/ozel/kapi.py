@@ -222,6 +222,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "cokme": ([sys.executable, "scripts/ozel/kapi-cokme.py"], True),
     # [g181/g182] Renk kodlu pano — KIRMIZI/TURUNCU/BEYAZ/YEŞİL.
     # Kullanıcı: "hata oldu, direkt karşımıza düşsün, biz aramayalım".
+    # [g189] Yerel tip denetimi — H-029'un ilacı. .kt değişmediyse 0 sn,
+    # değiştiyse ~195 sn (CI 282 sn). Taban: yerel-tip-taban.json (BÜYÜYEMEZ).
+    "tip": ([sys.executable, "scripts/ozel/yerel-tip-denetim.py"], True),
     "pano": ([sys.executable, "scripts/ozel/durum-panosu.py"], False),
     # [g185] Her yazılı istisna 4 alan + tarih + DENETLENEBİLİR kanıt taşımalı.
     # "test edildi" gibi kanıtsız iddia kırmızı.

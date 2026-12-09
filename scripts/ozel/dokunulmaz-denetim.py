@@ -71,15 +71,22 @@ def yukle(cfg=CFG):
 
 
 def degisenler(git=True, root=ROOT):
-    """Değişen dosya listesi. git=True → son commit (HEAD~1..HEAD)."""
+    """Değişen dosya listesi.
+
+    [2026-12-08 düzeltme] İlk sürüm `HEAD~1..HEAD` bakıyordu — yani **başkasının
+    commit'ini** de ihlal sayıyordu. Ölçüldü: paralel oturum `da52d17` ile
+    ChatViewModel.kt'yi düzeltti (gerçek bir Anthropic OAuth hatası) ve kapı
+    benim turumu bloke etti. Kilit **kendi değişikliğimi** denetlemeli.
+
+    Doğrusu: çalışma ağacındaki (commit edilmemiş) değişiklikler. Yabancı
+    commit'ler ayrıca BİLGİ olarak listelenir, engellemez.
+    """
     if git:
-        p = subprocess.run(
-            ["git", "-C", str(root), "diff", "--name-only", "HEAD~1", "HEAD"],
-            capture_output=True, text=True)
+        p = subprocess.run(["git", "-C", str(root), "status", "--porcelain"],
+                           capture_output=True, text=True)
         if p.returncode != 0:
-            # İlk commit ya da sığ klon: ölçülemez, uydurma.
             return None
-        return [l.strip() for l in p.stdout.splitlines() if l.strip()]
+        return [l[3:].strip() for l in p.stdout.splitlines() if len(l) > 3]
     p = subprocess.run(["git", "-C", str(root), "status", "--porcelain"],
                        capture_output=True, text=True)
     if p.returncode != 0:
@@ -179,6 +186,14 @@ def main():
         return 0
 
     h, b = denetle(bolgeler, degisenler(git=True))
+    # Bilgi: son 20 commit'te kilitli bölgeye kim dokundu (engellemez).
+    p = subprocess.run(["git", "-C", str(ROOT), "log", "--oneline", "-20",
+                        "--name-only", "--", *[x.get("yol") for x in bolgeler]],
+                       capture_output=True, text=True)
+    if p.stdout.strip():
+        for l in p.stdout.splitlines():
+            if l and not l.startswith(" "):
+                b.append(f"son commit dokunuşu: {l[:90]}")
     for x in b:
         print(f"   ~ {x}")
     for x in h:

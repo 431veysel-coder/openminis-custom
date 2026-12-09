@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-08T21:38:20Z",
+ "uretim": "2026-12-09T01:53:05Z",
  "kimlik": {
-  "surum": "1.15-ozel.185",
-  "versionCode": "37265",
+  "surum": "1.15-ozel.186",
+  "versionCode": "37266",
   "dal": "entegrasyon/urun-v2",
-  "head": "71e722d",
-  "commit_sayisi": "536",
+  "head": "da52d17",
+  "commit_sayisi": "538",
   "kirli": true,
-  "kirli_dosya": 20,
+  "kirli_dosya": 15,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1012,6 +1012,12 @@
    "kanit": "istisna-denetim.py 4 senaryo; kapi.py'deki 6-kapi istisnasini KENDISI denetledi ve DOGRULAMA eksigini yakaladi"
   },
   {
+   "id": "g189",
+   "baslik": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
+   "kaynak": "defter:g189",
+   "kanit": "YEREL TIP DENETIMI CALISIYOR: 1036 dosya 194 sn (CI 282 sn). Olcum: 45796 -> 496 hata, 122 dosya taban (rclone/Gomobile/VAD/mikepenz + Compose 1.7.6 vs BOM 2025.09). Kasitli 'Int = \"x\"' hatasi YAKALANDI. .kt degismediyse 0 sn atlar. kapi.py'de bloklayici."
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1526,11 +1532,6 @@
   {
    "baslik": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
    "kaynak": "defter:g188",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
-   "kaynak": "defter:g189",
    "neden": "defterde açık"
   }
  ],

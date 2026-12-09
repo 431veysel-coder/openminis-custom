@@ -65,7 +65,7 @@
    ]
   },
   {
-   "title": "Paket N — Kural denetimi ve iddia (4)",
+   "title": "Paket N — Kural denetimi ve iddia (3)",
    "kind": "main",
    "children": [
     {
@@ -78,10 +78,6 @@
     },
     {
      "title": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
-     "kind": "main"
-    },
-    {
-     "title": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
      "kind": "main"
     }
    ]
@@ -101,5 +97,5 @@
    ]
   }
  ],
- "count": 16
+ "count": 15
 }
