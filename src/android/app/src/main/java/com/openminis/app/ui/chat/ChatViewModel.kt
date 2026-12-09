@@ -8226,7 +8226,8 @@ class ChatViewModel(
      * The rest of the prompt is not model-specific on Android.
      */
     internal fun systemPromptFor(provider: LLMProvider, prompt: String?): String? {
-        val prefix = com.openminis.app.auth.ClaudeOAuthManager.ANTHROPIC_OAUTH_IDENTIFIER_PROMPT
+        // [g186] Non-throwing read: this runs for API-key providers too.
+        val prefix = com.openminis.app.auth.ClaudeOAuthManager.oauthPromptOrEmpty
         if (prompt == null || prefix.isEmpty()) return prompt
         val bare = if (prompt.startsWith(prefix)) prompt.removePrefix(prefix).trimStart('\n') else prompt
         val oauth = (provider as? com.openminis.app.provider.anthropic.AnthropicProvider)?.isOAuth == true

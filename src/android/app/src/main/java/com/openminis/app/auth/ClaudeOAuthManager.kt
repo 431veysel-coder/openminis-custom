@@ -62,6 +62,19 @@ class ClaudeOAuthManager(context: Context, instanceId: String) : OAuthManager(co
             }
 
         /**
+         * Non-throwing variant for code paths that merely *shape* a system prompt
+         * and are reached with API-key (isOAuth = false) providers too.
+         *
+         * [g186] The public mirror ships an empty BuildConfig value; reading the
+         * throwing property unconditionally made **every** Anthropic call fail
+         * before the first byte went on the wire ("…is not configured"), even
+         * with a perfectly good API key. Only the OAuth request path may require
+         * the prefix — and there the throwing getter is still used.
+         */
+        val oauthPromptOrEmpty: String
+            get() = BuildConfig.ANTHROPIC_OAUTH_IDENTIFIER_PROMPT
+
+        /**
          * How long before expiry we proactively refresh. Mirrors iOS
          * `ClaudeOAuthManager.refreshBuffer` (5 minutes) — significantly tighter
          * than OAuthManager's 4-hour default, which burns refresh cycles.
