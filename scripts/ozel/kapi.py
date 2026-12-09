@@ -240,6 +240,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "iddia": ([sys.executable, "scripts/ozel/iddia-denetim.py"], True),
     # [g173] Riskli/kırılgan/uyumsuz — tek tarama, üç görünüm. Boş catch tabanı
     # 70; taban BÜYÜYEMEZ.
+    # [g175] Modül grafiği: döngü ve katman ihlali. 6 döngü tabanda; yeni döngü
+    # KIRMIZI (biri değişince ikisi derlenir).
+    "iliski": ([sys.executable, "scripts/ozel/iliski-denetim.py"], True),
     "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
     # [g174] Sabitleyici envanteri: actions SHA, gradle sürüm, imza.
     "sabitleyici": ([sys.executable, "scripts/ozel/sabitleyici-denetim.py"], True),

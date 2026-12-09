@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T19:57:57Z",
+ "uretim": "2026-12-09T20:58:07Z",
  "kimlik": {
   "surum": "1.15-ozel.193",
   "versionCode": "37273",
   "dal": "entegrasyon/urun-v2",
-  "head": "56955924",
-  "commit_sayisi": "546",
+  "head": "9de1cb0e",
+  "commit_sayisi": "547",
   "kirli": true,
-  "kirli_dosya": 13,
+  "kirli_dosya": 11,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1012,6 +1012,12 @@
    "kanit": "sabitleyici-denetim.py: actions/gradle/imza envanteri. Gercek: 50 etiketli uses: -> taban + g196 isi. 4 senaryo"
   },
   {
+   "id": "g175",
+   "baslik": "g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği",
+   "kaynak": "defter:g175",
+   "kanit": "iliski-denetim.py: 25 modul, 6 dongu olculdu (agent<>data, agent<>tools, data<>provider, data<>sandbox, data<>ui, sandbox<>ui) -> taban. Yeni dongu KIRMIZI. 4 senaryo."
+  },
+  {
    "id": "g179",
    "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
    "kaynak": "defter:g179",
@@ -1546,11 +1552,6 @@
   {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği",
-   "kaynak": "defter:g175",
    "neden": "defterde açık"
   },
   {

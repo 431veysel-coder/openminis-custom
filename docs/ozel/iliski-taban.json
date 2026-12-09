@@ -1,0 +1,11 @@
+{
+ "aciklama": "2026-12-08 oncesi dongu bagimliliklari. Taban BUYUYEMEZ; her turda bir dongu kirilir.",
+ "donguler": [
+  "agent<>data",
+  "agent<>tools",
+  "data<>provider",
+  "data<>sandbox",
+  "data<>ui",
+  "sandbox<>ui"
+ ]
+}
