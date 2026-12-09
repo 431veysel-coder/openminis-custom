@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T19:02:52Z",
+ "uretim": "2026-12-09T19:57:57Z",
  "kimlik": {
-  "surum": "1.15-ozel.192",
-  "versionCode": "37272",
+  "surum": "1.15-ozel.193",
+  "versionCode": "37273",
   "dal": "entegrasyon/urun-v2",
-  "head": "cf0f49dc",
-  "commit_sayisi": "545",
+  "head": "56955924",
+  "commit_sayisi": "546",
   "kirli": true,
-  "kirli_dosya": 9,
+  "kirli_dosya": 13,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1000,6 +1000,18 @@
    "kanit": "degisim-denetim.py; olcum 3/2056 dosya degisti (%0.1)"
   },
   {
+   "id": "g173",
+   "baslik": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
+   "kaynak": "defter:g173",
+   "kanit": "risk-denetim.py 3 bolum (riskli/kirilgan/uyumsuz). Gercek: 70 yorumsuz bos catch -> taban (BUYUYEMEZ); gerekceli catch uyari. 4 senaryo"
+  },
+  {
+   "id": "g174",
+   "baslik": "g174 sabitleyici-denetim — pinned bağımlılık/SHA/versiyon envanteri",
+   "kaynak": "defter:g174",
+   "kanit": "sabitleyici-denetim.py: actions/gradle/imza envanteri. Gercek: 50 etiketli uses: -> taban + g196 isi. 4 senaryo"
+  },
+  {
    "id": "g179",
    "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
    "kaynak": "defter:g179",
@@ -1537,16 +1549,6 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g173 risk-denetim — riskli/kırılgan/uyumsuz tek ailede bölümler",
-   "kaynak": "defter:g173",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g174 sabitleyici-denetim — pinned bağımlılık/SHA/versiyon envanteri",
-   "kaynak": "defter:g174",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g175 iliski-denetim — ilişki/bağımlılık/bağlılık/bağımsızlık grafiği",
    "kaynak": "defter:g175",
    "neden": "defterde açık"
@@ -1574,6 +1576,11 @@
   {
    "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
    "kaynak": "defter:g186",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)",
+   "kaynak": "defter:g196",
    "neden": "defterde açık"
   }
  ],

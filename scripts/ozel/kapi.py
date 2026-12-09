@@ -238,6 +238,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g184] İddia defteri: 'ölçtüm' dediğim her cümlenin kanıtı. Yapı hızlı,
     # --calistir gerçek doğrulama (iddia çürümüşse kırmızı).
     "iddia": ([sys.executable, "scripts/ozel/iddia-denetim.py"], True),
+    # [g173] Riskli/kırılgan/uyumsuz — tek tarama, üç görünüm. Boş catch tabanı
+    # 70; taban BÜYÜYEMEZ.
+    "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
+    # [g174] Sabitleyici envanteri: actions SHA, gradle sürüm, imza.
+    "sabitleyici": ([sys.executable, "scripts/ozel/sabitleyici-denetim.py"], True),
     "aile": ([sys.executable, "scripts/ozel/aile-denetim.py"], True),
     # [g195] Bağlantı durumu — kapı DEĞİL (çevrimdışılık hata değil), uyarı.
     "baglanti": ([sys.executable, "scripts/ozel/baglanti-dene.py"], False),
