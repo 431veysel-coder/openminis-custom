@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T20:46:56Z",
+ "uretim": "2026-12-09T21:31:53Z",
  "kimlik": {
   "surum": "1.15-ozel.194",
   "versionCode": "37274",
   "dal": "entegrasyon/urun-v2",
-  "head": "9de1cb0e",
-  "commit_sayisi": "547",
+  "head": "70c0c07b",
+  "commit_sayisi": "548",
   "kirli": true,
-  "kirli_dosya": 12,
+  "kirli_dosya": 2,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
