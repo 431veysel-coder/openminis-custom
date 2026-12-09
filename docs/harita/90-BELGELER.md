@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 152 dosya
+# Belgeler — 155 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -14,7 +14,7 @@
 | `docs/ozel/DENETIM-37099.md` | DENETİM — `37099` / düzeltme turu | `.17` paketi satır satır yeniden okundu. **Sekiz gerçek hata** bulundu; |
 | `docs/ozel/DENETIM-BASLIKLARI.md` | DENETİM BAŞLIKLARI — 13 eksen | Kullanıcının verdiği başlıklar: görev paylaşımı · kodlama · yazılım · güvenlik · |
 | `docs/ozel/DILIM-KAPISI.md` | DİLİM KAPISI — her dilim ayrı derlenir, ayrı rapor verir | Tek büyük derlemede 11 dilimin hatası tek log'a düşer ve birbirini maskeler. |
-| `docs/ozel/DURUM.md` | DURUM.md | _(+248 satır daha — DURUM.json'da)_ |
+| `docs/ozel/DURUM.md` | DURUM.md | _(+251 satır daha — DURUM.json'da)_ |
 | `docs/ozel/ENTEGRASYON-DURUMU.md` | MINIS X — entegrasyon durumu ve kullanıcı yüzeyi | `scripts/integration_audit.py` yalnız **bir** soruyu cevaplar: *üretim kodu bu |
 | `docs/ozel/HAFIZA-INDEX.md` | HAFIZA — giriş (tek okunacak dosya) | 1. Bu dosyayı oku. Başka bir şey okuma. |
 | `docs/ozel/HARITA.md` | HARİTA — Minis X | Bu dosya "ne, kim için, nasıl" sorusunun tek cevabı. Sayılar **ölçülmüş**; |
@@ -124,6 +124,9 @@
 | `docs/ozel/ayristirma/g187.md` | g187.md |  |
 | `docs/ozel/ayristirma/g188.md` | g188.md |  |
 | `docs/ozel/ayristirma/g189.md` | g189.md | sebep androidx/compose dosyalarının dışarıda kalması. Yani tek başına android.jar YETMEZ. |
+| `docs/ozel/ayristirma/g190.md` | g190.md |  |
+| `docs/ozel/ayristirma/g191.md` | g191.md |  |
+| `docs/ozel/ayristirma/g192.md` | g192.md |  |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |

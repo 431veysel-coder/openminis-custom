@@ -1,0 +1,8 @@
+{"i": 1, "at": "2026-12-09T08:45:16Z", "kanal": "olcum", "seviye": "OK", "ozet": "g189: tip denetimi 1036 dosya 194 sn", "detay": {"dosya": 1036, "sn": 194}, "once": "", "hash": "a9751f247e359660"}
+{"i": 2, "at": "2026-12-09T08:45:17Z", "kanal": "kor-nokta", "seviye": "OLCULMEDI", "ozet": "logcat: Shizuku kapali (SERVICE_NOT_RUNNING)", "once": "a9751f247e359660", "hash": "62720625ed698242"}
+{"i": 3, "at": "2026-12-09T08:45:17Z", "kanal": "kaynak", "seviye": "OK", "ozet": "149 jar 93 MB, android.jar 26 MB", "once": "62720625ed698242", "hash": "1c3caf5558c6981a"}
+{"i": 4, "at": "2026-12-09T08:49:05Z", "kanal": "denetim", "seviye": "HATA", "ozet": "2/3 kapi gecti, 1 kirmizi", "detay": {"toplam": 3, "kirmizi": 1, "uyari": 0, "sure_sn": 0.2}, "once": "1c3caf5558c6981a", "hash": "349686886661bb37"}
+{"i": 5, "at": "2026-12-09T09:09:02Z", "kanal": "denetim", "seviye": "HATA", "ozet": "35/37 kapi gecti, 1 kirmizi", "detay": {"toplam": 37, "kirmizi": 1, "uyari": 1, "sure_sn": 1045.2}, "once": "349686886661bb37", "hash": "b686e42a1c37dc8f"}
+{"i": 6, "at": "2026-12-09T09:09:02Z", "kanal": "pano", "seviye": "HATA", "ozet": "🔴 1 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 35 temiz", "once": "b686e42a1c37dc8f", "hash": "180a6020192037b4"}
+{"i": 7, "at": "2026-12-09T09:15:09Z", "kanal": "cokme", "seviye": "OLCULMEDI", "ozet": "cokme-topla.py kuruldu; erisim yok (Shizuku kapali) — kanal hazir", "once": "180a6020192037b4", "hash": "c82f00a83a329cbd"}
+{"i": 8, "at": "2026-12-09T09:23:27Z", "kanal": "pano", "seviye": "OK", "ozet": "🔴 0 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 36 temiz", "once": "c82f00a83a329cbd", "hash": "14d859c2afa3b2c1"}

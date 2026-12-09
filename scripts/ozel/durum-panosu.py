@@ -171,6 +171,17 @@ def sina():
     return 0 if ok else 1
 
 
+def _logla(baslik, seviye):
+    """[g191] Pano kararı log'a düşer — çip/panel bunu okur."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "pano", "--ozet", baslik[:160], "--seviye", seviye],
+                capture_output=True, timeout=20)
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tam", action="store_true")
@@ -187,7 +198,12 @@ def main():
              for ad, d, m in satirlar], ensure_ascii=False, indent=1))
         return 0
     yazdir(satirlar)
-    return 1 if any(d == "HATA" for _, d, _ in satirlar) else 0
+    baslik, _, _ = ozet(satirlar)
+    var = {d for _, d, _ in satirlar}
+    _logla(baslik, "HATA" if "HATA" in var else
+           ("UYARI" if "YARIM" in var else
+            ("OLCULMEDI" if "OLCULMEDI" in var else "OK")))
+    return 1 if "HATA" in var else 0
 
 
 if __name__ == "__main__":

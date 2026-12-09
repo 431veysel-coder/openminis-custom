@@ -228,6 +228,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # Doğrulama + Geri alma. Taban: karar-taban.json (BÜYÜYEMEZ).
     # [g187] Defter ↔ DURUM ↔ plan snapshot: aynı olguyu 4 yerde tutuyoruz,
     # hiçbiri diğerini denetlemiyordu. Çürümüş kısıtı da yakalar.
+    # [g190-g192] Log ailesi: tek JSONL, 11 kanal, hash zinciri. Bozuk/eksik
+    # kanal ya da kırık zincir → kırmızı. Tavan: 2 MB + arşiv.
+    # [g192] Çökme toplayıcı: yalnız log'u besler, kapıyı kırmızı yakmaz
+    # (erişim yoksa zaten 'ölçülmedi' yazar).
+    "cokme-veri": ([sys.executable, "scripts/ozel/cokme-topla.py"], False),
+    "log": ([sys.executable, "scripts/ozel/log.py", "dogrula"], True),
     "bag": ([sys.executable, "scripts/ozel/bag-denetim.py"], True),
     "karar": ([sys.executable, "scripts/ozel/karar-denetim.py"], True),
     # [g183] Kural → kapı eşlemesi: 13 kuralın her biri çalışan bir kapıya bağlı.
@@ -325,6 +331,19 @@ def kapsam_raporu(files_kotlin: int) -> None:
     print()
 
 
+def _logla(ozet: str, seviye: str, detay=None) -> None:
+    """[g191] Her kapı koşusu log'a düşer — elle yazılmaz. Hata yutulur:
+    log yazamamak kapıyı kırmızı yakmamalı."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "denetim", "--ozet", ozet[:160], "--seviye", seviye,
+                 "--detay", json.dumps(detay or {}, ensure_ascii=False)],
+                capture_output=True, timeout=20)
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="*", help="yalnız bu kapılar")
@@ -420,6 +439,11 @@ def main() -> int:
             print("bilinçli kabul ediyorsan: python3 scripts/ozel/kapi.py --taban-guncelle")
         if red:
             print(f"{total - red - warn}/{total} geçti · {red} KIRMIZI · {warn} uyarı · {elapsed:.1f}s")
+            # [g191] Koşu sonucu log'a — seviye renk koduna eşlenir.
+            _logla(f"{total - red - warn}/{total} kapi gecti, {red} kirmizi",
+                   "HATA" if red else ("UYARI" if warn else "OK"),
+                   {"toplam": total, "kirmizi": red, "uyari": warn,
+                    "sure_sn": round(elapsed, 1)})
         else:
             print(f"{total - warn}/{total} geçti · {warn} uyarı (taban aşıldı) · {elapsed:.1f}s")
         print("Push etme. Yukarıdaki kırmızı kapıyı düzelt, sonra tekrar koş.")

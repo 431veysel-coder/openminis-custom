@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T02:27:02Z",
+ "uretim": "2026-12-09T09:18:10Z",
  "kimlik": {
-  "surum": "1.15-ozel.187",
-  "versionCode": "37267",
+  "surum": "1.15-ozel.188",
+  "versionCode": "37268",
   "dal": "entegrasyon/urun-v2",
-  "head": "39d8b7a9",
-  "commit_sayisi": "539",
+  "head": "aea652ef",
+  "commit_sayisi": "540",
   "kirli": true,
-  "kirli_dosya": 11,
+  "kirli_dosya": 12,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1034,6 +1034,24 @@
    "baslik": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
    "kaynak": "defter:g189",
    "kanit": "YEREL TIP DENETIMI CALISIYOR: 1036 dosya 194 sn (CI 282 sn). Olcum: 45796 -> 496 hata, 122 dosya taban (rclone/Gomobile/VAD/mikepenz + Compose 1.7.6 vs BOM 2025.09). Kasitli 'Int = \"x\"' hatasi YAKALANDI. .kt degismediyse 0 sn atlar. kapi.py'de bloklayici."
+  },
+  {
+   "id": "g190",
+   "baslik": "g190 log ailesi cekirdegi — TEK JSONL, 11 kanal, hash zinciri, tavan",
+   "kaynak": "defter:g190",
+   "kanit": "log.py: tek JSONL, 11 kanal, sha256 zinciri. 'satir degistirilirse KIRMIZI' senaryosu gecti. 5 senaryo."
+  },
+  {
+   "id": "g191",
+   "baslik": "g191 kanal entegrasyonu — pano/denetim/gorev/kor-nokta otomatik yazar",
+   "kaynak": "defter:g191",
+   "kanit": "kapi.py + durum-panosu.py otomatik yazar: denetim ve pano kanallari gercek kosularda doldu (6 satir)"
+  },
+  {
+   "id": "g192",
+   "baslik": "g192 log kapisi — zincir bozulmasi, bilinmeyen kanal, tavan asimi",
+   "kaynak": "defter:g192",
+   "kanit": "log 'dogrula' kapisi + cokme-topla.py (Shizuku kapali -> OLCULMEDI, temiz demiyor). 4 senaryo"
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
