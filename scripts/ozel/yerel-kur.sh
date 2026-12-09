@@ -46,5 +46,11 @@ echo "== 4/4 taban"
 cd /var/minis/shared/mxrepo
 python3 scripts/ozel/yerel-tip-denetim.py --taban
 
+echo "== 5/5 log"
+cd /var/minis/shared/mxrepo
+python3 scripts/ozel/log.py yaz --kanal "kaynak" \
+  --ozet "kurulum: android.jar + $(ls "$Y/jars" 2>/dev/null | wc -l) jar, $(du -sh "$Y" 2>/dev/null | cut -f1)" \
+  --seviye OK || true
+
 echo "BITTI. Kullanım: python3 scripts/ozel/yerel-tip-denetim.py"
 echo "Kotlin değişmediyse 0 sn'de atlar; değiştiyse ~195 sn."

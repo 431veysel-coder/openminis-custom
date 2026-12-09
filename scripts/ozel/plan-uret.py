@@ -138,6 +138,17 @@ def check():
     return 0
 
 
+def _logla_cip(n, paket):
+    """[g193] Plan çipinin şekli log'a düşer — 'cip' kanalının üreticisi."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "cip", "--ozet", f"{n} gorev · {paket} paket",
+                 "--seviye", "OK"], capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -154,6 +165,7 @@ def main():
         SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
         SNAPSHOT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"snapshot yazıldı: {SNAPSHOT} · {n} görev · {len(roots)} paket", file=sys.stderr)
+        _logla_cip(n, len(roots))
     print(json.dumps(roots, ensure_ascii=False, indent=1 if a.pretty else None))
     return 0
 

@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T09:18:10Z",
+ "uretim": "2026-12-09T13:51:31Z",
  "kimlik": {
-  "surum": "1.15-ozel.188",
-  "versionCode": "37268",
+  "surum": "1.15-ozel.189",
+  "versionCode": "37269",
   "dal": "entegrasyon/urun-v2",
-  "head": "aea652ef",
-  "commit_sayisi": "540",
+  "head": "36ddd715",
+  "commit_sayisi": "541",
   "kirli": true,
-  "kirli_dosya": 12,
+  "kirli_dosya": 20,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1052,6 +1052,24 @@
    "baslik": "g192 log kapisi — zincir bozulmasi, bilinmeyen kanal, tavan asimi",
    "kaynak": "defter:g192",
    "kanit": "log 'dogrula' kapisi + cokme-topla.py (Shizuku kapali -> OLCULMEDI, temiz demiyor). 4 senaryo"
+  },
+  {
+   "id": "g193",
+   "baslik": "g193 kanal ureticisi — her kanalin BEYAN edilmis bir ureteci olsun (5 kanal bos)",
+   "kaynak": "defter:g193",
+   "kanit": "log URETICI tablosu: 15 kanal 15 uretici, 0 bos. 5 yetim kanal (hedef/olcum/cekirdek/gorev/cip) baglandi"
+  },
+  {
+   "id": "g194",
+   "baslik": "g194 aile-denetim — her ailenin uyeleri + kapisi + sagligi tek tabloda",
+   "kaynak": "defter:g194",
+   "kanit": "aile-denetim.py: 20 aile, 0 sorun, sahipsiz kapi 25 -> 0. Ilk kosuda 3 gercek: 'uyum' kapi degil, eksen/durum-asset/denetim cift sahipli"
+  },
+  {
+   "id": "g195",
+   "baslik": "g195 yeni kanallar — CI, kullanici, baglanti, guvenlik (olculmus ihtiyac)",
+   "kaynak": "defter:g195",
+   "kanit": "4 yeni kanal: ci (tur.py), kullanici (karar-yaz.py), baglanti (baglanti-dene.py), guvenlik (is-akisi). 5 gercek kullanici karari yazildi; baglanti 4/5 (shizuku kapali)"
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",

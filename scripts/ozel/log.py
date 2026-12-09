@@ -72,8 +72,34 @@ TAVAN = 2 * 1024 * 1024        # 2 MB
 KANALLAR = {
     "cokme", "hedef", "olcum", "kaynak", "cekirdek",
     "test", "denetim", "pano", "gorev", "kor-nokta", "cip",
+    # [g195] Ölçülen ihtiyaç: bu dört olgu bugün hiçbir yerde kalıcı değildi.
+    "ci",        # CI koşu sonucu (tur.py bekler, sonuç kaybolurdu)
+    "kullanici", # kullanıcı kararı/isteği (yalnız hafızada yaşıyordu)
+    "baglanti",  # ağ/API erişimi (maven, GitHub, Shizuku)
+    "guvenlik",  # izin, sır, action SHA
 }
 SEVIYELER = {"OK", "UYARI", "HATA", "OLCULMEDI"}
+
+# [g193] Her kanalın BEYAN EDİLMİŞ bir üreticisi olmalı. Ölçüldü: 11 kanalın
+# 5'i hiç beslenmiyordu (hedef, olcum, cekirdek, gorev, cip) — "sabit ≠ kapı"nın
+# log ailesindeki kopyası. Bu tablo denetimi mümkün kılar.
+URETICI = {
+    "cokme": "cokme-topla.py",
+    "hedef": "durum.py",
+    "olcum": "yerel-tip-denetim.py",
+    "kaynak": "yerel-kur.sh",
+    "cekirdek": "olu-cekirdek.py",
+    "test": "test-kalite.py",
+    "denetim": "kapi.py",
+    "pano": "durum-panosu.py",
+    "gorev": "../../../araclar/gorev.py",
+    "kor-nokta": "cokme-topla.py",
+    "cip": "plan-uret.py",
+    "ci": "tur.py",
+    "kullanici": "karar-yaz.py",
+    "baglanti": "baglanti-dene.py",
+    "guvenlik": "is-akisi-denetim.py",
+}
 
 
 def _hash(onceki, satir):
@@ -173,6 +199,30 @@ def buda(yol=None):
     return str(ad)
 
 
+def uretici_denetle(uretim=None):
+    """[g193] Her kanalın beyan edilen üreticisi var mı ve kanalı gerçekten yazıyor mu."""
+    hatalar, bilgi = [], []
+    uretim = uretim if uretim is not None else URETICI
+    for kanal in sorted(KANALLAR):
+        dosya = uretim.get(kanal)
+        if not dosya:
+            hatalar.append(f"'{kanal}' kanalının BEYAN EDİLMİŞ üreticisi yok")
+            continue
+        p = (Path(__file__).parent / dosya).resolve()
+        if not p.exists():
+            hatalar.append(f"'{kanal}' → {dosya} YOK (beyan edilen dosya bulunamadı)")
+            continue
+        try:
+            metin = p.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            metin = ""
+        if f'"{kanal}"' not in metin:
+            hatalar.append(f"'{kanal}' → {dosya} içinde kanal adı GEÇMİYOR "
+                           f"(beyan var, yazım yok)")
+    bilgi.append(f"{len(KANALLAR)} kanal · {len(uretim)} beyan")
+    return hatalar, bilgi
+
+
 def sina():
     import tempfile
     ok = True
@@ -255,6 +305,9 @@ def main():
         return 0
 
     h, b = dogrula()
+    hu, bu = uretici_denetle()
+    h += hu
+    b += bu
     for x in b:
         print(f"   ~ {x}")
     for x in h[:6]:

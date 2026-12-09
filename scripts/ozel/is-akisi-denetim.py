@@ -153,6 +153,17 @@ def sina(tmp=None):
     return 0 if ok else 1
 
 
+def _logla_guvenlik(ozet, seviye):
+    """[g195] Güvenlik bulgusu log'a düşer — 'guvenlik' kanalı."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "guvenlik", "--ozet", ozet[:160], "--seviye", seviye],
+                capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kendini-sina", action="store_true", dest="sina")
@@ -165,6 +176,8 @@ def main():
         bilgi.append(f"   ~ {e}: varsayilan dalda (main) YOK — dispatch 404 verir")
     for h in hatalar:
         print(f"   - {h}")
+    _logla_guvenlik(f"{len(hatalar)} guvenlik sorunu, {len(bilgi)} is akisi",
+                    "HATA" if hatalar else "OK")
     print(f"[{'KIRMIZI' if hatalar else '   OK  '}] is-akisi  "
           f"{len(bilgi)} iş akışı · {len(hatalar)} sorun")
     return 1 if hatalar else 0

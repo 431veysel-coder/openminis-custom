@@ -327,6 +327,8 @@ def cmd_bekle(a):
         return 1
     durum, rid = sonuc
     print(f"[{'   OK  ' if durum == 'success' else 'KIRMIZI'}] CI {durum} · koşu {rid}")
+    _logla("ci", f"kosu {rid}: {durum}", "OK" if durum == "success" else "HATA",
+           {"kosu": rid, "durum": durum})
     return 0 if durum == "success" else 1
 
 
@@ -338,6 +340,17 @@ def cmd_tamam(a):
     if rc != 0:
         return rc
     return cmd_bekle(a)
+
+
+def _logla(kanal, ozet, seviye, detay=None):
+    """[g195] Tur/CI sonucu log'a düşer."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", kanal, "--ozet", ozet[:160], "--seviye", seviye],
+                capture_output=True, timeout=15)
+    except Exception:
+        pass
 
 
 def main():

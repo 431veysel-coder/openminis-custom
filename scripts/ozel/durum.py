@@ -440,6 +440,18 @@ def selftest() -> int:
     return 0 if not fails else 1
 
 
+def _logla_hedef(amac, kisit, sirada):
+    """[g193] Hedef/kısıt yazıldığında log'a düşer — 'hedef' kanalı."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "hedef",
+                 "--ozet", f"amac {len(amac)} · kisit {len(kisit)} · sirada {sirada}",
+                 "--seviye", "OK"], capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -467,6 +479,9 @@ def main() -> int:
         print(f"durum: geçerli ({len(state['bitti'])} bitti, {len(state['siradaki'])} sıradaki)")
         return 0
 
+    _logla_hedef(
+        state.get("amac") or [], state.get("kisitlar") or [],
+        len(state.get("siradaki") or []))
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text(text)
     OUT_JSON.write_text(json.dumps(state, ensure_ascii=False, indent=1))

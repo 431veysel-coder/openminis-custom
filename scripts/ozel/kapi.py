@@ -233,6 +233,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g192] Çökme toplayıcı: yalnız log'u besler, kapıyı kırmızı yakmaz
     # (erişim yoksa zaten 'ölçülmedi' yazar).
     "cokme-veri": ([sys.executable, "scripts/ozel/cokme-topla.py"], False),
+    # [g194] Aile tablosu: 20 ailenin üyeleri + karar kapısı + sahiplik.
+    # Ölçüldü: 60 kapı vardı, hangisinin hangi aileye ait olduğu YAZILI DEĞİLDİ.
+    "aile": ([sys.executable, "scripts/ozel/aile-denetim.py"], True),
+    # [g195] Bağlantı durumu — kapı DEĞİL (çevrimdışılık hata değil), uyarı.
+    "baglanti": ([sys.executable, "scripts/ozel/baglanti-dene.py"], False),
     "log": ([sys.executable, "scripts/ozel/log.py", "dogrula"], True),
     "bag": ([sys.executable, "scripts/ozel/bag-denetim.py"], True),
     "karar": ([sys.executable, "scripts/ozel/karar-denetim.py"], True),

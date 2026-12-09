@@ -172,6 +172,17 @@ def scan():
     return dead
 
 
+def _logla_cekirdek(ozet, seviye="OK"):
+    """[g193] Çekirdek borç değişimi log'a düşer — 'cekirdek' kanalı."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", "cekirdek", "--ozet", ozet[:160], "--seviye", seviye],
+                capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--update", action="store_true")
@@ -202,6 +213,8 @@ def main() -> int:
         BASELINE.write_text(json.dumps(merged, indent=1, sort_keys=True))
         removed = sorted(set(base) - set(merged))
         print(f"baseline: {len(merged)} borç · {len(removed)} kalem bağlanmış (düştü)")
+        _logla_cekirdek(f"baseline {len(merged)} borc · {len(removed)} baglandi",
+                        "OK" if not removed else "UYARI")
         for r in removed:
             print("  ✓", r)
         return 0

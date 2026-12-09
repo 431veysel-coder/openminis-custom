@@ -102,6 +102,18 @@ def stub_uret():
     (STUB / "BuildConfig.kt").write_text("\n".join(govde))
 
 
+def _logla(kanal, ozet, seviye, detay=None):
+    """[g193] Ölçüm log'a düşer — 'olcum' kanalının üreticisi."""
+    import subprocess as _sp
+    try:
+        _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
+                 "--kanal", kanal, "--ozet", ozet[:160], "--seviye", seviye,
+                 "--detay", json.dumps(detay or {}, ensure_ascii=False)],
+                capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
 def hizli_ozet():
     """Kaynak ağacının ucuz parmak izi (yol, boyut, mtime). 1 sn'den kısa."""
     import hashlib
@@ -225,6 +237,9 @@ def main():
             print(f"   - {d}:{s} {m[:80]}")
     print(f"   taban {len(taban)} dosya · ölçülen {len(dosyalar)} · hata {len(hatalar)}"
           f" · YENİ {len(yeni)} · {ms // 1000} sn")
+    _logla("olcum", f"tip denetimi {len(dosyalar)} dosya hata {len(hatalar)} · {ms // 1000} sn",
+           "OK" if not yeni else "HATA", {"sn": ms // 1000, "hata": len(hatalar),
+                                          "yeni": len(yeni)})
     print(f"[{'KIRMIZI' if yeni else '   OK  '}] tip  "
           f"{'taban dışı yeni hata var' if yeni else 'değişen kod tip-temiz'}")
     return 1 if yeni else 0
