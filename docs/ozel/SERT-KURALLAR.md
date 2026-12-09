@@ -87,6 +87,22 @@ SEO "daha çok metin" ile Ürün "daha az gürültü" çakışırsa, biri sessiz
 
 ---
 
+## K13 — İstisna yazılı ve kanıtlıdır
+
+Bir kurala uymamanın tek yolu **yazılı istisna**dır; sessiz istisna yoktur.
+Her istisna dört alan taşır: **NEDEN** (ne için) · **DAYANAK** (neye dayanarak) ·
+**DOĞRULAMA** (denetlenebilir kanıt: koşu numarası ya da sayı ölçümü) ·
+**SINIR** (nereye kadar geçerli). Tarihsiz istisna yaşlanır, kabul edilmez.
+"Test edildi" gibi **kanıtsız iddia** kırmızıdır: bu kuralın varlık sebebi o.
+
+**Kapı:** `istisna-denetim.py` (g185). İlk koşuda kendi istisnamın
+`DOĞRULAMA` alanının eksik olduğunu yakaladı — kural kendini ispatladı.
+
+**Arıza:** 2026-12-08'de `kapi.py`'ye kilit anahtarı yazdım; istisna metni
+docstring'in İÇİNE düştü ve kanıtsız kaldı. Kapı bunu kırmızı yaktı.
+
+---
+
 ## Uygulama sırası
 
 1. `docs/ozel/ROLLER-VE-BAKIS-ACILARI.md` — hangi rolde hangi soru.

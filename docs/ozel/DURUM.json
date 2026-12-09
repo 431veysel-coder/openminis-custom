@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T01:53:05Z",
+ "uretim": "2026-12-09T02:27:02Z",
  "kimlik": {
-  "surum": "1.15-ozel.186",
-  "versionCode": "37266",
+  "surum": "1.15-ozel.187",
+  "versionCode": "37267",
   "dal": "entegrasyon/urun-v2",
-  "head": "da52d17",
-  "commit_sayisi": "538",
+  "head": "39d8b7a9",
+  "commit_sayisi": "539",
   "kirli": true,
-  "kirli_dosya": 15,
+  "kirli_dosya": 11,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -18,7 +18,7 @@
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
  ],
  "kisitlar": [
-  "Yerel derleme YOK: JVM bu cihazda çalışmıyor; derleme yalnız CI'da (K-009, H-029). Yerel yeşil ≠ derleme.",
+  "Yerel TİP DENETİMİ VAR (g189, 2026-12-08): Termux JDK 21 + kotlinc 2.5.0, 1 036 dosya 194 sn, taban 122 dosya. Tam APK derlemesi HÂLÂ CI'da (aapt2/apksigner yok) — 'yerel derleme yok' kısıtı DARALTILDI, silinmedi.",
   "Borsa/cüzdan özel anahtarı istenmez; kripto sistemi salt-okuma.",
   "Bilinmeyen ölçüm (-1 / null) işi KISITLAMAZ; yüzde uydurulmaz.",
   "Kanıtsız iş 'bitti' sayılmaz; testi olmayan davranış 'çalışıyor' sayılmaz.",
@@ -994,6 +994,12 @@
    "kanit": "degisim-denetim.py; olcum 3/2056 dosya degisti (%0.1)"
   },
   {
+   "id": "g179",
+   "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
+   "kaynak": "defter:g179",
+   "kanit": "karar-denetim.py (K12'nin kapisi): 18 kararda Dogrulama eksik -> taban (uydurma kanit K3'u ciger); taban BUYUYEMEZ"
+  },
+  {
    "id": "g181",
    "baslik": "g181 durum-panosu — renk kodlu tek sayfa: KIRMIZI hata / TURUNCU yarim / YESIL OK",
    "kaynak": "defter:g181",
@@ -1006,10 +1012,22 @@
    "kanit": "SIDIYET tablosu tek kaynak; BEYAZ(olculmedi) != YESIL(temiz) senaryoyla sinandi"
   },
   {
+   "id": "g183",
+   "baslik": "g183 kural-denetim — K1-K13'un her biri icin UYGULAYAN kapi var mi",
+   "kaynak": "defter:g183",
+   "kanit": "kural-denetim.py: 13 kural -> 13 kapi eslemesi, 0 bosluk. Ilk kosuda K12'nin kapisi olmadigini, K13'un metinde yazilmadigini buldu"
+  },
+  {
    "id": "g185",
    "baslik": "g185 istisna-gerekce — her izin/allow-touch/force gercekten test edilmis mi",
    "kaynak": "defter:g185",
    "kanit": "istisna-denetim.py 4 senaryo; kapi.py'deki 6-kapi istisnasini KENDISI denetledi ve DOGRULAMA eksigini yakaladi"
+  },
+  {
+   "id": "g187",
+   "baslik": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
+   "kaynak": "defter:g187",
+   "kanit": "bag-denetim.py: defter 15 = DURUM 15 = snapshot 15. CURUMUS KISIT buldu: 'JVM bu cihazda calismiyor' -> g189 ile curudu, DURUM duzeltildi"
   },
   {
    "id": "g189",
@@ -1500,18 +1518,8 @@
    "neden": "defterde açık"
   },
   {
-   "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
-   "kaynak": "defter:g179",
-   "neden": "defterde açık"
-  },
-  {
    "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
    "kaynak": "defter:g180",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g183 kural-denetim — K1-K13'un her biri icin UYGULAYAN kapi var mi",
-   "kaynak": "defter:g183",
    "neden": "defterde açık"
   },
   {
@@ -1522,11 +1530,6 @@
   {
    "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
    "kaynak": "defter:g186",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
-   "kaynak": "defter:g187",
    "neden": "defterde açık"
   },
   {

@@ -47,15 +47,11 @@
    ]
   },
   {
-   "title": "Paket L — Ayıklama ve sıkılaştırma (3)",
+   "title": "Paket L — Ayıklama ve sıkılaştırma (2)",
    "kind": "main",
    "children": [
     {
      "title": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
-     "kind": "main"
-    },
-    {
-     "title": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
      "kind": "main"
     },
     {
@@ -65,13 +61,9 @@
    ]
   },
   {
-   "title": "Paket N — Kural denetimi ve iddia (3)",
+   "title": "Paket N — Kural denetimi ve iddia (2)",
    "kind": "main",
    "children": [
-    {
-     "title": "g183 kural-denetim — K1-K13'un her biri icin UYGULAYAN kapi var mi",
-     "kind": "main"
-    },
     {
      "title": "g184 iddia-denetim — yazilan iddia/kural kanitli mi (onay/curutme/yakalama)",
      "kind": "main"
@@ -83,13 +75,9 @@
    ]
   },
   {
-   "title": "Paket O — Bağ zinciri (defter↔plan↔hedef) (2)",
+   "title": "Paket O — Bağ zinciri (defter↔plan↔hedef) (1)",
    "kind": "main",
    "children": [
-    {
-     "title": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
-     "kind": "main"
-    },
     {
      "title": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
      "kind": "main"
@@ -97,5 +85,5 @@
    ]
   }
  ],
- "count": 15
+ "count": 12
 }

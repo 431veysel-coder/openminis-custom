@@ -2,7 +2,7 @@
 - Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'.
 
 ## Kısıtlar (kaybolursa zarar)
-- Yerel derleme YOK: JVM bu cihazda çalışmıyor; derleme yalnız CI'da (K-009, H-029). Yerel yeşil ≠ derleme.
+- Yerel TİP DENETİMİ VAR (g189, 2026-12-08): Termux JDK 21 + kotlinc 2.5.0, 1 036 dosya 194 sn, taban 122 dosya. Tam APK derlemesi HÂLÂ CI'da (aapt2/apksigner yok) — 'yerel derleme yok' kısıtı DARALTILDI, silinmedi.
 - Borsa/cüzdan özel anahtarı istenmez; kripto sistemi salt-okuma.
 - Bilinmeyen ölçüm (-1 / null) işi KISITLAMAZ; yüzde uydurulmaz.
 - Kanıtsız iş 'bitti' sayılmaz; testi olmayan davranış 'çalışıyor' sayılmaz.
@@ -19,7 +19,7 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+245 satır daha — DURUM.json'da)_
+_(+248 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
@@ -30,7 +30,7 @@ _(+245 satır daha — DURUM.json'da)_
 - g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı  · _(defterde açık)_
 - g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği  · _(defterde açık)_
 - g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil  · _(defterde açık)_
-_(+7 satır daha — DURUM.json'da)_
+_(+4 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_
@@ -97,10 +97,6 @@ _(+2 satır daha — DURUM.json'da)_
 - Açık iş: 16 (4 paket: 5·5·4·2) (gorevler.json)
 - Tur planı: Tur 3 — 3 fast + 1 full derleme tahmini (CALISMA-KURALI-SIRALI.md)
 - Sürüm: 1.15-ozel.161 / 37241 (github release)
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

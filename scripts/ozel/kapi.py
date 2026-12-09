@@ -224,6 +224,14 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # Kullanıcı: "hata oldu, direkt karşımıza düşsün, biz aramayalım".
     # [g189] Yerel tip denetimi — H-029'un ilacı. .kt değişmediyse 0 sn,
     # değiştiyse ~195 sn (CI 282 sn). Taban: yerel-tip-taban.json (BÜYÜYEMEZ).
+    # [g183/K12] Karar defteri: her karar 4 alan + tarih + denetlenebilir
+    # Doğrulama + Geri alma. Taban: karar-taban.json (BÜYÜYEMEZ).
+    # [g187] Defter ↔ DURUM ↔ plan snapshot: aynı olguyu 4 yerde tutuyoruz,
+    # hiçbiri diğerini denetlemiyordu. Çürümüş kısıtı da yakalar.
+    "bag": ([sys.executable, "scripts/ozel/bag-denetim.py"], True),
+    "karar": ([sys.executable, "scripts/ozel/karar-denetim.py"], True),
+    # [g183] Kural → kapı eşlemesi: 13 kuralın her biri çalışan bir kapıya bağlı.
+    "kural": ([sys.executable, "scripts/ozel/kural-denetim.py"], True),
     "tip": ([sys.executable, "scripts/ozel/yerel-tip-denetim.py"], True),
     "pano": ([sys.executable, "scripts/ozel/durum-panosu.py"], False),
     # [g185] Her yazılı istisna 4 alan + tarih + DENETLENEBİLİR kanıt taşımalı.
@@ -279,7 +287,7 @@ def kapsam_raporu(files_kotlin: int) -> None:
     satirlar = []
 
     # 1 · tip denetimi
-    satirlar.append("tip denetimi            YOK — JVM bu cihazda başlamıyor (H-029)")
+    satirlar.append("tip denetimi            VAR — yerel-tip-denetim.py (g189, 194 sn / 0 sn atlamalı)")
     # 2 · android lint
     lint_var = False
     for wf in ("apk.yml", "audit.yml"):
