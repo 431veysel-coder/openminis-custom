@@ -29,3 +29,6 @@
 {"i": 29, "at": "2026-12-09T13:56:38Z", "kanal": "pano", "seviye": "HATA", "ozet": "🔴 1 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 34 temiz", "once": "16225c50c6c4bf51", "hash": "e491da59e8fee80e"}
 {"i": 30, "at": "2026-12-09T13:56:39Z", "kanal": "denetim", "seviye": "HATA", "ozet": "57/62 kapi gecti, 2 kirmizi", "detay": {"toplam": 62, "kirmizi": 2, "uyari": 3, "sure_sn": 302.7}, "once": "e491da59e8fee80e", "hash": "259688e0e95f9bd9"}
 {"i": 31, "at": "2026-12-09T14:14:12Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "259688e0e95f9bd9", "hash": "c165e3a53574abf1"}
+{"i": 32, "at": "2026-12-09T14:48:13Z", "kanal": "ci", "seviye": "OK", "ozet": "kosu 48270271743: success", "once": "c165e3a53574abf1", "hash": "d886fe3ee8cf51a0"}
+{"i": 33, "at": "2026-12-09T14:53:50Z", "kanal": "cip", "seviye": "OK", "ozet": "12 gorev · 6 paket", "once": "d886fe3ee8cf51a0", "hash": "6dc47403fe0d4e37"}
+{"i": 34, "at": "2026-12-09T14:53:58Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 12", "once": "6dc47403fe0d4e37", "hash": "2b4a4729faafb6e2"}
