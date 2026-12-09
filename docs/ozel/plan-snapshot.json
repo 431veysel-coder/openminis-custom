@@ -1,15 +1,11 @@
 {
  "roots": [
   {
-   "title": "Paket D — Kalan borç (2)",
+   "title": "Paket D — Kalan borç (1)",
    "kind": "main",
    "children": [
     {
      "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
-     "kind": "main"
-    },
-    {
-     "title": "g129 SessionForkManager → oturum çatallama",
      "kind": "main"
     }
    ]
@@ -71,5 +67,5 @@
    ]
   }
  ],
- "count": 10
+ "count": 9
 }

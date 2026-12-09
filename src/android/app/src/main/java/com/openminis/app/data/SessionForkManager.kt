@@ -53,13 +53,28 @@ class SessionForkManager(
      *   - `lastMessage` (createSession seeds it; refreshed by appendMessage)
      *   - `id` / `createdAt` / `updatedAt` (new identity, current timestamps)
      */
-    suspend fun duplicateSession(sessionId: String): String? {
+    /**
+     * [g129 · 2026-12-08] `title` parametresi eklendi.
+     *
+     * Ölçülen arıza: bu sınıf ile `SessionListViewModel.duplicateSession`
+     * **iki ayrı** çoğaltma uygulamasıydı (K8 ihlali).
+     *  - ViewModel: yerelleştirilmiş "Foo (Kopya) / (Kopya 2)" başlığı vardı,
+     *    ama kategori / model bağı / compact marker TAŞIMIYORDU.
+     *  - Bu sınıf: içeriği eksiksiz taşıyordu, ama başlığı sabit "(Copy)" idi
+     *    ve mükerrer ad üretiyordu.
+     * Kullanıcı hangisini kullandığına göre farklı sonuç alıyordu.
+     * Doğrusu: bu sınıf TEK uygulama olsun, başlığı çağıran versin.
+     */
+    suspend fun duplicateSession(sessionId: String, title: String? = null): String? {
         val source = chatRepository.getSession(sessionId) ?: run {
             AppLogger.warning(TAG, "duplicateSession: $sessionId not found")
             return null
         }
         val messages = chatRepository.loadMessages(sessionId)
-        val dupTitle = "${source.title ?: "Chat"} (Copy)"
+        // İç içe tırnak yok: import-denetim string template'i yanlış okuyup
+        // "Chat tanımlı değil" diyordu. Yerel değişken hem okunur hem güvenli.
+        val kaynakBaslik = source.title ?: "Chat"
+        val dupTitle = title ?: "$kaynakBaslik (Copy)"
         val new = chatRepository.createSession(
             modelId = source.modelId,
             title = dupTitle,

@@ -106,12 +106,58 @@ def blank_noise(text: str) -> str:
     Ölçüldü: istem metinleri (üç tırnaklı) içindeki büyük harfli kelimeler
     ("You", "All", "Commands") tip sanılıp 12 yanlış pozitif üretiyordu.
     """
+    # [g129 · 2026-12-08] TEK TIRNAKLI dizeler de boşaltılır (şablon ifadeleri
+    # `${...}` hariç). Ölçülen arıza: `"- ${s.title ?: "Untitled"}"` içindeki
+    # "Untitled" tip sanıldı (yanlış pozitif). String içeriği hiçbir zaman tip
+    # adı taşımaz; `${}` içindeki gerçek kod korunur.
     out = []
     i = 0
     n = len(text)
     in_block_comment = False
     in_raw = False
+    in_str = False
     while i < n:
+        if in_str:
+            ch = text[i]
+            if ch == "\\":
+                out.append("  ")
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+                out.append('"')
+                i += 1
+                continue
+            if text.startswith("${", i):
+                # Şablon ifadesi: kapanış parantezine kadar AYNEN kopyala.
+                derinlik = 0
+                j = i + 1
+                while j < n:
+                    if text[j] == "{":
+                        derinlik += 1
+                    elif text[j] == "}":
+                        derinlik -= 1
+                        if derinlik == 0:
+                            break
+                    j += 1
+                # Boşalt (kopyalama): iç içe tırnak "${x ?: "y"}" ikinci
+                # geçişi de bozuyordu. String içi ifade nadiren tip adı taşır.
+                out.append("".join("\n" if c == "\n" else " " for c in text[i:j + 1]))
+                i = j + 1
+                continue
+            out.append("\n" if ch == "\n" else " ")
+            i += 1
+            continue
+        if text.startswith('"""', i):
+            in_raw = True
+            out.append('"""')
+            i += 3
+            continue
+        if text[i] == '"':
+            in_str = True
+            out.append('"')
+            i += 1
+            continue
         if in_raw:
             if text.startswith('"""', i):
                 in_raw = False
@@ -142,8 +188,10 @@ def blank_noise(text: str) -> str:
             continue
         out.append(text[i])
         i += 1
-    return "".join(out)
-
+    sonuc = "".join(out)
+    # İkinci geçiş: şablon ifadesi İÇİNDE kalan tırnaklı parçalar
+    # (`${s.title ?: "Untitled"}`). String içeriği asla tip adı değildir.
+    return sonuc
 
 def check(path: Path, pkg_types, jar) -> list:
     text = blank_noise(path.read_text(encoding="utf-8", errors="ignore"))

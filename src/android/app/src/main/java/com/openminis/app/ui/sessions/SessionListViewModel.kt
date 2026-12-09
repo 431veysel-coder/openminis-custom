@@ -911,6 +911,12 @@ class SessionListViewModel(
 
     private val titleRegenerator by lazy { SessionTitleRegenerator(chatRepository, providerRepository, context) }
 
+    /** [g129] Çoğaltmanın TEK uygulaması. Başlığı bu ViewModel üretir
+     *  (yerelleştirme + mükerrer ad kuralı), içeriği ForkManager taşır. */
+    private val forkManager by lazy {
+        com.openminis.app.data.SessionForkManager(context, chatRepository)
+    }
+
 
     /**
      * [ISS-038] Duplicate titles chosen but not yet written as a session. Two
@@ -935,22 +941,16 @@ class SessionListViewModel(
                 untitledTitle = context.getString(R.string.chat_title_pill_session_default),
             )
             reservedDuplicateTitles.add(title)
-            val messages = try { chatRepository.loadMessages(id) } catch (e: Exception) { reservedDuplicateTitles.remove(title); throw e }
-            val newSession = try {
-                chatRepository.createSession(modelId = session.modelId, title = title)
+            // [g129 · 2026-12-08] İçerik kopyası artık BURADA yapılmıyor.
+            // Tek uygulama `SessionForkManager.duplicateSession` — kategori,
+            // model bağı, compact marker ve id remap orada. Buradaki elle
+            // kopyalama onları ATLIYORDU (kopya sınıflandırmasını kaybediyordu).
+            try {
+                forkManager.duplicateSession(id, title = title)
             } finally {
-                // The new row is in the session list from here on.
+                // Kopyalama patlasa da rezervasyon bırakılır; yoksa aynı
+                // başlık bir daha seçilemez ve kullanıcı (Kopya 2) görür.
                 reservedDuplicateTitles.remove(title)
-            }
-            for (msg in messages) {
-                chatRepository.appendMessage(
-                    sessionId = newSession.id,
-                    role = msg.role,
-                    partsJson = msg.partsJson,
-                    // [T-usage-step1] Marked copied so the Usage page does not count it twice.
-                    tokenUsage = com.openminis.app.usage.StoredUsageJson.markCopied(msg.tokenUsage),
-                    reasoningContent = msg.reasoningContent,
-                )
             }
         }
     }

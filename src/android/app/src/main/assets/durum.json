@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T17:46:49Z",
+ "uretim": "2026-12-09T19:02:52Z",
  "kimlik": {
-  "surum": "1.15-ozel.191",
-  "versionCode": "37271",
+  "surum": "1.15-ozel.192",
+  "versionCode": "37272",
   "dal": "entegrasyon/urun-v2",
-  "head": "2cefd312",
-  "commit_sayisi": "544",
+  "head": "cf0f49dc",
+  "commit_sayisi": "545",
   "kirli": true,
-  "kirli_dosya": 8,
+  "kirli_dosya": 9,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -778,6 +778,12 @@
    "kanit": "ApprovalSheet'e baglandi: onay kartlari artik ApprovalQueue.cards() ile GRUPLANIYOR (ayni kural+hedef tek kart, en tehlikeli ustte). Once 'pending.first()' ciziliyordu — 3 dosya silme onayi 3 ayri kart olarak tek tek geliyordu."
   },
   {
+   "id": "g129",
+   "baslik": "g129 SessionForkManager → oturum çatallama",
+   "kaynak": "defter:g129",
+   "kanit": "SessionForkManager.duplicateSession(sessionId,title) TEK uygulama; SessionListViewModel elle kopyalamayi birakti. Kopya artik kategori+model bagi+compact marker tasiyor. kotlin/import yesil."
+  },
+  {
    "id": "g130",
    "baslik": "g130 FitOrWrapRules → sığdır/sar kuralı",
    "kaynak": "defter:g130",
@@ -1528,11 +1534,6 @@
   {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g129 SessionForkManager → oturum çatallama",
-   "kaynak": "defter:g129",
    "neden": "defterde açık"
   },
   {
