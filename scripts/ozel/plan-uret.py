@@ -154,6 +154,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--snapshot", action="store_true", help="üretilen ağacı dosyaya yaz")
     ap.add_argument("--pretty", action="store_true")
+    # [g188] --plan: plan ARACINA verilecek biçim. Elle yazmayı bitirir.
+    ap.add_argument("--plan", action="store_true",
+                    help="plan aracı için JSON (tur sonunda kopyala-yapıştır)")
     a = ap.parse_args()
 
     if a.check:
@@ -166,6 +169,13 @@ def main():
         SNAPSHOT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"snapshot yazıldı: {SNAPSHOT} · {n} görev · {len(roots)} paket", file=sys.stderr)
         _logla_cip(n, len(roots))
+    if a.plan:
+        # Plan çipi biçimi: her paket bir "main" düğüm, işler çocuk.
+        # Durum/kanıt taşımaz — çip yalnız sıra gösterir; gerçek kaynak defter.
+        # roots ZATEN plan biçiminde ({title, children}) — dönüşüm gerekmez.
+        print(json.dumps(roots, ensure_ascii=False, indent=1))
+        print(f"\n-- {n} gorev · {len(roots)} paket · plan aracina ver", file=sys.stderr)
+        return 0
     print(json.dumps(roots, ensure_ascii=False, indent=1 if a.pretty else None))
     return 0
 

@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T17:10:00Z",
+ "uretim": "2026-12-09T17:46:49Z",
  "kimlik": {
-  "surum": "1.15-ozel.190",
-  "versionCode": "37270",
+  "surum": "1.15-ozel.191",
+  "versionCode": "37271",
   "dal": "entegrasyon/urun-v2",
-  "head": "0a813bac",
-  "commit_sayisi": "543",
+  "head": "2cefd312",
+  "commit_sayisi": "544",
   "kirli": true,
-  "kirli_dosya": 10,
+  "kirli_dosya": 8,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1036,6 +1036,12 @@
    "kanit": "bag-denetim.py: defter 15 = DURUM 15 = snapshot 15. CURUMUS KISIT buldu: 'JVM bu cihazda calismiyor' -> g189 ile curudu, DURUM duzeltildi"
   },
   {
+   "id": "g188",
+   "baslik": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
+   "kaynak": "defter:g188",
+   "kanit": "plan-uret.py --plan: 11 gorev/6 paket JSON uretir; tur.py CI yesil olunca /var/minis/shared/plan-yeni.json yazar. Plan cipe ELLE yazilmaz, bu dosyadan set edilir."
+  },
+  {
    "id": "g189",
    "baslik": "g189 yerel-tip-denetimi — 40 bagimlilik jar'i indir, 1036 dosyayi YERELDE derle",
    "kaynak": "defter:g189",
@@ -1567,11 +1573,6 @@
   {
    "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
    "kaynak": "defter:g186",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
-   "kaynak": "defter:g188",
    "neden": "defterde açık"
   }
  ],

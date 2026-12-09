@@ -327,6 +327,8 @@ def cmd_bekle(a):
         return 1
     durum, rid = sonuc
     print(f"[{'   OK  ' if durum == 'success' else 'KIRMIZI'}] CI {durum} · koşu {rid}")
+    if durum == "success":
+        _plan_goster()
     _logla("ci", f"kosu {rid}: {durum}", "OK" if durum == "success" else "HATA",
            {"kosu": rid, "durum": durum})
     return 0 if durum == "success" else 1
@@ -349,6 +351,21 @@ def _logla(kanal, ozet, seviye, detay=None):
         _sp.run([sys.executable, str(Path(__file__).with_name("log.py")), "yaz",
                  "--kanal", kanal, "--ozet", ozet[:160], "--seviye", seviye],
                 capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
+def _plan_goster():
+    """[g188] Tur sonunda plan çipinin DEFTERDEN üretilmiş biçimini göster.
+    Elle yazmak yerine bu çıktı `plan set`'e verilir."""
+    import subprocess as _sp
+    try:
+        p = _sp.run([sys.executable, str(Path(__file__).with_name("plan-uret.py")),
+                     "--plan"], capture_output=True, text=True, timeout=60)
+        if p.returncode == 0 and p.stdout.strip():
+            out = Path("/var/minis/shared/plan-yeni.json")
+            out.write_text(p.stdout, encoding="utf-8")
+            print(f"   plan: {out} (plan set' için hazır · {p.stderr.strip()[:60]})")
     except Exception:
         pass
 

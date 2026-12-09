@@ -69,17 +69,7 @@
      "kind": "main"
     }
    ]
-  },
-  {
-   "title": "Paket O — Bağ zinciri (defter↔plan↔hedef) (1)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g188 plan-uret --plan — plan chip'i ELLE yazilmasin, defterden uretilsin",
-     "kind": "main"
-    }
-   ]
   }
  ],
- "count": 11
+ "count": 10
 }
