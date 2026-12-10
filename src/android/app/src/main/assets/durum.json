@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-09T21:31:53Z",
+ "uretim": "2026-12-10T00:57:44Z",
  "kimlik": {
-  "surum": "1.15-ozel.194",
-  "versionCode": "37274",
+  "surum": "1.15-ozel.195",
+  "versionCode": "37275",
   "dal": "entegrasyon/urun-v2",
-  "head": "70c0c07b",
-  "commit_sayisi": "548",
+  "head": "cb032940",
+  "commit_sayisi": "549",
   "kirli": true,
-  "kirli_dosya": 2,
+  "kirli_dosya": 13,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1018,6 +1018,24 @@
    "kanit": "iliski-denetim.py: 25 modul, 6 dongu olculdu (agent<>data, agent<>tools, data<>provider, data<>sandbox, data<>ui, sandbox<>ui) -> taban. Yeni dongu KIRMIZI. 4 senaryo."
   },
   {
+   "id": "g176",
+   "baslik": "g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı",
+   "kaynak": "defter:g176",
+   "kanit": "kok-denetim.py: 5 kok dogrulandi (JAVA 1036 .kt, PAKET 1036, TEST 868), 0 sert parents, 0 JAVA/PAKET karismasi. 4 senaryo"
+  },
+  {
+   "id": "g177",
+   "baslik": "g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği",
+   "kaynak": "defter:g177",
+   "kanit": "algoritma-denetim.py: 9 yanlis pozitif temizlendi (Compose desenleri), 484->51 uyari (ozyineleme ast ile). 0 hata. 4 senaryo"
+  },
+  {
+   "id": "g178",
+   "baslik": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
+   "kaynak": "defter:g178",
+   "kanit": "olu-kod.py genisletildi (ikinci arac yok): 21 kullanilmayan private sabit -> taban. 289 cagrisiz fonksiyon bilgi"
+  },
+  {
    "id": "g179",
    "baslik": "g179 sikilastirma — yapılan sıkılaştırmaların envanteri + kaydı",
    "kaynak": "defter:g179",
@@ -1552,21 +1570,6 @@
   {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı",
-   "kaynak": "defter:g176",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği",
-   "kaynak": "defter:g177",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
-   "kaynak": "defter:g178",
    "neden": "defterde açık"
   },
   {

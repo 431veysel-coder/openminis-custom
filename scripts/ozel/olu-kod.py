@@ -191,6 +191,40 @@ def scan(files: list[Path]) -> list[tuple[str, str, int]]:
     return sorted(out)
 
 
+PRIVATE_SABIT = re.compile(
+    r"^\s*(?:private|internal)\s+(?:const\s+)?val\s+(?:([A-Z][A-Z0-9_]{2,})|([a-z]\w{3,}))\s*[:=]",
+    re.M)
+
+
+def scan_private_sabitler(files: list[Path]) -> list[tuple[str, str, int]]:
+    """[g178 · 2026-12-08] Kullanılmayan `private const val` / `private val`.
+
+    Neden `olu-kod.py`'nin İÇİNDE: aynı işi yapan ikinci araç açmak K8'i
+    kırardı (bu depoda 5 kez yanlış pozitif bu yüzden çıktı).
+
+    Ölçüt bilinçli olarak DAR:
+      - yalnız `private`/`internal` (`public` API olabilir, silinemez)
+      - ad >= 4 karakter (kısa `x`, `i` gürültü)
+      - büyük harf sabitler (A-Z_) ya da camelCase ikisi de sayılır
+      - BÜYÜK HARFLİ adlar için yalnız tanım dosyasında arama yapılır
+        (global sabit adı başka dosyada da geçebilir → yanlış pozitif olurdu)
+    """
+    texts = {p: p.read_text(errors="ignore") for p in files}
+    out = []
+    for p, text in texts.items():
+        temiz = strip_comments(text)
+        for m in PRIVATE_SABIT.finditer(temiz):
+            ad = m.group(1) or m.group(2)
+            if not ad or len(ad) < 4:
+                continue
+            satir = temiz[: m.start()].count("\n") + 1
+            # Tanım satırını maskele, kalan geçişleri say.
+            kalan = temiz[:m.start()] + " " * (m.end() - m.start()) + temiz[m.end():]
+            if len(re.findall(r"\b" + re.escape(ad) + r"\b", kalan)) == 0:
+                out.append((str(p.relative_to(ROOT)), ad, satir))
+    return sorted(out)
+
+
 def new_in_last_commit(files: list[Path]) -> list[Path]:
     try:
         out = subprocess.run(
@@ -246,13 +280,18 @@ def main() -> int:
         return kendini_sina()
     files = new_in_last_commit(production_files()) if "--sadece-yeni" in sys.argv else production_files()
     rows = scan(files)
-    if not rows:
+    sabitler = scan_private_sabitler(files)          # [g178] genişletme
+    if not rows and not sabitler:
         print(f"olu-kod: {len(files)} dosyada çağrısız fonksiyon yok")
         return 0
     print(f"olu-kod: {len(rows)} fonksiyonun üretimde çağrısı yok (bilgi, kapı değil)")
     print("  not: metod referansı (::ad), trailing lambda (ad { }) ve @Composable sayılır")
     for path, name, line in rows:
         print(f"  · {path}:{line}  {name}()")
+    if sabitler:
+        print(f"olu-kod: {len(sabitler)} private sabit/değer kullanılmıyor")
+        for path, name, line in sabitler[:30]:
+            print(f"  · {path}:{line}  {name}")
     return 0
 
 

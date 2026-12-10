@@ -242,6 +242,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # 70; taban BÜYÜYEMEZ.
     # [g175] Modül grafiği: döngü ve katman ihlali. 6 döngü tabanda; yeni döngü
     # KIRMIZI (biri değişince ikisi derlenir).
+    # [g177] O(n²), sınırsız döngü, korumasız özyineleme. Compose desenleri
+    # (LaunchedEffect/pointerInput/withFrameNanos) MEŞRU — kırmızı yakmaz.
+    "algoritma": ([sys.executable, "scripts/ozel/algoritma-denetim.py"], True),
+    # [g176] Beş kök (REPO/JAVA/PAKET/TEST/SCRIPTS) + sert parents[N] yasağı.
+    "kok": ([sys.executable, "scripts/ozel/kok-denetim.py"], True),
     "iliski": ([sys.executable, "scripts/ozel/iliski-denetim.py"], True),
     "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
     # [g174] Sabitleyici envanteri: actions SHA, gradle sürüm, imza.

@@ -21,27 +21,9 @@
    ]
   },
   {
-   "title": "Paket K — Bağımlılık ve kök ailesi (2)",
+   "title": "Paket L — Ayıklama ve sıkılaştırma (1)",
    "kind": "main",
    "children": [
-    {
-     "title": "g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı",
-     "kind": "main"
-    },
-    {
-     "title": "g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği",
-     "kind": "main"
-    }
-   ]
-  },
-  {
-   "title": "Paket L — Ayıklama ve sıkılaştırma (2)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil",
-     "kind": "main"
-    },
     {
      "title": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
      "kind": "main"
@@ -59,5 +41,5 @@
    ]
   }
  ],
- "count": 7
+ "count": 4
 }

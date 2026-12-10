@@ -1,0 +1,26 @@
+{
+ "aciklama": "2026-12-08 oncesi kullanilmayan private sabit/deger. Taban BUYUYEMEZ.",
+ "sabitler": [
+  "src/android/app/src/main/java/com/openminis/app/data/repository/ChatRepository.kt:MESSAGE_TEXT_MAX_FULL",
+  "src/android/app/src/main/java/com/openminis/app/sandbox/RootfsManager.kt:PROOT_ASSET",
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/SpeakOffloadHandler.kt:androidApiLevel",
+  "src/android/app/src/main/java/com/openminis/app/service/AgentForegroundService.kt:CHANNEL_NAME",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatModels.kt:QUEUED_INTERRUPT_REMINDER_TEXT",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatModels.kt:SCHEDULED_RESUME_NUDGE_TEXT",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:TOOL_INPUT_CHUNK_RING_MAX",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:contextUsage",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:contextUsageHint",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:inProject",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:isDraftSession",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:memoryBinding",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:providerEditWatch",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:providerKeyWatch",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:retryLogReset",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt:sessionLoadedState",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt:HANDLE_TOUCH_SLOP_PX",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/StreamingMarkdownText.kt:COLD_PARSE_OFFMAIN_THRESHOLD_CHARS",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/TitlePromptLocale.kt:TITLE_GEN_SYSTEM_PROMPT",
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/share/ChatSharePreviewControls.kt:FORMAT_SWITCH_CLEARANCE",
+  "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt:LIST_PANE_WIDTH"
+ ]
+}

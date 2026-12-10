@@ -19,13 +19,10 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+260 satır daha — DURUM.json'da)_
+_(+263 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
-- g176 kok-denetim — kök sahipliği, derinlik, tek kök kuralı  · _(defterde açık)_
-- g177 algoritma-denetim — O(n²), sınırsız döngü, özyineleme derinliği  · _(defterde açık)_
-- g178 ayiklama — olu-kod'u genişlet (ayıklayıcı), ikinci araç değil  · _(defterde açık)_
 - g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver  · _(defterde açık)_
 - g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)  · _(defterde açık)_
 - g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)  · _(defterde açık)_
@@ -95,6 +92,13 @@ _(+2 satır daha — DURUM.json'da)_
 - Açık iş: 16 (4 paket: 5·5·4·2) (gorevler.json)
 - Tur planı: Tur 3 — 3 fast + 1 full derleme tahmini (CALISMA-KURALI-SIRALI.md)
 - Sürüm: 1.15-ozel.161 / 37241 (github release)
+- APK: 46021070 bayt (+49115 vs .148) (docs/ozel/apk-boyut.json)
+- Sağlık puanı: 67.9/100 (scripts/ozel/saglik.py)
+- Test sayısı: 7 137 @Test / 859 dosya (rg -c '@Test')
+- Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
+- En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
+_(+2 satır daha — DURUM.json'da)_
+
 ## Açık sorular (kullanıcıya)
 - PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
 - Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
