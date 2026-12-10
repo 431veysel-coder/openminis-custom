@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 160 dosya
+# Belgeler — 161 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -14,7 +14,7 @@
 | `docs/ozel/DENETIM-37099.md` | DENETİM — `37099` / düzeltme turu | `.17` paketi satır satır yeniden okundu. **Sekiz gerçek hata** bulundu; |
 | `docs/ozel/DENETIM-BASLIKLARI.md` | DENETİM BAŞLIKLARI — 13 eksen | Kullanıcının verdiği başlıklar: görev paylaşımı · kodlama · yazılım · güvenlik · |
 | `docs/ozel/DILIM-KAPISI.md` | DİLİM KAPISI — her dilim ayrı derlenir, ayrı rapor verir | Tek büyük derlemede 11 dilimin hatası tek log'a düşer ve birbirini maskeler. |
-| `docs/ozel/DURUM.md` | DURUM.md | _(+264 satır daha — DURUM.json'da)_ |
+| `docs/ozel/DURUM.md` | DURUM.md | _(+265 satır daha — DURUM.json'da)_ |
 | `docs/ozel/ENTEGRASYON-DURUMU.md` | MINIS X — entegrasyon durumu ve kullanıcı yüzeyi | `scripts/integration_audit.py` yalnız **bir** soruyu cevaplar: *üretim kodu bu |
 | `docs/ozel/HAFIZA-INDEX.md` | HAFIZA — giriş (tek okunacak dosya) | 1. Bu dosyayı oku. Başka bir şey okuma. |
 | `docs/ozel/HARITA.md` | HARİTA — Minis X | Bu dosya "ne, kim için, nasıl" sorusunun tek cevabı. Sayılar **ölçülmüş**; |
@@ -78,6 +78,7 @@
 | `docs/ozel/arsiv/ROTA-HARITASI.md` | ROTA HARİTASI — Minis Özel | Kural: yeni özellik için yeni `composable()` uydurma. Hub'a satır ekle. |
 | `docs/ozel/arsiv/SAGLAYICI-DUVARLARI.md` | SAĞLAYICI DUVARLARI — her örnek kendi hesabı | Bu doğrudur ve kasıtlıdır: |
 | `docs/ozel/arsiv/TOPLAMA-DEFTERI.md` | TOPLAMA DEFTERİ — hangi oturum ne üretti | Son güncelleme: 2026-11-18 · kaynak ağaç `/root/om` · **hiçbiri derlenmedi / push edilmedi** |
+| `docs/ozel/ayristirma/g105.md` | g105.md |  |
 | `docs/ozel/ayristirma/g129.md` | g129.md |  |
 | `docs/ozel/ayristirma/g133.md` | g133.md |  |
 | `docs/ozel/ayristirma/g140.md` | g140.md |  |

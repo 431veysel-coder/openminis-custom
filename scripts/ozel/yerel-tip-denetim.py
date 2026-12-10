@@ -134,7 +134,7 @@ def derle(dosyalar=None, out=None):
     out = out or (YEREL / "out")
     t0 = time.time()
     p = subprocess.run(
-        [KOTLINC, "-J-Xmx7g", "-nowarn", "-cp", sinif_yolu(),
+        [KOTLINC, "-J-Xmx3500m", "-nowarn", "-cp", sinif_yolu(),
          f"@{arg}", str(STUB / "R.kt"), str(STUB / "BuildConfig.kt"), "-d", str(out)],
         capture_output=True, text=True)
     ms = int((time.time() - t0) * 1000)

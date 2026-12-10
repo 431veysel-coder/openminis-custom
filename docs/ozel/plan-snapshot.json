@@ -1,16 +1,6 @@
 {
  "roots": [
   {
-   "title": "Paket D — Kalan borç (1)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket J — Kırılganlık ailesi (1)",
    "kind": "main",
    "children": [
@@ -31,5 +21,5 @@
    ]
   }
  ],
- "count": 3
+ "count": 2
 }

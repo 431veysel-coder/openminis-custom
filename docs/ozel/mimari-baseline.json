@@ -50,7 +50,7 @@
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatToolDetailUI.kt": 1681,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatUserMessageUI.kt": 807,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt": 17282,
- "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModelStore.kt": 825,
+ "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModelStore.kt": 824,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/HelperUi.kt": 1664,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt": 1730,
  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitSelection.kt": 1314,

@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T02:06:07Z",
+ "uretim": "2026-12-10T10:25:26Z",
  "kimlik": {
-  "surum": "1.15-ozel.196",
-  "versionCode": "37276",
+  "surum": "1.15-ozel.198",
+  "versionCode": "37278",
   "dal": "entegrasyon/urun-v2",
-  "head": "89bc6b23",
-  "commit_sayisi": "550",
+  "head": "e691dcbb",
+  "commit_sayisi": "551",
   "kirli": true,
-  "kirli_dosya": 14,
+  "kirli_dosya": 22,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7579,
-  "test_dosya": 868
+  "test": 7587,
+  "test_dosya": 869
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -650,6 +650,12 @@
    "baslik": "g104 Üye ayrıntı ekranı: jeton, görev, bağlam, geçmiş",
    "kaynak": "defter:g104",
    "kanit": "baglandi + test + yerel kapi + CI .167 yesil"
+  },
+  {
+   "id": "g105",
+   "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
+   "kaynak": "defter:g105",
+   "kanit": "data<>ui DONGUSU KIRILDI: SessionReleaseHub eklendi, SessionDeleter ui importu sifir, iliski 6->5 dongu. ComposerState (ui/chat/state, Android'siz) + 8 JUnit. hasText 3 yerde -> tek kaynak. Yeni tip hatasi 0."
   },
   {
    "id": "g106",
@@ -1573,11 +1579,6 @@
   }
  ],
  "siradaki": [
-  {
-   "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
-   "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
   {
    "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
    "kaynak": "defter:g186",

@@ -7985,7 +7985,10 @@ fun ChatScreen(
                         // valid message — mirrors iOS where !attachments.isEmpty
                         // satisfies the composer's send guard. Without this an
                         // image-only "look at this" send is impossible.
-                        val hasText = inputText.isNotBlank()
+                        // [g105] Gönder kararı TEK kaynaktan (hasText 3 yerde hesaplanıyordu).
+                        val composerState = com.openminis.app.ui.chat.state.ComposerState(
+                            inputText, attachments.size, isStreaming, providerReady = true)
+                        val hasText = composerState.hasText
                         // [T-voice-send-waits-for-asr] Voice mode has captured
                         // speech that is not text yet. Send must be tappable
                         // then — tapping it is how the user says "I'm done" —

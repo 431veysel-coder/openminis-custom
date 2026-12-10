@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModelStoreOwner
  */
 object ChatViewModelStore {
 
+    init { ChatStoreReleaseBinding.install() }
     private const val TAG = "ChatVMStore"
 
     /**
@@ -25,9 +26,7 @@ object ChatViewModelStore {
      */
     private val stores = LinkedHashMap<String, ViewModelStore>()
 
-    /**
-     * [T-android-vm-store-leak] How many chat sessions keep a live
-     * ChatViewModel at once.
+    /** [T-android-vm-store-leak] Kaç sohbet aynı anda canlı ChatViewModel tutar.
      *
      * This cache had no bound and only one eviction path — [release], called
      * solely from SessionDeleter, i.e. when the user DELETES a session. Merely

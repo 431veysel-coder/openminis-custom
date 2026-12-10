@@ -6,7 +6,6 @@ import com.openminis.app.data.repository.ChatRepository
 import com.openminis.app.debug.HeadlessChatRunner
 import com.openminis.app.logging.AppLogger
 import com.openminis.app.service.SessionBadgeStore
-import com.openminis.app.ui.chat.ChatViewModelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -79,9 +78,11 @@ object SessionDeleter {
                     .disableAllCreatedBy(id, "session-deleted:$reason")
             }
             runCatching { HeadlessChatRunner.cancel(context, id) }
-            // 2. Drop the live ViewModel (cancels its scope) — on Main, it owns
-            //    a ViewModelStore.
-            withContext(Dispatchers.Main) { ChatViewModelStore.release(id) }
+            // 2. [g105] Canlı ViewModel'i bırak — ama veri katmanı UI'ı TANIMAZ.
+            //    Olay yayınlanır; UI katmanı kendi Store'unu bırakır
+            //    (SessionReleaseHub → ChatViewModelStore.release). data→ui
+            //    döngüsü bu satırla kapandı.
+            SessionReleaseHub.notifyReleased(id)
             HeadlessChatRunner.forget(id)
             // 3. DB rows. deleteSessionOnly is the non-cascading primitive; the
             //    cascade is this loop, which already walked the subtree.
