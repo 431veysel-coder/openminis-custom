@@ -22,7 +22,8 @@
 _(+267 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-_(yok)_
+- p5 sohbet ekranindan saglayici kurulumuna yol yok — onboarding 'Atla' sonrasi ci  · _(defterde açık)_
+- p6 124 instrumented test bu cihazda kosamiyor — sistem bellek yetersizliginden o  · _(defterde açık)_
 
 ## Yapılıyor
 _(yok)_

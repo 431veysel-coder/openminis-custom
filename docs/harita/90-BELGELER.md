@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 161 dosya
+# Belgeler — 162 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -162,6 +162,7 @@
 | `docs/ozel/sozlesmeler/Z-Zaman.md` | Z · Zaman sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/rapor/F-sozlesme-37091.md` | F-sozlesme-37091 |  |
 | `docs/ozel/sozlesmeler/rapor/G-h96.md` | G-h96 |  |
+| `docs/ozel/yayin-notu/v1.15-ozel.199.md` | v1.15-ozel.199.md | Bu bir **altyapı sürümü**. Kullanıcıya görünen yeni özellik yok, düzeltilen |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

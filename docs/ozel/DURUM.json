@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T16:14:19Z",
+ "uretim": "2026-12-10T18:42:15Z",
  "kimlik": {
   "surum": "1.15-ozel.199",
   "versionCode": "37279",
   "dal": "entegrasyon/urun-v2",
-  "head": "938bc7b1",
-  "commit_sayisi": "554",
+  "head": "938886cb",
+  "commit_sayisi": "558",
   "kirli": true,
-  "kirli_dosya": 6,
+  "kirli_dosya": 2,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7587,
@@ -1590,7 +1590,18 @@
    "kanit": ".101 CI yeşil"
   }
  ],
- "siradaki": [],
+ "siradaki": [
+  {
+   "baslik": "p5 sohbet ekranindan saglayici kurulumuna yol yok — onboarding 'Atla' sonrasi cikmaz",
+   "kaynak": "defter:p5",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p6 124 instrumented test bu cihazda kosamiyor — sistem bellek yetersizliginden olduruyor",
+   "kaynak": "defter:p6",
+   "neden": "defterde açık"
+  }
+ ],
  "yapiliyor": [],
  "yapilmadi": [
   {
