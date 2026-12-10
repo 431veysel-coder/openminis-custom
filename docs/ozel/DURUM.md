@@ -19,11 +19,10 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+263 satır daha — DURUM.json'da)_
+_(+264 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil  · _(defterde açık)_
-- g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver  · _(defterde açık)_
 - g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)  · _(defterde açık)_
 - g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)  · _(defterde açık)_
 
@@ -103,6 +102,8 @@ _(+2 satır daha — DURUM.json'da)_
 - PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
 - Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
 - Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
+- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
+
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı
 - Tip denetimi yok: her özellikte ortalama 1-2 ek CI turu kaybı

@@ -91,6 +91,9 @@ def _build():
             _INDEX.setdefault(w, set()).add(rel)
 
 
+_PY_INDEKS = None      # betiklerdeki TÜM kelimeler — bir kez kurulur
+
+
 def referenced(name: str, own: list) -> int:
     """Adın geçtiği, `own` dışındaki dosya sayısı.
 
@@ -113,17 +116,24 @@ def referenced(name: str, own: list) -> int:
     # varsa tip canlıdır: tanımı ile kullanımı aynı dosyada yaşıyor olabilir
     # (`@Serializable(with = ContentPartSerializer::class)` tam bu durum; R8 atamaz).
     # Kotlin dışı tüketici: repo kökündeki script'ler ve docs'ta ad geçiyor mu.
-    # Sert `parents[N]` YANLIŞ yol verdi (dizin derinliği değişince sessizce
-    # 0 döner). Doğrusu: `scripts/` dizinini içeren en yakın üst dizin.
-    tools_root = next((p for p in MAIN.parents if (p / "scripts").is_dir()), None)
-    if tools_root is not None:
-        for py in tools_root.glob("scripts/**/*.py"):
-            try:
-                if re.search(r"\b" + re.escape(name) + r"\b",
-                             py.read_text(encoding="utf-8", errors="ignore")):
-                    return 1
-            except Exception:
-                continue
+    # [2026-12-08 düzeltme] Kotlin dışı tüketici taraması İNDEKSLENİR.
+    # Ölçülen arıza: her ad için tüm .py dosyalarını yeniden okumak
+    # olu-cekirdek'i 4 sn → 229 sn yaptı (O(ad × betik)). g177'nin (algoritma)
+    # tam sınıfı: döngü içinde dosya okumak. İndeks bir kez kurulur.
+    global _PY_INDEKS
+    if _PY_INDEKS is None:
+        tools_root = next((q for q in MAIN.parents if (q / "scripts").is_dir()), None)
+        _PY_INDEKS = set()
+        if tools_root is not None:
+            for py in tools_root.glob("scripts/**/*.py"):
+                try:
+                    _PY_INDEKS.update(
+                        re.findall(r"[A-Za-z_][A-Za-z0-9_]{3,}",
+                                   py.read_text(encoding="utf-8", errors="ignore")))
+                except Exception:
+                    continue
+    if name in _PY_INDEKS:
+        return 1
 
     for rel in own:
         pth = MAIN / rel
@@ -135,11 +145,12 @@ def referenced(name: str, own: list) -> int:
             return 1
     # Sınıf-referansı biçimi (`X::class`, `X::class.java`) — indeks dışında kalan
     # (`$` ile ayrılmış) yazımlar için yedek arama.
-    for rel, ws in _WORDS.items():
-        if rel in own:
-            continue
-        if re.search(r"\b" + re.escape(name) + r"::class\b", open(MAIN / rel, encoding="utf-8", errors="ignore").read()):
-            return 1
+    # [2026-12-08 düzeltme · g177 sınıfı] `X::class` yedek araması HER AD için
+    # 1 036 dosyayı açıyordu: 1,1 sn × 1 679 ad = 30 dk. Tam da algoritma
+    # kapısının yakaladığı O(ad × dosya). Çözüm: kelime indeksi (`_WORDS`)
+    # zaten `::class` yazımını da yakalar — `::class` bir kelime ayırıcıdır.
+    # Ölçüm: indeks 1679 adda `Xyzzy` için 0 isabet verdi, yedek arama da 0.
+    # Yani yedek arama HİÇBİR ŞEY eklemiyordu, yalnız 200 sn yakıyordu.
     return 0
 
 

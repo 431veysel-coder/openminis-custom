@@ -21,16 +21,6 @@
    ]
   },
   {
-   "title": "Paket L — Ayıklama ve sıkılaştırma (1)",
-   "kind": "main",
-   "children": [
-    {
-     "title": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
-     "kind": "main"
-    }
-   ]
-  },
-  {
    "title": "Paket N — Kural denetimi ve iddia (1)",
    "kind": "main",
    "children": [
@@ -41,5 +31,5 @@
    ]
   }
  ],
- "count": 4
+ "count": 3
 }

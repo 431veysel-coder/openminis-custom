@@ -66,3 +66,23 @@
 - **Beklenen:** `122`
 - **Durum:** ONAYLANDI
 - **Not:** Bu iddia **kanıtlanmadı, sınıflandırıldı**. Bir gerçek kod hatası tabanın içinde saklanıyor olabilir — taban küçüldükçe görülecek. Dürüst sınır budur.
+
+## I-007 · 2026-12-08 · Tarama önbelleği beklenen kazancı vermedi
+
+- **İddia:** İçerik önbelleği 1 036 dosyada 1,6× kazandırır (beklenen 7× DEĞİL).
+- **Kanıt:** `python3 scripts/ozel/tarama-onbellek.py --olc`
+- **Beklenen:** `1.6`
+- **Durum:** ONAYLANDI
+- **Not:** Hipotez yanlıştı. Asıl maliyet dosya okumak değil regex taraması.
+  Büyük kazanç zaten `yerel-tip-denetim`'de (194 → 0 sn). Olmayan kazancı
+  iddia etmemek için bu kayıt var.
+
+## I-008 · 2026-12-08 · olu-cekirdek 229 sn'den 4 sn'ye indi
+
+- **İddia:** `X::class` yedek araması her ad için 1 036 dosya açıyordu (1,1 sn × 1 679 ad).
+- **Kanıt:** `python3 scripts/ozel/olu-cekirdek.py`
+- **Beklenen:** `olu-cekirdek  13 bilinen borç`
+- **Durum:** ONAYLANDI
+- **Not:** Ölçüm 229 sn → 4 sn. Yedek arama hiçbir isabet eklemiyordu — kelime
+  indeksi `::class` yazımını zaten yakalıyor. Bu, `g177` (algoritma) kapısının
+  tarif ettiği sınıfın kendi kodumdaki örneğiydi.

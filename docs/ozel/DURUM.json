@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T00:57:44Z",
+ "uretim": "2026-12-10T02:06:07Z",
  "kimlik": {
-  "surum": "1.15-ozel.195",
-  "versionCode": "37275",
+  "surum": "1.15-ozel.196",
+  "versionCode": "37276",
   "dal": "entegrasyon/urun-v2",
-  "head": "cb032940",
-  "commit_sayisi": "549",
+  "head": "89bc6b23",
+  "commit_sayisi": "550",
   "kirli": true,
-  "kirli_dosya": 13,
+  "kirli_dosya": 14,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7579,
@@ -1042,6 +1042,12 @@
    "kanit": "karar-denetim.py (K12'nin kapisi): 18 kararda Dogrulama eksik -> taban (uydurma kanit K3'u ciger); taban BUYUYEMEZ"
   },
   {
+   "id": "g180",
+   "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
+   "kaynak": "defter:g180",
+   "kanit": "tarama-onbellek.py: 4 senaryo. OLCUM: soguk 1.17sn, sicak 0.71sn -> 1.6x. HIPOTEZ YANLIS: asil maliyet regex, okuma degil. Buyuk kazanc yerel-tip-denetim'de (194->0sn)."
+  },
+  {
    "id": "g181",
    "baslik": "g181 durum-panosu — renk kodlu tek sayfa: KIRMIZI hata / TURUNCU yarim / YESIL OK",
    "kaynak": "defter:g181",
@@ -1570,11 +1576,6 @@
   {
    "baslik": "g105 ChatViewModel bölme (22 001 satır) — GERÇEK bölme, çekirdek değil",
    "kaynak": "defter:g105",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g180 yerel-tarama — gerçek tarama: dosyayı yeniden oku değil, özetten karar ver",
-   "kaynak": "defter:g180",
    "neden": "defterde açık"
   },
   {

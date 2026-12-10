@@ -246,6 +246,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # (LaunchedEffect/pointerInput/withFrameNanos) MEŞRU — kırmızı yakmaz.
     "algoritma": ([sys.executable, "scripts/ozel/algoritma-denetim.py"], True),
     # [g176] Beş kök (REPO/JAVA/PAKET/TEST/SCRIPTS) + sert parents[N] yasağı.
+    # [g180] Tarama önbelleği: mtime+boyut anahtarlı. ÖLÇÜM: 1,6× (beklenen 7×
+    # değil — asıl maliyet regex). Araç doğru, beklenti düzeltildi.
+    "tarama": ([sys.executable, "scripts/ozel/tarama-onbellek.py", "--olc"], False),
     "kok": ([sys.executable, "scripts/ozel/kok-denetim.py"], True),
     "iliski": ([sys.executable, "scripts/ozel/iliski-denetim.py"], True),
     "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
