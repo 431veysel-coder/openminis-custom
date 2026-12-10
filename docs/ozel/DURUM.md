@@ -19,11 +19,17 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+267 satır daha — DURUM.json'da)_
+_(+269 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - p5 sohbet ekranindan saglayici kurulumuna yol yok — onboarding 'Atla' sonrasi ci  · _(defterde açık)_
 - p6 124 instrumented test bu cihazda kosamiyor — sistem bellek yetersizliginden o  · _(defterde açık)_
+- p9 uye karnesi GECMISI — kosular arasi birlestirme (E1)  · _(defterde açık)_
+- p10 HANDOFF/FANOUT karnesi — varsayilan modda gorunurluk (E2)  · _(defterde açık)_
+- p11 uye ekleminden eylem — duraklat/arsivle/model (E3)  · _(defterde açık)_
+- p12 hedef <-> ekip bagi — olcutler kosuya girsin (E4)  · _(defterde açık)_
+- p13 uye bazli butce (E5)  · _(defterde açık)_
+- p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)  · _(defterde açık)_
 
 ## Yapılıyor
 _(yok)_
@@ -96,12 +102,6 @@ _(+2 satır daha — DURUM.json'da)_
 - Kapı kapsamı: %100 (22/22 kapı CI'da) (saglik.py)
 - En büyük kaynak dosya: ChatViewModel.kt 22 001 satır (saglik.py)
 _(+2 satır daha — DURUM.json'da)_
-
-## Açık sorular (kullanıcıya)
-- PIPELINE modunun varsayılan sırası: araştırma → plan → kod → test → rapor. Onaylıyor musun?
-- Ekip koşu kayıtları + panolar yedeğe (yedek.py) girsin mi?
-- Üye ayrıntı ekranında 14 sekme mi, 5 sekme + 'gelişmiş' mi?
-- ChatViewModel bölme bu hafta mı, yoksa ekip işleri bittikten sonra mı?
 
 ## Riskler
 - Tek cihaz: shared/ belgeleri ve koşu kayıtları yalnız burada; cihaz kaybı = geçmiş kaybı

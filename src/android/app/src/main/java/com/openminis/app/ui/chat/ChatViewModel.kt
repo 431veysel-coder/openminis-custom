@@ -1,5 +1,13 @@
 package com.openminis.app.ui.chat
 
+// allow-touch: 2026-12-10
+// NEDEN: p7 — koşu-sonu kenarında `PostRunCompact.decide` çağrısı (görev sonrası
+//   bağlam temizliği). Kural data/PostRunCompact.kt'de; burada 15 satırlık kablolama.
+// DAYANAK: tek "koşu bitti" kenarı (isStreaming düşüşü) — 10 ayrı
+//   `_isStreaming.value = false` noktası yerine buradan geçiliyor.
+// DOĞRULAMA: yerel-tip-denetim 122 dosya / 496 hata / YENİ 0 (117 sn).
+// SINIR: yalnız ekleme; mevcut satır silinmedi, akış değişmedi (ayar varsayılan kapalı).
+
 import android.content.Context
 import android.net.Uri
 import android.util.Log
@@ -6661,6 +6669,25 @@ class ChatViewModel(
                 // çevirir ve "değişmez bağlam" kuralını anlamsızlaştırır.
                 maybeAutoHandoff()
                 maybeAutoResumePartialDrop()
+                // [p7] Görev bitti — uzun koşudan sonra bağlam temizliği.
+                // Kural `PostRunCompact`'ta (Android'siz, testli); burada yalnız
+                // karar verilip mevcut otomatik sıkıştırma yoluna devrediliyor.
+                // Ayar kapalıysa hiçbir şey olmaz (varsayılan kapalı).
+                if (com.openminis.app.data.PostRunCompactPrefs.isEnabled()) {
+                    val v = com.openminis.app.data.ContextSettings.load(context)
+                    val win = effectiveContextWindowTokens() ?: 0
+                    val d = com.openminis.app.data.PostRunCompact.decide(
+                        usedTokens = _lastTurnContextTokens.value,
+                        windowTokens = win,
+                        reserve = v.reserveTokens,
+                        turns = _messages.value.count {
+                            it.role == "user"
+                        },
+                        trimF = v.trimF(),
+                    )
+                    AppLogger.info(TAG, "[PostRun] ${d.name} — ${d.why}")
+                    if (com.openminis.app.data.PostRunCompact.shouldRun(d)) maybeAutoHandoff()
+                }
             }
         }
         // [T-android-thinking-row-follows-run] Same edge, for the thinking

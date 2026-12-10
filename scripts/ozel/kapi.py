@@ -5,8 +5,8 @@
 # NEDEN: bu turda 6 yeni kapı kaydı eklendi (bolge, dokunulmaz, degisim, uzanti,
 #   yol, eksen). Tek kayıt noktası bu dosyadır; her yeni kapı buraya 1 satır yazar.
 # DAYANAK: her tur `tur.py tamam` ile commit edildi; CI koşuları YEŞİL
-#   (48140643177 · 48214027507 · 48525092725).
-# DOĞRULAMA: 46 → 52 → 60 → 69 → 71 kapı ölçüldü, hiçbir mevcut kapı bozulmadı.
+#   (48140643177 · 48214027507 · 48525092725 · 48636487791).
+# DOĞRULAMA: 46 → 52 → 60 → 69 → 71 → 72 kapı; bakim kapısı 4/4 senaryo.
 #   g186 (kilitli-akis) ve g196 (action-sha) kayıtları: ikisi de --kendini-sina
 #   4/4 senaryo geçiyor.
 # SINIR: yalnız KAYIT SATIRI eklemeyi kapsar. Mevcut bir kapının eşiğini/kuralını
@@ -157,6 +157,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # ardışık altyapı bütçesi (uydurmaya değil, görünür işe zorlar).
     # [2026-12-10 · p3] İlk açılış + "neden çalışmıyor": .22 sınıfı (blockerHint
     # tüketicisi yok) ve providerReady sabit geçişini yakalar.
+    # [p8] Bakım yolu: ölü satır (tanımsız rota) ve tüketicisiz kural (.22) yakalar.
+    "bakim": ([sys.executable, "scripts/ozel/bakim-denetim.py"], True),
     "kesif": ([sys.executable, "scripts/ozel/kesif-denetim.py"], True),
     "yayin-notu": ([sys.executable, "scripts/ozel/yayin-notu.py"], True),
     "yayin": ([sys.executable, "scripts/ozel/yayin-denetim.py"], True),

@@ -267,6 +267,9 @@ object Routes {
     const val LOGCAT = "logcat"
     const val SOUL_EDITOR = "soul_editor"
     const val CONTEXT_THRESHOLDS = "context_thresholds"
+
+    /** [p8 · 2026-12-10] Bağlam/hafıza/dosya/klasör — tek sıralı yol. */
+    const val MAINTENANCE_PATH = "maintenance_path"
     const val USAGE_ATTR = "usage_attr"
     const val LIFECYCLE_HOOKS = "lifecycle_hooks"
 
@@ -984,6 +987,7 @@ fun AppNavigation(
                 onDurumClick = { navController.safeNavigate(Routes.DURUM) },
                 onUsageAttributionClick = { navController.safeNavigate(Routes.USAGE_ATTR) },
                 onContextThresholdsClick = { navController.safeNavigate(Routes.CONTEXT_THRESHOLDS) },
+                onMaintenancePathClick = { navController.safeNavigate(Routes.MAINTENANCE_PATH) },
                 onMountedFoldersClick = { navController.safeNavigate(Routes.MOUNTED_FOLDERS) },
                 onSharedFoldersClick = { navController.safeNavigate(Routes.SHARED_FOLDERS) },
             )
@@ -2032,6 +2036,18 @@ fun AppNavigation(
         composable(Routes.CONTEXT_THRESHOLDS) {
             com.openminis.app.ui.settings.ContextThresholdsScreen(
                 onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        // [p8] Bakım yolu — var olan ayar ekranlarını sıraya dizer.
+        composable(Routes.MAINTENANCE_PATH) {
+            com.openminis.app.ui.settings.MaintenancePathScreen(
+                onBack = { navController.safePopBackStack() },
+                onContextThresholds = { navController.navigate(Routes.CONTEXT_THRESHOLDS) },
+                onMemory = { navController.navigate(Routes.MEMORY) },
+                onSharedFolders = { navController.navigate(Routes.SHARED_FOLDERS) },
+                onMountedFolders = { navController.navigate(Routes.MOUNTED_FOLDERS) },
+                onStorage = { navController.navigate(Routes.STORAGE) },
             )
         }
 

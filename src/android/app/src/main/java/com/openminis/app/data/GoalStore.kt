@@ -71,6 +71,20 @@ object GoalStore {
         return apply(c, Goal.resume(g, nowMs))
     }
 
+    /** [p9] Ölçüt ekle — doğrulama `Goal.addTarget`'ta (tek kaynak). */
+    fun addTarget(c: Context, text: String, nowMs: Long = System.currentTimeMillis()): String? {
+        ensureLoaded(c)
+        val g = _goal.value ?: return "hedef yok"
+        return apply(c, Goal.addTarget(g.copy(updatedAtMs = nowMs), text))
+    }
+
+    /** [p9] Ölçütü işaretle/kaldır. */
+    fun toggleTarget(c: Context, index: Int, nowMs: Long = System.currentTimeMillis()): String? {
+        ensureLoaded(c)
+        val g = _goal.value ?: return "hedef yok"
+        return apply(c, Goal.toggleTarget(g.copy(updatedAtMs = nowMs), index))
+    }
+
     fun done(c: Context, proof: String, nowMs: Long = System.currentTimeMillis()): String? {
         val g = _goal.value ?: return "hedef yok"
         return apply(c, Goal.done(g, proof, nowMs))

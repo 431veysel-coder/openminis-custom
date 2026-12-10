@@ -52,6 +52,7 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.PieChart
+import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Settings
@@ -136,6 +137,8 @@ fun SettingsScreen(
     /** [g61/g30 · 2026-12-06] Jeton atfı ve bağlam eşikleri. */
     onUsageAttributionClick: () -> Unit = {},
     onContextThresholdsClick: () -> Unit = {},
+    /** [p8] Bakım yolu: bağlam+hafıza+dosya+klasör tek sırada. */
+    onMaintenancePathClick: () -> Unit = {},
     onAppearanceClick: () -> Unit = {},
     onLogsClick: () -> Unit = {},
     // T219-2: Mount External Folders entry. Default no-op for any caller
@@ -228,6 +231,14 @@ fun SettingsScreen(
                     title = stringResource(R.string.ctx_title),
                     subtitle = stringResource(R.string.ctx_intro),
                     onClick = onContextThresholdsClick,
+                    showDivider = true,
+                )
+                SettingsItem(
+                    icon = Icons.Outlined.Build,
+                    iconColor = Color(0xFF007AFF),
+                    title = "Bakım yolu",
+                    subtitle = "bağlam · hafıza · dosya · klasör",
+                    onClick = onMaintenancePathClick,
                     showDivider = false,
                 )
             }
@@ -256,23 +267,14 @@ fun SettingsScreen(
             }
 
             // -- Agent Runtime --
-            // [T-android-settings-runtime-order] Row order matches iOS
-            // (ContentView.swift, Section "Agent Runtime"): Agent Tools, Sub
-            // Agents, Skills, Soul, Memory, MCP, Environment Variables.
-            //
-            // The order is not alphabetical or historical — it runs from what
-            // the agent may DO (tools, and who it may hand work to) to what it
-            // is made OF (skills, identity, memory) and finally to what it
-            // connects to (MCP, env). Android had grown its own order simply by
-            // appending each row as it landed, which put the two capability
-            // switches in the middle of the identity rows.
+            // [T-android-settings-runtime-order] Sıra iOS ile aynı: ne YAPABİLİR
+            // (araçlar, alt ajanlar) → neyden OLUŞUR (beceriler, kimlik, hafıza) →
+            // neye BAĞLANIR (MCP, env). Alfabetik değil: Android eskiden satırları
+            // geldikçe eklediği için iki yetenek anahtarı kimlik satırlarının ortasındaydı.
             SettingsSection(title = stringResource(R.string.settings_section_agent_runtime)) {
-                // [MINIS-OZEL] Translation first: it is the one setting a user
-                // looks for after reading a thinking block they could not
-                // understand, and it was previously nowhere.
-                // [MINIS-OZEL] Live tasks sits first: it is the answer to
-                // "is something still running", which is asked before any
-                // configuration change.
+                // [MINIS-OZEL] Live tasks first: "is something still running" is
+                // asked before any configuration change. Translation next: it is
+                // what a user looks for after reading a block they could not follow.
                 if (on(OzelFeatures.Feature.LIVE_TASKS)) {
                     SettingsItem(
                         icon = Icons.Outlined.Schedule,
@@ -635,7 +637,6 @@ private fun buildBugReportUrl(): String {
 
         <!-- Briefly describe the issue you encountered -->
 
-
         ## 📱 Basic Information
 
         | Field | Value |
@@ -658,7 +659,6 @@ private fun buildBugReportUrl(): String {
         ```
 
         ## ✅ Expected Behavior
-
 
 
         ## 🗂️ Additional Information
@@ -685,7 +685,6 @@ private fun buildBugReportUrl(): String {
 private fun buildFeedbackMailto(): String {
     val body = """
         Please describe your feedback:
-
 
         ---
         App Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})

@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T19:30:58Z",
+ "uretim": "2026-12-10T22:22:38Z",
  "kimlik": {
   "surum": "1.15-ozel.200",
   "versionCode": "37280",
   "dal": "entegrasyon/urun-v2",
-  "head": "b583c6ff",
-  "commit_sayisi": "560",
+  "head": "e7853704",
+  "commit_sayisi": "561",
   "kirli": true,
-  "kirli_dosya": 3,
+  "kirli_dosya": 15,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7587,
-  "test_dosya": 869
+  "test": 7604,
+  "test_dosya": 871
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -1150,6 +1150,18 @@
    "kanit": "action-sha.py: 50/50 SHA40 cozuldu (GitHub API), 0 atlandi. sabitleyici taban BOSALTILDI. 4 senaryo."
   },
   {
+   "id": "p7",
+   "baslik": "p7 gorev sonrasi baglam temizligi (PostRunCompact + ayar)",
+   "kaynak": "defter:p7",
+   "kanit": "PostRunCompact 7 JUnit + GoalTargets 10 JUnit; bakim-denetim 4/4; yerel tip 122/496/YENI 0; Bakim Yolu rotasi 5/103 tanim"
+  },
+  {
+   "id": "p8",
+   "baslik": "p8 Bakim Yolu ekrani — baglam/hafiza/dosya/klasor tek sirada",
+   "kaynak": "defter:p8",
+   "kanit": "PostRunCompact 7 JUnit + GoalTargets 10 JUnit; bakim-denetim 4/4; yerel tip 122/496/YENI 0; Bakim Yolu rotasi 5/103 tanim"
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1599,6 +1611,36 @@
   {
    "baslik": "p6 124 instrumented test bu cihazda kosamiyor — sistem bellek yetersizliginden olduruyor",
    "kaynak": "defter:p6",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p9 uye karnesi GECMISI — kosular arasi birlestirme (E1)",
+   "kaynak": "defter:p9",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p10 HANDOFF/FANOUT karnesi — varsayilan modda gorunurluk (E2)",
+   "kaynak": "defter:p10",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p11 uye ekleminden eylem — duraklat/arsivle/model (E3)",
+   "kaynak": "defter:p11",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p12 hedef <-> ekip bagi — olcutler kosuya girsin (E4)",
+   "kaynak": "defter:p12",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p13 uye bazli butce (E5)",
+   "kaynak": "defter:p13",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)",
+   "kaynak": "defter:p14",
    "neden": "defterde açık"
   }
  ],

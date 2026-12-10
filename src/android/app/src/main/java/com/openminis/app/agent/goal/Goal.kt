@@ -32,6 +32,28 @@ object Goal {
 
     enum class State { ACTIVE, PAUSED, DONE, ABANDONED }
 
+    /**
+     * [2026-12-10 · p9] **Hedef ölçütü** — hedefin "bitti" sayılma koşulu.
+     *
+     * ## Ölçülen arıza
+     *
+     * Hedef tek cümleydi ("sürümü çıkar") ve `promptLine` modele yalnız o
+     * cümleyi veriyordu. Model kendi kendine "bitirdim" diyebiliyordu; denetim
+     * yoktu. `done()` kanıt istiyor ama **kanıtın neye göre** olduğunu
+     * bilmiyordu — serbest metin.
+     *
+     * Ölçüt, hedefin içinde yaşar: en çok [MAX_TARGETS] tane, her biri tek
+     * satır, işaretlenebilir. `promptLine` ölçütleri de modele taşır; böylece
+     * "HEDEF: X" yerine "HEDEF: X — ölçütler: a [ ], b [x]" gider.
+     *
+     * Dürüstlük: işaretlenmemiş ölçüt "yapılmadı" değil, "henüz kanıtlanmadı".
+     * Cümle bunu söyler (`chip` ✓ yerine 2/5 yazar).
+     */
+    data class Target(val text: String, val met: Boolean = false)
+
+    /** Ölçüt tavanı — 5'ten fazlası çipte okunmaz, modele de gürültü olur. */
+    const val MAX_TARGETS = 5
+
     data class Item(
         val text: String,
         val state: State = State.ACTIVE,
@@ -41,16 +63,26 @@ object Goal {
         val note: String = "",
         /** Duraklatma sayısı — "çok duraklatıldı" sinyali. */
         val pauses: Int = 0,
+        /** [p9] Ölçütler — boş liste "ölçüt yok", sıfır değil. */
+        val targets: List<Target> = emptyList(),
     ) {
         val active: Boolean get() = state == State.ACTIVE
         val open: Boolean get() = state == State.ACTIVE || state == State.PAUSED
 
+        /** Ölçüt özeti: "2/5". Ölçüt yoksa boş — "0/0" yazmak yanıltıcı. */
+        fun targetProgress(): String =
+            if (targets.isEmpty()) "" else "${targets.count { it.met }}/${targets.size}"
+
         /** Tek satır çip metni. */
-        fun chip(): String = when (state) {
-            State.ACTIVE -> "🎯 ${text.take(40)}"
-            State.PAUSED -> "⏸ ${text.take(40)}"
-            State.DONE -> "✓ ${text.take(40)}"
-            State.ABANDONED -> "✕ ${text.take(40)}"
+        fun chip(): String {
+            val p = targetProgress()
+            val s = if (p.isEmpty()) "" else " ($p)"
+            return when (state) {
+                State.ACTIVE -> "🎯 ${text.take(40)}$s"
+                State.PAUSED -> "⏸ ${text.take(40)}$s"
+                State.DONE -> "✓ ${text.take(40)}"
+                State.ABANDONED -> "✕ ${text.take(40)}"
+            }
         }
     }
 
@@ -103,9 +135,48 @@ object Goal {
      */
     fun promptLine(g: Item?): String? = when {
         g == null -> null
-        g.state == State.ACTIVE -> "HEDEF: ${g.text}"
-        g.state == State.PAUSED -> "HEDEF (duraklatıldı): ${g.text}"
+        g.state == State.ACTIVE -> "HEDEF: ${g.text}" + targetBlock(g)
+        g.state == State.PAUSED -> "HEDEF (duraklatıldı): ${g.text}" + targetBlock(g)
         else -> null
+    }
+
+    /**
+     * [p9] Ölçütler modele bu blokla gider. Ölçüt yoksa boş dize — sahte
+     * "ölçütler: yok" satırı istem şişirir.
+     *
+     * `[x]` = kullanıcı kanıtladı, `[ ]` = henüz kanıtlanmadı. Model bunu
+     * "yapılacaklar" değil **kabul koşulu** olarak okur.
+     */
+    fun targetBlock(g: Item): String {
+        if (g.targets.isEmpty()) return ""
+        val satir = g.targets.joinToString("; ") {
+            "${if (it.met) "[x]" else "[ ]"} ${it.text}"
+        }
+        return " — kabul ölçütleri: $satir"
+    }
+
+    /**
+     * Ölçüt ekle. Boş/çok uzun/tavan aşımı reddedilir; aynı metin ikinci kez
+     * eklenmez (çipte iki özdeş satır kafa karıştırır).
+     */
+    fun addTarget(g: Item, text: String): Result {
+        val t = text.trim()
+        if (t.isEmpty()) return Result.Rejected("ölçüt boş olamaz")
+        if (t.length > 120) return Result.Rejected("ölçüt çok uzun (${t.length} > 120)")
+        if (g.targets.size >= MAX_TARGETS) return Result.Rejected("en çok $MAX_TARGETS ölçüt")
+        if (g.targets.any { it.text.equals(t, ignoreCase = true) }) {
+            return Result.Rejected("bu ölçüt zaten var")
+        }
+        return Result.Ok(g.copy(targets = g.targets + Target(t)))
+    }
+
+    /** Ölçütü işaretle/kaldır. Sıra korunur — kullanıcı yazdığı sırayı görür. */
+    fun toggleTarget(g: Item, index: Int): Result {
+        if (index !in g.targets.indices) return Result.Rejected("ölçüt yok: $index")
+        val yeni = g.targets.toMutableList()
+        val t = yeni[index]
+        yeni[index] = t.copy(met = !t.met)
+        return Result.Ok(g.copy(targets = yeni))
     }
 
     // ── kalıcılık ─────────────────────────────────────────────────────────

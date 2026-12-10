@@ -13,7 +13,37 @@
      "kind": "main"
     }
    ]
+  },
+  {
+   "title": "Paket Q — Ekip ve Konsey (6)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "p9 uye karnesi GECMISI — kosular arasi birlestirme (E1)",
+     "kind": "main"
+    },
+    {
+     "title": "p10 HANDOFF/FANOUT karnesi — varsayilan modda gorunurluk (E2)",
+     "kind": "main"
+    },
+    {
+     "title": "p11 uye ekleminden eylem — duraklat/arsivle/model (E3)",
+     "kind": "main"
+    },
+    {
+     "title": "p12 hedef <-> ekip bagi — olcutler kosuya girsin (E4)",
+     "kind": "main"
+    },
+    {
+     "title": "p13 uye bazli butce (E5)",
+     "kind": "main"
+    },
+    {
+     "title": "p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)",
+     "kind": "main"
+    }
+   ]
   }
  ],
- "count": 2
+ "count": 8
 }
