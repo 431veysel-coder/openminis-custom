@@ -117,6 +117,13 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        // [2026-12-10 · p2] Android yalnız `testBuildType` için androidTest
+        // varyantı üretir (varsayılan `debug`). `debug`'un applicationId'si
+        // `com.minis.x` — yani test APK'sını kurmak kullanıcının kurulu
+        // uygulamasının ÜZERİNE yazar. `itest` ayrı paket (`.itest`) açar,
+        // yan yana kurulur, veri kaybı olmaz. Bu yüzden test tipi `itest`.
+        testBuildType = "itest"
+
         // DEV_TOOLS gates the on-device developer tooling (127.0.0.1:5321
         // debug server, LLM request log, StreamJitterProbe markers). It is
         // true for `debug` AND for the `perf` build type below, false for
