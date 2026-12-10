@@ -4,6 +4,7 @@ import com.openminis.app.ui.components.DecorativeSpinner
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.SystemClock
+import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -243,6 +244,13 @@ fun ComposerSendButton(
             .combinedClickable(
                 onClick = {
                     if (busy) return@combinedClickable
+                    // [2026-12-10 · p5] Soluk düğmeye dokunmak SESSİZDİ: kullanıcı
+                    // neden gönderemediğini öğrenemiyordu (sohbette ayarlara
+                    // giden yol da yok). Artık sebep söyleniyor.
+                    if (!canActivate && disabledHint.isNotEmpty()) {
+                        Toast.makeText(context, disabledHint, Toast.LENGTH_SHORT).show()
+                        return@combinedClickable
+                    }
                     val since = if (lastDismissAt < 0) -1L else SystemClock.uptimeMillis() - lastDismissAt
                     if (SendReturnMode.tapShouldSend(canActivate, menuVisible, since)) onSend()
                 },
