@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
@@ -210,6 +211,14 @@ fun ComposerSendButton(
      * out or the wait was abandoned (iOS b48cfdbfe).
      */
     busy: Boolean = false,
+    /**
+     * [2026-12-10 · p3] Düğme neden soluk? Ekran okuyucuya söylenir.
+     *
+     * Ölçülen arıza: `ComposerState.blockerHint` yazılmıştı ama HİÇBİR yerde
+     * gösterilmiyordu (0 kullanım) — ".22 sınıfı: üreten var, kullanan yok".
+     * Sağlayıcı yokken düğme soluk kalıyor ve kullanıcı sebebini bilmiyordu.
+     */
+    disabledHint: String = "",
 ) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
@@ -243,6 +252,8 @@ fun ComposerSendButton(
                 onLongClick = { menuVisible = true },
             )
             .semantics {
+                // [p3] Düğme neden soluk? Ekran okuyucu okur (blockerHint çıkmazı).
+                if (!canActivate && disabledHint.isNotEmpty()) contentDescription = disabledHint
                 customActions = listOf(
                     CustomAccessibilityAction(a11yLabel) {
                         menuVisible = true

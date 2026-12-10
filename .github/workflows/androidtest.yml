@@ -107,8 +107,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: androidtest-apks
-          path: |
-            src/android/app/build/outputs/apk/debug/app-debug.apk
-            src/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          # [p2 düzeltme] Modülde "github" flavor var: çıktı yolu
+          # .../apk/github/debug/... — elle yazılan sabit yol TUTMADI ve
+          # yalnız app-debug.apk yüklendi (androidTest APK'sı kayboldu).
+          # Glob hem flavor hem test varyantını yakalar.
+          path: src/android/app/build/outputs/apk/**/*.apk
           retention-days: 7
           if-no-files-found: error

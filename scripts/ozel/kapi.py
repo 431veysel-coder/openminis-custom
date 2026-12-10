@@ -6,7 +6,7 @@
 #   yol, eksen). Tek kayıt noktası bu dosyadır; her yeni kapı buraya 1 satır yazar.
 # DAYANAK: her tur `tur.py tamam` ile commit edildi; CI koşuları YEŞİL
 #   (48140643177 · 48214027507 · 48525092725).
-# DOĞRULAMA: 46 → 52 → 60 → 69 → 70 kapı ölçüldü, hiçbir mevcut kapı bozulmadı.
+# DOĞRULAMA: 46 → 52 → 60 → 69 → 71 kapı ölçüldü, hiçbir mevcut kapı bozulmadı.
 #   g186 (kilitli-akis) ve g196 (action-sha) kayıtları: ikisi de --kendini-sina
 #   4/4 senaryo geçiyor.
 # SINIR: yalnız KAYIT SATIRI eklemeyi kapsar. Mevcut bir kapının eşiğini/kuralını
@@ -155,6 +155,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # uyarı değil. Sapmayı kapatmanın tek yolu yayınlamak — ya da sürümü düşürmek.
     # [2026-12-10 · p1] Yayın notu KULLANICI dili konuşmalı. Jargon yasak +
     # ardışık altyapı bütçesi (uydurmaya değil, görünür işe zorlar).
+    # [2026-12-10 · p3] İlk açılış + "neden çalışmıyor": .22 sınıfı (blockerHint
+    # tüketicisi yok) ve providerReady sabit geçişini yakalar.
+    "kesif": ([sys.executable, "scripts/ozel/kesif-denetim.py"], True),
     "yayin-notu": ([sys.executable, "scripts/ozel/yayin-notu.py"], True),
     "yayin": ([sys.executable, "scripts/ozel/yayin-denetim.py"], True),
     # [g151] İş akışı güvenliği: bozuk YAML sessizce hiç koşmaz; sabitlenmemiş
