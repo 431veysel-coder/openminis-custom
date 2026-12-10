@@ -96,11 +96,11 @@ jobs:
           key: gradle-androidtest-${{ hashFiles('src/android/**/*.gradle*', 'src/android/**/libs.versions.toml') }}
           restore-keys: gradle-androidtest-
 
-      - name: Assemble debug + androidTest APKs
+      - name: Assemble itest + androidTest APKs (yan yana kurulur)
         working-directory: src/android
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest \
+          ./gradlew :app:assembleGithubItest :app:assembleGithubItestAndroidTest \
             --console=plain -Dorg.gradle.jvmargs=-Xmx4g
 
       - name: Upload androidTest APKs

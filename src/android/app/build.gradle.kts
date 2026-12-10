@@ -200,6 +200,24 @@ android {
             buildConfigField("boolean", "DEV_TOOLS", "true")
             signingConfig = signingConfigs.getByName("debug")
         }
+        // [2026-12-10 · p2] `itest`: cihazda instrumented test için YAN YANA
+        // kurulabilen varyant.
+        //
+        // Neden gerekli: `debug` ve `release` aynı applicationId'yi
+        // (`com.minis.x`) taşıyor. Test APK'sı cihazda KOŞAN uygulamayı hedefler;
+        // yani `debug`'u kurmak, kullanıcının kurduğu sürümün ÜZERİNE yazar —
+        // imza farklıysa adb "UPDATE_INCOMPATIBLE" der ve tek çıkış yolu
+        // kaldırmaktır. Bu, sohbet geçmişini ve ayarları silmek demek.
+        //
+        // `.itest` son eki ayrı bir paket açar (`com.minis.x.itest`), kurulu
+        // sürüme dokunmaz, veri kaybı riski sıfırdır. Test APK'sı Gradle
+        // tarafından otomatik olarak AYNI son eki alır.
+        create("itest") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".itest"
+            versionNameSuffix = "-itest"
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             // [OpenMinis#363] Produce native-debug-symbols.zip alongside the
             // APK so a stripped release .so can still be symbolicated after
