@@ -1195,6 +1195,22 @@ jobs:
           {
             echo "body<<__NOTES_EOF__"
             echo ""
+            # [2026-12-10 · p1] KULLANICI DİLİ ÖNCE.
+            # Ölçülen arıza: 12 yayının 12'sinde not, commit mesajının mekanik
+            # çevirisiydi (`feat(x):` → `- `). Kullanıcı güncelleme ekranında
+            # "data<>ui dongusu KIRILDI" okuyordu. Artık sürümün kendi notu
+            # (docs/ozel/yayin-notu/v<sürüm>.md) BAŞTA gelir; commit listesi
+            # "Teknik değişiklikler" başlığı altına iner.
+            # Not yoksa uydurulmaz: `yayin-notu` kapısı zaten kırmızı yakar.
+            VER=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' \
+                    src/android/app/build.gradle.kts | head -1)
+            NOT="docs/ozel/yayin-notu/v${VER}.md"
+            if [ -f "$NOT" ]; then
+              cat "$NOT"
+              echo ""
+              echo "<details><summary>Teknik değişiklikler</summary>"
+              echo ""
+            fi
             # feat
             FEAT=$(git log "$RANGE" --no-merges --pretty=%s | grep -E '^feat' || true)
             if [ -n "$FEAT" ]; then
@@ -1225,6 +1241,11 @@ jobs:
             echo "Tam değişiklik listesi: [FORK.md §10](https://github.com/${{ github.repository }}/blob/main/FORK.md#10-değişiklik-günlüğü)."
             echo ""
             echo "_Derleme: \`${{ github.sha }}\`_"
+            # [p1] Kullanıcı notu varsa "Teknik değişiklikler" bölümü burada kapanır.
+            if [ -f "docs/ozel/yayin-notu/v${VER}.md" ]; then
+              echo ""
+              echo "</details>"
+            fi
             echo "__NOTES_EOF__"
           } >> "$GITHUB_OUTPUT"
 

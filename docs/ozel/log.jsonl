@@ -211,3 +211,5 @@
 {"i": 211, "at": "2026-12-10T13:03:56Z", "kanal": "pano", "seviye": "OK", "ozet": "🔴 0 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 36 temiz", "once": "c0a4b4a987b814f2", "hash": "5005d77c8503eca3"}
 {"i": 212, "at": "2026-12-10T13:05:30Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 0", "once": "5005d77c8503eca3", "hash": "dc8bb4060d674a03"}
 {"i": 213, "at": "2026-12-10T13:05:31Z", "kanal": "cip", "seviye": "OK", "ozet": "0 gorev · 0 paket", "once": "dc8bb4060d674a03", "hash": "d6adceb99a7cac81"}
+{"i": 214, "at": "2026-12-10T16:13:19Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 14 is akisi", "once": "d6adceb99a7cac81", "hash": "a21c03bfab14bac7"}
+{"i": 215, "at": "2026-12-10T16:14:20Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 0", "once": "a21c03bfab14bac7", "hash": "c440ab77a6530b1d"}
