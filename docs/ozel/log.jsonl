@@ -192,3 +192,22 @@
 {"i": 192, "at": "2026-12-10T10:24:05Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 168 sn", "detay": {"sn": 168, "hata": 496, "yeni": 0}, "once": "7be3f5466ae0a2b0", "hash": "158b150f6bdfe91d"}
 {"i": 193, "at": "2026-12-10T10:25:19Z", "kanal": "cip", "seviye": "OK", "ozet": "2 gorev · 2 paket", "once": "158b150f6bdfe91d", "hash": "c51f281a88581277"}
 {"i": 194, "at": "2026-12-10T10:25:26Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 2", "once": "c51f281a88581277", "hash": "085d54f60c829d11"}
+{"i": 195, "at": "2026-12-10T10:48:30Z", "kanal": "ci", "seviye": "OK", "ozet": "kosu 48454261816: success", "once": "085d54f60c829d11", "hash": "66394e565163a86d"}
+{"i": 196, "at": "2026-12-10T10:51:44Z", "kanal": "ci", "seviye": "OK", "ozet": "kosu 48454261816: success (g105, sha 4bb9478)", "once": "66394e565163a86d", "hash": "e34b059d84148bf9"}
+{"i": 197, "at": "2026-12-10T12:36:34Z", "kanal": "cip", "seviye": "OK", "ozet": "0 gorev · 0 paket", "once": "e34b059d84148bf9", "hash": "b9ffba813144d7c9"}
+{"i": 198, "at": "2026-12-10T12:36:39Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 0", "once": "b9ffba813144d7c9", "hash": "fde940ff710e91a7"}
+{"i": 199, "at": "2026-12-10T12:37:04Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "fde940ff710e91a7", "hash": "1ce031326a91abf9"}
+{"i": 200, "at": "2026-12-10T12:37:08Z", "kanal": "denetim", "seviye": "HATA", "ozet": "15/17 kapi gecti, 1 kirmizi", "detay": {"toplam": 17, "kirmizi": 1, "uyari": 1, "sure_sn": 7.6}, "once": "1ce031326a91abf9", "hash": "f10febe5fb8f12c7"}
+{"i": 201, "at": "2026-12-10T12:37:21Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "f10febe5fb8f12c7", "hash": "3d617b5cb5590e89"}
+{"i": 202, "at": "2026-12-10T12:37:25Z", "kanal": "denetim", "seviye": "HATA", "ozet": "15/17 kapi gecti, 1 kirmizi", "detay": {"toplam": 17, "kirmizi": 1, "uyari": 1, "sure_sn": 7.1}, "once": "3d617b5cb5590e89", "hash": "605842fb4d5d0774"}
+{"i": 203, "at": "2026-12-10T12:57:13Z", "kanal": "guvenlik", "seviye": "HATA", "ozet": "3 guvenlik sorunu, 12 is akisi", "once": "605842fb4d5d0774", "hash": "4ba8d7702f03f8af"}
+{"i": 204, "at": "2026-12-10T12:57:23Z", "kanal": "guvenlik", "seviye": "HATA", "ozet": "3 guvenlik sorunu, 12 is akisi", "once": "4ba8d7702f03f8af", "hash": "80b61cdb39ecd168"}
+{"i": 205, "at": "2026-12-10T12:57:34Z", "kanal": "guvenlik", "seviye": "HATA", "ozet": "2 guvenlik sorunu, 12 is akisi", "once": "80b61cdb39ecd168", "hash": "1efde985ed697e26"}
+{"i": 206, "at": "2026-12-10T12:57:48Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "1efde985ed697e26", "hash": "04c1b923dc02b9b8"}
+{"i": 207, "at": "2026-12-10T12:58:01Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "04c1b923dc02b9b8", "hash": "2bae5e6ffb56aa1a"}
+{"i": 208, "at": "2026-12-10T13:03:00Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "2bae5e6ffb56aa1a", "hash": "6163902c05bcfb50"}
+{"i": 209, "at": "2026-12-10T13:03:11Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "6163902c05bcfb50", "hash": "3c23e48a7b837500"}
+{"i": 210, "at": "2026-12-10T13:03:34Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 12 is akisi", "once": "3c23e48a7b837500", "hash": "c0a4b4a987b814f2"}
+{"i": 211, "at": "2026-12-10T13:03:56Z", "kanal": "pano", "seviye": "OK", "ozet": "🔴 0 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 36 temiz", "once": "c0a4b4a987b814f2", "hash": "5005d77c8503eca3"}
+{"i": 212, "at": "2026-12-10T13:05:30Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 0", "once": "5005d77c8503eca3", "hash": "dc8bb4060d674a03"}
+{"i": 213, "at": "2026-12-10T13:05:31Z", "kanal": "cip", "seviye": "OK", "ozet": "0 gorev · 0 paket", "once": "dc8bb4060d674a03", "hash": "d6adceb99a7cac81"}

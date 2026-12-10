@@ -19,11 +19,10 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+265 satır daha — DURUM.json'da)_
+_(+267 satır daha — DURUM.json'da)_
 
 ## Sıradaki
-- g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)  · _(defterde açık)_
-- g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)  · _(defterde açık)_
+_(yok)_
 
 ## Yapılıyor
 _(yok)_

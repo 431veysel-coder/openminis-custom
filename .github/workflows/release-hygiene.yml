@@ -55,7 +55,7 @@ jobs:
     # derleme yayın üretmedi, budama için sebep de yok.
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # [2026-12-08] İlk koşu KIRMIZI: `workflow_run` varsayılan olarak
           # VARSAYILAN DALIN (main) kodunu checkout eder; main eski olduğu için

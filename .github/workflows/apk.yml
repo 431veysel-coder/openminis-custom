@@ -1,5 +1,14 @@
 name: Build APK
 
+# allow-touch: 2026-12-08
+# NEDEN: g196 — 50 etiketli uses SHA40'a donduruldu (K6: etiket tasinabilir,
+#   ayni YAML farkli kod calistirabilir). Degisen tek sey uses satirlari.
+# DAYANAK: scripts/ozel/action-sha.py --apply · 50/50 cozuldu, 0 atlandi.
+# DOĞRULAMA: action-sha 50 → 0 etiketli; sabitleyici-denetim 50 → 0 kirmizi.
+# SINIR: yalniz uses/with satirlari. Is akisi adimlari, kosullar,
+#   concurrency ve tetikleyiciler DEGISMEDI (davranis ayni).
+#   Yeni CI isi bu dosyaya EKLENMEZ — ayri workflow acilir.
+
 # Original OpenMinis source, built unchanged except for identity
 # (applicationId / label / our own signing key / self-update repo).
 on:
@@ -157,7 +166,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
@@ -220,7 +229,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
@@ -300,19 +309,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Restore native deps
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: native-deps
           path: src/android/app
@@ -367,13 +376,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
@@ -383,7 +392,7 @@ jobs:
         # COMPILE fails to resolve the classpath without it. Without this the
         # job would be the slowest possible way to report "Could not find
         # :rclone:".
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: native-deps
           path: src/android/app
@@ -408,7 +417,7 @@ jobs:
       # Disk tasarrufu anahtar formülünden gelir, `app/build`i dışlamaktan değil.
       # `app/build`i dışlamanın bedeli 5 dakikaydı.
       - name: Gradle cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.gradle/caches
@@ -484,7 +493,7 @@ jobs:
       - name: Upload run logs
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: run-logs-compile
           path: build/logs/**
@@ -500,7 +509,7 @@ jobs:
       - name: Upload Room schemas
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: room-schemas
           path: src/android/app/schemas/**
@@ -519,7 +528,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
@@ -533,7 +542,7 @@ jobs:
         # `./libs/rclone.aar` and the check below failed on a good build.
         # Extracting into `src/android/app` puts each file exactly where the
         # upload found it.
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: native-deps
           path: src/android/app
@@ -546,7 +555,7 @@ jobs:
           }
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
@@ -558,7 +567,7 @@ jobs:
         # `gradle-tests-<hash>` here and `gradle-<hash>` there — the primary keys
         # could never match, every job restored the other's entry and re-saved
         # its own, and the build recompiled from scratch every time.
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.gradle/caches
@@ -639,7 +648,7 @@ jobs:
       - name: Upload run logs and test report
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: run-logs-tests
           path: |
@@ -673,7 +682,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
@@ -684,7 +693,7 @@ jobs:
           ls -la deps/proot | sed -n '1,5p'
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: false  # the explicit cache step below covers bin/ and mod/
@@ -705,7 +714,7 @@ jobs:
         # every runner starts empty. Keyed on the pinned release, so a version
         # bump invalidates it and nothing else does.
         id: rootfs-cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: src/android/app/src/main/assets/alpine-minirootfs.tar.gz
           key: rootfs-${{ hashFiles('scripts/prepare_android_sandbox.sh') }}
@@ -715,7 +724,7 @@ jobs:
         # the module cache is re-downloaded with them. Both are pinned by the Go
         # version, so go.sum + go-version is the right key.
         id: go-cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/go/bin
@@ -740,7 +749,7 @@ jobs:
 
       - name: Restore rclone.aar
         id: rclone-cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: src/android/app/libs/rclone.aar
           key: rclone-${{ steps.native.outputs.key }}
@@ -769,7 +778,7 @@ jobs:
           ls -la src/android/app/libs/ | tee -a "$LOG"
 
       - name: Upload the native layer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: native-deps
           path: |
@@ -793,7 +802,7 @@ jobs:
       - name: Upload run logs
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: run-logs-native
           path: build/logs/**
@@ -842,7 +851,7 @@ jobs:
 
     steps:
       - name: Checkout (the proot submodule is built in the native job)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: false
           fetch-depth: 1
@@ -856,7 +865,7 @@ jobs:
         # high and the step below died on rclone.aar. Since the artifact now
         # lands exactly where it was uploaded from, the "Place" step no longer
         # moves anything; it only verifies.
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: native-deps
           path: src/android/app
@@ -881,7 +890,7 @@ jobs:
           ls -la src/android/app/libs/ src/android/app/src/main/assets/
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
@@ -948,7 +957,7 @@ jobs:
         # Same key as the tests job on purpose — see the note there. Restoring
         # `app/build` is what makes the APK step skip its own compile instead of
         # doing the work a second time.
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           # [ÖLÇÜM 2026-12-02] APK işi `build/` olmadan 8,5 -> 10,7 dk'ya çıktı.
           # Geri verildi: Gradle görev girdilerini içerikle karşılaştırır, bu
@@ -1143,7 +1152,7 @@ jobs:
           echo "MINIS_VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: minis-ozel-apk
           path: out/*.apk
@@ -1399,7 +1408,7 @@ jobs:
       - name: Upload run logs
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: run-logs-build
           path: |

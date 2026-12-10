@@ -4,12 +4,13 @@
 # allow-touch: 2026-12-08 · g170-g172
 # NEDEN: bu turda 6 yeni kapı kaydı eklendi (bolge, dokunulmaz, degisim, uzanti,
 #   yol, eksen). Tek kayıt noktası bu dosyadır; her yeni kapı buraya 1 satır yazar.
-# DAYANAK: `tur.py tamam` ile commit edildi; CI koşu 48140643177 YEŞİL.
-# DOĞRULAMA: 46 → 52 kapı ölçüldü, hiçbir mevcut kapı bozulmadı; 49/52 geçti
-#   (kalan 3 kırmızı bu turda düzeltildi: sayi/ayristirma/dokunulmaz).
+# DAYANAK: her tur `tur.py tamam` ile commit edildi; CI koşuları YEŞİL
+#   (48140643177 · 48214027507 · 48525092725).
+# DOĞRULAMA: 46 → 52 → 60 → 69 kapı ölçüldü, hiçbir mevcut kapı bozulmadı.
+#   g186 (kilitli-akis) ve g196 (action-sha) kayıtları: ikisi de --kendini-sina
+#   4/4 senaryo geçiyor.
 # SINIR: yalnız KAYIT SATIRI eklemeyi kapsar. Mevcut bir kapının eşiğini/kuralını
 #   değiştirmek YENİ bir istisna yazmayı gerektirir.
-#   eşiğini/kuralını değiştirmek yeni bir istisna yazmayı gerektirir.
 
 [37099] Yerel kapı koşucusu — CI'ya gitmeden hepsini koş, saniyeler içinde.
 
@@ -184,6 +185,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # [g171] Sabitlenmiş bölgeye yazma → KIRMIZI. Kullanıcı kararı: "belli
     # başlı bölümleri sabitleyelim, yeni işi yanına açalım".
     "bolge": ([sys.executable, "scripts/ozel/bolge-denetim.py"], True),
+    # [g186] Kilitli bölgede hata çıkınca AKIŞ: teşhis → iskelet → doğrula.
+    "kilitli": ([sys.executable, "scripts/ozel/kilitli-akis.py"], False),
     "dokunulmaz": ([sys.executable, "scripts/ozel/dokunulmaz-denetim.py", "--git"], True),
     # [g172] Değişim oranı — KAPI DEĞİL, uyarı: değişmemek hata değil.
     # Bu turda 2 055 dosya okundu ve %0'ı değişmişti: pahalı iş boşa gitti.
@@ -253,6 +256,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "iliski": ([sys.executable, "scripts/ozel/iliski-denetim.py"], True),
     "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
     # [g174] Sabitleyici envanteri: actions SHA, gradle sürüm, imza.
+    # [g196] Etiketli uses: SHA40'a çevirir. Çözülemeyen ATLANIR (uydurma yok).
+    "action-sha": ([sys.executable, "scripts/ozel/action-sha.py"], False),
     "sabitleyici": ([sys.executable, "scripts/ozel/sabitleyici-denetim.py"], True),
     "aile": ([sys.executable, "scripts/ozel/aile-denetim.py"], True),
     # [g195] Bağlantı durumu — kapı DEĞİL (çevrimdışılık hata değil), uyarı.

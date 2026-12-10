@@ -1,14 +1,14 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T10:25:26Z",
+ "uretim": "2026-12-10T13:05:30Z",
  "kimlik": {
   "surum": "1.15-ozel.198",
   "versionCode": "37278",
   "dal": "entegrasyon/urun-v2",
-  "head": "e691dcbb",
-  "commit_sayisi": "551",
+  "head": "4bb94789",
+  "commit_sayisi": "552",
   "kirli": true,
-  "kirli_dosya": 22,
+  "kirli_dosya": 23,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
   "test": 7587,
@@ -1084,6 +1084,12 @@
    "kanit": "istisna-denetim.py 4 senaryo; kapi.py'deki 6-kapi istisnasini KENDISI denetledi ve DOGRULAMA eksigini yakaladi"
   },
   {
+   "id": "g186",
+   "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
+   "kaynak": "defter:g186",
+   "kanit": "kilitli-akis.py: teshis + --plaka iskelet + --dogrula. 4 senaryo. 4 kilitli bolge, 0 ihlal. Istisna icerigini UYDURMUYOR."
+  },
+  {
    "id": "g187",
    "baslik": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
    "kaynak": "defter:g187",
@@ -1136,6 +1142,12 @@
    "baslik": "g195 yeni kanallar — CI, kullanici, baglanti, guvenlik (olculmus ihtiyac)",
    "kaynak": "defter:g195",
    "kanit": "4 yeni kanal: ci (tur.py), kullanici (karar-yaz.py), baglanti (baglanti-dene.py), guvenlik (is-akisi). 5 gercek kullanici karari yazildi; baglanti 4/5 (shizuku kapali)"
+  },
+  {
+   "id": "g196",
+   "baslik": "g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)",
+   "kaynak": "defter:g196",
+   "kanit": "action-sha.py: 50/50 SHA40 cozuldu (GitHub API), 0 atlandi. sabitleyici taban BOSALTILDI. 4 senaryo."
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
@@ -1578,18 +1590,7 @@
    "kanit": ".101 CI yeşil"
   }
  ],
- "siradaki": [
-  {
-   "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
-   "kaynak": "defter:g186",
-   "neden": "defterde açık"
-  },
-  {
-   "baslik": "g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)",
-   "kaynak": "defter:g196",
-   "neden": "defterde açık"
-  }
- ],
+ "siradaki": [],
  "yapiliyor": [],
  "yapilmadi": [
   {
