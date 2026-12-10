@@ -1,12 +1,16 @@
 name: Build APK
 
 # allow-touch: 2026-12-08
-# NEDEN: g196 — 50 etiketli uses SHA40'a donduruldu (K6: etiket tasinabilir,
-#   ayni YAML farkli kod calistirabilir). Degisen tek sey uses satirlari.
+# NEDEN: (1) g196 — 50 etiketli uses SHA40'a donduruldu (K6).
+#   (2) p1 — yayin notu adimi: kullanici dili notu (docs/ozel/yayin-notu/..)
+#   govdenin BASINA alindi, commit listesi <details> icine indi.
+#   Olculen ariza: 12 yayinin 12'sinde not commit mesajinin cevirisiydi.
 # DAYANAK: scripts/ozel/action-sha.py --apply · 50/50 cozuldu, 0 atlandi.
-# DOĞRULAMA: action-sha 50 → 0 etiketli; sabitleyici-denetim 50 → 0 kirmizi.
-# SINIR: yalniz uses/with satirlari. Is akisi adimlari, kosullar,
-#   concurrency ve tetikleyiciler DEGISMEDI (davranis ayni).
+# DOĞRULAMA: action-sha 50 → 0 etiketli; sabitleyici 50 → 0 kirmizi;
+#   yayin-notu 1 not · preflight 0 sorun · CI 48622368777 sonrasi duzeltme.
+# SINIR: (1) uses/with satirlari. (2) yalniz "Build the release notes" adiminin
+#   GOVDE METNI. Derleme adimlari, kosullar, concurrency, tetikleyiciler ve
+#   yayin artefaktlari DEGISMEDI.
 #   Yeni CI isi bu dosyaya EKLENMEZ — ayri workflow acilir.
 
 # Original OpenMinis source, built unchanged except for identity
@@ -1202,8 +1206,11 @@ jobs:
             # (docs/ozel/yayin-notu/v<sürüm>.md) BAŞTA gelir; commit listesi
             # "Teknik değişiklikler" başlığı altına iner.
             # Not yoksa uydurulmaz: `yayin-notu` kapısı zaten kırmızı yakar.
-            VER=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' \
-                    src/android/app/build.gradle.kts | head -1)
+            # `sed | head -1` YANLISTI: pipefail altinda head erken cikar ve
+            # sed'i SIGPIPE ile oldurur (preflight [ci-shell] yakaladi).
+            # awk kendi erken cikar, ureticiyi oldurmez.
+            VER=$(awk -F'"' '/versionName = /{print $2; exit}' \
+                    src/android/app/build.gradle.kts)
             NOT="docs/ozel/yayin-notu/v${VER}.md"
             if [ -f "$NOT" ]; then
               cat "$NOT"
