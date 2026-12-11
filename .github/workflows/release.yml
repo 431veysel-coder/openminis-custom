@@ -66,16 +66,42 @@ jobs:
             -f build_type=release -f gate=full -f publish=true
           echo "koşu başladı; izleniyor…"
 
-      - name: Koşuyu bekle
+      # [p25 · 2026-12-11] ESKİ HALİ KIRILGAN: `gh run list --limit 1` "en yeni
+      # apk.yml koşusu"nu seçiyordu; hangisinin BU adımın tetiklediği olduğunu
+      # bilmiyordu. Ölçülen arıza (.205 yayını): apk.yml iki kez paralel koştu
+      # (biri elle `full`, biri bu workflow'dan). İkisi de aynı versionCode'u
+      # yayınlamaya çalıştı; biri kazandı, diğeri doğru şekilde "bu kod zaten
+      # var" dedi — ve bu adım KAYBEDENİ izleyip yayını kırmızı gösterdi.
+      # Yayın aslında başarılıydı.
+      #
+      # YENİ HALİ: koşu yarışını değil ARTEFAKTI ölçer (GLOBAL kural: "kapı
+      # artefaktı ölçer, kaynak ağacı değil"). Sorulan soru "yayın gerçekten
+      # oluştu mu" — cevabı tag ve APK asset'i verir, run id'si değil.
+      - name: Yayın oluştu mu (artefakt ölçümü)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          sleep 15
-          RUN_ID=$(gh run list --workflow=apk.yml --branch "$GITHUB_REF_NAME" \
-                     --limit 1 --json databaseId -q '.[0].databaseId')
-          echo "koşu: $RUN_ID"
-          gh run watch "$RUN_ID" --exit-status --interval 20
+          SURUM=$(grep -oP 'versionName = "\K[^"]+' src/android/app/build.gradle.kts)
+          echo "beklenen sürüm: $SURUM"
+          # Publish adımı kendi koşusunu beklemeden dönebilir; yayının
+          # görünmesi için en fazla 20 dk sabırla bekle.
+          for i in $(seq 1 40); do
+            if gh release view "v$SURUM" --json assets \
+                 -q '.["assets"] | length' >/tmp/n 2>/dev/null; then
+              N=$(cat /tmp/n)
+              BOYUT=$(gh release view "v$SURUM" --json assets \
+                        -q '[.["assets"][] | .size] | max // 0')
+              if [ "$N" -ge 1 ] && [ "$BOYUT" -gt 1000000 ]; then
+                echo "YAYIN VAR: v$SURUM · $N asset · en büyük ${BOYUT} bayt"
+                exit 0
+              fi
+            fi
+            echo "  bekleme $i/40 — v$SURUM henüz görünmüyor"
+            sleep 30
+          done
+          echo "::error::v$SURUM yayını 20 dk içinde oluşmadı (ya da APK < 1 MB)"
+          exit 1
 
       - name: Sonucu özetle
         if: always()
