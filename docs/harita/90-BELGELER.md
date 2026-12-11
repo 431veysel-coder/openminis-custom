@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 170 dosya
+# Belgeler — 174 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -136,6 +136,9 @@
 | `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez | Yani bugün kullanılan yeteneklerin **büyük çoğunluğu** APK'da değil. Buna |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
+| `docs/ozel/katalog/katalog-cihaz-v1.md` | 📱 CİHAZ TARAFI BÖLÜM KATALOĞU — TEK DOSYA SÜRÜMÜ | Her bölüm; **otomatik sağlık kontrolünden geçer, otomatik takip edilir, otomatik doğrulanır ve otomatik tanıla |
+| `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
+| `docs/ozel/katalog/katalog-triyaj.md` | Katalog Kural Triyajı — 85 kural × Android kod | Kural kimliği toplamı: 75 (KURAL x.y.z) + 10 (C.1–C.10) = 85 ✓ |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
@@ -171,6 +174,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.202.md` | v1.15-ozel.202.md | Önceden: bu ayar yalnız OpenAI uyumlu sağlayıcılarda geçerliydi. Claude ve |
 | `docs/ozel/yayin-notu/v1.15-ozel.203.md` | v1.15-ozel.203.md | Önceden ekibin tek bir lideri vardı: işi o planlıyor, kimse planı |
 | `docs/ozel/yayin-notu/v1.15-ozel.205.md` | v1.15-ozel.205.md | Uygulama her istekte geçmişin kaç jeton olduğunu tahmin ediyor. 195 KB'lık bir |
+| `docs/ozel/yayin-notu/v1.15-ozel.206.md` | v1.15-ozel.206.md | Önceki sürümün yayını başarılı olduğu hâlde "başarısız" göründü. Sebep |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

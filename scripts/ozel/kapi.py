@@ -92,6 +92,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # geçmeyen bir teşhis aracı, yanlış alana yönlendirir (en pahalı hata).
     "hata-alani": ([sys.executable, "scripts/ozel/hata-alani.py", "--kendini-sina"], True),
     "harita": ([sys.executable, "scripts/ozel/harita.py", "--check", "--quiet"], True),
+    # [2026-12-12] Cihaz kataloğu "tek doğruluk kaynağı" iddiasıyla geldi; koda
+    # karşı ölçüldü: 85 kuralın 15'i VAR, 36'sı KISMI, 28'i YOK. Belge kural
+    # olarak değil ENVANTER olarak kaynak olabilir. Kapı iki yönü de tutar:
+    # kayıt dışı ekran (kod→katalog) ve hayalet bölüm (katalog→kod).
+    "katalog": ([sys.executable, "scripts/ozel/katalog-denetim.py"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),
     "etiket": ([sys.executable, "scripts/ozel/tag-denetim.py"], False),

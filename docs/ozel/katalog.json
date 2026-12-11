@@ -1,0 +1,416 @@
+{
+  "surum": 1,
+  "kaynak_belge": "docs/ozel/katalog/katalog-cihaz-v1.md",
+  "uretim": "python3 scripts/ozel/katalog-denetim.py --uret",
+  "aciklama": "Cihaz kataloğu bölümü -> ekran dosyası eşlemesi. durum: var|kismi|yok. Triyaj: docs/ozel/katalog/katalog-triyaj.md",
+  "kategoriler": {
+    "1": "Ana sohbet ve etkileşim",
+    "2": "Ajan gözlemlenebilirliği",
+    "3": "Navigasyon ve bilgi bölümleri",
+    "4": "Ekip (çoklu ajan)",
+    "5": "Sağlayıcı ve model yönetimi",
+    "6": "Araçlar ve Linux ortamı",
+    "7": "Görevler ve otomasyon",
+    "8": "Dosya ve workspace",
+    "9": "Ayarlar ve güvenlik"
+  },
+  "bolumler": [
+    {
+      "id": "1.1",
+      "ad": "Sohbet Ekranı",
+      "kategori": "1",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "chat/ChatScreen.kt",
+        "sessions/SessionListScreen.kt",
+        "settings/ContextThresholdsScreen.kt",
+        "settings/MemoryManagementScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "1.2",
+      "ad": "Mesaj Giriş Alanı",
+      "kategori": "1",
+      "durum": "kismi",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "ui/chat/ChatComposerWidgets.kt",
+        "ui/chat/PastedTextBuffer.kt"
+      ]
+    },
+    {
+      "id": "1.3",
+      "ad": "Akış ve Zaman Aşımı",
+      "kategori": "1",
+      "durum": "var",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "provider/ResponseIdleTimeoutSetting.kt",
+        "provider/StreamingClient.kt",
+        "agent/PartialDropResume.kt"
+      ]
+    },
+    {
+      "id": "2.1",
+      "ad": "Ajan Adımları Göstergesi",
+      "kategori": "2",
+      "durum": "kismi",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "service/ToolOverlayController.kt"
+      ]
+    },
+    {
+      "id": "2.2",
+      "ad": "Araç Çipleri",
+      "kategori": "2",
+      "durum": "var",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "ui/chat/ToolFoldPlanner.kt",
+        "ui/chat/ChatToolDetailUI.kt"
+      ]
+    },
+    {
+      "id": "2.3",
+      "ad": "Onay Kartları",
+      "kategori": "2",
+      "durum": "kismi",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "ui/chat/ApprovalSheet.kt",
+        "ozel/ApprovalSettings.kt"
+      ]
+    },
+    {
+      "id": "3.1",
+      "ad": "Alt Navigasyon Çubuğu",
+      "kategori": "3",
+      "durum": "kismi",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "ui/navigation/AppNavigation.kt"
+      ]
+    },
+    {
+      "id": "3.2",
+      "ad": "Feed (Akış)",
+      "kategori": "3",
+      "durum": "yok",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "3.3",
+      "ad": "Fikirler (Ideas)",
+      "kategori": "3",
+      "durum": "yok",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "3.4",
+      "ad": "Hedefler (Goals)",
+      "kategori": "3",
+      "durum": "yok",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "3.5",
+      "ad": "Kütüphane (Library)",
+      "kategori": "3",
+      "durum": "yok",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "4.1",
+      "ad": "Ekip Genel",
+      "kategori": "4",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "settings/SubAgentsScreen.kt",
+        "team/TaskHallScreen.kt",
+        "team/TeamBoardScreen.kt",
+        "team/TeamsScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "4.2",
+      "ad": "Rol Yönetimi",
+      "kategori": "4",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "team/TeamEditorScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "4.3",
+      "ad": "Rakip Rolü",
+      "kategori": "4",
+      "durum": "kismi",
+      "tur": "bilesen",
+      "ekranlar": [],
+      "bilesenler": [
+        "agent/team/Rivalry.kt",
+        "agent/team/MemberToolBelt.kt"
+      ]
+    },
+    {
+      "id": "4.4",
+      "ad": "Ekip Görselleştirmesi",
+      "kategori": "4",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "team/office/OfficeScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "5.1",
+      "ad": "Sağlayıcı Ayarları",
+      "kategori": "5",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "onboarding/OnboardingScreen.kt",
+        "settings/AddProviderScreen.kt",
+        "settings/ModelHealthScreen.kt",
+        "settings/ProviderDetailScreen.kt",
+        "settings/ProviderListScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "5.2",
+      "ad": "Model Seçimi",
+      "kategori": "5",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "onboarding/OnboardingModelSelectionScreen.kt",
+        "settings/AddCustomModelScreen.kt",
+        "settings/AddModelsToGroupScreen.kt",
+        "settings/ModelGroupDetailScreen.kt",
+        "settings/ModelGroupsScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "5.3",
+      "ad": "Model Parametreleri",
+      "kategori": "5",
+      "durum": "kismi",
+      "tur": "ekran",
+      "ekranlar": [
+        "settings/ModelEntryDetailScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "6.1",
+      "ad": "Linux Ortamı",
+      "kategori": "6",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "sandbox/ContainerDnsScreen.kt",
+        "sandbox/MirrorSettingsScreen.kt",
+        "sandbox/RootfsManagementScreen.kt",
+        "settings/GuestDistroScreen.kt",
+        "settings/ToolchainScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "6.2",
+      "ad": "Terminal / Kabuk",
+      "kategori": "6",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "terminal/TerminalScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "6.3",
+      "ad": "Dosya Araçları",
+      "kategori": "6",
+      "durum": "kismi",
+      "tur": "ekran",
+      "ekranlar": [
+        "sandbox/FileBrowserScreen.kt",
+        "settings/MountDetailScreen.kt",
+        "settings/MountedFoldersScreen.kt",
+        "settings/SharedFolderDetailScreen.kt",
+        "settings/SharedFoldersScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "7.1",
+      "ad": "Canlı Görevler Paneli",
+      "kategori": "7",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "scheduled/ScheduledTaskEditScreen.kt",
+        "scheduled/ScheduledTaskRunsScreen.kt",
+        "scheduled/ScheduledTasksScreen.kt",
+        "settings/LifecycleHooksScreen.kt",
+        "settings/LiveTasksScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "7.2",
+      "ad": "Görev Sonrası Temizlik",
+      "kategori": "7",
+      "durum": "kismi",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "7.3",
+      "ad": "Hedef Ölçütleri",
+      "kategori": "7",
+      "durum": "kismi",
+      "tur": "ekran",
+      "ekranlar": [],
+      "bilesenler": []
+    },
+    {
+      "id": "8.1",
+      "ad": "Workspace Yönetimi",
+      "kategori": "8",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "projects/ProjectDetailScreen.kt",
+        "projects/ProjectsScreen.kt",
+        "settings/StorageManagementScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "8.2",
+      "ad": "Dosya Önizleme",
+      "kategori": "8",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "editor/CodeEditorScreen.kt",
+        "preview/WebPreviewFullscreenScreen.kt",
+        "sandbox/FilePreviewScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "9.1",
+      "ad": "Genel Ayarlar",
+      "kategori": "9",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "settings/ActionJournalScreen.kt",
+        "settings/AgentScopeScreen.kt",
+        "settings/AgentToolsSettingsScreen.kt",
+        "settings/AppearanceScreen.kt",
+        "settings/BackgroundSettingsScreen.kt",
+        "settings/BudgetLimitsScreen.kt",
+        "settings/ConfigAuditDetailScreen.kt",
+        "settings/ConfigAuditScreen.kt",
+        "settings/DurumScreen.kt",
+        "settings/GitHubPanelScreen.kt",
+        "settings/HardwarePanelScreen.kt",
+        "settings/LogManagementScreen.kt",
+        "settings/LogcatPanelScreen.kt",
+        "settings/MCPIntegrationsScreen.kt",
+        "settings/MaintenancePathScreen.kt",
+        "settings/MinisSkillsBrowserScreen.kt",
+        "settings/NetworkSettingsScreen.kt",
+        "settings/NotesScreen.kt",
+        "settings/OzelFeaturesScreen.kt",
+        "settings/ReplayScreen.kt",
+        "settings/ResourceGovernorScreen.kt",
+        "settings/SettingsScreen.kt",
+        "settings/ShadowVoiceDetailScreen.kt",
+        "settings/SkillsManagementScreen.kt",
+        "settings/SoulPromptEditorScreen.kt",
+        "settings/SoulSettingsScreen.kt",
+        "settings/TranslationPacksScreen.kt",
+        "settings/TranslationSettingsScreen.kt",
+        "settings/UsageAttributionScreen.kt",
+        "settings/UsageStatsScreen.kt",
+        "settings/VirtualScreenSettingsScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "9.2",
+      "ad": "Güvenlik ve İzinler",
+      "kategori": "9",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "settings/EnvironmentVariablesScreen.kt",
+        "settings/OffloadPermissionScreen.kt",
+        "settings/PermissionGrantsScreen.kt",
+        "settings/ShizukuPermissionScreen.kt",
+        "settings/SystemPermissionsScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "9.3",
+      "ad": "Yedekleme ve Dışa Aktarma",
+      "kategori": "9",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "chat/share/ChatSharePreviewScreen.kt",
+        "chat/share/ChatShareSelectionScreen.kt",
+        "settings/backup/BackupAndRestoreScreen.kt",
+        "settings/backup/BackupDestinationBrowseScreen.kt",
+        "settings/backup/BackupHistoryDetailScreen.kt",
+        "settings/backup/RcloneDestinationsScreen.kt",
+        "settings/backup/RestoreBrowseScreen.kt",
+        "settings/backup/RestoreServersScreen.kt"
+      ],
+      "bilesenler": []
+    },
+    {
+      "id": "9.4",
+      "ad": "Sürüm ve Güncelleme",
+      "kategori": "9",
+      "durum": "var",
+      "tur": "ekran",
+      "ekranlar": [
+        "NewerDatabaseGuidanceScreen.kt",
+        "settings/AboutScreen.kt",
+        "settings/VersionsScreen.kt"
+      ],
+      "bilesenler": []
+    }
+  ]
+}
