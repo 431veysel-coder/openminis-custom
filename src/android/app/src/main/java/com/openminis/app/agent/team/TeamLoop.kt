@@ -77,12 +77,6 @@ interface TeamWorkerRunner {
  */
 class TeamLoop(
     private val orchestrator: TeamOrchestrator,
-    /**
-     * [p21 · 2026-12-11] İkinci ortak. `null` = tek ortak (bugünkü davranış).
-     * Tanımlıysa planı denetler (gerekçeli veto), yürütmede adımlar iki ortak
-     * arasında bölünür ([CoLeaders]). Ayrıntı: `CoLeaders` KDoc.
-     */
-    private val coOrchestrator: TeamOrchestrator? = null,
     private val runner: TeamWorkerRunner,
     private val budget: TeamBudget = TeamBudget(),
     private val clock: () -> Long = System::currentTimeMillis,
@@ -96,6 +90,15 @@ class TeamLoop(
      * ölçülmüş sayı gibi sunulmaz.
      */
     private val tokenCeiling: Int = com.openminis.app.agent.team.RunLedger.DEFAULT_CEILING,
+    /**
+     * [p21 · 2026-12-11] İkinci ortak. `null` = tek ortak (bugünkü davranış).
+     *
+     * **Sıra bilinçli olarak SONDA**: varsayılan değerli olsa bile araya
+     * girmek, mevcut pozisyonel çağrıları kaydırır ve testler derlenmez
+     * (yaşandı: CI `compileGithubDebugUnitTestKotlin` kırmızı, 12 hata).
+     * Yeni parametre daima sona eklenir.
+     */
+    private val coOrchestrator: TeamOrchestrator? = null,
 ) {
 
     suspend fun run(
