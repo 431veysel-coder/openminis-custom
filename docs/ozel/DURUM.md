@@ -19,7 +19,7 @@
 - Ekip lideri: üye ekleme, rol oluşturma, model/sağlayıcı seçme yetkisi — `TeamLeader: 9 yetki, 6 yasak, draft dogrulama, denetim satiri; 6`
 - Termux bileşeni: arka planda ölmemek için detaylı araştırma + ayar — `cekirdek+test yazildi, yerel kapi yesil, CI .161 yesil`
 - Ekip sohbetinde hatalar: üye/lider ile canlı konuşma, görev verme, sıray — `TeamChat: posta kutusu, sira+bagimlilik, problems(), render; 4 t`
-_(+269 satır daha — DURUM.json'da)_
+_(+271 satır daha — DURUM.json'da)_
 
 ## Sıradaki
 - p5 sohbet ekranindan saglayici kurulumuna yol yok — onboarding 'Atla' sonrasi ci  · _(defterde açık)_
@@ -30,6 +30,7 @@ _(+269 satır daha — DURUM.json'da)_
 - p12 hedef <-> ekip bagi — olcutler kosuya girsin (E4)  · _(defterde açık)_
 - p13 uye bazli butce (E5)  · _(defterde açık)_
 - p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)  · _(defterde açık)_
+_(+4 satır daha — DURUM.json'da)_
 
 ## Yapılıyor
 _(yok)_

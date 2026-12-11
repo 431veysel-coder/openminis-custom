@@ -40,14 +40,30 @@ class GeminiProvider(
 ) : LLMProvider, com.openminis.app.network.NetworkTagged {
     override val name = "Google"
 
+    /**
+     * [p15] Boşta kalma aşımı — önce 10 dk SABİTTİ. OkHttp read timeout her
+     * baytta sıfırlandığı için bu "parçalar arası sessizlik" ölçüsüdür;
+     * ayarlanabilir olması uzun prefill/akıl yürütmeyi kurtarır.
+     */
+    override var responseIdleTimeoutSec: Int =
+        com.openminis.app.provider.ResponseIdleTimeoutSetting.DEFAULT_SECONDS
+
     private val baseClient = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(10, TimeUnit.MINUTES)
+        .readTimeout(clientReadSeconds(), TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         // [T-android-stale-conn-retry-hang] Shared pool — see NetworkMonitor.
         // Network-transition eviction must reach provider connections.
         .connectionPool(com.openminis.app.network.NetworkMonitor.sharedLLMConnectionPool)
         .build()
+
+    /** [p15] Taşıma okuma zaman aşımı: ayardan, en az 600 sn. */
+    private fun clientReadSeconds(): Long {
+        val yukseltilmis = com.openminis.app.provider.ResponseIdleTimeoutSetting
+            .readTimeoutSeconds(responseIdleTimeoutSec)
+        return (yukseltilmis
+            ?: com.openminis.app.provider.ResponseIdleTimeoutSetting.SOCKET_READ_DEFAULT_SECONDS).toLong()
+    }
 
     /** [T-net-android-phase3] Policy tag (prov:<instanceId>), set by ProviderFactory. */
     override var netTag: String? = null

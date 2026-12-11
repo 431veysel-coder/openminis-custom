@@ -116,6 +116,13 @@ def blank_noise(text: str) -> str:
     in_block_comment = False
     in_raw = False
     in_str = False
+    # [2026-12-10 · p15] SATIR YORUMU durumu eklendi. Ölçülen arıza:
+    # yorum içindeki bir `"` (ör. `// ... "thinking on but UI`) string
+    # başlatıyordu; string NEXT satırın başındaki `//` işaretini de
+    # yutuyordu, o satır artık "yorum" sayılmıyor ve YORUMDAKİ bir sınıf
+    # adı (iOS `OpenAIAgentProvider.swift`) "tanımsız tip" diye kırmızı
+    # yakıyordu. Kapının yanlış pozitifi, kapıyı güvenilmez yapar.
+    in_line_comment = False
     while i < n:
         if in_str:
             ch = text[i]
@@ -157,6 +164,19 @@ def blank_noise(text: str) -> str:
             in_str = True
             out.append('"')
             i += 1
+            continue
+        if in_line_comment:
+            if text[i] == "\n":
+                in_line_comment = False
+                out.append("\n")
+            else:
+                out.append(" ")
+            i += 1
+            continue
+        if text.startswith("//", i):
+            in_line_comment = True
+            out.append("  ")
+            i += 2
             continue
         if in_raw:
             if text.startswith('"""', i):
@@ -241,11 +261,48 @@ def check(path: Path, pkg_types, jar) -> list:
     return problems
 
 
+def sina() -> int:
+    """[p15] Yorum/string/gerçek-eksik üç senaryo. Kapı yanlış pozitif üretmesin."""
+    import tempfile
+    ok = True
+    d = Path(tempfile.mkdtemp())
+    jar = set()
+
+    # 1 — yorum içindeki tırnak + sonraki satırdaki sınıf adı: YANLIŞ POZİTİF olmamalı
+    f = d / "A.kt"
+    f.write_text('package a.b\n\nclass A {\n    // "nothing" bug (user report).\n'
+                 '    // Mirrors iOS OpenAIAgentProvider.swift:415\n    val x = 1\n}\n',
+                 encoding="utf-8")
+    ok1 = not check(f, {"a.b": set()}, jar)
+    print(f"  {'✓' if ok1 else '✗'} yorumdaki tırnak + sonraki satır → temiz")
+    ok = ok and ok1
+
+    # 2 — gerçek eksik ad yakalanmalı
+    f.write_text('package a.b\n\nclass A {\n    val y: GercektenYokTipi? = null\n}\n',
+                 encoding="utf-8")
+    ok2 = any(n == "GercektenYokTipi" for _, n, _ in check(f, {"a.b": set()}, jar))
+    print(f"  {'✓' if ok2 else '✗'} gerçek eksik ad → kırmızı")
+    ok = ok and ok2
+
+    # 3 — blok yorum içinde sınıf adı: temiz
+    f.write_text('package a.b\n\n/*\n OpenAIAgentProvider.swift \"quote\"\n*/\nclass A {\n  val z = 1\n}\n',
+                 encoding="utf-8")
+    ok3 = not check(f, {"a.b": set()}, jar)
+    print(f"  {'✓' if ok3 else '✗'} blok yorum → temiz")
+    ok = ok and ok3
+
+    print(f"[{'OK' if ok else 'KIRMIZI'}] import-kendini-sina  3 senaryo")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--kendini-sina", action="store_true", dest="sina")
     a = ap.parse_args()
+    if a.sina:
+        return sina()
 
     targets = [Path(p).resolve() for p in a.paths] if a.paths else []
     if not targets:

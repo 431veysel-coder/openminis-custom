@@ -72,6 +72,7 @@ ALLOWED = [
     "Paket O — Bağ zinciri (defter↔plan↔hedef)",
     "Paket P — Görünürlük",
     "Paket Q — Ekip ve Konsey",
+    "Paket R — Sağlayıcı",
     # Tur 11 (2026-12-08): kullanıcı "log ailesi olmalı" — çökme, hedef, ölçüm,
     # kaynak, çekirdek, test, denetim, pano, görev, kör nokta, çip.
     "Paket P — Log ailesi",

@@ -120,7 +120,7 @@ class OpenAIProvider private constructor(
      * ProviderFactory. Read on the Chat Completions path only; the Responses
      * API / Codex path keeps its fixed budgets, as on iOS.
      */
-    var responseIdleTimeoutSec: Int = com.openminis.app.provider.ResponseIdleTimeoutSetting.DEFAULT_SECONDS
+    override var responseIdleTimeoutSec: Int = com.openminis.app.provider.ResponseIdleTimeoutSetting.DEFAULT_SECONDS
 
     /**
      * [T-android-model-custom-params] Per-model user overrides for this

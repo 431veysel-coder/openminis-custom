@@ -299,8 +299,11 @@ object ProviderFactory {
             com.openminis.app.network.NetworkRuntime.providerTag(instance.id)
         // [T-sse-idle-timeout] Per-device, per-instance; read when the provider
         // is built, so a change applies from the next run.
+        // [p15] TÜM sağlayıcılar: önce yalnız OpenAI-uyumlu yol okuyordu,
+        // Anthropic ve Gemini 10 dk SABİT okuma zaman aşımıyla kalıyordu.
+        // Arayüz özelliği olduğu için tek atama üçünü de kapsar.
         if (context != null) {
-            (provider as? OpenAIProvider)?.responseIdleTimeoutSec =
+            provider.responseIdleTimeoutSec =
                 ResponseIdleTimeoutSetting.seconds(context, instance.id)
         }
         // [T-android-opencode-session-header] Hand the conversation id to the

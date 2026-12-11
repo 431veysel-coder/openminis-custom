@@ -3,6 +3,7 @@ package com.openminis.app.agent.team
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -161,5 +162,21 @@ class TeamRolesTest {
         assertNotNull(none)
         assertEquals("kod", TeamRoles.categoryOf("debugger")?.key)
         assertNull(TeamRoles.byKey("olmayan_rol"))
+    }
+
+    @Test
+    fun `rakip rolu katalogda ve kemerde`() {
+        // [p16] Kullanıcı "üyeler arası rakip" istedi: rol katalogda
+        // görünmeli ve kemeri çözülmeli (yoksa sessizce generalist olur).
+        assertNotNull(com.openminis.app.agent.team.TeamRoles.byKey("adversary"))
+        val kemer = com.openminis.app.agent.team.MemberToolBelt.rolePreset("rakip")
+        assertNotNull("rakip → adversary kemeri yok", kemer)
+        assertTrue(kemer!!.contains("verify"))
+        // Çürüten kişi üretmez: yazma aracı kemerde olmamalı.
+        assertFalse(kemer.contains("file_write"))
+        assertEquals(
+            com.openminis.app.agent.team.MemberToolBelt.rolePreset("adversary"),
+            kemer,
+        )
     }
 }

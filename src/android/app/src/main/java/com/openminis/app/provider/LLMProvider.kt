@@ -35,6 +35,27 @@ interface LLMProvider {
     val defaultMaxOutputTokens: Int get() = 16_384
 
     /**
+     * [p15 · 2026-12-10] **Yanıt boşta kalma aşımı**, saniye. `ProviderFactory`
+     * örnek kimliğinden okur; varsayılan [ResponseIdleTimeoutSetting.DEFAULT_SECONDS].
+     *
+     * ## Ölçülen arıza
+     *
+     * Ayar (`ResponseIdleTimeoutSetting`) yalnız **OpenAI-uyumlu** yolda
+     * kullanılıyordu. Anthropic ve Gemini'de `readTimeout(10, MINUTES)` **sabit**
+     * — kullanıcı ayarlayamıyor, ve uzun bağlam prefill'i ya da uzun akıl
+     * yürütme sessizliği 10 dakikayı geçince istek "bağlantı ölmüş" gibi
+     * düşüyordu. OkHttp read timeout her **bayt**ta sıfırlandığı için bu tam
+     * olarak "boşta kalma" ölçüsüdür; artık üç sağlayıcı da aynı ayarı okur.
+     *
+     * Taşıma zaman aşımı asla **düşürülmez** (`readTimeoutSeconds` yalnız
+     * yükseltir); akışın süresi değil, parçalar arası sessizlik ölçülür.
+     */
+    var responseIdleTimeoutSec: Int
+        get() = ResponseIdleTimeoutSetting.DEFAULT_SECONDS
+        @Suppress("UNUSED_PARAMETER")
+        set(value) { /* taban: ayarı yok sayar; OpenAI/Anthropic/Gemini override eder */ }
+
+    /**
      * [T-android-tool-splits-reply-fix] True when the streamed assistant text
      * is one monolithic `content` string per response (OpenAI Chat
      * Completions): text deltas carry NO positional relationship to

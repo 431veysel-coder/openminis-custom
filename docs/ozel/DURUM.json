@@ -1,17 +1,17 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T22:22:38Z",
+ "uretim": "2026-12-11T00:00:00Z",
  "kimlik": {
-  "surum": "1.15-ozel.200",
-  "versionCode": "37280",
+  "surum": "1.15-ozel.202",
+  "versionCode": "37282",
   "dal": "entegrasyon/urun-v2",
-  "head": "e7853704",
-  "commit_sayisi": "561",
+  "head": "bbbc8a23",
+  "commit_sayisi": "562",
   "kirli": true,
-  "kirli_dosya": 15,
+  "kirli_dosya": 26,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7604,
+  "test": 7605,
   "test_dosya": 871
  },
  "amac": [
@@ -1162,6 +1162,18 @@
    "kanit": "PostRunCompact 7 JUnit + GoalTargets 10 JUnit; bakim-denetim 4/4; yerel tip 122/496/YENI 0; Bakim Yolu rotasi 5/103 tanim"
   },
   {
+   "id": "p15",
+   "baslik": "p15 bosta kalma asimi uc saglayiciya (S1)",
+   "kaynak": "defter:p15",
+   "kanit": "p15: LLMProvider.responseIdleTimeoutSec arayuzde, ProviderFactory tek atama; Anthropic streamingClient + Gemini clientReadSeconds. p16: adversary rolu + TeamRolesTest 1 vaka; tip 122/496/YENI 0"
+  },
+  {
+   "id": "p16",
+   "baslik": "p16 rakip (adversary) rolu — uyeler arasi rakip",
+   "kaynak": "defter:p16",
+   "kanit": "p15: LLMProvider.responseIdleTimeoutSec arayuzde, ProviderFactory tek atama; Anthropic streamingClient + Gemini clientReadSeconds. p16: adversary rolu + TeamRolesTest 1 vaka; tip 122/496/YENI 0"
+  },
+  {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
    "kaynak": "dosya:data/ContextSettings.kt",
    "kanit": "CI .161 yeşil · yerel 30/31"
@@ -1641,6 +1653,26 @@
   {
    "baslik": "p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)",
    "kaynak": "defter:p14",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p17 withIdleTimeout: bagla ya da sil (S2)",
+   "kaynak": "defter:p17",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p18 TTFB butcesi Anthropic/Gemini (S3)",
+   "kaynak": "defter:p18",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p19 ModelFamily tek kaynak (S4)",
+   "kaynak": "defter:p19",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p20 saglayici protokol tablosu (S5)",
+   "kaynak": "defter:p20",
    "neden": "defterde açık"
   }
  ],

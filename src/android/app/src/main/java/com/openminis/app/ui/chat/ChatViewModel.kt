@@ -15870,7 +15870,7 @@ Scheduled tasks: crontab / at / nohup loops will stop when the app is suspended,
             val folder = json.optString("folder", "").trim()
                 .takeIf { it.isNotEmpty() && !it.equals("null", ignoreCase = true) }
             if (title.isNotEmpty()) return TitleGenResult(title, category, folder)
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // JSON değilse aşağıdaki regex'e düşer (yutma değil)
         // Regex fallback: extract "title" value
         val titleMatch = Regex("\"title\"\\s*:\\s*\"([^\"]+)\"").find(cleaned)
         val catMatch = Regex("\"category\"\\s*:\\s*\"([^\"]+)\"").find(cleaned)

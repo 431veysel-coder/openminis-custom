@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 162 dosya
+# Belgeler — 166 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -14,7 +14,7 @@
 | `docs/ozel/DENETIM-37099.md` | DENETİM — `37099` / düzeltme turu | `.17` paketi satır satır yeniden okundu. **Sekiz gerçek hata** bulundu; |
 | `docs/ozel/DENETIM-BASLIKLARI.md` | DENETİM BAŞLIKLARI — 13 eksen | Kullanıcının verdiği başlıklar: görev paylaşımı · kodlama · yazılım · güvenlik · |
 | `docs/ozel/DILIM-KAPISI.md` | DİLİM KAPISI — her dilim ayrı derlenir, ayrı rapor verir | Tek büyük derlemede 11 dilimin hatası tek log'a düşer ve birbirini maskeler. |
-| `docs/ozel/DURUM.md` | DURUM.md | _(+267 satır daha — DURUM.json'da)_ |
+| `docs/ozel/DURUM.md` | DURUM.md | _(+271 satır daha — DURUM.json'da)_ |
 | `docs/ozel/ENTEGRASYON-DURUMU.md` | MINIS X — entegrasyon durumu ve kullanıcı yüzeyi | `scripts/integration_audit.py` yalnız **bir** soruyu cevaplar: *üretim kodu bu |
 | `docs/ozel/HAFIZA-INDEX.md` | HAFIZA — giriş (tek okunacak dosya) | 1. Bu dosyayı oku. Başka bir şey okuma. |
 | `docs/ozel/HARITA.md` | HARİTA — Minis X | Bu dosya "ne, kim için, nasıl" sorusunun tek cevabı. Sayılar **ölçülmüş**; |
@@ -133,6 +133,7 @@
 | `docs/ozel/ayristirma/g194.md` | g194.md |  |
 | `docs/ozel/ayristirma/g195.md` | g195.md |  |
 | `docs/ozel/ayristirma/g196.md` | g196.md |  |
+| `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
@@ -163,6 +164,9 @@
 | `docs/ozel/sozlesmeler/rapor/F-sozlesme-37091.md` | F-sozlesme-37091 |  |
 | `docs/ozel/sozlesmeler/rapor/G-h96.md` | G-h96 |  |
 | `docs/ozel/yayin-notu/v1.15-ozel.199.md` | v1.15-ozel.199.md | Bu bir **altyapı sürümü**. Kullanıcıya görünen yeni özellik yok, düzeltilen |
+| `docs/ozel/yayin-notu/v1.15-ozel.200.md` | v1.15-ozel.200.md | Önceden: model veya API anahtarı seçili değilken gönder düğmesi griydi ve |
+| `docs/ozel/yayin-notu/v1.15-ozel.201.md` | v1.15-ozel.201.md | Bir hedef koyduğunuzda altına en çok beş ölçüt ekleyebilirsiniz — |
+| `docs/ozel/yayin-notu/v1.15-ozel.202.md` | v1.15-ozel.202.md | Önceden: bu ayar yalnız OpenAI uyumlu sağlayıcılarda geçerliydi. Claude ve |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

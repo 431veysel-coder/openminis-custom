@@ -73,6 +73,84 @@ ekranda değil. Kullanıcı "konseyi nasıl hızlandırırım" sorusuna cevap bu
   kapalı) ve **Bakım Yolu** ekranı: bağlam · hafıza · dosya · klasör · depolama
   tek sırada.
 
+## Sağlayıcı katmanı — ölçülmüş inceleme (2026-12-10)
+
+| Katman | Satır |
+|---|---|
+| `provider/` toplam | **17 197** |
+| `openai/OpenAIProvider.kt` | 4 395 |
+| `anthropic/AnthropicProvider.kt` | 1 277 |
+| `gemini/GeminiProvider.kt` | 708 |
+
+**10 sağlayıcı türü**: anthropic · gemini · openAI · openRouter · xAI · kimiCode ·
+githubCopilot · openAIResponses · antigravity · unsupported.
+
+### S1 — Boşta kalma aşımı yalnız bir yolda okunuyordu *(düzeltildi)*
+
+`ResponseIdleTimeoutSetting` (30–3600 sn, varsayılan 120) **yalnız OpenAI-uyumlu
+Chat Completions** yolunda uygulanıyordu. Anthropic ve Gemini'de
+`readTimeout(10, MINUTES)` **sabitti**:
+
+- kullanıcı ayarlayamıyordu,
+- uzun bağlam prefill'i ya da uzun akıl yürütme sessizliği 10 dakikayı aşınca
+  istek "bağlantı ölmüş" gibi düşüyordu.
+
+OkHttp okuma zaman aşımı her **bayt**ta sıfırlanır — yani ölçtüğü şey tam olarak
+"parçalar arası sessizlik"tir. Ayar artık `LLMProvider` arayüzünde; üç sağlayıcı
+da aynı değeri okuyor, taşıma zaman aşımı asla düşürülmüyor.
+
+### S2 — `withIdleTimeout` tanımlı, **0 tüketici**
+
+`LLMProvider.kt:201` akış bazlı boşta-kalma yardımcısı var (kanal üzerinden,
+temiz). Hiçbir sağlayıcı çağırmıyor: üçü de bloke `readLine()` döngüsü kullanıyor.
+Bugün işlevi OkHttp okuma zaman aşımı karşılıyor, ama bu **iki ayrı mekanizma**
+aynı işi yapıyor — biri ölü. Ya bağlanmalı ya silinmeli.
+
+### S3 — TTFB (ilk bayt) bütçesi yalnız OpenAI'da
+
+`STREAM_TTFB_TIMEOUT_MS = 120 000` OpenAI yolunda ayrı bir bütçe. Anthropic ve
+Gemini'de eşdeğeri yok; orada ilk bayt da genel okuma zaman aşımına bağlı.
+Yerel/uzun-bağlam sağlayıcılarında ilk bayt 10 dakikaya kadar sürebilir.
+
+### S4 — Model ailesi kavramı yok
+
+Model kimliğinden marka çıkarma mantığı **11 ayrı yerde** prefix kuralı olarak
+duruyor (`ThinkingLevelCatalog`, model API'leri, `ContextPolicy`). Tek bir
+`ModelFamily` kaynağı yok; "bu model hangi aile" sorusunun tek cevabı bulunmuyor.
+Aynı aile aynı tokenizer/thinking lehçesini paylaştığı için bu, tekrar eden
+işin kaynağı.
+
+### S5 — Sağlayıcı ailesi (protokol tablosu) yok
+
+"Bu sağlayıcı thinking destekliyor mu, SSE mi, kota başlığı döndürüyor mu,
+boşta aşımı ayarlanabilir mi" sorularının cevabı `when(providerType)` bloklarına
+dağılmış. `ProviderType` yalnız görünen ad taşıyor.
+
+### S6 — Sağlık yoklaması iyi, ama karar ile ölçüm ayrımı tek yönlü
+
+`ModelHealthProbe` (240 satır) + `ModelHealth` sınıflandırması sağlam:
+404/410 = GONE, 429 = RATE_LIMITED (ölü değil), eşzamanlılık 3 (yoklama
+kendi kotasını yakmasın). Eksik: **aile düzeyinde** toplulaştırma yok — bir
+aile ölüyse 30 model tek tek yoklanıyor.
+
+## Üye ilişkileri — "rakip" kavramı (p16)
+
+Kullanıcının istediği "üyeler arası rakipler / ekip düşmanları" bugüne kadar
+role sıkıştırılmıştı: `critic` (eleştirmen) genel kanıyı tartıyordu ama
+**belirli bir iddiayı çürütmekle görevli** bir üye yoktu.
+
+Eklenen: **`adversary` (Rakip)** rolü —
+- katalogda görünür (`TeamRoles`, "Rakip"),
+- Türkçe/İngilizce eş adları çözülür (`rakip`, `düşman`, `karşıt`, `adversary`),
+- kemeri **dar ve üretimsiz**: `browser_use`, `file_read`, `read_image`,
+  `memory_get`, `note`, `verify`, `ask_teammate` — **`file_write` yok**.
+
+Neden üretimsiz: itirazı yapan kişi aynı zamanda sonucu yazarsa çekişme
+kaybolur; rakip, başka bir üyenin çıktısına karşı konumlanır.
+
+Açık kalan (tasarım): **kalıcı rakip çifti** (üye A ↔ üye B) ve **ekip
+düşmanlığı** hâlâ yok. Bugün çekişme rol düzeyinde; çift düzeyinde değil.
+
 ## Sıradaki işler (öneri)
 
 | # | İş | Neden |
@@ -83,3 +161,9 @@ ekranda değil. Kullanıcı "konseyi nasıl hızlandırırım" sorusuna cevap bu
 | p12 | Hedef ↔ ekip bağı (E4) | Ölçütler artık var, koşuya bağlanmalı |
 | p13 | Üye bütçesi (E5) | Maliyet kontrolü |
 | p14 | Konsey ayar ekranı (E6) | Keşif yükü |
+| p15 | Boşta aşımı üç sağlayıcıda *(düzeltildi)* | S1 |
+| p16 | Rakip rolü *(eklendi)* | Üye ilişkileri |
+| p17 | `withIdleTimeout` ya bağla ya sil (S2) | Ölü mekanizma |
+| p18 | TTFB bütçesi Anthropic/Gemini (S3) | Zaman aşımı sınıfı |
+| p19 | `ModelFamily` tek kaynak (S4) | 11 yerde prefix kuralı |
+| p20 | Sağlayıcı protokol tablosu (S5) | `when(providerType)` dağınıklığı |

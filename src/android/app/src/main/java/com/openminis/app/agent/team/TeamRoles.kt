@@ -94,6 +94,9 @@ object TeamRoles {
             listOf(
                 Role("product", "Ürün", "Neyin yapılacağını ve neyin yapılmayacağını söyler"),
                 Role("critic", "Eleştirmen", "Karşı görüşü en güçlü hâliyle savunur"),
+                // [p16] Rakip: eleştirmenden farkı, belirli bir iddiayı çürütmekle
+                // görevli olması — kullanıcının istediği "üyeler arası rakip".
+                Role("adversary", "Rakip", "Bir iddiayı çürütmekle görevlidir; üretmez, itiraz eder"),
             ),
         ),
         Category(

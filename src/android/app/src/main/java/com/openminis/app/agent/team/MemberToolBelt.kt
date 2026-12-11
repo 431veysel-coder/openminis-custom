@@ -93,6 +93,20 @@ object MemberToolBelt {
             "read_image", "memory_write", "memory_get", "note", "journal", "verify",
             "subagent_task", "ask_teammate", "assign_task", "task_list", "task_update",
         ),
+        /**
+         * [p16 · 2026-12-10] **Rakip** — kullanıcının istediği "üyeler arası
+         * rakip" rolü. Eleştirmenden farkı: eleştirmen genel kanıyı tartar,
+         * rakip **belirli bir iddiayı çürütmekle** görevlidir (konseyde
+         * `OPPOSE` duruşunu taşımak zorunda).
+         *
+         * Kemer dar tutuldu: delil toplar, yazar, doğrular — ama üretim yapmaz
+         * (yazma aracı yok). Çürüten kişi kodu değiştirmemeli; aksi hâlde
+         * itirazı hem yapar hem sonuçlandırır, çekişme kaybolur.
+         */
+        "adversary" to setOf(
+            "browser_use", "file_read", "read_image", "memory_get",
+            "note", "verify", "ask_teammate",
+        ),
         "reviewer" to setOf(
             "browser_use", "file_read", "read_image",
             "memory_write", "memory_get", "note", "journal", "verify",
@@ -201,6 +215,9 @@ object MemberToolBelt {
             "yazılımcı", "yazilimci", "geliştirici", "gelistirici", "developer", "coder" -> "engineer"
             "inceleyici", "gözden geçiren", "gozden geciren", "review" -> "reviewer"
             "eleştirmen", "elestirmen", "şüpheci", "supheci" -> "critic"
+            // [p16] Rakip / düşman: çürütmekle görevli üye.
+            "rakip", "düşman", "dusman", "karşıt", "karsit",
+            "adversary", "opponent", "devil" -> "adversary"
             // [F14] Vizyondaki iki rolün Türkçe/İngilizce yazımları.
             "hata", "ayıklayıcı", "ayiklayici", "hataayiklayici", "debug", "debugger",
             "test", "tester", "sınayıcı", "sinayici" -> "debugger"

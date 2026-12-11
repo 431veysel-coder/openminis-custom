@@ -101,6 +101,12 @@ class AnthropicProvider(
      */
     private val client: OkHttpClient get() = com.openminis.app.network.NetworkHttp.client(netTag, baseClient)
 
+    // [p15] Boşta kalma aşımı (önce 10 dk SABİTTİ). Ayrıntı: StreamingClient.
+    override var responseIdleTimeoutSec: Int =
+        com.openminis.app.provider.ResponseIdleTimeoutSetting.DEFAULT_SECONDS
+    private val streamingClient: OkHttpClient
+        get() = com.openminis.app.provider.StreamingClient.of(client, responseIdleTimeoutSec)
+
     override suspend fun sendMessageClamped(
         messages: List<LLMMessage>,
         systemPrompt: String?,
@@ -161,7 +167,7 @@ class AnthropicProvider(
             headerMap[name] = request.headers[name] ?: ""
         }
 
-        val response = client.newCall(request).execute()
+        val response = streamingClient.newCall(request).execute()
         val durationMs = System.currentTimeMillis() - startTime
         // [T-quota-claude-subscription] Errors included: a 429 still reports usage.
         if (isOAuth) com.openminis.app.quota.QuotaObservationSink.recordAnthropicResponse(quotaInstanceId, response.headers)
@@ -1157,25 +1163,12 @@ class AnthropicProvider(
         // Stainless / CLI fingerprint headers — only on OAuth; bump in lockstep
         // with sub2api when the real CLI version moves.
         //
-        // [T-anthropic-fable51-android] 2.1.195 -> 2.1.251. Anthropic gates
-        // models on this version: below 2.1.251 a claude-fable-5-1 request is
-        // refused with "Claude Code <ver> does not support this model; version
-        // 2.1.251 or newer is required." 2.1.251 is the value CLIProxyAPI
-        // adopted for exactly this reason (router-for-me/CLIProxyAPI#5405,
-        // bumping their defaultClaudeFingerprintUserAgent from 2.1.220), not a
-        // number picked to clear the error message.
-        //
-        // [T-anthropic-opus55-catalog] 2.1.251 -> 2.1.280, for the same class
-        // of gate one generation later: Claude Opus 5.5 is refused below
-        // 2.1.280, and the refusal is a plain 400 that reads like a bad model
-        // id rather than a version problem. The floor only ever rises, so
-        // every model that worked at 2.1.251 (Fable 5.1, Sonnet/Opus 4.x, …)
-        // is unaffected — the gate is "at least", not "exactly".
-        //
-        // The X-Stainless-* values below are deliberately NOT touched: they
-        // describe the SDK/runtime, not the CLI, and the backend pairs UA with
-        // them as one registered client identity. Changing them speculatively
-        // is how a working fingerprint gets broken.
+        // [T-anthropic-fable51/opus55] Sürüm KAPISI: 2.1.195 → 2.1.251 (Fable 5.1)
+        // → 2.1.280 (Opus 5.5). Altında model düz 400 ile reddediliyor ve mesaj
+        // "kötü model kimliği" gibi okunuyor. Değerler CLIProxyAPI'den alındı,
+        // hata mesajını susturmak için uydurulmadı. Kapı "en az", "tam" değil.
+        // X-Stainless-* BİLEREK değişmedi: SDK/runtime'ı anlatır ve arka uç
+        // UA ile onları tek istemci kimliği olarak eşler.
         if (isOAuth) {
             builder.header("User-Agent", "claude-cli/2.1.280 (external, cli)")
             builder.header("X-Stainless-Lang", "js")

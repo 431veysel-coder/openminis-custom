@@ -43,7 +43,29 @@
      "kind": "main"
     }
    ]
+  },
+  {
+   "title": "Paket R — Sağlayıcı (4)",
+   "kind": "main",
+   "children": [
+    {
+     "title": "p17 withIdleTimeout: bagla ya da sil (S2)",
+     "kind": "main"
+    },
+    {
+     "title": "p18 TTFB butcesi Anthropic/Gemini (S3)",
+     "kind": "main"
+    },
+    {
+     "title": "p19 ModelFamily tek kaynak (S4)",
+     "kind": "main"
+    },
+    {
+     "title": "p20 saglayici protokol tablosu (S5)",
+     "kind": "main"
+    }
+   ]
   }
  ],
- "count": 8
+ "count": 12
 }
