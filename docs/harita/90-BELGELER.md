@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 167 dosya
+# Belgeler — 170 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -133,8 +133,10 @@
 | `docs/ozel/ayristirma/g194.md` | g194.md |  |
 | `docs/ozel/ayristirma/g195.md` | g195.md |  |
 | `docs/ozel/ayristirma/g196.md` | g196.md |  |
+| `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez | Yani bugün kullanılan yeteneklerin **büyük çoğunluğu** APK'da değil. Buna |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
+| `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/BAGLANTI.md` | Sözleşmeler arası bağlar | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
@@ -168,6 +170,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.201.md` | v1.15-ozel.201.md | Bir hedef koyduğunuzda altına en çok beş ölçüt ekleyebilirsiniz — |
 | `docs/ozel/yayin-notu/v1.15-ozel.202.md` | v1.15-ozel.202.md | Önceden: bu ayar yalnız OpenAI uyumlu sağlayıcılarda geçerliydi. Claude ve |
 | `docs/ozel/yayin-notu/v1.15-ozel.203.md` | v1.15-ozel.203.md | Önceden ekibin tek bir lideri vardı: işi o planlıyor, kimse planı |
+| `docs/ozel/yayin-notu/v1.15-ozel.205.md` | v1.15-ozel.205.md | Uygulama her istekte geçmişin kaç jeton olduğunu tahmin ediyor. 195 KB'lık bir |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

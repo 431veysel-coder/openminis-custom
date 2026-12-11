@@ -43,7 +43,13 @@ AFFEDILEN = {
     # generic parametreler (tek harf zaten filtreleniyor)
     "T", "R", "V", "K", "E", "A", "B", "C", "D", "I", "N", "S", "U", "M", "P", "Q",
     # JVM
-    "Thread", "Runnable", "System", "Math", "Integer", "Long", "Boolean",
+    # [p24 · 2026-12-11] Yanlış pozitif: java.lang.* Kotlin'e otomatik import
+    # edilir. Listedeydiler (Integer, Long, Boolean, Math, System) ama
+    # `Character` yoktu → `Character.charCount(cp)` "tanımsız ad" diye KIRMIZI
+    # yakıldı. Kanıt: java.lang.Character standardın parçası, import yok.
+    "Thread", "Runnable", "System", "Math", "Integer", "Character",
+    "CharSequence", "Number", "Double", "Float", "Byte", "Short", "Void",
+    "Process", "Runtime", "ClassLoader", "Package", "Enum",
     # Kotlin yerleşikleri (import gerektirmez)
     "Class", "Charsets", "LinkedHashSet", "LinkedHashMap", "RegexOption",
     "StringBuilder", "StringFormat", "KClass", "KType",
