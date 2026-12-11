@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 166 dosya
+# Belgeler — 167 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -167,6 +167,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.200.md` | v1.15-ozel.200.md | Önceden: model veya API anahtarı seçili değilken gönder düğmesi griydi ve |
 | `docs/ozel/yayin-notu/v1.15-ozel.201.md` | v1.15-ozel.201.md | Bir hedef koyduğunuzda altına en çok beş ölçüt ekleyebilirsiniz — |
 | `docs/ozel/yayin-notu/v1.15-ozel.202.md` | v1.15-ozel.202.md | Önceden: bu ayar yalnız OpenAI uyumlu sağlayıcılarda geçerliydi. Claude ve |
+| `docs/ozel/yayin-notu/v1.15-ozel.203.md` | v1.15-ozel.203.md | Önceden ekibin tek bir lideri vardı: işi o planlıyor, kimse planı |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

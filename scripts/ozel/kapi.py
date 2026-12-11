@@ -1,3 +1,8 @@
+# allow-touch: 2026-12-11
+# NEDEN: 'ortak' kapısını kaydetmek — tek satır, davranış değişmiyor.
+# DAYANAK: kilit kaydının kendi metni "kayıt tek satırdır ve bu satır izinlidir" diyor; g196'da aynı akış kullanıldı.
+# DOĞRULAMA: DENETLENEBİLİR: `python3 scripts/ozel/kapi.py ortak` → 1/1 geçti; kapı kendini 4 senaryoyla sınar.
+# SINIR: yalnız GATE kaydına 1 giriş + bu 4 satır; başka hiçbir satır.
 #!/usr/bin/env python3
 """
 
@@ -263,6 +268,9 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "kok": ([sys.executable, "scripts/ozel/kok-denetim.py"], True),
     "iliski": ([sys.executable, "scripts/ozel/iliski-denetim.py"], True),
     "risk": ([sys.executable, "scripts/ozel/risk-denetim.py"], True),
+    # [p21/p22 · 2026-12-11] İki ortak + üye karşıtlığı gerçekten bağlı mı.
+    # Kilit istisnası: yeni kapı kaydı (g196 akışı), davranış değişmiyor.
+    "ortak": ([sys.executable, "scripts/ozel/ortak-denetim.py"], True),
     # [g174] Sabitleyici envanteri: actions SHA, gradle sürüm, imza.
     # [g196] Etiketli uses: SHA40'a çevirir. Çözülemeyen ATLANIR (uydurma yok).
     "action-sha": ([sys.executable, "scripts/ozel/action-sha.py"], False),

@@ -60,6 +60,47 @@ class AndroidTeamRuntime(
 
     // ── Orchestrator ───────────────────────────────────────────────────────
 
+    /**
+     * [p21 · 2026-12-11] **İkinci ortak** — ayrı model, ayrı çağrı.
+     *
+     * Kullanıcının tarifi: "lider tek başına yetişmiyor; ikinci ortak lazım."
+     * Ekip kaydında ikinci ortak modeli tanımlıysa burada kurulur; değilse
+     * `null` döner ve [TeamLoop] tek ortakla, bugünkü gibi çalışır (sessizce
+     * ikinci bir model çağırıp maliyeti ikiye katlamak yanlış olurdu).
+     */
+    fun coOrchestrator(): TeamOrchestrator? {
+        val repository = app?.providerRepositoryOrNull ?: return null
+        val instanceId = team.coOrchestratorProviderInstanceId ?: return null
+        val modelId = team.coOrchestratorModelId ?: return null
+        val entry = repository.entriesFor(instanceId)
+            .firstOrNull { it.baseModel.id == modelId } ?: return null
+        return object : TeamOrchestrator {
+            override suspend fun ask(prompt: String, json: Boolean): String = withContext(Dispatchers.IO) {
+                val instance = repository.instance(entry.providerInstanceId) ?: error("eş model örneği yok")
+                val apiKey = repository.requestCredential(instance) ?: error("kimlik bilgisi yok")
+                val provider = ProviderFactory.create(
+                    instance, apiKey, entry.model, context,
+                    sessionId = ProviderFactory.oneOffSessionId(), overrides = entry.overrides,
+                )
+                val answer = provider.sendMessageClamped(
+                    messages = listOf(
+                        com.openminis.app.data.model.LLMMessage(
+                            role = com.openminis.app.data.model.LLMMessage.Role.USER,
+                            content = prompt,
+                        ),
+                    ),
+                    systemPrompt = null,
+                    maxTokens = 1_200,
+                    temperature = 0.2,
+                    imageParts = emptyList(),
+                    tools = emptyList(),
+                    thinkingLevel = com.openminis.app.data.model.ThinkingLevel.OFF,
+                )
+                answer.text.orEmpty()
+            }
+        }
+    }
+
     fun orchestrator(): TeamOrchestrator = object : TeamOrchestrator {
         override suspend fun ask(prompt: String, json: Boolean): String = withContext(Dispatchers.IO) {
             val repository = app?.providerRepositoryOrNull
@@ -328,6 +369,8 @@ object TeamRunner {
         val runtime = AndroidTeamRuntime(context, team, parentSessionId = sessionId)
         val loop = TeamLoop(
             orchestrator = runtime.orchestrator(),
+            // [p21] İkinci ortak tanımlı değilse null → tek ortak (değişmez).
+            coOrchestrator = runtime.coOrchestrator(),
             runner = runtime.worker(),
             budget = budget,
         )

@@ -231,6 +231,16 @@ fun TeamEditorScreen(
                 }
             }
 
+            // [p21] İkinci ortak: kural varsa ama seçilemiyorsa kullanıcı için yoktur.
+            CoLeaderSection(
+                team = current,
+                onPick = { pi, mi ->
+                    persist(current.copy(
+                        coOrchestratorProviderInstanceId = pi,
+                        coOrchestratorModelId = mi,
+                    ))
+                },
+            )
             SettingsSection(
                 header = stringResource(R.string.teams_section_members),
                 footer = if (current.members.size < Team.MIN_MEMBERS) {
@@ -248,10 +258,9 @@ fun TeamEditorScreen(
                 } else {
                     current.members.forEachIndexed { index, member ->
                         SettingsRow(
-                            // [EYS · §22.1] Arşivli üye listede kalır ama
-                            // soluk ve "arşiv" etiketli: silinmiş gibi
-                            // görünürse kullanıcı onu yeniden ekler ve
-                            // iki kayıt doğar.
+                            // [EYS §22.1] Arşivli üye listede kalır (soluk,
+                            // "arşiv" etiketli) — silinmiş görünürse kullanıcı
+                            // yeniden ekler ve iki kayıt doğar.
                             title = if (member.archived) {
                                 stringResource(R.string.teams_member_archived_title, member.name)
                             } else {
@@ -348,11 +357,9 @@ fun TeamEditorScreen(
                     showDivider = false,
                     titleColor = MaterialTheme.colorScheme.primary,
                     onClick = {
-                        // [F6] Tavan: sessiz `take()` yerine **sebep**. Cümle
-                        // `CouncilScaling`'den, sabit `Team.MAX_MEMBERS`'tan.
-                        // Yalnız TAVAN kontrolü: `teamSizeRefusal` aynı zamanda
-                        // "en az 2 üye" diyor; onu burada uygulamak ilk üyeyi
-                        // eklemeyi de engellerdi (0+1=1 → ret).
+                        // [F6] Tavan: sessiz `take()` yerine sebep, cümle
+                        // `CouncilScaling`'den. Yalnız TAVAN: `teamSizeRefusal`
+                        // "en az 2 üye" de diyor ve ilk üyeyi engellerdi.
                         if (current.members.size >= Team.MAX_MEMBERS) {
                             capNotice = com.openminis.app.agent.team.CouncilScaling
                                 .teamSizeRefusal(current.members.size + 1)
@@ -388,10 +395,8 @@ fun TeamEditorScreen(
         )
     }
 
-    // [CONCURRENCY] Diyalogları render et — composable gövdesinde olmalı.
-    // (Önce dosya sonunda top-level duruyordu: CI Compile "Expecting a top
-    // level declaration" ile kırmızı; yerel kapi.py tip denetimi yapmadığı
-    // için göremedi — H-029 sınıfı.)
+    // [CONCURRENCY] Diyaloglar composable gövdesinde olmalı: dosya sonunda
+    // top-level durunca CI "Expecting a top level declaration" veriyordu.
     if (waveSizeDialog) {
         WaveSizeDialog(
             currentValue = current.waveSize,
@@ -503,6 +508,10 @@ private fun MemberDialog(
     // its role's belt rather than "no tools at all".
     var tools by remember { mutableStateOf(initial.tools) }
     var picking by remember { mutableStateOf(false) }
+    // [p22] Karşıt üyeler — virgülle ayrılmış ad metni olarak düzenlenir.
+    // Saklanan biçim liste; giriş biçimi metin. Doğrulama (kendine karşıtlık,
+    // kadroda var olma, tavan) Rivalry.resolve'ta — burada yalnız ayrıştırma.
+    var rivalsText by remember { mutableStateOf(initial.rivals.joinToString(", ")) }
 
     val app = context.applicationContext as? MinisApp
     val entries: List<ModelEntry> = remember(picking) {
@@ -610,6 +619,12 @@ private fun MemberDialog(
                     },
                     modifier = Modifier.padding(top = 2.dp),
                 )
+                MemberRivalsField(
+                    value = rivalsText,
+                    onValueChange = { rivalsText = it },
+                    otherNames = existingNames,
+                    selfName = name.trim(),
+                )
                 TextButton(
                     onClick = { picking = true },
                     modifier = Modifier.padding(top = 8.dp),
@@ -645,6 +660,7 @@ private fun MemberDialog(
                             providerInstanceId = providerInstanceId,
                             modelId = modelId,
                             tools = tools,
+                            rivals = parseRivals(rivalsText),
                         ),
                     )
                 },

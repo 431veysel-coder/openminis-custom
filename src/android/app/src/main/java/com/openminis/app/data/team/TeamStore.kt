@@ -59,6 +59,17 @@ data class TeamMember(
      * karne geçmişini "sahipsiz" bırakır.
      */
     val paused: Boolean = false,
+    /**
+     * [p22 · 2026-12-11] **Karşıt üyeler** — bu üyenin çıktısını özellikle
+     * çürütecek üyelerin adları.
+     *
+     * Neden rol yetmiyor: `critic`/`adversary` *ne yaptığını* söyler, *kime
+     * karşı* olduğunu söylemez. Konseyde herkes herkesi eleştirince hiçbir
+     * iddia sistemli sınanmıyor. Burada ad yazılınca çekişme hedefli olur.
+     * Kurallar (kendine karşıtlık yok, kadroda var olmalı, tek yönlü uyarısı)
+     * [com.openminis.app.agent.team.Rivalry] içinde — saf ve testli.
+     */
+    val rivals: List<String> = emptyList(),
 )
 
 /**
@@ -110,6 +121,19 @@ data class Team(
     val name: String,
     val orchestratorProviderInstanceId: String? = null,
     val orchestratorModelId: String? = null,
+    /**
+     * [p21 · 2026-12-11] **İkinci ortak** — `null` = tek ortak (bugünkü
+     * davranış, hiçbir ekibi bozmaz).
+     *
+     * Kullanıcının tarifi: "lider tek başına yetişmiyor; ikinci bir ortak
+     * lazım; ikisi görevleri denetlemeli ve aralarında bölüşmeli."
+     *
+     * Tanımlıysa: planı Lider yazar, Ortak **denetler** (gerekçeli veto
+     * hakkı), yürütmede adımlar iki ortak arasında dengeli dağıtılır
+     * ([com.openminis.app.agent.team.CoLeaders]).
+     */
+    val coOrchestratorProviderInstanceId: String? = null,
+    val coOrchestratorModelId: String? = null,
     val members: List<TeamMember> = emptyList(),
     val createdAt: Long = System.currentTimeMillis(),
     /** [37060] Defaults to the pre-existing behaviour. */
@@ -343,6 +367,7 @@ object TeamStore {
                     put("scope", m.scope)
                     if (m.archived) put("archived", true)
                     if (m.rules.isNotEmpty()) put("rules", JSONArray(m.rules))
+                    if (m.rivals.isNotEmpty()) put("rivals", JSONArray(m.rivals))
                     if (m.evidence.isNotBlank()) put("evidence", m.evidence)
                     if (m.replyFormat.isNotBlank()) put("replyFormat", m.replyFormat)
                     if (m.paused) put("paused", true)
@@ -363,6 +388,8 @@ object TeamStore {
             put("id", team.id)
             put("name", team.name)
             team.orchestratorProviderInstanceId?.let { put("orchestratorProviderInstanceId", it) }
+            team.coOrchestratorProviderInstanceId?.let { put("coOrchestratorProviderInstanceId", it) }
+            team.coOrchestratorModelId?.let { put("coOrchestratorModelId", it) }
             team.orchestratorModelId?.let { put("orchestratorModelId", it) }
             put("members", members)
             put("createdAt", team.createdAt)
@@ -402,6 +429,9 @@ object TeamStore {
                     evidence = m.optString("evidence").orEmpty(),
                     replyFormat = m.optString("replyFormat").orEmpty(),
                     paused = m.optBoolean("paused", false),
+                    rivals = m.optJSONArray("rivals")
+                        ?.let { a -> (0 until a.length()).map { a.optString(it) } }
+                        .orEmpty(),
                 )
             }
         }.filter { it.name.isNotBlank() }
@@ -420,6 +450,9 @@ object TeamStore {
             id = o.getString("id"),
             name = o.optString("name").ifBlank { "Ekip" },
             orchestratorProviderInstanceId = o.optString("orchestratorProviderInstanceId").ifBlank { null },
+            coOrchestratorProviderInstanceId =
+                o.optString("coOrchestratorProviderInstanceId").ifBlank { null },
+            coOrchestratorModelId = o.optString("coOrchestratorModelId").ifBlank { null },
             orchestratorModelId = o.optString("orchestratorModelId").ifBlank { null },
             members = members,
             createdAt = o.optLong("createdAt", System.currentTimeMillis()),

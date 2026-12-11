@@ -1,3 +1,8 @@
+// allow-touch: 2026-12-11
+// NEDEN: p17 — sıkıştırma akışının sabit 120 sn boşta sınırını kullanıcı ayarına bağlamak (compactIdleTimeoutMs).
+// DAYANAK: ölçüm — ResponseIdleTimeoutSetting yalnız ana akışta okunuyordu; sıkıştırma 120 sn'de düşüyordu.
+// DOĞRULAMA: DENETLENEBİLİR: yerel tip denetimi 122 dosya / YENİ 0; ayrıca kapi.py ortak.
+// SINIR: yalnız 1 yardımcı fonksiyon + 1 çağrı satırı (22 satır); başka davranış aynı.
 package com.openminis.app.ui.chat
 
 // allow-touch: 2026-12-10
@@ -4139,6 +4144,22 @@ class ChatViewModel(
         return minOf(GLOBAL_MAX_TOKENS_CEILING, provider.effectiveMaxOutputTokens(model)).coerceAtLeast(0)
     }
 
+    /**
+     * [p17] Sıkıştırma akışının boşta kalma sınırı.
+     *
+     * Ölçülen arıza: sabit [COMPACT_IDLE_TIMEOUT_MS] (120 sn) kullanılıyordu;
+     * kullanıcı ayarı (`ResponseIdleTimeoutSetting`) yalnız ANA sohbet akışında
+     * geçerliydi. Ayar 600 sn yapıldığında bile sıkıştırma 120 sn'de düşüyordu.
+     * Artık aynı ayar; alt sınır yine [COMPACT_IDLE_TIMEOUT_MS] (kısa değer
+     * sıkıştırmayı erken öldürmesin).
+     */
+    internal fun compactIdleTimeoutMs(): Long {
+        val instanceId = currentModelSnapshot()?.providerInstanceId ?: return COMPACT_IDLE_TIMEOUT_MS
+        val sec = com.openminis.app.provider.ResponseIdleTimeoutSetting
+            .seconds(context, instanceId)
+        return maxOf(COMPACT_IDLE_TIMEOUT_MS, sec * 1000L)
+    }
+
     internal fun effectiveContextWindowTokens(): Int? = resolvedContextWindow()?.first
 
     /**
@@ -6094,7 +6115,12 @@ class ChatViewModel(
             // thinking emits reasoning deltas and no text for long stretches;
             // treating those as silence would time out exactly the slow-but-
             // healthy runs this change exists to protect.
-            .withIdleTimeout(COMPACT_IDLE_TIMEOUT_MS) { idleMs ->
+            // [p17 · 2026-12-10] Kullanıcının ayarı (ResponseIdleTimeoutSetting)
+            // SABİT 120 sn yerine. Sıkıştırma tam da tüm geçmişi gönderen yoldur:
+            // uzun bağlam prefill'i burada en uzun sürer. Ayar 300/600/1800 sn'ye
+            // çekildiğinde sıkıştırma 120 sn'de düşüyordu — ayar bir yolda
+            // çalışıp diğerinde yok sayılıyordu.
+            .withIdleTimeout(compactIdleTimeoutMs()) { idleMs ->
                 throw CompactIdleTimeoutException(
                     "compaction stream received no data for ${idleMs / 1000}s"
                 )

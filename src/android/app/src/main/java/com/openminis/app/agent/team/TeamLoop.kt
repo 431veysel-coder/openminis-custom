@@ -11,6 +11,12 @@ sealed class TeamEvent {
     data class Stalled(val stalls: Int, val why: String, val round: Int) : TeamEvent()
     data class Replanned(val round: Int) : TeamEvent()
     data class Verification(val verified: Boolean, val missing: List<String>) : TeamEvent()
+
+    /**
+     * [p21] İkinci ortağın plan denetimi. `valid = false` → gerekçesiz veto,
+     * onay sayıldı ama günlüğe "geçersiz denetim" olarak yazıldı.
+     */
+    data class CoLeadReviewed(val reason: String, val valid: Boolean) : TeamEvent()
     data class Finished(val answer: String, val rejected: Boolean) : TeamEvent()
 }
 
@@ -71,6 +77,12 @@ interface TeamWorkerRunner {
  */
 class TeamLoop(
     private val orchestrator: TeamOrchestrator,
+    /**
+     * [p21 · 2026-12-11] İkinci ortak. `null` = tek ortak (bugünkü davranış).
+     * Tanımlıysa planı denetler (gerekçeli veto), yürütmede adımlar iki ortak
+     * arasında bölünür ([CoLeaders]). Ayrıntı: `CoLeaders` KDoc.
+     */
+    private val coOrchestrator: TeamOrchestrator? = null,
     private val runner: TeamWorkerRunner,
     private val budget: TeamBudget = TeamBudget(),
     private val clock: () -> Long = System::currentTimeMillis,
@@ -112,6 +124,35 @@ class TeamLoop(
 
         // ── Outer loop: the task ledger ───────────────────────────────────
         var ledger = planTask(teamName, members, task) ?: TaskLedger()
+        // [p21] İkinci ortak planı denetler: gerekçeli veto yeniden planlatır,
+        // gerekçesiz veto GEÇERSİZ sayılır (CoLeaders.Review.valid), tavan
+        // aşılırsa plan yürür ama anlaşmazlık günlüğe düşer. Sonsuz tur yok.
+        var dissent: String? = null
+        if (coOrchestrator != null && ledger.plan.isNotEmpty()) {
+            var reviewRound = 0
+            while (true) {
+                val review = reviewPlan(task, ledger)
+                when (CoLeaders.nextAction(review, reviewRound)) {
+                    CoLeaders.Action.PROCEED -> break
+                    CoLeaders.Action.PROCEED_INVALID_REVIEW -> {
+                        // Sessiz veto kayıp olmasın: "geçersiz denetim" yazılır.
+                        emit(TeamEvent.CoLeadReviewed("", valid = false))
+                        break
+                    }
+                    CoLeaders.Action.PROCEED_WITH_DISSENT -> {
+                        dissent = review.reason
+                        emit(TeamEvent.CoLeadReviewed(review.reason, valid = true))
+                        break
+                    }
+                    CoLeaders.Action.REPLAN -> {
+                        emit(TeamEvent.CoLeadReviewed(review.reason, valid = true))
+                        val yeniden = planTask(teamName, members, task) ?: break
+                        if (yeniden.plan.isNotEmpty()) ledger = yeniden
+                        reviewRound++
+                    }
+                }
+            }
+        }
         emit(TeamEvent.Planned(ledger, 0))
         if (ledger.plan.isEmpty()) {
             // A plan is not optional: without one the inner loop has nothing to
@@ -284,6 +325,35 @@ class TeamLoop(
     }
 
     // ── Outer loop ─────────────────────────────────────────────────────────
+
+    /**
+     * [p21] Ortak denetimi: plan maddelerini tek tek okur.
+     *
+     * Model "ONAY" ya da "RET: <gerekçe>" döner. Anlaşılamayan cevap **onay
+     * değil** — `valid()` false olur ve geçersiz denetim olarak işaretlenir;
+     * böylece sessiz Onay, okunmamış bir denetimi örtmez.
+     */
+    private suspend fun reviewPlan(task: String, ledger: TaskLedger): CoLeaders.Review {
+        val co = coOrchestrator ?: return CoLeaders.Review(approved = true)
+        val plan = ledger.plan.mapIndexed { i, step -> "${i + 1}. $step" }.joinToString("\n")
+        val prompt = "GÖREV: $task\n\nPLAN:\n$plan\n\n" +
+            "Bu plan görevi bitirir mi? Ölçülebilir mi? Eksikse RET yaz.\n" +
+            "Yalnız şu iki biçimden biri: \"ONAY\" ya da \"RET: <tek cümle gerekçe>\""
+        val raw = runCatching { co.ask(prompt, json = false) }.getOrNull()?.trim().orEmpty()
+        val buyuk = raw.uppercase()
+        return when {
+            buyuk.startsWith("ONAY") || buyuk.contains("APPROVED") ->
+                CoLeaders.Review(approved = true)
+            buyuk.startsWith("RET") || buyuk.contains("REJECT") -> {
+                val gerekce = raw.substringAfter(":", "").trim().ifBlank {
+                    raw.removePrefix("RET").trim()
+                }
+                CoLeaders.Review(approved = false, reason = gerekce)
+            }
+            // Anlaşılamayan cevap onay SAYILMAZ ama veto da değil: geçersiz.
+            else -> CoLeaders.Review(approved = false, reason = "")
+        }
+    }
 
     private suspend fun planTask(teamName: String, members: List<TeamMember>, task: String): TaskLedger? {
         val prompt = TeamPrompts.taskLedger(teamName, members, task)
