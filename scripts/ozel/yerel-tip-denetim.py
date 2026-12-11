@@ -124,17 +124,55 @@ def hizli_ozet():
     return h.hexdigest()[:16]
 
 
+def bellek_elde():
+    """Kullanılabilir bayt (MemAvailable). Ölçülemezse None — uydurma yok."""
+    try:
+        for satir in Path("/proc/meminfo").read_text().splitlines():
+            if satir.startswith("MemAvailable:"):
+                return int(satir.split()[1]) * 1024
+    except OSError:
+        pass
+    return None
+
+# [p23 · 2026-12-11] SIGNAL 9 bütçesi.
+#
+# Ölçülen arıza: kotlinc `-J-Xmx3500m` ile çağrılıyor; cihazda
+# MemAvailable 3.5 GB civarında. JVM heap'e 3.5 GB isteyip üzerine
+# metaspace/thread stack eklenince toplam sınırı aşıyor → çekirdek
+# SIGKILL (signal 9), çıktı boş, kapı "kırmızı" değil **çökmüş** oluyor.
+# Birden fazla ağır koşu üst üste gelince olasılık artıyor.
+#
+# Kural: yeterli bellek yoksa DERLEME YAPILMAZ. Sessizce yanlış cevap
+# ("0 hata") vermektense "ölçülmedi" demek doğru.
+ESIK_BAYT = 2600 * 1024 * 1024   # heap + metaspace + marj
+MIN_HEAP_MB = 1200
+
+
 def derle(dosyalar=None, out=None):
-    """kotlinc çalıştır → (hatalar:list[(dosya,satir,mesaj)], süre_ms)."""
+    """kotlinc çalıştır → (hatalar:list[(dosya,satir,mesaj)], süre_ms).
+
+    Bellek yetersizse [] DEĞİL None döner: çağıran "ölçülmedi" demeli.
+    `[]` dönmek sessiz yanlış cevaptır (0 hata sanılır).
+    """
     import time
     stub_uret()
+    el = bellek_elde()
+    if el is not None and el < ESIK_BAYT:
+        print(f"   [bellek] MemAvailable {el//1048576} MB < eşik "
+              f"{ESIK_BAYT//1048576} MB — derleme ATLANDI (signal 9 önleniyor)",
+              file=sys.stderr)
+        return None, 0
+    # Heap'i eldeki belleğe göre kıs: 3500 sabit, sınırın üstünde kalabiliyordu.
+    heap_mb = 3500
+    if el is not None:
+        heap_mb = max(MIN_HEAP_MB, min(3500, el // 1048576 - 900))
     hedef = dosyalar or [str(p) for p in sorted(JAVA_DIR.rglob("*.kt"))]
     arg = YEREL / "args-last.txt"
     arg.write_text("\n".join(hedef))
     out = out or (YEREL / "out")
     t0 = time.time()
     p = subprocess.run(
-        [KOTLINC, "-J-Xmx3500m", "-nowarn", "-cp", sinif_yolu(),
+        [KOTLINC, f"-J-Xmx{heap_mb}m", "-nowarn", "-cp", sinif_yolu(),
          f"@{arg}", str(STUB / "R.kt"), str(STUB / "BuildConfig.kt"), "-d", str(out)],
         capture_output=True, text=True)
     ms = int((time.time() - t0) * 1000)
@@ -203,6 +241,10 @@ def main():
         hatalar, ms = derle([str(x) for x in hedef])
     else:
         hatalar, ms = derle(None)
+    # [p23] Bellek yetersizse derle() None döner: "0 hata" DEME, "ölçülmedi" de.
+    if hatalar is None:
+        print("[UYARI ] tip  bellek yetersiz — ÖLÇÜLMEDİ (signal 9 yerine)")
+        return 3
     dosyalar = sorted({h[0] for h in hatalar})
 
     if a.taban:

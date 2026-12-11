@@ -276,3 +276,4 @@
 {"i": 276, "at": "2026-12-11T15:58:17Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 10.1}, "once": "b4a44be00716b222", "hash": "1fddee6a3e96e241"}
 {"i": 277, "at": "2026-12-11T16:00:30Z", "kanal": "cip", "seviye": "OK", "ozet": "12 gorev · 3 paket", "once": "1fddee6a3e96e241", "hash": "725f93be17e6c099"}
 {"i": 278, "at": "2026-12-11T16:00:36Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 12", "once": "725f93be17e6c099", "hash": "bc17743ebe9ea040"}
+{"i": 279, "at": "2026-12-11T18:27:45Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 162 sn", "detay": {"sn": 162, "hata": 496, "yeni": 0}, "once": "bc17743ebe9ea040", "hash": "777fb82ae5b33245"}
