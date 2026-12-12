@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.206` → **3 commit** dalda.
+Son etiket `v1.15-ozel.206` → **4 commit** dalda.
+- 961bc665 feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani
 - 118abc4a feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post
 - e91f3053 fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi
 - 78142d47 feat(ekip): Team 2.0 sablon katalogu — roller cevrilmis, kadro cihaza uygun

@@ -61,10 +61,10 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 
 | Paket | Onu import eden satır |
 |---|---|
-| `data` | 764 |
-| `logging` | 199 |
-| `agent` | 146 |
-| `provider` | 74 |
+| `data` | 771 |
+| `logging` | 200 |
+| `agent` | 150 |
+| `provider` | 77 |
 | `sandbox` | 69 |
 | `tools` | 43 |
 | `policy` | 42 |
@@ -81,13 +81,13 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 
 | Kaynak → hedef | Import |
 |---|---|
-| `ui` → `data` | 427 |
-| `ui` → `agent` | 104 |
+| `ui` → `data` | 429 |
+| `ui` → `agent` | 108 |
 | `provider` → `data` | 79 |
-| `agent` → `data` | 60 |
+| `agent` → `data` | 65 |
 | `ui` → `logging` | 50 |
+| `ui` → `provider` | 46 |
 | `tools` → `data` | 45 |
-| `ui` → `provider` | 45 |
 | `ui` → `tools` | 41 |
 | `ui` → `quota` | 39 |
 | `ozel` → `policy` | 34 |

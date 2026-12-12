@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 383 commit.
+Son **60 gün**, 384 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 174 | %45 |
+| `feat` — Yeni özellik | 175 | %46 |
 | `fix` — Düzeltme | 146 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 383 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |
 | `118abc4a` | 2026-12-12 | feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post |
 | `e91f3053` | 2026-12-12 | fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi |
 | `78142d47` | 2026-12-12 | feat(ekip): Team 2.0 sablon katalogu — roller cevrilmis, kadro cihaza uygun |
@@ -52,4 +53,3 @@ Son **60 gün**, 383 commit.
 | `e691dcbb` | 2026-12-10 | feat(g180): tarama onbellegi + olu-cekirdek 229sn -> 4sn |
 | `89bc6b23` | 2026-12-10 | feat(g176-g178): kok, algoritma, ayiklama — uc kapi + uc gercek bulgu |
 | `cb032940` | 2026-12-10 | chore(.194): tur kosusu — g173/g174/g175 kapilari + g129 duzeltmesi |
-| `70c0c07b` | 2026-12-09 | feat(g175): iliski-denetim — modul grafigi, dongu ve katman ihlali |

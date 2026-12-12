@@ -24,6 +24,8 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `katalog` | zorunlu | `katalog-denetim.py` | var | katalog-denetim.py — cihaz kataloğu ile gerçek ekran ağacı aynı şeyi mi söylüyor |
 | `rol-kapsam` | zorunlu | `rol-kapsam.py` | var | rol-kapsam.py — şablon yuvaları gerçek role ve gerçek kemere çıkıyor mu? |
 | `anayasa-kapsam` | zorunlu | `anayasa-kapsam.py` | var | anayasa-kapsam.py — anayasa kadrosu gerçekten çalıştırılabilir mi? |
+| `yetim-kapi` | uyarı | `yetim-kapi.py` | var | yetim-kapi.py — kayıtlı ama CI'da hiç koşmayan kapı var mı? |
+| `bagimlilik-kaymasi` | zorunlu | `bagimlilik-kaymasi.py` | var | bagimlilik-kaymasi.py — sürümler sabit mi, iki modülde çakışıyor mu? |
 | `surum-iddia` | zorunlu | `surum-iddia.py` | var | surum-iddia.py — README/FORK "mevcut sürüm" satırı gerçekten mevcut mu? |
 | `harf-cakismasi` | zorunlu | `harf-cakismasi.py` | var | harf-cakismasi.py — yalnız büyük/küçük harfte farklı iki yol var mı? |
 | `entegrasyon` | zorunlu | `—` | yok | — |
@@ -62,7 +64,7 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `kilitli` | uyarı | `kilitli-akis.py` | var | [2026-12-08 · g186] **kilitli** — kilitli bölgede hata çıkınca izlenecek yol. |
 | `dokunulmaz` | zorunlu | `dokunulmaz-denetim.py` | var | [2026-12-08 · g171] **dokunulmaz** — sabitlenmiş bölgeye yazma girişimini yakala |
 | `degisim` | uyarı | `degisim-denetim.py` | var | [2026-12-08 · g172] **degisim** — içerik özeti: değişmeyeni yeniden işleme. |
-| `mimari` | zorunlu | `mimari-cirici.py` | yok | [2026-12-06 · g49] **Mimari cırcır** — yeni dosya ≤ 800 satır, baseline küçülür. |
+| `sorumluluk` | zorunlu | `sorumluluk.py` | var | sorumluluk.py — dosya bütünlüğü kapısı. |
 | `sayi` | zorunlu | `plan-uret.py` | yok | [2026-12-06 · g84] **Görev planını DEFTERDEN üret** — tek kaynak. |
 | `paket` | zorunlu | `paket-denetim.py` | yok | [2026-12-06 · g86] **paket-denetim** — bölme/paketleme kuralının kapısı. |
 | `durum-asset` | zorunlu | `durum-asset.py` | yok | [2026-12-06 · g32] DURUM.json'ı uygulama assets'ine kopyalar. |
@@ -90,4 +92,4 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `pano` | uyarı | `durum-panosu.py` | var | [2026-12-08 · g181/g182] **pano** — renk kodlu tek sayfa: sorunlar aramadan geli |
 | `istisna` | zorunlu | `istisna-denetim.py` | var | [2026-12-08 · g185] **istisna** — her yazılı istisna gerçek mi, test edilmiş mi? |
 
-> **83 kapı · 66 zorunlu · 17 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.
+> **85 kapı · 67 zorunlu · 18 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.
