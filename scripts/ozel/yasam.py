@@ -578,6 +578,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--api", action="store_true",
+                    help="GitHub Releases listesini de oku (CI'da token varken)")
     ap.add_argument("--kendini-sina", action="store_true")
     a = ap.parse_args()
 
@@ -585,7 +587,7 @@ def main() -> int:
         return kendini_sina()
 
     global KULLAN_API
-    KULLAN_API = "--api" in sys.argv
+    KULLAN_API = bool(a.api)
 
     metinler = uret_metinler()
     if a.check:

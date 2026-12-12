@@ -4,11 +4,11 @@
 
 Son etiket: `v1.15-ozel.93` · çalışma ağacı: `1.15-ozel.206`
 
-**184 commit** yayınlanmadı.
+**185 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 75 |
+| `feat` | 76 |
 | `fix` | 56 |
 | `docs` | 26 |
 | `chore` | 6 |
@@ -26,10 +26,11 @@ Son etiket: `v1.15-ozel.93` · çalışma ağacı: `1.15-ozel.206`
 |---|---|
 | — | src/ios/Agent/BrowserUse/BrowserUseManager.swift   /     2 +- |
 | — | src/ios/Providers/OpenAI/OpenAIAgentProvider.swift /     2 +- |
-| — | 453 files changed, 59814 insertions(+), 10686 deletions(-) |
+| — | 480 files changed, 62803 insertions(+), 10688 deletions(-) |
 
 ## Başlıklar
 
+- feat(yasam): kalici belge katmani + gecikme/iddia kapilari + docs-live otomasyonu
 - feat(atlas): ayar/arac/sablon/baglanti haritalari — kaynaktan uretilir
 - fix(depo): ayni yolun iki harf bicimi — upstream PR sablonu silindi
 - fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi
@@ -69,4 +70,3 @@ Son etiket: `v1.15-ozel.93` · çalışma ağacı: `1.15-ozel.206`
 - fix(g186): Anthropic API-key cagrilari OAuth onegi yuzunden oluyordu
 - feat(g181/g182/g185): renkli durum panosu + istisna kaniti
 - feat(tur7): sabitleme altyapisi — kilit + bolge + degisim olcumu
-- fix(g146): eksik 'kotlinx.coroutines.launch' import

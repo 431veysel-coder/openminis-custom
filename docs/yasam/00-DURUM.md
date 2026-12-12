@@ -6,7 +6,7 @@
 |---|---|
 | Çalışma ağacı sürümü | `1.15-ozel.206` / `versionCode 37286` |
 | Son yayın | `v1.15-ozel.93` |
-| Son commit | 48bed1e7 2026-12-12 feat(atlas): ayar/arac/sablon/baglanti haritalari — kaynaktan uretilir |
+| Son commit | c87cf030 2026-12-12 feat(yasam): kalici belge katmani + gecikme/iddia kapilari + docs-live otomasyonu |
 | Kapı sayısı | 83 |
 | Ekran (`*Screen.kt`) | 90 |
 | Birim test sınıfı | 864 |

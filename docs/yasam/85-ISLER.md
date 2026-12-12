@@ -30,7 +30,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.93` → **184 commit** dalda.
+Son etiket `v1.15-ozel.93` → **185 commit** dalda.
+- c87cf030 feat(yasam): kalici belge katmani + gecikme/iddia kapilari + docs-live otomasyonu
 - 48bed1e7 feat(atlas): ayar/arac/sablon/baglanti haritalari — kaynaktan uretilir
 - 3aa03c1b fix(depo): ayni yolun iki harf bicimi — upstream PR sablonu silindi
 - e91f3053 fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi
@@ -45,4 +46,3 @@ Son etiket `v1.15-ozel.93` → **184 commit** dalda.
 - 44ee659c feat(p15..p20): saglayici zamanasimi + rakip rolu + saglayici incelemesi
 - bbbc8a23 feat(p7,p8,p9): hedef olcutleri, gorev sonrasi temizlik, Bakim Yolu
 - e7853704 feat(p5,p1): soluk gonder dugmesi sebebini soyluyor + v1.15-ozel.200
-- b583c6ff fix(p1): sed|head -1 -> awk — pipefail altinda SIGPIPE (preflight [ci-shell] yakaladi)
