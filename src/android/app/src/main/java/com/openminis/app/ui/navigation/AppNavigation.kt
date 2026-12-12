@@ -235,6 +235,9 @@ object Routes {
      * session list, next to scheduled tasks and the shell menu.
      */
     const val TEAMS = "teams"
+
+    /** [2026-12-12] Hazır ekipler: şablon seç, model ata, kur. */
+    const val TEAMS_READY = "teams_ready"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -775,6 +778,20 @@ fun AppNavigation(
                 },
                 onOpenTasks = { navController.safeNavigate(Routes.TASK_HALL) },
                 onOpenBoard = { navController.safeNavigate(Routes.TEAM_BOARD) },
+                onOpenReady = { navController.safeNavigate(Routes.TEAMS_READY) },
+            )
+        }
+
+        // [2026-12-12] **Hazır ekipler.** Üç katalog (anayasa 5 grup, 8 şablon,
+        // 3 tohum) vardı ama hiçbiri ekrana bağlı değildi: kullanıcı "hazır
+        // ekip" diye bir şey görmüyordu. Model ataması da burada yapılır —
+        // `modelId = null` bir ekip koşamaz (her üye oturumun modelini devralır).
+        composable(Routes.TEAMS_READY) {
+            val cfg = providerRepository.config.collectAsState().value
+            com.openminis.app.ui.team.ReadyTeamsScreen(
+                onBack = { navController.safePopBackStack() },
+                onOpenTeam = { teamId -> navController.safeNavigate(Routes.teamEditor(teamId)) },
+                providerConfig = cfg,
             )
         }
 

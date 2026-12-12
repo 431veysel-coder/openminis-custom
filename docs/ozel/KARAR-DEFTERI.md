@@ -205,6 +205,10 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   Yük taşıyan TODO gerekçesini yazar (`sameSite` örneği: neden uygulanmadığı 3 satırda).
 
 ## K-019 · 2026-11-30 · F8 çekirdeği: muhasebe, kabuk havuzu, ofis ölçeği
+- **Karar:** F8'in üç saf parçası yazıldı ve üretim yoluna bağlandı (RunLedger, ShellPool, OfficeGrid.folds).
+- **Gerekçe:** F6 dersi — yazılıp çağrılmayan sınıf ölü koddur; üç parça da çağrı noktasıyla aynı turda geldi.
+- **Doğrulama:** `python3 scripts/ozel/kapi.py --seri korpus` 1/1; yerel kapılar 15/16 (1 uyarı: serpinti, önceden var).
+- **Geri alma:** Üç sınıfı ve çağrı noktalarını sil; `CouncilLoop` eski bütçe akışına döner.
 - **Karar:** F8'in üç saf parçası yazıldı **ve üretim yoluna bağlandı** (F6'nın dersi: yazılıp
   çağrılmayan sınıf ölü koddur).
   1. `RunLedger` — koşu jeton defteri. `CouncilLoop` her turun harcamasını buraya yazar; `%80`de
@@ -233,6 +237,8 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   ekran görürse KÖR (exit 2). `--kendini-sina` 5/5.
 - **Geri alma:** `kapi.py`'den `katalog` satırını sil, `docs/ozel/katalog.json`'u bırak.
 
+- **Doğrulama:** `python3 scripts/ozel/katalog-denetim.py` 90 ekran · 30 bolum · temiz; `--kendini-sina` 5/5.
+
 ## K-021 · 2026-12-12 · Team 2.0 rol anahtarları çevrildi, katalog çevrilmiş anahtar taşır
 - **Karar:** Paketin 54 rol anahtarının 49'u bu projede yoktu; `TeamRoleAlias` tek çeviri noktası
   olarak yazıldı (55 giriş → 16 gerçek rol). `TeamTemplateCatalog` yalnız **çevrilmiş** anahtar taşır.
@@ -241,6 +247,8 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   anahtar görünür — şartnamenin kendi yasakladığı şey.
 - **Kapı:** `rol-kapsam` — 66 yuva → `TeamRoles` rolü **ve** `MemberToolBelt` kemeri; `--kendini-sina` 4/4.
 - **Geri alma:** üç dosyayı sil, `kapi.py`'den `rol-kapsam` satırını kaldır.
+
+- **Doğrulama:** `python3 scripts/ozel/rol-kapsam.py` 66 yuva · 16 rol · temiz; `--kendini-sina` 4/4.
 
 ## K-022 · 2026-12-12 · "Yaz ve unut" yerine **okuyan adım**: dört yeni denetim
 - **Karar:** Belge/kayıt yazmak yetmiyor; her sayıyı okuyan bir adım şart. Eklenenler:
@@ -251,6 +259,9 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   `pull_request_template.md` (upstream: "PR kabul etmiyoruz") aynı yolun iki biçimiydi.
 - **İlke:** bir sayıyı sabit yazdıysan onu **okuyan ve kırmızı yanan** bir adım yoksa o sayı yoktur.
 - **Geri alma:** ilgili satırları `kapi.py`'den sil.
+
+- **Gerekçe:** Olculdu: README .7 (37007) derken gercek .206 (37286) idi = 199 surum; FORK '73 commit' derken gercek 475.
+- **Doğrulama:** `python3 scripts/ozel/kapi.py surum-iddia harf-cakismasi build-iddia` 3/3 geçti; 4835 dosya → 0 çakışma.
 
 ## K-023 · 2026-12-12 · Üretilen belge katmanı üçe ayrıldı: harita / atlas / yaşam
 - **Karar:** `docs/harita` (kod ağacı, dilim, kural, izin), `docs/atlas` (ayar, araç, şablon, bağlantı,
@@ -263,6 +274,8 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   **Kapı yavaşsa kapatılmaz, ölçülür.**
 - **Geri alma:** `docs/atlas`, `docs/yasam` klasörlerini ve iki üreteci sil.
 
+- **Doğrulama:** `python3 scripts/ozel/atlas.py --check` ve `yasam.py --check` temiz; 20 sayfa üretildi; koşu 49014870616.
+
 ## K-024 · 2026-12-12 · Belge politikası: elle / üretilen / sabit — ve **gecikme** ölçümü
 - **Karar:** `docs/belge-politikasi.json` her belgeyi sınıflar. `elle` yazılan belgenin **kaynakları**
   listelenir; kaynak belgeden sonra 12+ commit (veya 14+ gün) değiştiyse belge **GEÇ KALMIŞ** sayılır.
@@ -273,11 +286,15 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   kırmızı yapmak kapıyı gürültüye boğar.
 - **Müdahale:** geç kalan belgeyi ölçüp yazmak ajanın işi; kullanıcı "şunu güncelle" demeyecek.
 
+- **Doğrulama:** `python3 scripts/ozel/belge-gecikme.py --liste` → 2 belge geç kalmış (BUILDING, KARAR); shallow kopyada 0 ihlal.
+- **Geri alma:** `docs/belge-politikasi.json` sil, `kapi.py` satirini kaldir.
+
 ## K-025 · 2026-12-12 · Sözleşmelerin çekirdeği artık üretiliyor (`00-CEKIRDEK.md`)
-- **Karar:** 24 sözleşme "önce `00-CEKIRDEK.md` okunur" diyordu, o dosya **hiç üretilmiyordu**. İçerik
-  uydurulmadı: kanıt biçimleri, kademeler ve reddedilen kanıtlar `sozlesmeler.json`'dan okunuyor.
-- **Ölçüm:** 25 belgede 25 kırık bağlantı; `docs/yasam/90-SAGLIK` bunu ilk üretimde gösterdi.
-- **Geri alma:** `sozlesme_uret.py`'deki `cekirdek_md()` çağrısını kaldır.
+- **Karar:** 24 sözleşme "önce `00-CEKIRDEK.md` okunur" diyordu, o dosya hiç üretilmiyordu;
+  içerik uydurulmadı, `sozlesmeler.json`'dan okunuyor.
+- **Gerekçe:** 25 belgede 25 kırık bağlantı vardı; okuyan kişi olmayan dosyaya gönderiliyordu.
+- **Doğrulama:** `sozlesme_uret.py --check` 28 dosya güncel; kırık bağ 25 → 0.
+- **Geri alma:** `sozlesme_uret.py` içindeki `cekirdek_md()` çağrısını kaldır.
 
 ## K-026 · 2026-12-12 · "Şirket anayasası" → **uygulama/ekip anayasası**, 180 → 24 post
 - **Karar:** Kullanıcının 180 üyeli şirket belgesi projeye uyarlandı: 10 alan, 24 post,
@@ -293,3 +310,6 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   belge postunun yazabilmesi, kural sayısı). `--kendini-sina` 6/6.
 - **Kesilen 156 ünvan silinmedi:** her biri kalan bir postun kuralı/yasağı içinde alt görev.
 - **Geri alma:** `AnayasaOrg.kt` + `anayasa-kapsam.py` sil, `kapi.py` satırını kaldır.
+
+- **Gerekçe:** 180 uyeli sirket belgesi koda karsi olculdu: 6 mantik hatasi (eskalasyon hedefi yok, 36 dalga, 4 arac yok, 65 uye ciktiyi yazamiyor).
+- **Doğrulama:** `python3 scripts/ozel/anayasa-kapsam.py --kendini-sina` 6/6 geçti; 24 post → 0 ihlal.

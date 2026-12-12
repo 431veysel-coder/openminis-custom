@@ -116,12 +116,7 @@ data class AgentJob(
     val runSessionId: String? = null,
     /** Which model tier actually ran ("primary"/"sub"). */
     val tierUsed: String? = null,
-    /**
-     * [T-sub-agents-v1] Where this run's model came from — a
-     * [HelperModelOrigin] wire value. This is what the callback's `model`
-     * attribute carries, matching iOS; [tierUsed] is the pre-rename legacy
-     * field and no longer reaches the model.
-     */
+    /** [T-sub-agents-v1] Model origin wire value; callback's `model` attribute. */
     val modelOrigin: String? = null,
     /** [T-sub-agents-v1] The named sub agent. */
     val agentName: String? = null,
@@ -143,13 +138,10 @@ data class AgentJob(
     val summaryLine: String? = null,
     val createdAtMs: Long = System.currentTimeMillis(),
     val startedAtMs: Long? = null,
-    /**
-     * [37099g · §4.1] Duvar saati bütçesi (dakika). 0 = bilinmiyor.
-     *
-     * Neden: çocuk istemde bütçeyi görüyordu, kullanıcı görmüyordu. "7/10 min"
-     * satırı olmadan 10. dakikada kesilen bir koşu "takıldı" gibi okunuyor.
-     */
+    /** [37099g] Duvar saati bütçesi (dk); 0 = bilinmiyor. "7/10 min" satırını besler. */
     val budgetMinutes: Int = 0,
+    /** Son canlılık izi; sessiz kalmış işi [JobReaper] bunun üstünden kapatır. */
+    val lastTickMs: Long = 0L,
     val finishedAtMs: Long? = null,
     val resultText: String? = null,
 ) {
@@ -687,7 +679,10 @@ object AgentJobRegistry {
     /** [T-sub-agents-v1] Record where this run's model came from. */
     fun setModelOrigin(jobId: String, origin: String) { update(jobId) { it.copy(modelOrigin = origin) } }
     fun setProgressLevel(jobId: String, level: String) { update(jobId) { it.copy(progressLevel = level) } }
-    fun setSummaryLine(jobId: String, line: String) { update(jobId) { it.copy(summaryLine = line) } }
+    /** İlerleme satırı aynı zamanda canlılık izidir (ayrı `touch` çağrısı yok). */
+    fun setSummaryLine(jobId: String, line: String) {
+        update(jobId) { it.copy(summaryLine = line, lastTickMs = System.currentTimeMillis()) }
+    }
     fun setCompletionHook(jobId: String, hook: (AgentJob) -> Unit) { completionHooks[jobId] = hook }
     /** A wait-mode helper converts to background when the user follows up. */
     fun setThen(jobId: String, then: AgentJobThen) { update(jobId) { it.copy(then = then) } }
@@ -698,6 +693,7 @@ object AgentJobRegistry {
             it.copy(
                 state = AgentJobState.RUNNING,
                 startedAtMs = it.startedAtMs ?: System.currentTimeMillis(),
+                lastTickMs = System.currentTimeMillis(),
                 firedCount = it.firedCount + 1,
                 runSessionId = sessionId ?: it.runSessionId,
                 remaining = it.remaining?.let { r -> maxOf(0, r - 1) },

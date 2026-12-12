@@ -51,9 +51,6 @@ object TeamTemplateCatalog {
         val slots: List<MemberSlot>,
     )
 
-    /** Atama sonucu: ekip + **dürüst** uyarılar (sessiz kırpma yok). */
-    data class Assignment(val team: Team, val warnings: List<String>)
-
     /** Kadro eşzamanlı tavana sığmıyorsa söylenir; kırpma koşuda değil, sırada. */
     private fun oversizeWarning(t: Template): String? =
         if (t.slots.size <= TeamRoles.HARD_MAX_PARALLEL) null else
@@ -215,7 +212,7 @@ object TeamTemplateCatalog {
         templateId: String,
         selectedSlotIds: Set<String>? = null,
         teamName: String? = null,
-    ): Assignment? {
+    ): TeamBuild? {
         val template = find(templateId) ?: return null
         val warnings = ArrayList<String>()
         oversizeWarning(template)?.let { warnings += it }
@@ -262,6 +259,6 @@ object TeamTemplateCatalog {
             waveSize = template.waveSize,
             roleAssignments = assignments,
         )
-        return Assignment(team, warnings)
+        return TeamBuild(team, warnings)
     }
 }

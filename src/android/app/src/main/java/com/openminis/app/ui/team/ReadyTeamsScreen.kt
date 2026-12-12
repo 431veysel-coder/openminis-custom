@@ -1,0 +1,309 @@
+package com.openminis.app.ui.team
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.LaunchedEffect
+import com.openminis.app.agent.team.AnayasaOrg
+import com.openminis.app.agent.team.ModelInventory
+import com.openminis.app.provider.ModelHealthProbe
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.openminis.app.agent.team.TeamSeed
+import com.openminis.app.agent.team.TeamTemplateCatalog
+import com.openminis.app.data.model.ProviderConfig
+import com.openminis.app.data.team.TeamStore
+import com.openminis.app.ui.settings.SettingsRow
+import com.openminis.app.ui.settings.SettingsScaffold
+import com.openminis.app.ui.settings.SettingsSection
+import com.openminis.app.ui.theme.ChatColors
+
+/**
+ * [2026-12-12] **Hazır ekipler — seç, kur, kullan.**
+ *
+ * ## Kullanıcının şikâyeti
+ *
+ * *"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim
+ * direkt seçip o ekibi kullanabileceğim şekilde olacak; her konu için ayrı
+ * ekip olmalı, üyeleri hazır olmalı, model seçimi otomatik yapılabilmeli,
+ * kullanıcı da üyelerin ayarlarını görebilmeli."*
+ *
+ * ## Ölçülen durum
+ *
+ * Üç katalog vardı ve **hiçbiri ekrana bağlı değildi**:
+ *  · [TeamSeed] yalnız "hiç ekip yoksa" 3 ekip tohumluyordu — kullanıcı
+ *    ekranı açtığında "hazır ekip" diye bir şey **görmüyordu**;
+ *  · [TeamTemplateCatalog] 8 şablon ve [AnayasaOrg] 24 post yalnız testlerle
+ *    tüketiliyordu (bu deponun "üreten var, kullanan yok" sınıfı).
+ *
+ * ## Model ataması neden buradan
+ *
+ * Şablon model uydurmaz ([AnayasaOrg] sözleşmesi: `modelId = null`). Kullanıcı
+ * "hazır ekip" istiyor; `modelId = null` bir ekip **koşamaz** — her üye oturumun
+ * modelini devralır ve rapor "5 üye, 1 görüş" olur. Bu yüzden kurulumda
+ * [TeamSeed.candidates] ile gerçek model havuzu okunur ve [TeamPresets.pick]
+ * kademe eşlemesiyle atanır. Havuz boşsa atama yapılmaz ve **uyarı gösterilir**
+ * (sessiz kalmaz).
+ */
+@Composable
+fun ReadyTeamsScreen(
+    onBack: () -> Unit,
+    onOpenTeam: (String) -> Unit,
+    providerConfig: ProviderConfig?,
+) {
+    val context = LocalContext.current
+    var generation by remember { mutableStateOf(0) }
+    var pendingWarnings by remember { mutableStateOf<Pair<String, List<String>>?>(null) }
+    var confirm by remember { mutableStateOf<ReadyTemplate?>(null) }
+
+    // [2026-12-12] **Envanter**: hangi model gerçekten cevap verdi. Kaynak
+    // ModelHealthProbe (mevcut yoklama); burada yalnız okunur, yeni ağ çağrısı
+    // yok. Boş kayıt = "ölçülmedi" — sıfır değil.
+    var health by remember { mutableStateOf(emptyMap<String, ModelHealthProbe.Record>()) }
+    LaunchedEffect(Unit) {
+        health = withContext(Dispatchers.IO) { ModelHealthProbe.load(context) }
+    }
+    val groups = remember(providerConfig, health) {
+        ModelInventory.build(providerConfig, health)
+    }
+
+    // Atama havuzu: envanter varsa **yalnız yaşayan modeller**; envanter hiç
+    // yoksa (kullanıcı hiç yoklamamış) eski davranış korunur — ekip yine kurulur.
+    val candidates = remember(groups, providerConfig) {
+        val envanter = ModelInventory.candidates(groups)
+        if (envanter.isNotEmpty()) envanter
+        else providerConfig?.let { TeamSeed.candidates(it) }.orEmpty()
+    }
+
+    // Hazır ekipler iki kaynaktan: anayasa grupları (bu projeye uyarlı, 5 grup)
+    // ve şablonlar (8). İkisi de aynı kurulum yolundan geçer.
+    val ready = remember {
+        buildList {
+            AnayasaOrg.groups.keys.sorted().forEach { g ->
+                add(
+                    ReadyTemplate(
+                        id = "anayasa:$g",
+                        title = "Anayasa · $g",
+                        subtitle = "${AnayasaOrg.byGroup(g).size} post · " +
+                            AnayasaOrg.byGroup(g).map { it.field }.distinct().joinToString(", "),
+                        source = ReadySource.Anayasa,
+                        key = g,
+                    ),
+                )
+            }
+            TeamTemplateCatalog.templates.forEach { t ->
+                add(
+                    ReadyTemplate(
+                        id = "sablon:${t.id}",
+                        title = t.name,
+                        subtitle = "${t.slots.size} yuva · ${t.description}",
+                        source = ReadySource.Template,
+                        key = t.id,
+                    ),
+                )
+            }
+        }
+    }
+
+    SettingsScaffold(title = "Hazır ekipler", onBack = onBack) {
+        // Scaffold kendisi kaydırır (scrollable = true); burada verticalScroll
+        // eklemek çift kaydırma olurdu.
+        Column(Modifier.fillMaxWidth()) {
+            SettingsSection(
+                header = "Model envanteri",
+                footer = ModelInventory.summary(groups) +
+                    " · Sağlayıcı başına ayrı satır: aynı sunucuya iki anahtar " +
+                    "iki sağlayıcıdır, yedek olarak kullanılabilir.",
+            ) {
+                if (groups.isEmpty()) {
+                    SettingsRow(
+                        title = "Henüz sağlayıcı yok",
+                        subtitle = "Sağlayıcı ekle, sonra Sağlık ekranından modelleri yokla",
+                        showDivider = false,
+                    )
+                } else {
+                    groups.forEachIndexed { i, g ->
+                        SettingsRow(
+                            title = "${g.providerLabel} · ${g.readyCount}/${g.total} hazır",
+                            subtitle = g.rows.take(3)
+                                .joinToString(" · ") { "${it.modelId} (${it.usability.label})" } +
+                                if (g.rows.size > 3) " …" else "",
+                            showDivider = i < groups.lastIndex,
+                        )
+                    }
+                }
+            }
+
+            SettingsSection(
+                header = "Model havuzu",
+                footer = if (candidates.isEmpty()) {
+                    "Kullanılabilir model yok: üyeler model atanmadan kurulur ve oturumun " +
+                        "modelini devralır. Sağlayıcı ekleyince ekip kendi modelleriyle koşar."
+                } else {
+                    "${candidates.size} kullanılabilir model. Atama rol kademesine göre yapılır " +
+                        "(güçlü rol → muhakeme modeli); kullanıcı üye ayarlarından değiştirebilir."
+                },
+            ) {
+                SettingsRow(
+                    title = if (candidates.isEmpty()) "Model atanamayacak" else "Otomatik atama açık",
+                    subtitle = if (candidates.isEmpty()) "Sağlayıcı ekle" else "Rol kademesine göre",
+                    showDivider = false,
+                )
+            }
+
+            SettingsSection(header = "Anayasa grupları") {
+                val anayasa = ready.filter { it.source == ReadySource.Anayasa }
+                anayasa.forEachIndexed { i, t ->
+                    SettingsRow(
+                        title = t.title,
+                        subtitle = t.subtitle,
+                        showDivider = i < anayasa.lastIndex,
+                        onClick = { confirm = t },
+                    )
+                }
+            }
+
+            SettingsSection(
+                header = "Hazır şablonlar",
+                footer = "Bir şablon seçildiğinde bütün yuvalar seçili gelir; " +
+                    "kurduktan sonra üye ekleyip çıkarabilirsin.",
+            ) {
+                val sablon = ready.filter { it.source == ReadySource.Template }
+                sablon.forEachIndexed { i, t ->
+                    SettingsRow(
+                        title = t.title,
+                        subtitle = t.subtitle,
+                        showDivider = i < sablon.lastIndex,
+                        onClick = { confirm = t },
+                    )
+                }
+            }
+        }
+    }
+
+    confirm?.let { t ->
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(t.title) },
+            text = {
+                Column {
+                    Text(t.subtitle, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        if (candidates.isEmpty())
+                            "Modeller atanamaz: sağlayıcı yok. Ekip kurulur, üyeler oturumun " +
+                                "modelini devralır."
+                        else
+                            "${candidates.size} modelden rol kademesine göre atanacak.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ChatColors.secondaryText,
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val (team, warnings) = install(context, t, providerConfig)
+                    confirm = null
+                    generation++
+                    if (warnings.isNotEmpty()) pendingWarnings = team.name to warnings
+                    else onOpenTeam(team.id)
+                }) { Text("Kur") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirm = null }) { Text("Vazgeç") }
+            },
+        )
+    }
+
+    pendingWarnings?.let { (ad, uyarilar) ->
+        AlertDialog(
+            onDismissRequest = { pendingWarnings = null },
+            title = { Text("Kuruldu — dikkat") },
+            text = {
+                Column {
+                    Text(ad, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(6.dp))
+                    // Uyarıları SAKLAMAK yok: sessiz kırpma "ekip bozuk" şikâyeti üretir.
+                    uyarilar.forEach { u ->
+                        Text("• $u", style = MaterialTheme.typography.bodySmall, fontSize = 12.sp)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { pendingWarnings = null }) { Text("Anladım") }
+            },
+        )
+    }
+}
+
+/**
+ * Şablonu diske yazar ve model atar. **Saf değil** (disk yazar) ama tek yer:
+ * iki ekran ayrı kurulum yolu yazarsa biri model atar, öteki atamaz.
+ */
+private fun install(
+    context: android.content.Context,
+    t: ReadyTemplate,
+    config: ProviderConfig?,
+): Pair<com.openminis.app.data.team.Team, List<String>> {
+    val cands = config?.let { TeamSeed.candidates(it) }.orEmpty()
+    val warnings = ArrayList<String>()
+
+    val built = when (t.source) {
+        ReadySource.Anayasa -> AnayasaOrg.build(t.key)
+        ReadySource.Template -> TeamTemplateCatalog.createTeam(t.key)
+    } ?: return run {
+        val bos = TeamStore.create(context, t.title)
+        warnings += "Şablon '${t.key}' bulunamadı; boş ekip açıldı."
+        bos to warnings
+    }
+
+    warnings += built.warnings
+    // Model ataması: kademe eşlemesi TeamPresets'te tek kaynak. Atanamayan üye
+    // oturumun modelini devralır; uydurma kimlik yazılmaz.
+    var atanan = 0
+    val uyeler = built.team.members.map { m ->
+        val kademe = com.openminis.app.agent.team.TeamPresets.tierFor(m.role)
+        val secim = com.openminis.app.agent.team.TeamPresets.pick(cands, kademe, emptySet())
+        if (secim != null) {
+            atanan++
+            m.copy(providerInstanceId = secim.providerInstanceId, modelId = secim.modelId)
+        } else m
+    }
+    if (cands.isEmpty()) {
+        warnings += "Model atanamadı (sağlayıcı/model yok): üyeler oturumun modelini devralır."
+    } else if (atanan < uyeler.size) {
+        warnings += "${uyeler.size - atanan} üyeye model atanamadı — oturumun modelini devralır."
+    }
+
+    val kayit = TeamStore.save(context, built.team.copy(members = uyeler))
+    return kayit to warnings
+}
+
+private enum class ReadySource { Anayasa, Template }
+
+private data class ReadyTemplate(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val source: ReadySource,
+    val key: String,
+)

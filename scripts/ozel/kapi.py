@@ -123,6 +123,15 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # 4 arac yok, 65 uye ciktisini yazamiyor, rol cozulemiyor). Bu kapi
     # AnayasaOrg'u TeamRoles/MemberToolBelt'e karsi dogrular; yedi kural.
     "anayasa-kapsam": ([sys.executable, "scripts/ozel/anayasa-kapsam.py"], True),
+    # [2026-12-12] Olculdu: 84 kapi kayitli, bunlarin yalniz 29'u CI'da kosuyor.
+    # Yeni eklediklerimizin cogu ZORUNLU isaretli ama hicbir workflow'da yok:
+    # depo, olctugunden fazlasini vaat ediyor. Bu kapi farki gorunur kilar.
+    # (Kendisi de ilk turda yetim cikacak; olcum araci oldugu icin kabul.)
+    "yetim-kapi": ([sys.executable, "scripts/ozel/yetim-kapi.py"], False),
+    # [2026-12-12] Bagimlilik surumleri: cakisma (ayni g:a iki surum), dinamik
+    # surum (+ / latest / aralik), sabitlenmemis (BOM/katalog). Olcum: 49 beyan,
+    # 0 cakisma, 0 dinamik, 7 sabitlenmemis.
+    "bagimlilik-kaymasi": ([sys.executable, "scripts/ozel/bagimlilik-kaymasi.py"], True),
     # [2026-12-12] Depo kataloğunun #1 tutarsızlığı ("sürüm uyumsuzluğu") ölçüldü
     # ve doğrulandı, ama VERSION dosyasında değil ön kapıda: README `1.15-ozel.7`
     # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay
@@ -253,7 +262,13 @@ GATES: dict[str, tuple[list[str], bool]] = {
         True,
     ),
     # [g49 · 2026-12-06] Mimari circir: yeni dosya <=800 satir, baseline kuculur.
-    "mimari": ([sys.executable, "scripts/ozel/mimari-cirici.py"], True),
+    # [2026-12-12] **`mimari-cirici` KALDIRILDI** (kullanıcı kararı). Satır
+    # sayısını ölçüyordu ve o vekil zarar veriyordu: satırı düşürmenin en kolay
+    # yolu yorum silmek — yani "başka yeri kırma"yı önleyen bilgiyi yok etmek.
+    # Yerine gelen ölçü: büyüme serbest, **ikinci sorumluluk** ve **yorum kaybı**
+    # kırmızı. Envanter: docs/ozel/bilesenler.json.
+    # Geri almak istenirse: `"mimari": ([sys.executable, "scripts/ozel/mimari-cirici.py"], True),`
+    "sorumluluk": ([sys.executable, "scripts/ozel/sorumluluk.py"], True),
     "sayi": ([sys.executable, "scripts/ozel/plan-uret.py", "--check"], True),
     # [g86 · 2026-12-06] Bolme/paketleme kurali P1-P7: sahipsiz is, kapasite,
     # denge, essiz kimlik. Kural belgesi: docs/ozel/YONLENDIRME-VE-PAKETLEME.md

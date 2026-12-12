@@ -337,7 +337,7 @@ object AnayasaOrg {
         group: String,
         teamName: String? = null,
         selectedNames: Set<String>? = null,
-    ): TeamTemplateCatalog.Assignment? {
+    ): TeamBuild? {
         val secilen = byGroup(group)
         if (secilen.isEmpty()) return null
         val warnings = ArrayList<String>()
@@ -380,6 +380,6 @@ object AnayasaOrg {
             waveSize = minOf(uyeler.size, TeamRoles.HARD_MAX_PARALLEL),
             roleAssignments = assignments,
         )
-        return TeamTemplateCatalog.Assignment(team, warnings)
+        return TeamBuild(team, warnings)
     }
 }

@@ -12979,23 +12979,38 @@ class ChatViewModel(
                     }
                 }
             }
-            // Idempotent with a cancel that already closed the job.
-            val facts = hr.childRunFacts(chatRepository.dao.loadMessages(childId))
+            // [2026-12-12] Idempotent with a cancel that already closed the job.
+            // DB okuması atabilir; atarsa `finish` hiç çağrılmaz ve iş sonsuza
+            // kadar RUNNING kalır ("durdu ama çalışıyor görünüyor"). Kural: bir
+            // işi kapatan kod, kendi hatasında bile kapatır.
+            val facts = runCatching {
+                hr.childRunFacts(chatRepository.dao.loadMessages(childId))
+            }.getOrNull()
+            if (facts == null) {
+                AppLogger.warning(TAG, "[delegate_task] BACKGROUND facts okunamadı job=${jobId.take(8)}")
+            }
+            val lastError = runCatching {
+                childVm.messages.value.lastOrNull { it.role == "assistant" }?.error
+            }.getOrNull()
             val state = when {
                 timedOut -> com.openminis.app.agent.jobs.AgentJobState.TIMEOUT
-                childVm.messages.value.lastOrNull { it.role == "assistant" }?.error != null -> com.openminis.app.agent.jobs.AgentJobState.FAILED
+                facts == null -> com.openminis.app.agent.jobs.AgentJobState.FAILED
+                lastError != null -> com.openminis.app.agent.jobs.AgentJobState.FAILED
                 else -> com.openminis.app.agent.jobs.AgentJobState.DONE
             }
-            // [T-android-subagent-callback-card-metrics] Stamp the run summary
-            // BEFORE finishing: `finish` builds the completion callback from
-            // `job.summaryLine` synchronously (runThen), while the completion
-            // hook below sets the summary on an IO coroutine afterwards — so a
-            // child that finished before its first progress tick produced a
-            // callback card with no "tools …" summary in its subline, unlike
-            // iOS. The wait and inline paths already do this; this is the
-            // background path.
-            registry.setSummaryLine(jobId, hr.runSummaryLine(facts.toolNames, facts.turns, facts.input, facts.output, facts.cacheRead))
-            registry.finish(jobId, state, facts.lastText)
+            // [T-android-subagent-callback-card-metrics] Summary BEFORE finish:
+            // `finish` builds the callback synchronously; setting it after the
+            // hook would leave the card without its "tools …" subline.
+            if (facts != null) {
+                runCatching {
+                    registry.setSummaryLine(
+                        jobId,
+                        hr.runSummaryLine(facts.toolNames, facts.turns, facts.input, facts.output, facts.cacheRead),
+                    )
+                }
+            }
+            // Her hâlde kapanır: `facts` null olsa bile.
+            registry.finish(jobId, state, facts?.lastText ?: "Koşu kapandı ama sonuç okunamadı.")
         }
 
         startProgressReporter(jobId, childVm, childId, title, startedAt, args.progressLevel)

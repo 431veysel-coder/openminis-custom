@@ -1,0 +1,1870 @@
+{
+ "_aciklama": "Her büyük dosyanın TEK sorumluluğu. Kırmızı olan büyüme değil, ikinci sorumluluk. yorum_taban: yorum satırı sayısı düşemez (bilgi silinemez).",
+ "dosyalar": {
+  "src/android/app/src/main/java/com/openminis/app/MainActivity.kt": {
+   "katman": "MainActivity.kt",
+   "sahip": "",
+   "satir": 826,
+   "sorumluluk": "T166: id of the chat the user is currently inside, mirrored from the nav back-stack so [onSaveInstanceState] can persist it across",
+   "yorum": 296,
+   "yorum_taban": 296
+  },
+  "src/android/app/src/main/java/com/openminis/app/MinisApp.kt": {
+   "katman": "MinisApp.kt",
+   "sahip": "",
+   "satir": 1434,
+   "sorumluluk": "T-android-safemode-lateinit-crash: true once the heavy subsystem block in [onCreate] has fully run (DB + every repository assigned).",
+   "yorum": 679,
+   "yorum_taban": 679
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/SoulIcon.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 429,
+   "sorumluluk": "The Soul identity icon: an emoji, or a transparent image stored inline as a data URI.",
+   "yorum": 160,
+   "yorum_taban": 160
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/SoulStore.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 649,
+   "sorumluluk": "Persistent personality / identity file mirroring iOS SoulStore (`src/ios/Agent/Session/SoulStore.swift`, commit 6370d5a).",
+   "yorum": 336,
+   "yorum_taban": 336
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/ToolLoopDetector.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 517,
+   "sorumluluk": "Per-session tool-call sliding window record. Filled in two passes: - `check()` doesn't write here; it only reads existing history.",
+   "yorum": 157,
+   "yorum_taban": 157
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/jobs/AgentJobRegistry.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 1059,
+   "sorumluluk": "A hidden child session of [parentSessionId]. [parentToolUseId] is the `delegate_task` block that spawned it, or null for a CLI child. */",
+   "yorum": 407,
+   "yorum_taban": 407
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/jobs/HelperRunner.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 1075,
+   "sorumluluk": "Set on a child (helper) ChatViewModel before its first turn. */ data class HelperConfig( val parentSessionId: String,",
+   "yorum": 484,
+   "yorum_taban": 484
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/jobs/SubAgentTermination.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 481,
+   "sorumluluk": "`name \"title\"` of the child's last tool call. */ val lastTool: String? = null, /** success | failed | cancelled | running */",
+   "yorum": 108,
+   "yorum_taban": 108
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/plan/TaskPlan.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 444,
+   "sorumluluk": "**Görev sırası** — sohbetin kendi iş listesi.",
+   "yorum": 148,
+   "yorum_taban": 148
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/AndroidCouncilRuntime.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 1166,
+   "sorumluluk": "The Android side of the council's two seams.",
+   "yorum": 442,
+   "yorum_taban": 442
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/AndroidTeamRuntime.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 419,
+   "sorumluluk": "The Android side of the two seams [TeamLoop] declares.",
+   "yorum": 86,
+   "yorum_taban": 86
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLiveRegistry.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 640,
+   "sorumluluk": "What is happening in every running council, in one place the UI can observe.",
+   "yorum": 238,
+   "yorum_taban": 238
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLoop.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 807,
+   "sorumluluk": "What a member's model call actually returned. Parsing happens in the loop, not here. */ data class RawReply(",
+   "yorum": 263,
+   "yorum_taban": 263
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilModels.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 596,
+   "sorumluluk": "The council's data model.",
+   "yorum": 308,
+   "yorum_taban": 308
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/TeamLoop.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 452,
+   "sorumluluk": "A run event, in the order it happened. This is what the panel renders. */ sealed class TeamEvent {",
+   "yorum": 85,
+   "yorum_taban": 85
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/TeamRunStore.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 442,
+   "sorumluluk": "What a finished run leaves behind.",
+   "yorum": 140,
+   "yorum_taban": 140
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/userask/UserAskCenter.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 410,
+   "sorumluluk": "Runtime of the user_ask tool (iOS `UserAskCenter`, final state): live asks, the wait the agent loop suspends on, the wall-clock",
+   "yorum": 116,
+   "yorum_taban": 116
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/userask/UserAskCore.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 781,
+   "sorumluluk": "Pure model of the `user_ask` tool, ported from the FINAL state of iOS `Agent/Chat/UserAskCore.swift` (f21eaa98e and follow-ups, with",
+   "yorum": 173,
+   "yorum_taban": 173
+  },
+  "src/android/app/src/main/java/com/openminis/app/agent/userask/UserAskRecoveryCoordinator.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 551,
+   "sorumluluk": "[T-port-user-ask-recovery] Where records live (SharedPreferences in the app, memory in tests). */ interface UserAskRecords {",
+   "yorum": 108,
+   "yorum_taban": 108
+  },
+  "src/android/app/src/main/java/com/openminis/app/auth/ClaudeOAuthManager.kt": {
+   "katman": "auth",
+   "sahip": "",
+   "satir": 435,
+   "sorumluluk": "OAuth manager for Anthropic (Claude) OAuth flow.",
+   "yorum": 155,
+   "yorum_taban": 155
+  },
+  "src/android/app/src/main/java/com/openminis/app/auth/CopilotDeviceFlow.kt": {
+   "katman": "auth",
+   "sahip": "",
+   "satir": 429,
+   "sorumluluk": "GitHub Copilot auth protocol — pure request/response shaping and classification. No network, no Android dependencies beyond",
+   "yorum": 196,
+   "yorum_taban": 196
+  },
+  "src/android/app/src/main/java/com/openminis/app/auth/CopilotOAuthManager.kt": {
+   "katman": "auth",
+   "sahip": "",
+   "satir": 471,
+   "sorumluluk": "GitHub Copilot OAuth manager.",
+   "yorum": 154,
+   "yorum_taban": 154
+  },
+  "src/android/app/src/main/java/com/openminis/app/auth/OAuthManager.kt": {
+   "katman": "auth",
+   "sahip": "",
+   "satir": 562,
+   "sorumluluk": "The instance's Settings > Network tag: sign-in, token refresh and the account calls around them take the same route as the",
+   "yorum": 143,
+   "yorum_taban": 143
+  },
+  "src/android/app/src/main/java/com/openminis/app/auth/XAIOAuthManager.kt": {
+   "katman": "auth",
+   "sahip": "",
+   "satir": 582,
+   "sorumluluk": "xAI (Grok) OAuth manager.",
+   "yorum": 211,
+   "yorum_taban": 211
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/BackupExporter.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 894,
+   "sorumluluk": "Builds a `.minisbak` package on Android (docs/backup-restore-design.md §2, §9 stage 4), mirroring `src/ios/Agent/Backup/BackupExporter.swift`.",
+   "yorum": 298,
+   "yorum_taban": 298
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/BackupFormat.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 488,
+   "sorumluluk": "A `createdAt`-style timestamp that WRITES an ISO-8601 UTC string (matching iOS `JSONEncoder.dateEncodingStrategy =",
+   "yorum": 221,
+   "yorum_taban": 221
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/BackupImporter.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 1318,
+   "sorumluluk": "Restores a `.minisbak` package on Android (docs/backup-restore-design.md §8), mirroring `src/ios/Agent/Backup/BackupImporter.swift`.",
+   "yorum": 456,
+   "yorum_taban": 456
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/BackupRunController.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 523,
+   "sorumluluk": "Owns a backup run for the life of the PROCESS, not the screen. The Android analogue of iOS `BackupRunController`.",
+   "yorum": 134,
+   "yorum_taban": 134
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/BackupZip.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 418,
+   "sorumluluk": "ZIP packaging for `.minisbak`, on both sides of the wire.",
+   "yorum": 165,
+   "yorum_taban": 165
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/remote/RcloneChunkedUpload.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 726,
+   "sorumluluk": "Uploads a backup package to an rclone remote as ONE file, and reads packages back. Mirrors `src/ios/Agent/Backup/Remote/RcloneChunkedUpload.swift`.",
+   "yorum": 222,
+   "yorum_taban": 222
+  },
+  "src/android/app/src/main/java/com/openminis/app/backup/remote/RcloneRemoteStore.kt": {
+   "katman": "backup",
+   "sahip": "",
+   "satir": 682,
+   "sorumluluk": "User-configured rclone remotes (SMB / WebDAV / S3 / …) usable as backup destinations. Mirrors `src/ios/Agent/Backup/Remote/RcloneRemoteStore.swift`.",
+   "yorum": 304,
+   "yorum_taban": 304
+  },
+  "src/android/app/src/main/java/com/openminis/app/browser/BrowserTabPool.kt": {
+   "katman": "browser",
+   "sahip": "",
+   "satir": 1990,
+   "sorumluluk": "Manages up to 3 browser tabs for the agent, mirroring iOS BrowserTabPool.",
+   "yorum": 761,
+   "yorum_taban": 761
+  },
+  "src/android/app/src/main/java/com/openminis/app/browser/BrowserUseJS.kt": {
+   "katman": "browser",
+   "sahip": "",
+   "satir": 620,
+   "sorumluluk": "Injectable JavaScript for browser_use actions.",
+   "yorum": 92,
+   "yorum_taban": 92
+  },
+  "src/android/app/src/main/java/com/openminis/app/browser/BrowserUseManager.kt": {
+   "katman": "browser",
+   "sahip": "",
+   "satir": 2135,
+   "sorumluluk": "Manages a single Android WebView for browser automation.",
+   "yorum": 578,
+   "yorum_taban": 578
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/ConfigBridge.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 1027,
+   "sorumluluk": "Bridge between the offload handler (Kotlin / shell args / JSON stdout) and the rest of the Config module (registry, gate, audit",
+   "yorum": 189,
+   "yorum_taban": 189
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/ConfigBuiltins.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 1610,
+   "sorumluluk": "Built-in field registrations. Single place to add or remove a setting from the agent-facing surface. Mirrors iOS",
+   "yorum": 291,
+   "yorum_taban": 291
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/collections/ModelsCollection.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 601,
+   "sorumluluk": "Exposes ModelEntry overrides under `models.<entry_id>.…`, where entry_id is the raw \"<instanceUUID>/<modelId>\" `get models` prints (dots allowed).",
+   "yorum": 86,
+   "yorum_taban": 86
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/collections/ProvidersCollection.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 535,
+   "sorumluluk": "Exposes `ProviderInstance` fields under `providers.<id>.…`. Mirrors iOS `ProvidersCollection`.",
+   "yorum": 115,
+   "yorum_taban": 115
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/collections/SubAgentsCollection.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 467,
+   "sorumluluk": "Exposes the Sub Agents roster under `subagents.<id>.…` - what Settings > Sub Agents can do: add, edit, delete,",
+   "yorum": 56,
+   "yorum_taban": 56
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/readable/ConfigReadable.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 488,
+   "sorumluluk": "How a field's change reads to a person. Required for every ConfigField. */ class ConfigReadable private constructor(",
+   "yorum": 124,
+   "yorum_taban": 124
+  },
+  "src/android/app/src/main/java/com/openminis/app/config/readable/ConfigReadableRenderer.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 468,
+   "sorumluluk": "Names for ids, backed by the live stores; swappable in tests. */ interface ReadableNameSource {",
+   "yorum": 60,
+   "yorum_taban": 60
+  },
+  "src/android/app/src/main/java/com/openminis/app/crash/CrashFrequencyDetector.kt": {
+   "katman": "crash",
+   "sahip": "",
+   "satir": 942,
+   "sorumluluk": "T-android-crash-freq-share: local fallback for Crashlytics (#458).",
+   "yorum": 278,
+   "yorum_taban": 278
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/ContextPolicy.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 588,
+   "sorumluluk": "Pure-logic policy that decides, given a token estimate and the model's context window, whether the agent loop should offload big tool results,",
+   "yorum": 256,
+   "yorum_taban": 256
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/FileMentionIndex.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 404,
+   "sorumluluk": "a 3-layer scanner that publishes candidates to the UI **as each layer finishes** so the user sees session-local files immediately, then shared",
+   "yorum": 93,
+   "yorum_taban": 93
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/TranslationPacks.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 515,
+   "sorumluluk": "Translation packs — downloadable translation knowledge.",
+   "yorum": 159,
+   "yorum_taban": 159
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/UpdateChecker.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 591,
+   "sorumluluk": "Checks GitHub releases for a build newer than the running one and coordinates download → install. iOS has no equivalent (sideloading is not",
+   "yorum": 159,
+   "yorum_taban": 159
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/db/AppDatabase.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 592,
+   "sorumluluk": "The ONE place the chat database schema version is written down.",
+   "yorum": 250,
+   "yorum_taban": 250
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/db/ChatDao.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 764,
+   "sorumluluk": "Row projection for `ChatRepository.querySessionsMeta` (T188 — backing the `minis-sessions-cli list` offload command). The SELECT shape is",
+   "yorum": 310,
+   "yorum_taban": 310
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/journal/ActionJournal.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 499,
+   "sorumluluk": "The action journal: every change an agent made, with the recipe to undo it.",
+   "yorum": 117,
+   "yorum_taban": 117
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/model/LLMModel.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 558,
+   "sorumluluk": "Service-tier ids the Codex model catalog (/backend-api/codex/models `service_tiers[].id`, or the deprecated",
+   "yorum": 301,
+   "yorum_taban": 301
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/model/ProviderConfig.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 664,
+   "sorumluluk": "GitHub Copilot via device-flow OAuth. Chat is OpenAI-compatible at api.githubcopilot.com, but auth is two-tier (see",
+   "yorum": 387,
+   "yorum_taban": 387
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/ChatRepository.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 1415,
+   "sorumluluk": "All persisted token_usage JSON strings for a session (one per LLM call). */ suspend fun sessionTokenUsages(sessionId: String): List<String> = dao.tokenUsages(sessionId)",
+   "yorum": 498,
+   "yorum_taban": 498
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/MCPRepository.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 490,
+   "sorumluluk": "Manages MCP (Model Context Protocol) server configs.",
+   "yorum": 142,
+   "yorum_taban": 142
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/MemoryRepository.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 604,
+   "sorumluluk": "Manages the memory directory (`minis-global/memory/`).",
+   "yorum": 157,
+   "yorum_taban": 157
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/NoteStore.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 401,
+   "sorumluluk": "Notes — two different things in one place, on purpose.",
+   "yorum": 107,
+   "yorum_taban": 107
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/ProviderRepository.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 3989,
+   "sorumluluk": "The Codex discovery endpoint rejected the stored OAuth credential (HTTP 401/403).",
+   "yorum": 1539,
+   "yorum_taban": 1539
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/SessionSearch.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 404,
+   "sorumluluk": "Session-list search: what a result shows and which messages may make a session one. Port of iOS ChatStore",
+   "yorum": 147,
+   "yorum_taban": 147
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/repository/SkillRepository.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 1770,
+   "sorumluluk": "Manages skill metadata (SQLite) and SKILL.md files on disk.",
+   "yorum": 417,
+   "yorum_taban": 417
+  },
+  "src/android/app/src/main/java/com/openminis/app/data/team/TeamStore.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 469,
+   "sorumluluk": "A team of agents the orchestrator can delegate to.",
+   "yorum": 182,
+   "yorum_taban": 182
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/ChatMutationMethods.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 518,
+   "sorumluluk": "Mutation handlers for `chat.*` RPC methods — Phase 2.",
+   "yorum": 93,
+   "yorum_taban": 93
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/DebugMethodRegistry.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 1098,
+   "sorumluluk": "Static catalogue of every JSON-RPC method exposed by the Android debug server.",
+   "yorum": 13,
+   "yorum_taban": 13
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/DebugRPCHandler.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 1813,
+   "sorumluluk": "JSON-RPC 2.0 method dispatcher for the debug server.",
+   "yorum": 305,
+   "yorum_taban": 305
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/DebugServer.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 444,
+   "sorumluluk": "JSON-RPC 2.0 server on 127.0.0.1:5321 — the app's local API surface.",
+   "yorum": 119,
+   "yorum_taban": 119
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/HeadlessChatRunner.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 736,
+   "sorumluluk": "Headless wrapper around [ChatViewModel] for the debug RPC layer.",
+   "yorum": 254,
+   "yorum_taban": 254
+  },
+  "src/android/app/src/main/java/com/openminis/app/debug/ProviderMutationMethods.kt": {
+   "katman": "debug",
+   "sahip": "",
+   "satir": 661,
+   "sorumluluk": "Mutation handlers for the `provider.*` and `provider.groups.*` RPC methods — Phase 2.",
+   "yorum": 88,
+   "yorum_taban": 88
+  },
+  "src/android/app/src/main/java/com/openminis/app/diagnostics/HangDetector.kt": {
+   "katman": "diagnostics",
+   "sahip": "",
+   "satir": 548,
+   "sorumluluk": "Main-thread hang watchdog.",
+   "yorum": 223,
+   "yorum_taban": 223
+  },
+  "src/android/app/src/main/java/com/openminis/app/diagnostics/JankDiag.kt": {
+   "katman": "diagnostics",
+   "sahip": "",
+   "satir": 609,
+   "sorumluluk": "Targeted, always-on jank diagnostics for a field report (120 Hz HUAWEI: chat / memory / env-var / group-list scrolling and transitions",
+   "yorum": 70,
+   "yorum_taban": 70
+  },
+  "src/android/app/src/main/java/com/openminis/app/logging/AppLogger.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 615,
+   "sorumluluk": "Daily-rotating file logger that mirrors iOS LoggingManager.",
+   "yorum": 234,
+   "yorum_taban": 234
+  },
+  "src/android/app/src/main/java/com/openminis/app/mcp/oauth/MCPOAuthController.kt": {
+   "katman": "mcp",
+   "sahip": "",
+   "satir": 676,
+   "sorumluluk": "Drives MCP OAuth for a remote server: the PKCE Authorization Code flow (RFC 7636 + RFC 8252 loopback redirect + RFC 8707",
+   "yorum": 152,
+   "yorum_taban": 152
+  },
+  "src/android/app/src/main/java/com/openminis/app/network/NetworkHub.kt": {
+   "katman": "network",
+   "sahip": "",
+   "satir": 575,
+   "sorumluluk": "One Tailscale peer as shown in Settings. */ data class TailscalePeer( val hostName: String,",
+   "yorum": 121,
+   "yorum_taban": 121
+  },
+  "src/android/app/src/main/java/com/openminis/app/offload/OffloadPermissionManager.kt": {
+   "katman": "offload",
+   "sahip": "",
+   "satir": 520,
+   "sorumluluk": "Manages offload permissions for privacy-sensitive agent tools.",
+   "yorum": 180,
+   "yorum_taban": 180
+  },
+  "src/android/app/src/main/java/com/openminis/app/policy/RiskClassifier.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 403,
+   "sorumluluk": "Komut → risk kararı. Saf fonksiyonlar, Android bağımlılığı yok.",
+   "yorum": 129,
+   "yorum_taban": 129
+  },
+  "src/android/app/src/main/java/com/openminis/app/policy/RiskRules.kt": {
+   "katman": "temel",
+   "sahip": "",
+   "satir": 431,
+   "sorumluluk": "Kural tablosu — **veri**, mantık değil.",
+   "yorum": 134,
+   "yorum_taban": 134
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/ImageBudget.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 932,
+   "sorumluluk": "Per-message inline-image byte budget — mirrors iOS AIChatViewModel.swift kPerImageMaxBytes / kMessageImageMaxBytes (commit b830360).",
+   "yorum": 341,
+   "yorum_taban": 341
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/ModelsDevApi.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 898,
+   "sorumluluk": "Fetches and caches the models.dev provider registry.",
+   "yorum": 280,
+   "yorum_taban": 280
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/anthropic/AnthropicProvider.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 1270,
+   "sorumluluk": "Whether this provider uses OAuth credentials (Bearer + beta header). */ val isOAuth: Boolean = false,",
+   "yorum": 438,
+   "yorum_taban": 438
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/gemini/GeminiProvider.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 724,
+   "sorumluluk": "Boşta kalma aşımı — önce 10 dk SABİTTİ. OkHttp read timeout her baytta sıfırlandığı için bu \"parçalar arası sessizlik\" ölçüsüdür;",
+   "yorum": 215,
+   "yorum_taban": 215
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/openai/CodexModelsApi.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 546,
+   "sorumluluk": "Live model discovery for the Codex OAuth path.",
+   "yorum": 269,
+   "yorum_taban": 269
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/openai/OpenAIProvider.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 4395,
+   "sorumluluk": "Codex account ID for OAuth mode (extracted from JWT). */ var codexAccountId: String? = null,",
+   "yorum": 1857,
+   "yorum_taban": 1857
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/thinking/ThinkingRuleResolver.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 1031,
+   "sorumluluk": "Everything about the endpoint and the model that a rule may look at. Passed explicitly rather than read off the provider so the resolver stays a pure function — which is what",
+   "yorum": 462,
+   "yorum_taban": 462
+  },
+  "src/android/app/src/main/java/com/openminis/app/provider/voice/VoiceProviderVendors.kt": {
+   "katman": "veri",
+   "sahip": "",
+   "satir": 1207,
+   "sorumluluk": "Vendor subclasses — Android port of iOS VoiceProvider+Vendors.swift. Each vendor overrides only what differs from",
+   "yorum": 245,
+   "yorum_taban": 245
+  },
+  "src/android/app/src/main/java/com/openminis/app/quota/QuotaAdapters.kt": {
+   "katman": "quota",
+   "sahip": "",
+   "satir": 1570,
+   "sorumluluk": "The quota-relevant, secret-free facts about one provider instance. */ data class QuotaInstanceDescriptor(",
+   "yorum": 296,
+   "yorum_taban": 296
+  },
+  "src/android/app/src/main/java/com/openminis/app/quota/QuotaModels.kt": {
+   "katman": "quota",
+   "sahip": "",
+   "satir": 653,
+   "sorumluluk": "The upstream vendor a provider instance's quota comes from ([QuotaVendorDetector]). */ enum class QuotaVendor {",
+   "yorum": 142,
+   "yorum_taban": 142
+  },
+  "src/android/app/src/main/java/com/openminis/app/quota/QuotaPersistence.kt": {
+   "katman": "quota",
+   "sahip": "",
+   "satir": 410,
+   "sorumluluk": "`noBackupFilesDir/quota/store.json`. Device-local only: the directory is excluded from Android backup, the Minis backup exporter never reads it, and",
+   "yorum": 90,
+   "yorum_taban": 90
+  },
+  "src/android/app/src/main/java/com/openminis/app/quota/QuotaRules.kt": {
+   "katman": "quota",
+   "sahip": "",
+   "satir": 623,
+   "sorumluluk": "`computed` utilization - only for capped pool kinds, a positive total, and a used/remaining figure in the same amounts (hence the same unit).",
+   "yorum": 106,
+   "yorum_taban": 106
+  },
+  "src/android/app/src/main/java/com/openminis/app/quota/QuotaStore.kt": {
+   "katman": "quota",
+   "sahip": "",
+   "satir": 974,
+   "sorumluluk": "What the detail section shows for one instance. */ sealed class QuotaInstanceDisplay { /** Hidden: disabled instance or no credential (the credential section already asks for one). */",
+   "yorum": 168,
+   "yorum_taban": 168
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/ExecutionCoordinator.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 897,
+   "sorumluluk": "Manages per-session persistent shell processes.",
+   "yorum": 451,
+   "yorum_taban": 451
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/FreshProcessShell.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 644,
+   "sorumluluk": "Runs one command in its own PRoot process and reads the exit code from the process itself.",
+   "yorum": 312,
+   "yorum_taban": 312
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/NativeOffload.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 599,
+   "sorumluluk": "Host-side endpoint of the proot `native_offload` extension.",
+   "yorum": 192,
+   "yorum_taban": 192
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/PRootKernel.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1219,
+   "sorumluluk": "PRoot configuration holder and command builder.",
+   "yorum": 484,
+   "yorum_taban": 484
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/PersistentShell.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 820,
+   "sorumluluk": "A long-running PRoot shell process that persists across commands.",
+   "yorum": 296,
+   "yorum_taban": 296
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/RootfsManager.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 874,
+   "sorumluluk": "Observable state for rootfs installation. Mirrors the conceptual iOS `downloadRootfs(progress:)` contract: discrete phases with a 0..1 fraction",
+   "yorum": 265,
+   "yorum_taban": 265
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/TerminalSession.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 537,
+   "sorumluluk": "Interactive PTY shell session — mirrors iOS ISHKernel + TerminalSession.",
+   "yorum": 177,
+   "yorum_taban": 177
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/TermuxInstaller.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 494,
+   "sorumluluk": "Termux katmanını **kuran** nesne — indirme, doğrulama, açma, bağlar.",
+   "yorum": 152,
+   "yorum_taban": 152
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/TermuxLayer.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 484,
+   "sorumluluk": "Termux katmanı — Termux paket evrenini aynı PRoot kökünde çalıştırma.",
+   "yorum": 268,
+   "yorum_taban": 268
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/ToolchainManager.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 698,
+   "sorumluluk": "Installs language/build toolchains into the sandbox, once.",
+   "yorum": 218,
+   "yorum_taban": 218
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/AccessibilityOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1267,
+   "sorumluluk": "`android-a11y-cli` — UI-layer automation surface backed by . Mirrors the design doc `docs/.../android-accessibility-cli-design.md`.",
+   "yorum": 132,
+   "yorum_taban": 132
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/AlarmOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 443,
+   "sorumluluk": "android-alarm — schedule alarms and timers, list, or cancel them.",
+   "yorum": 107,
+   "yorum_taban": 107
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/BrowserUseOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 533,
+   "sorumluluk": "minis-browser-use — expose the agent's browser_use tool as a CLI inside the PRoot sandbox.",
+   "yorum": 102,
+   "yorum_taban": 102
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/CalendarOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1148,
+   "sorumluluk": "android-calendar — list, create, update, delete events; query free/busy.",
+   "yorum": 202,
+   "yorum_taban": 202
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/ConfigOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 404,
+   "sorumluluk": "`minis-config` offload handler. Mirrors iOS `ConfigOffload.m`.",
+   "yorum": 62,
+   "yorum_taban": 62
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/LocationOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 452,
+   "sorumluluk": "android-location — current location, reverse geocoding, forward geocoding.",
+   "yorum": 66,
+   "yorum_taban": 66
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/ModelUseOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1890,
+   "sorumluluk": "`minis-model-use` — list, search, and invoke LLM models from Alpine shell.",
+   "yorum": 387,
+   "yorum_taban": 387
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/NotificationOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 585,
+   "sorumluluk": "android-notification — post, schedule, cancel, or read device notifications.",
+   "yorum": 90,
+   "yorum_taban": 90
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/PhotosOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1074,
+   "sorumluluk": "android-photos — query and manage the device photo library via MediaStore.",
+   "yorum": 169,
+   "yorum_taban": 169
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/ScheduledTaskOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 630,
+   "sorumluluk": "minis-scheduled — CLI surface for the Scheduled Tasks feature, exposing the same option set as the editor UI and",
+   "yorum": 125,
+   "yorum_taban": 125
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/SessionsOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 732,
+   "sorumluluk": "T188 — `minis-sessions-cli` offload handler. Lets the in-shell agent query historical chat sessions and messages without round-tripping",
+   "yorum": 155,
+   "yorum_taban": 155
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/ShizukuOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 1226,
+   "sorumluluk": "T322: `android-shizuku-cli` — full CLI surface from the design doc.",
+   "yorum": 103,
+   "yorum_taban": 103
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/SpeechOffloadHandler.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 642,
+   "sorumluluk": "android-speech — speech recognition (audio → text).",
+   "yorum": 66,
+   "yorum_taban": 66
+  },
+  "src/android/app/src/main/java/com/openminis/app/sandbox/offload/SpeechSystem.kt": {
+   "katman": "ortam",
+   "sahip": "",
+   "satir": 571,
+   "sorumluluk": "Everything `android-speech` asks of the system, behind one seam so the handler's decisions (envelope, exit codes, wording) are unit-tested",
+   "yorum": 66,
+   "yorum_taban": 66
+  },
+  "src/android/app/src/main/java/com/openminis/app/scheduled/ScheduledAgentRunner.kt": {
+   "katman": "scheduled",
+   "sahip": "",
+   "satir": 530,
+   "sorumluluk": "Headless agent launch for scheduled tasks. Mirrors the shape of iOS SendPromptIntent.perform():",
+   "yorum": 197,
+   "yorum_taban": 197
+  },
+  "src/android/app/src/main/java/com/openminis/app/scheduled/ScheduledTask.kt": {
+   "katman": "scheduled",
+   "sahip": "",
+   "satir": 434,
+   "sorumluluk": "One recorded execution of a scheduled task. The run-records screen lists these newest-first; a run with",
+   "yorum": 149,
+   "yorum_taban": 149
+  },
+  "src/android/app/src/main/java/com/openminis/app/scheduled/ScheduledTaskDetailModel.kt": {
+   "katman": "scheduled",
+   "sahip": "",
+   "satir": 464,
+   "sorumluluk": "Everything the scheduled-task detail page shows, derived without Android UI so it can be unit-tested. Shared design with iOS",
+   "yorum": 138,
+   "yorum_taban": 138
+  },
+  "src/android/app/src/main/java/com/openminis/app/scheduled/ScheduledTaskManager.kt": {
+   "katman": "scheduled",
+   "sahip": "",
+   "satir": 476,
+   "sorumluluk": "Schedules / cancels AlarmManager entries for [ScheduledTask] rows held in [ScheduledTaskStore]. Pairs with",
+   "yorum": 170,
+   "yorum_taban": 170
+  },
+  "src/android/app/src/main/java/com/openminis/app/service/AgentForegroundService.kt": {
+   "katman": "service",
+   "sahip": "",
+   "satir": 1629,
+   "sorumluluk": "Foreground service that displays a persistent notification while agent sessions are actively running. Shows session count, current tool name, and elapsed time.",
+   "yorum": 697,
+   "yorum_taban": 697
+  },
+  "src/android/app/src/main/java/com/openminis/app/service/SessionActivityTracker.kt": {
+   "katman": "service",
+   "sahip": "",
+   "satir": 1180,
+   "sorumluluk": "Singleton that tracks two independent kinds of \"session is alive\": - `activeSessions`: at least one [com.openminis.app.ui.chat.ChatViewModel.streamJob]",
+   "yorum": 619,
+   "yorum_taban": 619
+  },
+  "src/android/app/src/main/java/com/openminis/app/service/ToolOverlayController.kt": {
+   "katman": "service",
+   "sahip": "",
+   "satir": 1873,
+   "sorumluluk": "T-bg-overlay phase 2: floating tool-status overlay.",
+   "yorum": 845,
+   "yorum_taban": 845
+  },
+  "src/android/app/src/main/java/com/openminis/app/share/ShareReceiverActivity.kt": {
+   "katman": "share",
+   "sahip": "",
+   "satir": 411,
+   "sorumluluk": "Activity that handles ACTION_SEND / ACTION_SEND_MULTIPLE / ACTION_VIEW intents. Mirrors iOS ShareExtension/ShareViewModel.swift wire format",
+   "yorum": 140,
+   "yorum_taban": 140
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/ProviderSpeechRecognitionEngine.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 870,
+   "sorumluluk": "Provider-backed transcription engine — the formerly-stubbed Phase 2. Captures PCM16 mono 16 kHz via [AudioRecord],",
+   "yorum": 269,
+   "yorum_taban": 269
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/ReadAloudPlayer.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 710,
+   "sorumluluk": "Read-aloud playback that routes through the resolved Voice OUTPUT selection, falling back to the on-device engine.",
+   "yorum": 288,
+   "yorum_taban": 288
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/SpeechRecognitionManager.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 527,
+   "sorumluluk": "Application-scoped orchestrator for speech-to-text. Owns: - A registry of [SpeechRecognitionEngine] adapters (system + provider).",
+   "yorum": 173,
+   "yorum_taban": 173
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/SystemSpeechRecognitionEngine.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 1261,
+   "sorumluluk": "Wraps [android.speech.SpeechRecognizer]. Handles OEM fragmentation — especially Chinese ROMs where [SpeechRecognizer.isRecognitionAvailable]",
+   "yorum": 501,
+   "yorum_taban": 501
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/TextToSpeechManager.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 539,
+   "sorumluluk": "Manages Android TextToSpeech engine for reading assistant responses aloud.",
+   "yorum": 206,
+   "yorum_taban": 206
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/VoiceActivityDetector.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 841,
+   "sorumluluk": "Why a speech segment ended. Mirrors iOS `SegmentEndReason`. */ enum class SegmentEndReason {",
+   "yorum": 355,
+   "yorum_taban": 355
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/correction/CorrectionStrategy.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 498,
+   "sorumluluk": "Result of one correction attempt. */ data class CorrectionOutcome( val correctedText: String,",
+   "yorum": 125,
+   "yorum_taban": 125
+  },
+  "src/android/app/src/main/java/com/openminis/app/speech/correction/VoiceCorrectionDb.kt": {
+   "katman": "speech",
+   "sahip": "",
+   "satir": 675,
+   "sorumluluk": "SQLite store for voice smart correction.",
+   "yorum": 130,
+   "yorum_taban": 130
+  },
+  "src/android/app/src/main/java/com/openminis/app/tools/AgentTools.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 425,
+   "sorumluluk": "Central registry of all agent tool definitions.",
+   "yorum": 174,
+   "yorum_taban": 174
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/browser/BrowserSettingsSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 737,
+   "sorumluluk": "",
+   "yorum": 63,
+   "yorum_taban": 63
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/browser/BrowserSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 650,
+   "sorumluluk": "",
+   "yorum": 60,
+   "yorum_taban": 60
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatAgentLoopBody.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 3337,
+   "sorumluluk": "`ChatViewModel` ajan döngüsünün gövdesi — 2026-12-07 (g105/2) ayrıldı.",
+   "yorum": 1451,
+   "yorum_taban": 1451
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatAssistantMessageUI.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1614,
+   "sorumluluk": "",
+   "yorum": 441,
+   "yorum_taban": 441
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatAttachments.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 561,
+   "sorumluluk": "ChatViewModel.kt'ten ayrıldı (g105, 2026-12-07).",
+   "yorum": 188,
+   "yorum_taban": 188
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatComposerWidgets.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1400,
+   "sorumluluk": "",
+   "yorum": 326,
+   "yorum_taban": 326
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatFlatItems.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1111,
+   "sorumluluk": "",
+   "yorum": 358,
+   "yorum_taban": 358
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatMiscViews.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1178,
+   "sorumluluk": "",
+   "yorum": 194,
+   "yorum_taban": 194
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatModelPickerSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1511,
+   "sorumluluk": "",
+   "yorum": 318,
+   "yorum_taban": 318
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatModels.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 411,
+   "sorumluluk": "",
+   "yorum": 200,
+   "yorum_taban": 200
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 8888,
+   "sorumluluk": "",
+   "yorum": 3802,
+   "yorum_taban": 3802
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatToolDetailUI.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1681,
+   "sorumluluk": "",
+   "yorum": 280,
+   "yorum_taban": 280
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatUserMessageUI.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 807,
+   "sorumluluk": "",
+   "yorum": 146,
+   "yorum_taban": 146
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 17350,
+   "sorumluluk": "",
+   "yorum": 7188,
+   "yorum_taban": 7188
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModelStore.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 824,
+   "sorumluluk": "Process-level cache of ChatViewModels keyed by sessionId. Mirrors iOS `ViewModelCache` — a session's agent loop keeps running even if the user",
+   "yorum": 464,
+   "yorum_taban": 464
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ContextTrimPlanner.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 500,
+   "sorumluluk": "Brings an outbound history down to a safe watermark by trimming in order of cost, re-measuring after every level and stopping as",
+   "yorum": 135,
+   "yorum_taban": 135
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/HelperUi.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1664,
+   "sorumluluk": "",
+   "yorum": 508,
+   "yorum_taban": 508
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisMarkdownTextToolbar.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 533,
+   "sorumluluk": "Replaces the system Copy/Cut/Paste/SelectAll toolbar that a normally invokes. Surfaces three actions, mirroring iOS `SelectableMarkdownTextView`:",
+   "yorum": 193,
+   "yorum_taban": 193
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1730,
+   "sorumluluk": "Long-press + drag selection gesture for MinisTextKit. Mounted on the scroll surface (the LazyColumn modifier) so the gesture handler receives",
+   "yorum": 698,
+   "yorum_taban": 698
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitSelection.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1314,
+   "sorumluluk": "MinisTextKit — a self-contained text selection layer that survives LazyColumn item recycling.",
+   "yorum": 509,
+   "yorum_taban": 509
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/PastedTextBuffer.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 506,
+   "sorumluluk": "A long block of text the user pasted, held out of the composer and represented there by a `[Pasted#N]` literal.",
+   "yorum": 217,
+   "yorum_taban": 217
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/RequestContextBuilder.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 786,
+   "sorumluluk": "ChatViewModel.kt'ten ayrıldı (g105, 2026-12-07).",
+   "yorum": 237,
+   "yorum_taban": 237
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ScheduledTaskDetailSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 695,
+   "sorumluluk": "",
+   "yorum": 45,
+   "yorum_taban": 45
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ScheduledTaskPill.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 446,
+   "sorumluluk": "",
+   "yorum": 39,
+   "yorum_taban": 39
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/SendReturnModeMenu.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 605,
+   "sorumluluk": "",
+   "yorum": 122,
+   "yorum_taban": 122
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/SessionMcpsSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 457,
+   "sorumluluk": "Bottom sheet showing all configured MCP servers with per-session enable/disable toggles. Mirrors [SessionSkillsSheet]: [StandardChatSheet]",
+   "yorum": 38,
+   "yorum_taban": 38
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/SessionMemorySheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 521,
+   "sorumluluk": "Bottom sheet showing memory state for the current session.",
+   "yorum": 59,
+   "yorum_taban": 59
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/SessionSkillsSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 445,
+   "sorumluluk": "Bottom sheet showing all skills with per-session enable/disable toggles.",
+   "yorum": 53,
+   "yorum_taban": 53
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/StreamingMarkdownText.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 5036,
+   "sorumluluk": "",
+   "yorum": 1723,
+   "yorum_taban": 1723
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/SubAgentRunDetail.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 672,
+   "sorumluluk": "",
+   "yorum": 108,
+   "yorum_taban": 108
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/TaskPlanChip.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 502,
+   "sorumluluk": "**Görev sırası çipi** — bestenin sağ alt köşesi.",
+   "yorum": 41,
+   "yorum_taban": 41
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/ThinkingTranslator.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 526,
+   "sorumluluk": "Translates a reasoning (\"thinking\") block into the user's own language.",
+   "yorum": 184,
+   "yorum_taban": 184
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/UserAskCard.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 919,
+   "sorumluluk": "",
+   "yorum": 98,
+   "yorum_taban": 98
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/share/ChatExportRenderer.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 821,
+   "sorumluluk": "",
+   "yorum": 145,
+   "yorum_taban": 145
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/share/ChatShareModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 543,
+   "sorumluluk": "One selectable unit of the chat: a user message, a callback card, or a whole reply. */ data class ChatShareUnit(val kind: Kind, val messageIds: List<String>) {",
+   "yorum": 158,
+   "yorum_taban": 158
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/share/ChatShareSelectionScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 684,
+   "sorumluluk": "",
+   "yorum": 80,
+   "yorum_taban": 80
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/voice/InlineVoiceInputPanel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1589,
+   "sorumluluk": "",
+   "yorum": 312,
+   "yorum_taban": 312
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/chat/voice/SpeechPlayerCapsule.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 727,
+   "sorumluluk": "",
+   "yorum": 218,
+   "yorum_taban": 218
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/components/FullscreenImageViewer.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 658,
+   "sorumluluk": "",
+   "yorum": 110,
+   "yorum_taban": 110
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/components/ImageGalleryViewer.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 401,
+   "sorumluluk": "One image in an [ImageGalleryViewer]. [model] is anything Coil's `AsyncImage` accepts (Uri, File, String URL, etc.); [caption] is the",
+   "yorum": 62,
+   "yorum_taban": 62
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/components/ModelEntryPicker.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 601,
+   "sorumluluk": "First-class modality scoping for the shared picker — Android port of iOS ModelPickerConfig.explicitPreferModality.",
+   "yorum": 163,
+   "yorum_taban": 163
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/components/QuickTestSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 625,
+   "sorumluluk": "A lightweight half-sheet that fires modality-matched smoke tests against one model so the user can confirm",
+   "yorum": 67,
+   "yorum_taban": 67
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/components/UnifiedModelPickerSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 887,
+   "sorumluluk": "Android counterpart of iOS UnifiedModelPicker: ONE single-select model picker sheet, parameterized the",
+   "yorum": 156,
+   "yorum_taban": 156
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/markdown/InlineHtmlTags.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 414,
+   "sorumluluk": "The few HTML tags models mix into markdown (most often in table cells): `<br>` and a handful of inline styles. Everything else - any",
+   "yorum": 87,
+   "yorum_taban": 87
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownParser.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 941,
+   "sorumluluk": "Lightweight markdown parser that converts raw markdown text into a list of block nodes.",
+   "yorum": 263,
+   "yorum_taban": 263
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownText.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1056,
+   "sorumluluk": "",
+   "yorum": 112,
+   "yorum_taban": 112
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/media/InlineMediaPlayer.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 659,
+   "sorumluluk": "Inline audio player composable for embedding in chat messages.",
+   "yorum": 60,
+   "yorum_taban": 60
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 2193,
+   "sorumluluk": "",
+   "yorum": 474,
+   "yorum_taban": 469
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1031,
+   "sorumluluk": "Default list-pane share of the window, used when the user has not dragged the divider yet.",
+   "yorum": 500,
+   "yorum_taban": 500
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/preview/WebPreviewBottomSheet.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 503,
+   "sorumluluk": "Immersive 90%-tall bottom sheet that hosts a [WebViewHolder] for a Markdown link preview. Mirrors iOS [WebPreviewSheet.swift]",
+   "yorum": 91,
+   "yorum_taban": 91
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/preview/WebViewHolder.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 490,
+   "sorumluluk": "Holds a single WebView instance + the page-state observed from it.",
+   "yorum": 180,
+   "yorum_taban": 180
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/quota/ProviderQuotaSection.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 604,
+   "sorumluluk": "",
+   "yorum": 34,
+   "yorum_taban": 34
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/quota/QuotaUi.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 593,
+   "sorumluluk": "",
+   "yorum": 42,
+   "yorum_taban": 42
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sandbox/FileBrowserScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 834,
+   "sorumluluk": "",
+   "yorum": 88,
+   "yorum_taban": 88
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sandbox/FileBrowserViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 556,
+   "sorumluluk": "Mirrors iOS FileSortKey. */ enum class FileSortKey { NAME, MODIFIED, SIZE, KIND } /** File item model — corresponds to iOS FileItem.",
+   "yorum": 127,
+   "yorum_taban": 127
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sandbox/FilePreviewScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1602,
+   "sorumluluk": "",
+   "yorum": 222,
+   "yorum_taban": 222
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sandbox/MirrorSettingsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 824,
+   "sorumluluk": "",
+   "yorum": 29,
+   "yorum_taban": 29
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/scheduled/ScheduledTaskEditScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1009,
+   "sorumluluk": "Create or edit a single scheduled task. taskId=null means create-new.",
+   "yorum": 99,
+   "yorum_taban": 99
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/scheduled/ScheduledTasksScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 441,
+   "sorumluluk": "List + manage scheduled tasks. Entry point from SessionListScreen's TopAppBar; tap a row to edit, FAB to create, switch to enable/disable.",
+   "yorum": 29,
+   "yorum_taban": 29
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sessions/SessionListScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 4042,
+   "sorumluluk": "",
+   "yorum": 993,
+   "yorum_taban": 993
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/sessions/SessionListViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1012,
+   "sorumluluk": "Verbatim from iOS `suggestFolder`, so both platforms constrain the sub model identically.",
+   "yorum": 363,
+   "yorum_taban": 363
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/AddProviderScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1209,
+   "sorumluluk": "",
+   "yorum": 253,
+   "yorum_taban": 253
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/AppearanceScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 908,
+   "sorumluluk": "",
+   "yorum": 197,
+   "yorum_taban": 197
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/BackgroundSettingsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 461,
+   "sorumluluk": "T50 settings screen — surfaces the two pieces of background-keep-alive state the user can fix from the OS but the app cannot:",
+   "yorum": 66,
+   "yorum_taban": 66
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/CheckUpdateSection.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 635,
+   "sorumluluk": "Settings section that talks to [UpdateChecker] to surface a \"Check for Updates\" affordance. Drop in anywhere — typically the bottom of an About",
+   "yorum": 76,
+   "yorum_taban": 76
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/EnvironmentVariablesScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 450,
+   "sorumluluk": "Environment Variables \\u2014 adopts the SettingsScaffold/SettingsSection toolkit (T80). One section stringResource(R.string.env_var_section_header) carrying every defined key/",
+   "yorum": 44,
+   "yorum_taban": 44
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/LiveTasksScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 448,
+   "sorumluluk": "Settings › Live tasks.",
+   "yorum": 66,
+   "yorum_taban": 66
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/LogManagementScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 712,
+   "sorumluluk": "Log management screen — adopts the SettingsSection/SettingsRow toolkit shared with the rest of Settings (T81). Sections:",
+   "yorum": 113,
+   "yorum_taban": 113
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/MCPIntegrationsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1319,
+   "sorumluluk": "MCP Integrations management screen. Mirrors [SkillsManagementScreen]: a section of server rows (toggle + name + transport summary + transport",
+   "yorum": 175,
+   "yorum_taban": 175
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/MinisSkillsBrowserScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 405,
+   "sorumluluk": "",
+   "yorum": 46,
+   "yorum_taban": 46
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelEntryDetailScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 437,
+   "sorumluluk": "Detail / edit screen for a single ModelEntry. T210: brought to iOS parity with five inset-grouped sections — Identity, Capabilities,",
+   "yorum": 102,
+   "yorum_taban": 102
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelGroupDetailScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 786,
+   "sorumluluk": "Detail / edit screen for one ModelGroup. Adopted T79 sectioned style: Name, Routing Strategy (+ optional Fallback Trigger sub-section),",
+   "yorum": 120,
+   "yorum_taban": 120
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelGroupsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1048,
+   "sorumluluk": "",
+   "yorum": 184,
+   "yorum_taban": 184
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/MountedFoldersScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 737,
+   "sorumluluk": "Settings → Mount External Folders. Mirrors iOS MountedFoldersSettingsView.",
+   "yorum": 101,
+   "yorum_taban": 101
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/NetworkSettingsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1023,
+   "sorumluluk": "The pages of Settings > Network, each its",
+   "yorum": 74,
+   "yorum_taban": 74
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/OffloadPermissionScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 563,
+   "sorumluluk": "",
+   "yorum": 112,
+   "yorum_taban": 112
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/OzelFeaturesScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 440,
+   "sorumluluk": "Settings › Minis X › Features.",
+   "yorum": 64,
+   "yorum_taban": 64
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/PermissionGrantsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 430,
+   "sorumluluk": "**Ayarlar › İzinler** — toplu yetki ekranı.",
+   "yorum": 45,
+   "yorum_taban": 45
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderDetailScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1816,
+   "sorumluluk": "",
+   "yorum": 337,
+   "yorum_taban": 337
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderListScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 572,
+   "sorumluluk": "",
+   "yorum": 70,
+   "yorum_taban": 70
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/SettingsComponents.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 522,
+   "sorumluluk": "Shared primitives for settings pages. Grouped-card layout (iOS inset-grouped style).",
+   "yorum": 117,
+   "yorum_taban": 117
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/SettingsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 837,
+   "sorumluluk": "",
+   "yorum": 117,
+   "yorum_taban": 117
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/SkillsManagementScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1263,
+   "sorumluluk": "",
+   "yorum": 147,
+   "yorum_taban": 147
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/SoulSettingsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 784,
+   "sorumluluk": "",
+   "yorum": 127,
+   "yorum_taban": 127
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/StorageManagementScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 868,
+   "sorumluluk": "Size every session, then fold hidden child sessions onto their root parent. Rows are ROOTS only; a child's",
+   "yorum": 69,
+   "yorum_taban": 69
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/StorageUsageViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 420,
+   "sorumluluk": "One row of the storage list: a ROOT session with its hidden children folded in. */ internal data class SessionStorageInfo(",
+   "yorum": 75,
+   "yorum_taban": 75
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/SubAgentsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 626,
+   "sorumluluk": "[T-sub-agents-v1] Sentinel id for a definition being created. */ internal const val DRAFT_AGENT_ID = \"__new__\"",
+   "yorum": 132,
+   "yorum_taban": 132
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ThinkingRuleEditor.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 409,
+   "sorumluluk": "What the section asks the editor to open with. */ data class ThinkingRuleEditorRequest( /** Non-null → editing an existing custom rule (preserve id). Null → creating new. */",
+   "yorum": 37,
+   "yorum_taban": 37
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/ToolchainScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 449,
+   "sorumluluk": "Settings › Storage › Toolchains.",
+   "yorum": 42,
+   "yorum_taban": 42
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/UsageStatsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 735,
+   "sorumluluk": "",
+   "yorum": 75,
+   "yorum_taban": 75
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/BackupAndRestoreScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 2123,
+   "sorumluluk": "",
+   "yorum": 445,
+   "yorum_taban": 445
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/BackupDestinationDetail.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 460,
+   "sorumluluk": "Which destination's detail page is showing, and which of its sub-pages. Hosted inside [RcloneDestinationsScreen] and",
+   "yorum": 41,
+   "yorum_taban": 41
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/BackupHistoryDetailScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 585,
+   "sorumluluk": "One backup run, on its own screen.",
+   "yorum": 84,
+   "yorum_taban": 84
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/BackupViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 942,
+   "sorumluluk": "Drives the Backup & Restore screen — the Android analog of iOS `BackupRunController` + the export/restore state held by",
+   "yorum": 278,
+   "yorum_taban": 278
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/RcloneDestinationsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 675,
+   "sorumluluk": "Backup destinations — the Android peer of iOS BackupDestinationPicker + RcloneAddServerView. Lists saved rclone remotes",
+   "yorum": 118,
+   "yorum_taban": 118
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/RcloneDestinationsViewModel.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 506,
+   "sorumluluk": "Drives the backup DESTINATION management UI — the Android peer of iOS BackupDestinationPicker + RcloneAddServerView. Owns the",
+   "yorum": 122,
+   "yorum_taban": 122
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/RestoreBrowseScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 526,
+   "sorumluluk": "Walk a destination's folders and pick a backup.",
+   "yorum": 67,
+   "yorum_taban": 67
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/team/CouncilScreens.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 1473,
+   "sorumluluk": "The council run screen: agenda, floor, decisions.",
+   "yorum": 313,
+   "yorum_taban": 313
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 559,
+   "sorumluluk": "The task hall: every team's board, in one place.",
+   "yorum": 118,
+   "yorum_taban": 118
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/team/TeamEditorScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 907,
+   "sorumluluk": "One team: its name and its roster.",
+   "yorum": 115,
+   "yorum_taban": 115
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/team/office/OfficeScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 431,
+   "sorumluluk": "**Sanal Ofis** — tam ekran, canlı, üç çözünürlük.",
+   "yorum": 80,
+   "yorum_taban": 80
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/terminal/TerminalScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 555,
+   "sorumluluk": "",
+   "yorum": 114,
+   "yorum_taban": 114
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/terminal/canvas/TerminalNativeView.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 479,
+   "sorumluluk": "Compose wrapper around [TerminalNativeView]. Drop-in replacement for — same parameter shape so [TerminalScreen] can",
+   "yorum": 46,
+   "yorum_taban": 46
+  },
+  "src/android/app/src/main/java/com/openminis/app/ui/terminal/emulator/TerminalEmulator.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 429,
+   "sorumluluk": "Core terminal emulator — connects AnsiParser → TerminalBuffer, handles every CSI/ESC/OSC sequence. Port of iOS TerminalEmulator.swift.",
+   "yorum": 42,
+   "yorum_taban": 42
+  },
+  "src/android/app/src/main/java/com/openminis/app/webapp/AddToHomeSheet.kt": {
+   "katman": "webapp",
+   "sahip": "",
+   "satir": 544,
+   "sorumluluk": "Source of HTML bytes for the \"Add to Home Screen\" sheet. T-pwa-2 only supported chat-attachment URIs; T-pwa-3 adds [HostFile] for FileBrowser",
+   "yorum": 51,
+   "yorum_taban": 51
+  },
+  "src/android/app/src/main/java/com/openminis/app/webapp/WebAppActivity.kt": {
+   "katman": "webapp",
+   "sahip": "",
+   "satir": 574,
+   "sorumluluk": "T-pwa-1 (renamed Pwa → WebApp): immersive WebView host for a pinned WebApp shortcut. Receives the `webapp_shortcut_id` intent extra (sent",
+   "yorum": 57,
+   "yorum_taban": 57
+  }
+ },
+ "esik_satir": 400
+}

@@ -1,18 +1,18 @@
 {
  "sema": 1,
- "uretim": "2026-12-10T09:43:01Z",
+ "uretim": "2026-12-11T21:46:43Z",
  "kimlik": {
-  "surum": "1.15-ozel.198",
-  "versionCode": "37278",
+  "surum": "1.15-ozel.206",
+  "versionCode": "37286",
   "dal": "entegrasyon/urun-v2",
-  "head": "e691dcbb",
-  "commit_sayisi": "551",
+  "head": "10bce05b",
+  "commit_sayisi": "568",
   "kirli": true,
-  "kirli_dosya": 21,
+  "kirli_dosya": 4,
   "apk_bayt": 46021070,
   "apk_surum": "1.15-ozel.161",
-  "test": 7587,
-  "test_dosya": 869
+  "test": 7632,
+  "test_dosya": 875
  },
  "amac": [
   "Minis X: tek APK üzerinden çoklu-ajan çalışma ortamı (ekip, ofis, görev panosu, bağlam yönetimi). Kullanıcı isteği (2026-12-05): 'mevcut hat, hepsini ayrıntılı kur'."
@@ -1084,6 +1084,12 @@
    "kanit": "istisna-denetim.py 4 senaryo; kapi.py'deki 6-kapi istisnasini KENDISI denetledi ve DOGRULAMA eksigini yakaladi"
   },
   {
+   "id": "g186",
+   "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
+   "kaynak": "defter:g186",
+   "kanit": "kilitli-akis.py: teshis + --plaka iskelet + --dogrula. 4 senaryo. 4 kilitli bolge, 0 ihlal. Istisna icerigini UYDURMUYOR."
+  },
+  {
    "id": "g187",
    "baslik": "g187 bag-zinciri — defter <-> plan chip <-> hedef <-> paket tutarli mi",
    "kaynak": "defter:g187",
@@ -1136,6 +1142,36 @@
    "baslik": "g195 yeni kanallar — CI, kullanici, baglanti, guvenlik (olculmus ihtiyac)",
    "kaynak": "defter:g195",
    "kanit": "4 yeni kanal: ci (tur.py), kullanici (karar-yaz.py), baglanti (baglanti-dene.py), guvenlik (is-akisi). 5 gercek kullanici karari yazildi; baglanti 4/5 (shizuku kapali)"
+  },
+  {
+   "id": "g196",
+   "baslik": "g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)",
+   "kaynak": "defter:g196",
+   "kanit": "action-sha.py: 50/50 SHA40 cozuldu (GitHub API), 0 atlandi. sabitleyici taban BOSALTILDI. 4 senaryo."
+  },
+  {
+   "id": "p7",
+   "baslik": "p7 gorev sonrasi baglam temizligi (PostRunCompact + ayar)",
+   "kaynak": "defter:p7",
+   "kanit": "PostRunCompact 7 JUnit + GoalTargets 10 JUnit; bakim-denetim 4/4; yerel tip 122/496/YENI 0; Bakim Yolu rotasi 5/103 tanim"
+  },
+  {
+   "id": "p8",
+   "baslik": "p8 Bakim Yolu ekrani — baglam/hafiza/dosya/klasor tek sirada",
+   "kaynak": "defter:p8",
+   "kanit": "PostRunCompact 7 JUnit + GoalTargets 10 JUnit; bakim-denetim 4/4; yerel tip 122/496/YENI 0; Bakim Yolu rotasi 5/103 tanim"
+  },
+  {
+   "id": "p15",
+   "baslik": "p15 bosta kalma asimi uc saglayiciya (S1)",
+   "kaynak": "defter:p15",
+   "kanit": "p15: LLMProvider.responseIdleTimeoutSec arayuzde, ProviderFactory tek atama; Anthropic streamingClient + Gemini clientReadSeconds. p16: adversary rolu + TeamRolesTest 1 vaka; tip 122/496/YENI 0"
+  },
+  {
+   "id": "p16",
+   "baslik": "p16 rakip (adversary) rolu — uyeler arasi rakip",
+   "kaynak": "defter:p16",
+   "kanit": "p15: LLMProvider.responseIdleTimeoutSec arayuzde, ProviderFactory tek atama; Anthropic streamingClient + Gemini clientReadSeconds. p16: adversary rolu + TeamRolesTest 1 vaka; tip 122/496/YENI 0"
   },
   {
    "baslik": "g30 Bağlam eşikleri ayarlanabilir (sıra kuralı + rezerv)",
@@ -1580,13 +1616,63 @@
  ],
  "siradaki": [
   {
-   "baslik": "g186 kilitli-bolge-ariza — kilitli bolgede hata cikarsa akis (kilidi ac, kaydet)",
-   "kaynak": "defter:g186",
+   "baslik": "p5 sohbet ekranindan saglayici kurulumuna yol yok — onboarding 'Atla' sonrasi cikmaz",
+   "kaynak": "defter:p5",
    "neden": "defterde açık"
   },
   {
-   "baslik": "g196 action-sha — 50 etiketli uses: gercek SHA40'a cevir (GitHub API)",
-   "kaynak": "defter:g196",
+   "baslik": "p6 124 instrumented test bu cihazda kosamiyor — sistem bellek yetersizliginden olduruyor",
+   "kaynak": "defter:p6",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p9 uye karnesi GECMISI — kosular arasi birlestirme (E1)",
+   "kaynak": "defter:p9",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p10 HANDOFF/FANOUT karnesi — varsayilan modda gorunurluk (E2)",
+   "kaynak": "defter:p10",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p11 uye ekleminden eylem — duraklat/arsivle/model (E3)",
+   "kaynak": "defter:p11",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p12 hedef <-> ekip bagi — olcutler kosuya girsin (E4)",
+   "kaynak": "defter:p12",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p13 uye bazli butce (E5)",
+   "kaynak": "defter:p13",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p14 konsey ayar ekrani — butce/mod/dalga tek yerde (E6)",
+   "kaynak": "defter:p14",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p17 withIdleTimeout: bagla ya da sil (S2)",
+   "kaynak": "defter:p17",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p18 TTFB butcesi Anthropic/Gemini (S3)",
+   "kaynak": "defter:p18",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p19 ModelFamily tek kaynak (S4)",
+   "kaynak": "defter:p19",
+   "neden": "defterde açık"
+  },
+  {
+   "baslik": "p20 saglayici protokol tablosu (S5)",
+   "kaynak": "defter:p20",
    "neden": "defterde açık"
   }
  ],

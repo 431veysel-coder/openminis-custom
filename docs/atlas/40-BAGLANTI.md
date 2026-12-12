@@ -95,6 +95,7 @@
 | `SYSTEM_PERMISSIONS` | `system_permissions` | `SystemPermissionsScreen` |
 | `TASK_HALL` | `task_hall` | `TaskHallScreen` |
 | `TEAMS` | `teams` | `TeamsScreen` |
+| `TEAMS_READY` | `teams_ready` | `ReadyTeamsScreen` |
 | `TEAM_BOARD` | `team_board` | `TeamBoardScreen` |
 | `TEAM_EDITOR` | `team/{teamId}` | `TeamEditorScreen` |
 | `TEAM_MEMBER_TERMINAL` | `team_member_terminal/{sessionId}` | `TerminalScreen` |
@@ -110,7 +111,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 103 rota tanımlı, 100 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 104 rota tanımlı, 101 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

@@ -55,6 +55,16 @@ fun TeamsScreen(
     onOpenTasks: () -> Unit = {},
     /** [g87/g88 · 2026-12-06] Üye izleri + ekip sohbeti panosu. */
     onOpenBoard: () -> Unit = {},
+    /**
+     * [2026-12-12] Hazır ekipler: şablon seç, model ata, kur.
+     *
+     * Neden ayrı ekran: `TeamsScreen` bir **liste**; şablon seçimi ise bir
+     * **kurulum akışı** (kadro önizlemesi + uyarılar + model ataması). İkisini
+     * tek ekrana sıkıştırmak, listeyi 12 şablonla doldurur ve "ekibim nerede"
+     * sorusunu kaybettirirdi. Boş liste durumunda zaten bir davet var; bu satır
+     * her durumda görünür çünkü kullanıcı ikinci, üçüncü ekibi de kurabilir.
+     */
+    onOpenReady: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -151,6 +161,14 @@ fun TeamsScreen(
                 header = stringResource(R.string.teams_section_rosters),
                 footer = stringResource(R.string.teams_footer),
             ) {
+                // Hazır ekipler girişi — listenin ÜSTÜNDE, çünkü boş ekranda
+                // ilk yapılacak şey odur ve dolu ekranda da yeni ekip yolu budur.
+                SettingsRow(
+                    title = "Hazır ekipler",
+                    subtitle = "Kadrosu ve modeli hazır şablonlardan seç, tek dokunuşla kur",
+                    showDivider = true,
+                    onClick = onOpenReady,
+                )
                 if (teams.isEmpty()) {
                     SettingsRow(
                         title = stringResource(R.string.teams_empty_title),

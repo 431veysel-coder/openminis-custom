@@ -27,7 +27,7 @@ import com.openminis.app.data.team.TeamMode
  * depoda ölçüldü: yakınsama "herkes aynı şeyi söyledi" diye raporlanıyordu,
  * oysa tek bir model kendisiyle anlaşmıştı. Bu yüzden [build] modelleri
  * **tekrarsız** dağıtır; aday havuzu yetmezse tekrar etmek zorunda kalır ama
- * bunu **açıkça** yazar ([Assignment.warnings]).
+ * bunu **açıkça** yazar ([TeamBuild.warnings]).
  *
  * ## Bilinmeyen model uydurulmaz
  *
@@ -75,9 +75,6 @@ object TeamPresets {
 
     /** Model adayı: gerçekten kullanılabilir bir (sağlayıcı, model) çifti. */
     data class Candidate(val providerInstanceId: String, val modelId: String)
-
-    /** Atama sonucu: ekip + dürüst uyarılar. */
-    data class Assignment(val team: Team, val warnings: List<String>)
 
     // ── Katalog ─────────────────────────────────────────────────────────────
 
@@ -206,7 +203,7 @@ object TeamPresets {
      * [candidates] gerçekten kullanılabilir modeller (eksik/silinmiş olanlar
      * dışarıda bırakılmış olmalı — bu sınıf `missing` bayrağını bilmez).
      */
-    fun build(preset: Preset, teamId: String, candidates: List<Candidate>): Assignment {
+    fun build(preset: Preset, teamId: String, candidates: List<Candidate>): TeamBuild {
         val warnings = ArrayList<String>()
         if (candidates.isEmpty()) {
             warnings += "Kullanılabilir model bulunamadı: üyeler oturumun modelini devralır. " +
@@ -262,7 +259,7 @@ object TeamPresets {
                 "Bilmediğini söyle; tahmini kanıt gibi sunma.",
             ),
         )
-        return Assignment(team, warnings)
+        return TeamBuild(team, warnings)
     }
 
     /** Tohumlama için: bu ekip zaten var mı (adıyla). Ada göre çünkü kimlik UUID. */

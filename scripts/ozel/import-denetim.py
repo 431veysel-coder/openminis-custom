@@ -50,6 +50,13 @@ AFFEDILEN = {
     "Thread", "Runnable", "System", "Math", "Integer", "Character",
     "CharSequence", "Number", "Double", "Float", "Byte", "Short", "Void",
     "Process", "Runtime", "ClassLoader", "Package", "Enum",
+    # [2026-12-12] İki yanlış pozitif daha:
+    #  · `InterruptedException` — java.lang, otomatik import.
+    #  · `ActivityLifecycleCallbacks` — `Application.ActivityLifecycleCallbacks`,
+    #    iç içe arabirim; `Application.` önekiyle kullanılıyor.
+    #  · `BuildConfig` — AGP'nin ürettiği sınıf (aynı pakette, import gerektirmez).
+    # Üçü de gerçek derlemede hatasız; yalnız bu kapı görmüyordu.
+    "InterruptedException", "ActivityLifecycleCallbacks", "BuildConfig",
     # Kotlin yerleşikleri (import gerektirmez)
     "Class", "Charsets", "LinkedHashSet", "LinkedHashMap", "RegexOption",
     "StringBuilder", "StringFormat", "KClass", "KType",
@@ -67,9 +74,18 @@ def declared_in(text: str) -> set:
     for rx in (
         r"\b(?:class|object|interface|enum class|data class|sealed class|typealias)\s+(\w+)",
         r"\b(?:val|var|fun)\s+(\w+)",
-        r"^\s*([A-Z][A-Za-z0-9_]*)\s*[(:<]",   # generic parametre / enum girdisi
+        r"^\s*([A-Z][A-Za-z0-9_]*)\s*[(:<]",   # generic parametre / satır başı enum girdisi
     ):
         names.update(re.findall(rx, text, re.M))
+    # [2026-12-12] **Tek satırlık enum** — `enum class X { A, B }`.
+    # Ölçüldü: `ReadyTeamsScreen.kt`teki `ReadySource { Anayasa, Template }`
+    # yüzünden kapı iki yanlış pozitif verdi (A/T satır başında değil). Yanlış
+    # pozitif üreten kapı susturulur; kural burada gerçekten uygulanır.
+    for m in re.finditer(r"enum\s+class\s+\w+[^{]*\{(.*?)\}", text, re.S):
+        for parca in m.group(1).split(","):
+            ad = parca.strip().split("(")[0].split()[0].strip() if parca.strip() else ""
+            if ad and re.fullmatch(r"[A-Z][A-Za-z0-9_]*", ad):
+                names.add(ad)
     return names
 
 
@@ -297,7 +313,14 @@ def sina() -> int:
     print(f"  {'✓' if ok3 else '✗'} blok yorum → temiz")
     ok = ok and ok3
 
-    print(f"[{'OK' if ok else 'KIRMIZI'}] import-kendini-sina  3 senaryo")
+    # 4 — tek satırlık enum girdileri: temiz (2026-12-12'de yanlış pozitif verdi)
+    f.write_text('package a.b\n\nprivate enum class Kaynak { Anayasa, Template }\n'
+                 'class A { val k = Kaynak.Anayasa }\n', encoding="utf-8")
+    ok4 = not check(f, {"a.b": set()}, jar)
+    print(f"  {'✓' if ok4 else '✗'} tek satırlık enum → temiz")
+    ok = ok and ok4
+
+    print(f"[{'OK' if ok else 'KIRMIZI'}] import-kendini-sina  4 senaryo")
     return 0 if ok else 1
 
 

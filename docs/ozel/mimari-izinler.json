@@ -15,8 +15,8 @@
   "until": "2027-01-15"
  },
  "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt": {
-  "allow": 60,
-  "why": "g92 hedef satiri + g93 on eleme + g94 jeton kaydi",
+  "allow": 68,
+  "why": "g92 hedef satiri + g93 on eleme + g94 jeton kaydi + [2026-12-12] bekci hata guvenligi: DB okumasi atarsa is RUNNING'de kalmiyor",
   "until": "2027-01-15"
  },
  "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
