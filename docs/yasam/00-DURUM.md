@@ -11,6 +11,7 @@
 | Birim test sınıfı | 864 |
 
 > **Not:** GitHub Releases okunamadı (`gh` yanıt vermedi (kimlik/ağ yok)); yayın satırı git etiketinden.
+
 ## Bu klasördeki sayfalar
 
 | Sayfa | Soru |
