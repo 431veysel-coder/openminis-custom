@@ -1,9 +1,15 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 174 dosya
+# Belgeler — 181 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
+| `docs/atlas/00-BASLA.md` | Başla — depoyu 5 dakikada tanı | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/10-AYAR.md` | Ayar haritası — ekran → rota → depo → test | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/20-ARAC.md` | Araç haritası — araç → dosya → rol kemeri | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/30-SABLON.md` | Şablon haritası — ekip şablonu → yuva → rol | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/40-BAGLANTI.md` | Bağlantı haritası — rota ve özellik tüketicisi | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/50-OZELLIK-FAYDA.md` | Özellik → fayda | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
 | `docs/ozel/37094-YAYIN-HATTI-DENETIMI.md` | 37094 — yayın hattı denetimi (push öncesi) | `pipefail` eklemeden önce dosyada 10 `| head` ve 8 `| grep -q` vardı. |
 | `docs/ozel/AYRISTIRMA-EKSENLERI.md` | Ayrıştırma eksenleri — 7 çekirdek + 8 koşullu | `scripts/ozel/ayristirma-denetim.py` — her açık görev için dosya arar, eksenleri |
 | `docs/ozel/BUILD-GECMISI.md` | DERLEME GEÇMİŞİ | `python3 scripts/build_digest.py` ile üretilir. **Elle düzenlemeyin.** |
@@ -137,6 +143,7 @@
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
 | `docs/ozel/katalog/katalog-cihaz-v1.md` | 📱 CİHAZ TARAFI BÖLÜM KATALOĞU — TEK DOSYA SÜRÜMÜ | Her bölüm; **otomatik sağlık kontrolünden geçer, otomatik takip edilir, otomatik doğrulanır ve otomatik tanıla |
+| `docs/ozel/katalog/katalog-repo-v1.md` | 📁 REPO YAPISI VE KURAL KATALOĞU — TEK DOSYA SÜRÜMÜ | Her dosya; **otomatik güncellenir, otomatik takip edilir, otomatik kontrol edilir ve otomatik test edilir.** |
 | `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
 | `docs/ozel/katalog/katalog-triyaj.md` | Katalog Kural Triyajı — 85 kural × Android kod | Kural kimliği toplamı: 75 (KURAL x.y.z) + 10 (C.1–C.10) = 85 ✓ |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |

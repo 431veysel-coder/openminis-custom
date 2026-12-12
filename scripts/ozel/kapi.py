@@ -92,6 +92,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # geçmeyen bir teşhis aracı, yanlış alana yönlendirir (en pahalı hata).
     "hata-alani": ([sys.executable, "scripts/ozel/hata-alani.py", "--kendini-sina"], True),
     "harita": ([sys.executable, "scripts/ozel/harita.py", "--check", "--quiet"], True),
+    # [2026-12-12] Kullanıcı: "insanlar ve yapay zekâlar projeyi inceledikleri
+    # zaman her şey için dosyaları olmalı". docs/atlas/ ayar, araç, şablon,
+    # bağlantı ve özellik→fayda haritalarını KAYNAKTAN üretir. Burada yalnız
+    # tazelik denetlenir: üreteç ile disk ayrışırsa harita yalan söylüyor demektir.
+    "atlas": ([sys.executable, "scripts/ozel/atlas.py", "--check", "--quiet"], True),
     # [2026-12-12] Cihaz kataloğu "tek doğruluk kaynağı" iddiasıyla geldi; koda
     # karşı ölçüldü: 85 kuralın 15'i VAR, 36'sı KISMI, 28'i YOK. Belge kural
     # olarak değil ENVANTER olarak kaynak olabilir. Kapı iki yönü de tutar:

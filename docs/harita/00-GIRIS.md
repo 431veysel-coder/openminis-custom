@@ -6,6 +6,12 @@
 
 | Arıyorum | Yer |
 |---|---|
+| **Bu projeyi ilk kez açıyorum** | [`../atlas/00-BASLA.md`](../atlas/00-BASLA.md) → 5 dakikalık tur |
+| Bir ayar hangi ekranda, hangi depoya yazıyor | [`../atlas/10-AYAR.md`](../atlas/10-AYAR.md) |
+| Bir aracı kim kullanabilir (rol kemeri) | [`../atlas/20-ARAC.md`](../atlas/20-ARAC.md) |
+| Hazır ekip şablonu hangi rollere çıkıyor | [`../atlas/30-SABLON.md`](../atlas/30-SABLON.md) |
+| Rota nereye gidiyor / özellik anahtarını kim okuyor | [`../atlas/40-BAGLANTI.md`](../atlas/40-BAGLANTI.md) |
+| Bir özellik ne işe yarıyor | [`../atlas/50-OZELLIK-FAYDA.md`](../atlas/50-OZELLIK-FAYDA.md) |
 | Bir ekranın kodu | `ui/` → `10-KOD.md` |
 | Bir özelliğin açma/kapama anahtarı | `40-OZELLIKLER.md` |
 | "Bu komut kart açar mı?" | `30-KURALLAR.md` + `scripts/ozel/risk-corpus.py -v "<komut>"` |
@@ -33,12 +39,12 @@ python3 scripts/ozel/harita.py --check  # bayat mı?
 
 | | |
 |---|---|
-| Kotlin dosyası (main) | 1045 · 348 598 satır |
+| Kotlin dosyası (main) | 1048 · 349 110 satır |
 | Ekran | 91 · UI paketi 20 |
 | Dilim | 13 |
 | Risk kuralı | 43 (DENY 5 · karta düşen 38) |
 | Özellik anahtarı | 25 (açık 21) |
 | İzin | 27 Android + 2 özel |
-| Test | 7 632 birim (875 dosya) + 124 cihaz |
+| Test | 7 649 birim (877 dosya) + 124 cihaz |
 | Çeviri | en 3443 · tr 3003 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |

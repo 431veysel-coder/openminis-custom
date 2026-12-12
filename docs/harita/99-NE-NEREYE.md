@@ -16,7 +16,9 @@ göre güncellenir.
 
 | Eklediğin şey | Zorunlu | Sonra (otomatik) |
 |---|---|---|
-| Ekran (`*Screen.kt`) | `AppNavigation.kt`e rota + giriş | harita `10-KOD.md` kendini günceller |
+| Ekran (`*Screen.kt`) | `AppNavigation.kt`e rota + giriş + `docs/ozel/katalog.json`a bölüm (kapı `katalog`) | harita `10-KOD.md`, atlas `10-AYAR.md` |
+| Ajan aracı | `tools/` altında `AgentToolDefinition` + `MemberToolBelt` rol kemeri (kapı `rol-kapsam`) | atlas `20-ARAC.md` |
+| Ekip şablonu | `TeamTemplateCatalog` + rol anahtarını `TeamRoleAlias`ta çevir (kapı `rol-kapsam`) | atlas `30-SABLON.md` |
 | Özellik anahtarı | `OzelFeatures.kt` + **üretimde okuyucu** + `OzelFeaturesScreen` satırı | harita `40-OZELLIKLER.md` |
 | Risk kuralı | `RiskRules.kt` + `risk-corpus.txt`e **satır** (önce kırmızı, sonra yeşil) | `risk-corpus.py`, harita `30-KURALLAR.md` |
 | Dilim | `scripts/slices.json` + `docs/ozel/ENTEGRASYON-DURUMU.md` | harita `20-DILIMLER.md`, `integration_audit.py` |

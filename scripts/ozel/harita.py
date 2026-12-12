@@ -256,6 +256,12 @@ def uret(dir_: Path) -> None:
 
 | Arıyorum | Yer |
 |---|---|
+| **Bu projeyi ilk kez açıyorum** | [`../atlas/00-BASLA.md`](../atlas/00-BASLA.md) → 5 dakikalık tur |
+| Bir ayar hangi ekranda, hangi depoya yazıyor | [`../atlas/10-AYAR.md`](../atlas/10-AYAR.md) |
+| Bir aracı kim kullanabilir (rol kemeri) | [`../atlas/20-ARAC.md`](../atlas/20-ARAC.md) |
+| Hazır ekip şablonu hangi rollere çıkıyor | [`../atlas/30-SABLON.md`](../atlas/30-SABLON.md) |
+| Rota nereye gidiyor / özellik anahtarını kim okuyor | [`../atlas/40-BAGLANTI.md`](../atlas/40-BAGLANTI.md) |
+| Bir özellik ne işe yarıyor | [`../atlas/50-OZELLIK-FAYDA.md`](../atlas/50-OZELLIK-FAYDA.md) |
 | Bir ekranın kodu | `ui/` → `10-KOD.md` |
 | Bir özelliğin açma/kapama anahtarı | `40-OZELLIKLER.md` |
 | "Bu komut kart açar mı?" | `30-KURALLAR.md` + `scripts/ozel/risk-corpus.py -v "<komut>"` |

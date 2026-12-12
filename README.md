@@ -183,8 +183,26 @@ src/android/      Android app (Kotlin / Compose) + JNI native code
 src/shared/       Assets shared by both platforms
 deps/             Native dependency build scripts and vendored sources
 docs/specs/       Architecture and interface specifications
+docs/harita/      Generated code map: packages, features, permissions, tests, documents
+docs/atlas/       Generated guides: settings, tools, team templates, routes, feature→benefit
 scripts/          Rootfs preparation and developer tooling
 ```
+
+## Reading this repository (humans and agents)
+
+The two `docs/` map folders are **generated from source**, never hand-edited:
+`python3 scripts/ozel/harita.py` and `python3 scripts/ozel/atlas.py`. A stale
+map fails CI (gates `harita` and `atlas`), so what they say is what the code says.
+
+| Start here | Question it answers |
+|---|---|
+| [docs/atlas/00-BASLA.md](docs/atlas/00-BASLA.md) | Five-minute tour: what to read in which order |
+| [docs/atlas/10-AYAR.md](docs/atlas/10-AYAR.md) | Where a setting lives: screen → route → store → test |
+| [docs/atlas/20-ARAC.md](docs/atlas/20-ARAC.md) | Which agent tool exists and which role may use it |
+| [docs/atlas/30-SABLON.md](docs/atlas/30-SABLON.md) | Team templates: slots → roles → tool belt |
+| [docs/atlas/40-BAGLANTI.md](docs/atlas/40-BAGLANTI.md) | Routes → screens; feature flag → how many files read it |
+| [docs/atlas/50-OZELLIK-FAYDA.md](docs/atlas/50-OZELLIK-FAYDA.md) | Feature flag → what it is for |
+| [docs/harita/00-GIRIS.md](docs/harita/00-GIRIS.md) | "I am looking for X" → which file |
 
 ---
 
