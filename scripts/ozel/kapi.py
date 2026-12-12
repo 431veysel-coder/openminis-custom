@@ -107,6 +107,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay
     # boyunca kimse fark etmedi: bu satırları OKUYAN bir adım yoktu.
     "surum-iddia": ([sys.executable, "scripts/ozel/surum-iddia.py"], True),
+    # [2026-12-12] Olculdu: .github/PULL_REQUEST_TEMPLATE.md (bu catalin sablonu,
+    # PR kabul eder) ile .github/pull_request_template.md (upstream'in "PR kabul
+    # etmiyoruz" sablonu) AYNI yolun iki harf bicimiydi. Harf duyarsiz dosya
+    # sisteminde biri sessizce kaybolur; CONTRIBUTING "PR kabul ediyoruz" derken
+    # gelen kisi "kabul etmiyoruz" okuyabiliyordu. Upstream sablonu silindi.
+    "harf-cakismasi": ([sys.executable, "scripts/ozel/harf-cakismasi.py"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),
     "etiket": ([sys.executable, "scripts/ozel/tag-denetim.py"], False),
