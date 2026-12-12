@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 524 commit.
+Son **60 gün**, 525 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 185 | %35 |
-| `fix` — Düzeltme | 190 | %36 |
+| `fix` — Düzeltme | 191 | %36 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 54 | %10 |
 | `ci` — CI/derleme | 9 | %2 |
@@ -33,6 +33,7 @@ Son **60 gün**, 524 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `f5a5afb3` | 2026-12-12 | fix(hata-defteri): H-040/H-042 kapi yolu 'kapi.py' depo kokunde yok |
 | `80020ccb` | 2026-12-12 | docs: üretilen haritalar tazelendi (harita · atlas · yasam · sözleşmeler) |
 | `3ff7bc5c` | 2026-12-12 | fix(docs-live): yasam.py'de --api bayragi tanimli degildi |
 | `c87cf030` | 2026-12-12 | feat(yasam): kalici belge katmani + gecikme/iddia kapilari + docs-live otomasyonu |
@@ -52,4 +53,3 @@ Son **60 gün**, 524 commit.
 | `e7853704` | 2026-12-10 | feat(p5,p1): soluk gonder dugmesi sebebini soyluyor + v1.15-ozel.200 |
 | `b583c6ff` | 2026-12-10 | fix(p1): sed/head -1 -> awk — pipefail altinda SIGPIPE (preflight [ci-shell] yakaladi) |
 | `26236ce8` | 2026-12-10 | feat(p3,p2): kesif kapisi + itest varyanti + test kosum olcumu |
-| `938886cb` | 2026-12-10 | fix(p2): testBuildType=itest — Android androidTest varyantini yalniz testBuildType icin uretir |
