@@ -18,7 +18,7 @@
 | `THIRD_PARTY_LICENSES.md` | 1 | 64 | kök dosyası |
 | `assets` | 3 | — | Ortak varlıklar |
 | `deps` | 457 | — | Yerel bağımlılık derleme betikleri |
-| `docs` | 231 | — | Belgeler; `harita/`, `atlas/`, `yasam/` üretilir |
+| `docs` | — | — | Belgeler; `harita/`, `atlas/`, `yasam/` üretilir |
 | `docs_note37.py` | 1 | 128 | kök dosyası |
 | `packs` | 2 | — |  |
 | `patch_gate.py` | 1 | 50 | kök dosyası |
@@ -26,7 +26,7 @@
 | `patch_text.py` | 1 | 27 | kök dosyası |
 | `patch_voice.py` | 1 | 37 | kök dosyası |
 | `patch_wire38.py` | 1 | 41 | kök dosyası |
-| `scripts` | 156 | — | Geliştirme ve kapı betikleri |
+| `scripts` | 155 | — | Geliştirme ve kapı betikleri |
 | `src` | 3952 | — | Uygulama kaynakları (ios + android + shared) |
 | `tools_patch_strings.py` | 1 | 78 | kök dosyası |
 

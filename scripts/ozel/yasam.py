@@ -99,7 +99,7 @@ def surum_sayfasi() -> str:
     yayin, neden = yayinlar_api()
     s = ["Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) "
          "ve **git etiketleri** (yayın izleri).", "",
-         "| Sürüm | Durum | Tarih |", "|---|---|---|"]
+         "<!-- api:start -->", "| Sürüm | Durum | Tarih |", "|---|---|---|"]
     if yayin:
         for r in yayin:
             s.append("| `%s` | %s | %s |"
@@ -111,6 +111,8 @@ def surum_sayfasi() -> str:
         s.append("")
         s.append("> **Ölçülmedi:** %s. Bu sayfa CI'da `GITHUB_TOKEN` ile üretilir; "
                  "yerelde kimlik yoksa yalnız etiketler görünür." % neden)
+        s.append("<!-- api:end -->")
+    s += ["<!-- api:end -->"]
     s += ["", "## Git etiketleri (son 15)", "", "| Etiket | Tarih |", "|---|---|"]
     for ad, tarih in etiketler()[:15]:
         s.append("| `%s` | %s |" % (ad, tarih))
@@ -263,14 +265,16 @@ def dizin_sayfasi() -> str:
         if ad.startswith(".git") and ad != ".githooks":
             continue
         if cocuk.is_dir():
-            dosya = sum(1 for _ in cocuk.rglob("*") if _.is_file())
+            # `docs/` sayısı üretilen sayfalarla birlikte değişir; sayı yazmak
+            # sayfayı kendi üretimine bağımlı kılar (ölçüldü: her turda fark).
+            dosya = "—" if ad == "docs" else sum(1 for _ in cocuk.rglob("*") if _.is_file())
             satir = ""
             not_ = aciklama.get(ad, "")
         else:
             dosya = 1
             satir = len(read(cocuk).splitlines())
             not_ = "kök dosyası"
-        s.append("| `%s` | %d | %s | %s |" % (ad, dosya, satir or "—", not_))
+        s.append("| `%s` | %s | %s | %s |" % (ad, dosya, satir or "—", not_))
 
     s += ["", "## Uygulama şeması — katmanlar", "",
           "| Paket | Dosya | Satır | Ortalama |", "|---|---|---|---|"]
@@ -580,6 +584,20 @@ SAYFALAR = {
 }
 
 
+API_BLOK = re.compile(r"<!-- api:start -->.*?<!-- api:end -->", re.S)
+
+
+def api_temiz(metin: str) -> str:
+    """Karşılaştırma için API'den gelen bloğu at.
+
+    Neden: sayfa CI'da `gh release list` ile zenginleşir, yerelde zenginleşmez.
+    İkisini doğrudan karşılaştırmak kapıyı **ağa bağlı** yapar (ölçüldü: bot
+    commit'i sonrası yerel `--check` kırmızı). Ağ bloğu ayrı işaretlenir; geri
+    kalan her satır deterministik olmak zorunda.
+    """
+    return API_BLOK.sub("<!-- api -->", metin)
+
+
 def uret_metinler() -> dict[str, str]:
     return {ad: "%s\n\n# %s\n\n%s" % (BAYAT, baslik, fn())
             for ad, (baslik, fn) in SAYFALAR.items()}
@@ -607,7 +625,8 @@ def main() -> int:
         metinler = uret_metinler()
         eski = sorted(p.name for p in OUT.glob("*.md")) if OUT.is_dir() else []
         fark = [ad for ad, m in metinler.items()
-                if not (OUT / ad).exists() or (OUT / ad).read_text(encoding="utf-8") != m]
+                if not (OUT / ad).exists()
+                or api_temiz((OUT / ad).read_text(encoding="utf-8")) != api_temiz(m)]
         fazla = [ad for ad in eski if ad not in metinler]
         if fark or fazla:
             if not a.quiet:
