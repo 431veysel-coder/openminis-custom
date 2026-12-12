@@ -5,12 +5,12 @@
 | Ölçüm | Değer |
 |---|---|
 | Çalışma ağacı sürümü | `1.15-ozel.206` / `versionCode 37286` |
-| Son yayın | `v1.15-ozel.93` |
+| Son yayın | `v1.15-ozel.206` |
 | Kapı sayısı | 83 |
 | Ekran (`*Screen.kt`) | 90 |
 | Birim test sınıfı | 864 |
 
-> **Not:** GitHub Releases okunamadı (yerel mod (git etiketleri kullanıldı)); yayın satırı git etiketinden.
+> **Not:** GitHub Releases okunamadı (`gh` yanıt vermedi (kimlik/ağ yok)); yayın satırı git etiketinden.
 ## Bu klasördeki sayfalar
 
 | Sayfa | Soru |

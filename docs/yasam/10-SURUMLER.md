@@ -8,27 +8,27 @@ Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) ve **
 |---|---|---|
 | `1.15-ozel.206` | çalışma ağacı (yayın listesi okunamadı) | — |
 
-> **Ölçülmedi:** yerel mod (git etiketleri kullanıldı). Bu sayfa CI'da `GITHUB_TOKEN` ile üretilir; yerelde kimlik yoksa yalnız etiketler görünür.
+> **Ölçülmedi:** `gh` yanıt vermedi (kimlik/ağ yok). Bu sayfa CI'da `GITHUB_TOKEN` ile üretilir; yerelde kimlik yoksa yalnız etiketler görünür.
 
 ## Git etiketleri (son 15)
 
 | Etiket | Tarih |
 |---|---|
-| `v1.15-ozel.93` | 2026-12-04 |
-| `v1.15-ozel.92` | 2026-12-04 |
-| `v1.15-ozel.91` | 2026-12-04 |
-| `v1.15-ozel.90` | 2026-12-04 |
-| `v1.15-ozel.89` | 2026-12-03 |
-| `v1.15-ozel.88` | 2026-12-03 |
-| `v1.15-ozel.87` | 2026-12-03 |
-| `v1.15-ozel.86` | 2026-12-03 |
-| `v1.15-ozel.85` | 2026-12-03 |
-| `v1.15-ozel.84` | 2026-12-03 |
-| `v1.15-ozel.83` | 2026-12-03 |
-| `v1.15-ozel.82` | 2026-12-03 |
-| `v1.15-ozel.81` | 2026-12-03 |
-| `v1.15-ozel.80` | 2026-12-03 |
-| `v1.15-ozel.78` | 2026-12-03 |
+| `v1.15-ozel.206` | 2026-12-12 |
+| `v1.15-ozel.205` | 2026-12-11 |
+| `v1.15-ozel.204` | 2026-12-11 |
+| `v1.15-ozel.203` | 2026-12-11 |
+| `v1.15-ozel.202` | 2026-12-11 |
+| `v1.15-ozel.200` | 2026-12-10 |
+| `v1.15-ozel.199` | 2026-12-10 |
+| `v1.15-ozel.193` | 2026-12-09 |
+| `v1.15-ozel.188` | 2026-12-09 |
+| `v1.15-ozel.183` | 2026-12-08 |
+| `v1.15-ozel.178` | 2026-12-08 |
+| `v1.15-ozel.161` | 2026-12-07 |
+| `v1.15-ozel.148` | 2026-12-07 |
+| `v1.15-ozel.146` | 2026-12-06 |
+| `v1.15-ozel.143` | 2026-12-06 |
 
 **Çalışma ağacı:** `1.15-ozel.206` / `versionCode 37286`.
 
