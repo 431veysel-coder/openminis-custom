@@ -159,7 +159,9 @@ def isler() -> str:
     s += ["", "## Yayınlanmamış commit'ler", ""]
     etiket = git("tag", "--sort=-creatordate", "--format=%(refname:short)").splitlines()
     if etiket:
-        out = git("log", "%s..HEAD" % etiket[0], "--pretty=%h %s")
+        from yasam import kaynak_head
+        out = git("log", "%s..%s" % (etiket[0], kaynak_head()),
+                  "--pretty=%h %s", "--", "src")
         satirlar = [x for x in out.splitlines() if x.strip()]
         s.append("Son etiket `%s` → **%d commit** dalda." % (etiket[0], len(satirlar)))
         for x in satirlar[:15]:

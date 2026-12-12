@@ -122,9 +122,23 @@ def surum_sayfasi() -> str:
 
 # ── 20. Değişiklik akışı ────────────────────────────────────────────────────
 
+def kaynak_head() -> str:
+    """Son **kaynak** commit'i — docs dışına dokunan en yeni commit.
+
+    Neden: bu sayfalar git geçmişini anlatıyor ve kendileri de commit ediliyor.
+    Doğrudan HEAD kullanılırsa bot commit'i her turda sayfayı bir adım değiştirir
+    ve `--check` hiç yeşil olamaz (ölçüldü: 20-DEGISIKLIK / 50-YENILIK / 85-ISLER).
+    Docs commit'leri geçmişi değiştirmez; çıpa kaynak commit'idir.
+    """
+    # Yalnız **uygulama kaynağı** (`src/`). Belge ve araç (scripts/) commit'leri
+    # çıpayı kaydırırsa üretecin kendi düzeltmesi sayfayı yeniden bayatlatır —
+    # ölçüldü: bir turda iki kez döngü.
+    return git("rev-list", "-1", "HEAD", "--", "src") or "HEAD"
+
+
 def commitler(gun: int = 60) -> list[tuple[str, str, str, str]]:
-    out = git("log", "--since=%d.days" % gun, "--date=short",
-              "--pretty=%h|%ad|%s")
+    out = git("log", kaynak_head(), "--since=%d.days" % gun, "--date=short",
+              "--pretty=%h|%ad|%s", "--", "src")
     satir = []
     for s in out.splitlines():
         p = s.split("|", 2)
@@ -299,7 +313,7 @@ def yenilik_sayfasi() -> str:
     etiket = son_yayin_etiketi()
     if not etiket:
         return "> Son yayın etiketi bulunamadı — bu sayfa ölçülmedi.\n"
-    out = git("log", "%s..HEAD" % etiket, "--pretty=%s")
+    out = git("log", "%s..%s" % (etiket, kaynak_head()), "--pretty=%s", "--", "src")
     satirlar = [s for s in out.splitlines() if s.strip()]
     s = ["Son etiket: `%s` · çalışma ağacı: `%s`" % (etiket, vn), "",
          "**%d commit** yayınlanmadı." % len(satirlar), ""]
@@ -316,7 +330,7 @@ def yenilik_sayfasi() -> str:
 
     s += ["", "## Dosya alanına göre", "",
           "| Alan | Dosya değişikliği |", "|---|---|"]
-    out2 = git("diff", "--stat", "%s..HEAD" % etiket)
+    out2 = git("diff", "--stat", "%s..%s" % (etiket, kaynak_head()))
     for satir in out2.splitlines()[-3:]:
         s.append("| — | %s |" % satir.strip().replace("|", "/"))
     s += ["", "## Başlıklar", ""]
@@ -416,12 +430,10 @@ def durum_sayfasi() -> str:
     ekran = sum(1 for _ in (APP / "ui").rglob("*Screen.kt"))
     test = sum(1 for _ in (ROOT / "src/android/app/src/test").rglob("*Test.kt"))
     kapilar = len(re.findall(r'^\s+"[a-z-]+": \(', read(ROOT / "scripts/ozel/kapi.py"), re.M))
-    son_commit = git("log", "-1", "--pretty=%h %ad %s", "--date=short")
     return f"""| Ölçüm | Değer |
 |---|---|
 | Çalışma ağacı sürümü | `{vn}` / `versionCode {vc}` |
 | Son yayın | `{son}` |
-| Son commit | {son_commit or "ölçülmedi"} |
 | Kapı sayısı | {kapilar} |
 | Ekran (`*Screen.kt`) | {ekran} |
 | Birim test sınıfı | {test} |
