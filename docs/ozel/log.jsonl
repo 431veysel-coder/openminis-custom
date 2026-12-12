@@ -322,3 +322,4 @@
 {"i": 322, "at": "2026-12-12T22:48:15Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 5.7}, "once": "82fb4d0b66d696f2", "hash": "035ddb21de39673c"}
 {"i": 323, "at": "2026-12-12T22:48:18Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "035ddb21de39673c", "hash": "eafb3d06b6188e67"}
 {"i": 324, "at": "2026-12-12T22:48:41Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 4.4}, "once": "eafb3d06b6188e67", "hash": "f26dc4fff195f44e"}
+{"i": 325, "at": "2026-12-12T23:55:43Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 7.1}, "once": "f26dc4fff195f44e", "hash": "ec45a2c9861fc90e"}

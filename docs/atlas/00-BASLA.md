@@ -30,7 +30,7 @@ Bu klasör **kaynaktan üretilir**; elle düzenlenmez. Bayatlarsa
 | Ölçüm | Değer |
 |---|---|
 | Ekran (`*Screen.kt`) | 91 |
-| Test sınıfı (`*Test.kt`) | 868 |
+| Test sınıfı (`*Test.kt`) | 869 |
 | Ajan aracı tanımı | 14 |
 | Hazır ekip şablonu | 8 |
 | Özellik anahtarı | 25 |
