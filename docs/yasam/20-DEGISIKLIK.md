@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 522 commit.
+Son **60 gün**, 523 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 185 | %35 |
-| `fix` — Düzeltme | 189 | %36 |
+| `fix` — Düzeltme | 190 | %36 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 53 | %10 |
 | `ci` — CI/derleme | 9 | %2 |
@@ -33,6 +33,7 @@ Son **60 gün**, 522 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `3ff7bc5c` | 2026-12-12 | fix(docs-live): yasam.py'de --api bayragi tanimli degildi |
 | `c87cf030` | 2026-12-12 | feat(yasam): kalici belge katmani + gecikme/iddia kapilari + docs-live otomasyonu |
 | `48bed1e7` | 2026-12-12 | feat(atlas): ayar/arac/sablon/baglanti haritalari — kaynaktan uretilir |
 | `3aa03c1b` | 2026-12-12 | fix(depo): ayni yolun iki harf bicimi — upstream PR sablonu silindi |
@@ -52,4 +53,3 @@ Son **60 gün**, 522 commit.
 | `26236ce8` | 2026-12-10 | feat(p3,p2): kesif kapisi + itest varyanti + test kosum olcumu |
 | `938886cb` | 2026-12-10 | fix(p2): testBuildType=itest — Android androidTest varyantini yalniz testBuildType icin uretir |
 | `e53203c8` | 2026-12-10 | feat(p2): itest varyanti — test APK'si kurulu uygulamanin UZERINE YAZMASIN |
-| `ffd0abaa` | 2026-12-10 | fix(p2): androidTest APK yolu — modulde 'github' flavor var, sabit yol tutmadi |
