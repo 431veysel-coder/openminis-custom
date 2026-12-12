@@ -97,6 +97,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # olarak değil ENVANTER olarak kaynak olabilir. Kapı iki yönü de tutar:
     # kayıt dışı ekran (kod→katalog) ve hayalet bölüm (katalog→kod).
     "katalog": ([sys.executable, "scripts/ozel/katalog-denetim.py"], True),
+    # [2026-12-12] Team 2.0 paketi 54 rol anahtarı getirdi; bu projede 49'u yoktu.
+    # Bilinmeyen rol sessizce "genel" kemere düşer (izin genişler) ve arayüzde
+    # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,
+    # testler yalnız CI'da. Kapı 66 yuvanın her birini role ve kemere kadar izler.
+    "rol-kapsam": ([sys.executable, "scripts/ozel/rol-kapsam.py"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),
     "etiket": ([sys.executable, "scripts/ozel/tag-denetim.py"], False),
