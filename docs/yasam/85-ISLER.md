@@ -28,7 +28,9 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.206` → **4 commit** dalda.
+Son etiket `v1.15-ozel.206` → **6 commit** dalda.
+- 44b83928 feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama
+- 750c53cb fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu)
 - 961bc665 feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani
 - 118abc4a feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post
 - e91f3053 fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi

@@ -4,12 +4,12 @@
 
 Son etiket: `v1.15-ozel.206` · çalışma ağacı: `1.15-ozel.206`
 
-**4 commit** yayınlanmadı.
+**6 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 3 |
-| `fix` | 1 |
+| `feat` | 4 |
+| `fix` | 2 |
 
 ## Dosya alanına göre
 
@@ -17,10 +17,12 @@ Son etiket: `v1.15-ozel.206` · çalışma ağacı: `1.15-ozel.206`
 |---|---|
 | — | .../app/agent/team/TeamResultComparisonTest.kt     /   93 + |
 | — | .../app/agent/team/TeamTemplateCatalogTest.kt      /   92 + |
-| — | 88 files changed, 11574 insertions(+), 105 deletions(-) |
+| — | 90 files changed, 11875 insertions(+), 105 deletions(-) |
 
 ## Başlıklar
 
+- feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama
+- fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu)
 - feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani
 - feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post
 - fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi

@@ -8,7 +8,7 @@
 | Son yayın | `v1.15-ozel.206` |
 | Kapı sayısı | 86 |
 | Ekran (`*Screen.kt`) | 91 |
-| Birim test sınıfı | 868 |
+| Birim test sınıfı | 869 |
 
 > **Not:** GitHub Releases okunamadı (`gh` yanıt vermedi (kimlik/ağ yok)); yayın satırı git etiketinden.
 
