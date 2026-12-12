@@ -102,6 +102,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,
     # testler yalnız CI'da. Kapı 66 yuvanın her birini role ve kemere kadar izler.
     "rol-kapsam": ([sys.executable, "scripts/ozel/rol-kapsam.py"], True),
+    # [2026-12-12] Depo kataloğunun #1 tutarsızlığı ("sürüm uyumsuzluğu") ölçüldü
+    # ve doğrulandı, ama VERSION dosyasında değil ön kapıda: README `1.15-ozel.7`
+    # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay
+    # boyunca kimse fark etmedi: bu satırları OKUYAN bir adım yoktu.
+    "surum-iddia": ([sys.executable, "scripts/ozel/surum-iddia.py"], True),
     "entegrasyon": ([sys.executable, "scripts/integration_audit.py"], True),
     "denetim": ([sys.executable, "scripts/audit/audit_all.py"], True),
     "etiket": ([sys.executable, "scripts/ozel/tag-denetim.py"], False),

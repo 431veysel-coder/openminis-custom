@@ -80,8 +80,14 @@ class TeamResultComparisonTest {
 
     @Test
     fun `weights change the score but never invent a missing metric`() {
-        val agirlikli = TeamResultComparison.score(result("a"), mapOf("evidence" to 1.0))
-        assertEquals(90.0, agirlikli.normalizedScore!!, 0.001)
-        assertTrue(agirlikli.missingMetrics.contains("coverage"))
+        val sadeceKanit = result("a", metrics = listOf(ComparisonMetric("evidence", "Kanıt", .35, 90.0)))
+        val s = TeamResultComparison.score(
+            sadeceKanit,
+            mapOf("evidence" to 1.0, "coverage" to 1.0),
+        )
+        // Ölçülen tek ölçüt kanıt: puan 90, ağırlık 1,0 — kapsam UYDURULMAZ.
+        assertEquals(90.0, s.normalizedScore!!, 0.001)
+        assertEquals(1.0, s.measuredWeight, 0.001)
+        assertEquals(listOf("coverage"), s.missingMetrics)
     }
 }
