@@ -42,8 +42,8 @@ Tek doğruluk kaynağı: `docs/ozel/HATA-DEFTERI.md`. Kural: **her kaydın bir k
 | `H-036` | Ölü kod kapısı 337 dedi, gerçek 239 — yorum silici kodu yiyordu | `scripts/ozel/olu-kod.py` (bilgi kapısı — kırmızı yapmaz) |
 | `H-038` | "Ölü fonksiyon silindi" derken gövdesi kaldı — `main` derlenemez oldu | yeni kapı yok (bilinçli, yanlış pozitif oranı yüksek). Yakalayan mevcut kapı: `.github/workflows/apk.yml` → `:app:kspGithubDebugKotlin`. |
 | `H-039` | Sahipsiz TODO izleri (serpinti kapısı yeşil kalsın) | `scripts/ozel/serpinti.py` (CI: `kapi.py serpinti`). |
-| `H-040` | "Tek doğruluk kaynağı" ilan edilen belge, koda karşı hiç ölçülmemişti | `scripts/ozel/katalog-denetim.py` (`kapi.py katalog`), `--kendini-sina` 5/5. |
+| `H-040` | "Tek doğruluk kaynağı" ilan edilen belge, koda karşı hiç ölçülmemişti | `scripts/ozel/katalog-denetim.py` (`scripts/ozel/kapi.py` katalog), `--kendini-sina` 5/5. |
 | `H-041` | Aynı yolun iki harf biçimi: bir belge "PR kabul etmiyoruz" diyordu | `scripts/ozel/harf-cakismasi.py`; harf duyarlı ortamda senaryo kurulamazsa "atlandı" der, |
-| `H-042` | Elle yazılan belgenin sayıları doğruydu ama **doğrulanmıyordu** | `scripts/ozel/build-iddia.py` (`kapi.py build-iddia`). |
+| `H-042` | Elle yazılan belgenin sayıları doğruydu ama **doğrulanmıyordu** | `scripts/ozel/build-iddia.py` (`scripts/ozel/kapi.py` build-iddia). |
 
 > **39 kayıt · 3 kapsız.** Kapsız sayısı düşmedikçe yeni kayıt eklemek defteri büyütür, güvenliği değil.

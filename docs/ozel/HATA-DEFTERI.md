@@ -933,7 +933,7 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Düzeltme:** katalog **envanter** olarak bağlandı (`katalog` kapısı, iki yönlü); triyaj ve
   düzeltme belgesi depoda; reddedilen iki kural (C.8 sessiz dil düşürme, C.2 30 gün pasiflik)
   gerekçesiyle katalogdan çıkarıldı.
-- **Kapı:** `scripts/ozel/katalog-denetim.py` (`kapi.py katalog`), `--kendini-sina` 5/5.
+- **Kapı:** `scripts/ozel/katalog-denetim.py` (`scripts/ozel/kapi.py` katalog), `--kendini-sina` 5/5.
 - **Kural:** "Tek doğruluk kaynağı" diyen belge, koda karşı **tek komutla** ölçülebilir olmalı.
   Ölçülemiyorsa o belge kaynak değil, temennidir.
 
@@ -964,8 +964,10 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
   sessizce yanlışlanacaktı.
 - **Neden hiçbir kapı görmedi:** gecikme ölçümü "kaynak değişti" der, "değer tutuyor mu" demez.
   İkisi farklı soru.
+- **Kanıt:** `python3 scripts/ozel/build-iddia.py` → 7 iddia, 7 kaynak değeri, uyumlu;
+  `belge-gecikme --liste` BUILDING.md'yi 217 kaynak commit ile işaretledi (2026-12-12).
 - **Düzeltme:** `build-iddia` kapısı eklendi: BUILDING.md'deki 7 iddia gradle dosyalarından okunan
-  7 değerle karşılaştırılır; `--kendini-sina` 3/3.
-- **Kapı:** `scripts/ozel/build-iddia.py` (`kapi.py build-iddia`).
+  7 değerle karşılaştırılır; `--kendini-sina` 3/3. Tabloya "bu tablo denetlenir" notu eklendi.
+- **Kapı:** `scripts/ozel/build-iddia.py` (`scripts/ozel/kapi.py` build-iddia).
 - **Kural:** donmuş sayı yazan belge, o sayıyı **okuyan** bir adım getirir. Gecikme ölçümü yetmez;
   gecikme "eskimiş olabilir" der, iddia kapısı "çelişiyor" der.
