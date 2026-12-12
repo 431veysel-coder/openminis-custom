@@ -442,7 +442,7 @@ def durum_sayfasi() -> str:
 | Ekran (`*Screen.kt`) | {ekran} |
 | Birim test sınıfı | {test} |
 
-{f'> **Not:** GitHub Releases okunamadı ({neden}); yayın satırı git etiketinden.' if not yayin else ''}
+{f'> **Not:** GitHub Releases okunamadı ({neden}); yayın satırı git etiketinden.' + chr(10) if not yayin else ''}
 ## Bu klasördeki sayfalar
 
 | Sayfa | Soru |
