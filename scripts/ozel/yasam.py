@@ -469,6 +469,17 @@ commit eder; `kapi.py yasam` bayat sayfa görürse kırmızı yanar.
 """
 
 
+def sig_kopya() -> bool:
+    """Shallow clone mu? Etiket geçmişi ve commit sayımı eksik olur.
+
+    Ölçüldü (2026-12-12): bu cihazdaki klon shallow; en yeni etiket `.93`
+    görünüyor, gerçek `.206`. Üretilen sayı **yanlış** olurdu. Shallow kopyada
+    üreteç sayfa üretmez, gerekçeyi yazar; `--check` "ÖLÇÜLMEDİ" der.
+    CI (docs-live) tam klonla çalışır (fetch-depth: 0) — orada gerçek sayı.
+    """
+    return git("rev-parse", "--is-shallow-repository") == "true"
+
+
 def mimari_sayfasi() -> str:
     """`45-MIMARI.md` — uygulama mimarisi ve dizin yapısı, ölçümden.
 
@@ -620,6 +631,12 @@ def main() -> int:
     KULLAN_API = bool(a.api)
 
     metinler = uret_metinler()
+    if sig_kopya():
+        # Sessiz yeşil yok, sessiz yanlış sayı da yok: ölçülmediyse ölçülmedi.
+        print("yasam: ÖLÇÜLMEDİ — shallow clone (etiket/commit geçmişi eksik). "
+              "Tam üretim CI'da: docs-live.yml (fetch-depth: 0).")
+        return 0
+
     if a.check:
         KULLAN_API = False
         metinler = uret_metinler()
@@ -677,6 +694,10 @@ def kendini_sina() -> int:
     finally:
         globals()["yayinlar_api"] = eski
     gecen += "Ölçülmedi" in m and "test" in m
+
+    # 5) shallow algılama: gerçek depoda da çağrılabilir mi
+    toplam += 1
+    gecen += isinstance(sig_kopya(), bool)
 
     print("kendini-sina: %d/%d geçti" % (gecen, toplam))
     return 0 if gecen == toplam else 1
