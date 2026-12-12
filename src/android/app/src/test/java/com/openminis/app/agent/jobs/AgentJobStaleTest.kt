@@ -1,5 +1,6 @@
 package com.openminis.app.agent.jobs
 
+import com.openminis.app.agent.jobs.JobReaper.isStale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -19,6 +20,7 @@ class AgentJobStaleTest {
 
     private fun isim(ad: String, state: AgentJobState, started: Long?, tick: Long = 0L) = AgentJob(
         id = ad,
+        label = null,
         title = ad,
         origin = AgentJobOrigin.TOOL,
         trigger = AgentJobTrigger.Immediate,
@@ -31,7 +33,7 @@ class AgentJobStaleTest {
         createdAtMs = started ?: 0L,
     )
 
-    private val esik = AgentJobRegistry.DEFAULT_STALE_IDLE_MS
+    private val esik = JobReaper.DEFAULT_STALE_IDLE_MS
 
     @Test
     fun `running job with a fresh tick is not stale`() {
