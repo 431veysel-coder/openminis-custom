@@ -97,6 +97,17 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # bağlantı ve özellik→fayda haritalarını KAYNAKTAN üretir. Burada yalnız
     # tazelik denetlenir: üreteç ile disk ayrışırsa harita yalan söylüyor demektir.
     "atlas": ([sys.executable, "scripts/ozel/atlas.py", "--check", "--quiet"], True),
+    # [2026-12-12] "Her sey guncel kalmali": yasam sayfalari (surum, degisiklik,
+    # bagimlilik, sema, mimari, yenilik, istek, kapi, acik is, saglik, karar, hata)
+    # kaynaktan uretilir; uretec != disk ise harita yalan soyluyor demektir.
+    "yasam": ([sys.executable, "scripts/ozel/yasam.py", "--check", "--quiet"], True),
+    # [2026-12-12] Donmus sayi yazan belge, o sayiyi OKUYAN bir adim getirir.
+    # BUILDING.md'nin 7 surum iddiasi gradle dosyalarindan okunur.
+    "build-iddia": ([sys.executable, "scripts/ozel/build-iddia.py"], True),
+    # [2026-12-12] Gecikme: belgenin anlattigi kaynak 12+ commit degisti, belge
+    # degismedi. Shallow clone'da OLÇULMEDI der (sessiz yesil yanmaz); tam kosu
+    # haftalik docs-health.yml'de (fetch-depth: 0).
+    "belge-gecikme": ([sys.executable, "scripts/ozel/belge-gecikme.py"], True),
     # [2026-12-12] Cihaz kataloğu "tek doğruluk kaynağı" iddiasıyla geldi; koda
     # karşı ölçüldü: 85 kuralın 15'i VAR, 36'sı KISMI, 28'i YOK. Belge kural
     # olarak değil ENVANTER olarak kaynak olabilir. Kapı iki yönü de tutar:

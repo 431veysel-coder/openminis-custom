@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 181 dosya
+# Belgeler — 196 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -147,6 +147,7 @@
 | `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
 | `docs/ozel/katalog/katalog-triyaj.md` | Katalog Kural Triyajı — 85 kural × Android kod | Kural kimliği toplamı: 75 (KURAL x.y.z) + 10 (C.1–C.10) = 85 ✓ |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |
+| `docs/ozel/sozlesmeler/00-CEKIRDEK.md` | 00 · Çekirdek — bütün sözleşmelerin ortak zemini | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/B-Bagimlilik.md` | B · Bağımlılık sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/BAGLANTI.md` | Sözleşmeler arası bağlar | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
@@ -185,3 +186,17 @@
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |
+| `docs/yasam/00-DURUM.md` | Durum — tek bakışta | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/10-SURUMLER.md` | Sürümler — yayın geçmişi | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/15-KARARLAR.md` | Kararlar — neye neden karar verildi | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/20-DEGISIKLIK.md` | Değişiklik akışı | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/25-HATA.md` | Hata defteri — hangi hata hangi kapıyla yakalanır | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/30-BAGIMLILIK.md` | Bağımlılık haritası | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/40-SEMA.md` | Şema — depo ve uygulama | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/45-MIMARI.md` | Mimari — katmanlar, yön, veri akışı | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/50-YENILIK.md` | Yenilik — son yayından bu yana | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/60-ISTEK.md` | İstek şeması — ne kabul edilir | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/70-DOSYA.md` | Dosya dizini | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/80-KAPILAR.md` | Kapılar — depoyu ne koruyor | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/85-ISLER.md` | Açık işler | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |
+| `docs/yasam/90-SAGLIK.md` | Sağlık — bağlantı, yetim belge, bayatlık | <!-- ÜRETİLDİ: scripts/ozel/yasam.py — elle düzenlemeyin. --> |

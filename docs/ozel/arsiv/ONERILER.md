@@ -7,7 +7,7 @@ paketleri · sağlayıcı testi · düzenleme modu.
 Bu belgedeki dilimler **37080 ve sonrası** için; hiçbiri yukarıdakilerin yerine geçmez.
 
 > **Güncel durum:** bu listedeki 11 dilimin kodu ve testleri yazıldı →
-> [`ozellik-paketi/`](ozellik-paketi/README.md). Bu dosya yalnız gerekçe
+> [`OZELLIK-PAKETI.md`](../OZELLIK-PAKETI.md). Bu dosya yalnız gerekçe
 > defteri olarak kalıyor; hazır/değil bilgisi artık paketin tablosunda.
 
 ---

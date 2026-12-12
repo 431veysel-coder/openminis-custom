@@ -169,6 +169,13 @@ xcodebuild -project src/ios/Minis.xcodeproj -scheme Minis \
 Gradle itself comes from the wrapper (Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0) —
 do not install it separately.
 
+> **Bu tablo denetlenir.** `scripts/ozel/build-iddia.py` aşağıdaki yedi değeri
+> doğrudan gradle dosyalarından okur (JDK, compileSdk, targetSdk, minSdk, Gradle,
+> AGP, Kotlin). Çelişki varsa `kapi.py build-iddia` kırmızı yanar — yani bu
+> satırlar "en son ne zaman elle bakıldı"ya değil, **kaynağa** bağlıdır.
+> Sürüm yükseltirken bu tabloyu elle düzeltmeyi unutursan CI hatırlatır.
+
+
 Only `arm64-v8a` is built (`abiFilters`), so use an arm64 device or emulator
 image.
 

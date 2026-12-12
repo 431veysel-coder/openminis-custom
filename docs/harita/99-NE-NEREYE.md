@@ -16,6 +16,9 @@ göre güncellenir.
 
 | Eklediğin şey | Zorunlu | Sonra (otomatik) |
 |---|---|---|
+| Sürüm / yayın | `build.gradle.kts` **tek kaynak**; README/FORK satırı `surum-iddia` ile okunur | `yasam/10-SURUMLER.md` |
+| Elle yazılan belge | `docs/belge-politikasi.json`a **kaynaklarını** yaz | `belge-gecikme` (haftalık) |
+| Donmuş sayı (BUILDING gibi) | sayıyı okuyan kapı ekle (`build-iddia` örneği) | `docs/yasam/80-KAPILAR.md` |
 | Ekran (`*Screen.kt`) | `AppNavigation.kt`e rota + giriş + `docs/ozel/katalog.json`a bölüm (kapı `katalog`) | harita `10-KOD.md`, atlas `10-AYAR.md` |
 | Ajan aracı | `tools/` altında `AgentToolDefinition` + `MemberToolBelt` rol kemeri (kapı `rol-kapsam`) | atlas `20-ARAC.md` |
 | Ekip şablonu | `TeamTemplateCatalog` + rol anahtarını `TeamRoleAlias`ta çevir (kapı `rol-kapsam`) | atlas `30-SABLON.md` |

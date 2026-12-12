@@ -1,0 +1,162 @@
+{
+  "_aciklama": "Belge politikası — hangi belge elle yazılır, hangisi üretilir, elle yazılan hangi kaynağı anlatır. `scripts/ozel/belge-gecikme.py` bu dosyayı okur: elle yazılan bir belgenin anlattığı kaynak ondan SONRA değiştiyse belge GEÇ KALMIŞTIR.",
+  "_tur": {
+    "elle": "İnsan/ajan yazar; üreteç dokunmaz. Gecikme ölçülür: kaynak değişti, belge değişmedi.",
+    "uretilen": "Betik üretir; elle düzenlenmez. Tazelik kendi kapısında (harita/atlas/yasam/sozlesme).",
+    "sabit": "Tarihsel kayıt (sürüm notu, arşiv). Güncellenmesi BEKLENMEZ; gecikme ölçülmez."
+  },
+  "belgeler": [
+    {
+      "yol": "README.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Ön kapı: ne, neden, nasıl kurulur, nereden okunur",
+      "kaynaklar": [
+        "src/android/app/build.gradle.kts",
+        "docs/atlas",
+        "docs/harita"
+      ],
+      "guncelleme_tetik": "yeni okuma yolu, kurulum değişikliği, paket kimliği"
+    },
+    {
+      "yol": "FORK.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Upstream'den fark, kimlik, ilkeler, sürüm geçmişi",
+      "kaynaklar": [
+        "src/android/app/build.gradle.kts",
+        "src/android/app/src/main/java/com/openminis/app/data/OzelFeatures.kt",
+        "scripts/ozel/kapi.py"
+      ],
+      "guncelleme_tetik": "yeni özellik ailesi, sürüm, kapı sayısı, kimlik değişikliği"
+    },
+    {
+      "yol": "CONTRIBUTING.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Ne kabul edilir, nasıl katkı verilir",
+      "kaynaklar": [
+        "docs/yasam/60-ISTEK.md",
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ],
+      "guncelleme_tetik": "kabul ölçütü veya PR akışı değişikliği"
+    },
+    {
+      "yol": "SECURITY.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Güvenlik açığı bildirimi ve sır politikası",
+      "kaynaklar": [
+        "scripts/secret_scan.py",
+        ".github/workflows/security.yml",
+        ".githooks/pre-push"
+      ],
+      "guncelleme_tetik": "güvenlik kapısı eklenmesi/kaldırılması"
+    },
+    {
+      "yol": "BUILDING.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Kaynaktan derleme adımları",
+      "kaynaklar": [
+        "src/android/app/build.gradle.kts",
+        "src/android/build.gradle.kts",
+        "src/android/gradle/wrapper/gradle-wrapper.properties"
+      ],
+      "guncelleme_tetik": "NDK/JDK/Go sürümü, derleme komutu, workflow değişikliği"
+    },
+    {
+      "yol": "docs/ozel/KARAR-DEFTERI.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Teknik kararlar + geri alma",
+      "kaynaklar": [
+        "scripts/ozel/kapi.py"
+      ],
+      "guncelleme_tetik": "yeni kapı, yeni mimari karar, geri alınan karar"
+    },
+    {
+      "yol": "docs/ozel/HATA-DEFTERI.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Hata sınıfları + onları yakalayan kapı",
+      "kaynaklar": [
+        "scripts/ozel/test-kalite.py",
+        "scripts/ozel/serpinti.py"
+      ],
+      "guncelleme_tetik": "yeni hata sınıfı veya kapı"
+    },
+    {
+      "yol": "docs/ozel/SIRADAKI-ISLER.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Plan maddeleri",
+      "kaynaklar": [
+        "docs/yasam/85-ISLER.md"
+      ],
+      "guncelleme_tetik": "madde açılması/kapanması"
+    },
+    {
+      "yol": "docs/harita/99-NE-NEREYE.md",
+      "tur": "elle",
+      "sahip": "depo",
+      "konu": "Bir şey ekleyince ne güncellenir",
+      "kaynaklar": [
+        "scripts/ozel/kapi.py",
+        "scripts/ozel/atlas.py",
+        "docs/ozel/katalog.json"
+      ],
+      "guncelleme_tetik": "yeni kapı, yeni üreteç, yeni zorunlu adım"
+    },
+    {
+      "yol": "docs/harita/00-GIRIS.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/harita.py"
+    },
+    {
+      "yol": "docs/harita/10-KOD.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/harita.py"
+    },
+    {
+      "yol": "docs/atlas/00-BASLA.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/atlas.py"
+    },
+    {
+      "yol": "docs/atlas/40-BAGLANTI.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/atlas.py"
+    },
+    {
+      "yol": "docs/yasam/00-DURUM.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/yasam.py"
+    },
+    {
+      "yol": "docs/yasam/10-SURUMLER.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/yasam.py"
+    },
+    {
+      "yol": "docs/yasam/45-MIMARI.md",
+      "tur": "uretilen",
+      "uretici": "scripts/ozel/yasam.py"
+    },
+    {
+      "yol": "docs/ozel/sozlesmeler/00-CEKIRDEK.md",
+      "tur": "uretilen",
+      "uretici": "scripts/sozlesme_uret.py"
+    },
+    {
+      "yol": "docs/ozel/yayin-notu/v1.15-ozel.206.md",
+      "tur": "sabit",
+      "konu": "Sürüm notu — o sürümün fotoğrafı"
+    }
+  ],
+  "_esik": {
+    "kaynak_commit": 12,
+    "gun": 14,
+    "aciklama": "Elle yazılan belgenin anlattığı kaynak, belgeden sonra 12+ commit veya 14+ gün değiştiyse GEÇ KALMIŞ sayılır."
+  }
+}

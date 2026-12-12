@@ -1,0 +1,90 @@
+name: Docs health
+
+# [2026-12-12] Haftalık belge sağlığı ve **gecikme** denetimi.
+#
+# Neden push'ta değil: gecikme ölçümü git geçmişini ister (`git log -- <dosya>`,
+# `rev-list --count`). `apk.yml` shallow klonlar (fetch-depth: 1) ve orada bu ölçüm
+# "ÖLÇÜLMEDİ" der — sessizce yeşil yanmaz, ama iş de görmez. Tam ölçüm burada.
+#
+# Kullanıcının kuralı: "şunu güncelle" demeyecek. Bu iş kırmızı yandığında
+# hangi belgenin hangi kaynağı anlatıp güncellenmediğini yazar; müdahale ajanın.
+
+on:
+  schedule:
+    # Pazartesi 04:17 UTC (07:17 İstanbul) — haftanın ilk sessiz saati.
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    name: Stale docs, broken links, unverified claims
+    runs-on: ubuntu-latest
+    # Elle tetiklenebilir iş asılı kalmasın (is-akisi kapısı).
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
+        with:
+          python-version: '3.12'
+
+      - name: Which documents fell behind their source
+        id: gecikme
+        run: |
+          set +e
+          python3 scripts/ozel/belge-gecikme.py | tee gecikme.txt
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Frozen numbers still true (BUILDING.md)
+        id: iddia
+        run: |
+          set +e
+          python3 scripts/ozel/build-iddia.py | tee iddia.txt
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Regenerate health page with full history
+        run: |
+          python3 scripts/ozel/yasam.py --api
+          sed -n '1,80p' docs/yasam/90-SAGLIK.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-health
+          path: |
+            gecikme.txt
+            iddia.txt
+            docs/yasam/90-SAGLIK.md
+          retention-days: 30
+
+      - name: Open or update the weekly issue
+        if: steps.gecikme.outputs.kod != '0' || steps.iddia.outputs.kod != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          baslik="Belge gecikmesi — haftalık denetim"
+          # Aynı başlıkla açık issue varsa yorum ekle, yenisi açma.
+          no=$(gh issue list --state open --search "$baslik in:title" \
+                --json number -q '.[0].number // empty')
+          govde=$(printf '### Gecikme\n\n```\n%s\n```\n\n### Iddia\n\n```\n%s\n```\n' \
+                  "$(cat gecikme.txt)" "$(cat iddia.txt)")
+          if [ -n "$no" ]; then
+            gh issue comment "$no" --body "$govde"
+          else
+            gh issue create --title "$baslik" --body "$govde"
+          fi
+
+      - name: Fail the run so it is visible
+        if: steps.gecikme.outputs.kod != '0' || steps.iddia.outputs.kod != '0'
+        run: |
+          echo "::error::belge gecikmesi veya iddia çelişkisi var — issue açıldı"
+          exit 1

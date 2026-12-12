@@ -145,6 +145,79 @@ def baglanti_md() -> str:
     return "\n".join(L)
 
 
+
+def cekirdek_md() -> str:
+    """`00-CEKIRDEK.md` — 25 sözleşmenin hepsinin bağlandığı çekirdek.
+
+    Neden üretiliyor: 24 sözleşme "önce 00-CEKIRDEK okunur" diyordu ama o dosya
+    **hiç üretilmiyordu**. Ölçüm: 25 belgede 25 kırık bağlantı. İçerik uydurulmaz;
+    kanıt biçimleri, kademeler ve reddedilen kanıtlar `sozlesmeler.json`'dan okunur.
+    """
+    import json as _json
+    kayit = _json.loads(REG.read_text(encoding="utf-8"))
+    L: list[str] = [BASLIK]
+    L.append("# 00 · Çekirdek — bütün sözleşmelerin ortak zemini\n")
+    L.append("Bu dosya **kaynaktan üretilir** (`scripts/sozlesme_uret.py`): kanıt "
+             "biçimleri ve kademeler `sozlesmeler.json`'dan okunur. Tek tek "
+             "sözleşmeler bunu tekrar etmez, buraya bağlanır.\n")
+    L.append("## 1. Kanıt biçimi — bir işin bittiğini ne gösterir\n")
+    L.append("Kanıt **dört biçimden** biriyle yazılır; düz cümle kanıt değildir.\n")
+    L.append("| Biçim | Nasıl yazılır | Örnek |")
+    L.append("|---|---|---|")
+    ornek = {
+        "komut:": "`komut: <komut>` + çıktısının ölçülebilir satırı",
+        "test:": "`test: <sınıf>` + geçen/toplam sayısı",
+        "dosya:": "`dosya: <yol>:<satır>` — iddia kodda orada duruyor",
+        "kosu:": "`kosu: <CI koşu no>` + sonuç",
+    }
+    for bicim in kayit.get("kanit_bicimleri", []):
+        L.append(f"| `{bicim}` | {ornek.get(bicim, '—')} | — |")
+    L.append("")
+    L.append("### Reddedilen kanıtlar\n")
+    L.append("Aşağıdaki ifadeler **kanıt sayılmaz** — ölçüm değil, izlenim:\n")
+    red = kayit.get("reddedilen_kanitlar", [])
+    L.append(", ".join(f"`{r}`" for r in red) + "\n")
+
+    L.append("## 2. Kademe\n")
+    L.append("Her sözleşmenin bir ağırlığı var; kapatma koşulu buna göre.\n")
+    L.append("| Kademe | Ad | Ne zaman |")
+    L.append("|---|---|---|")
+    adlar = {"K0": "küçük", "K1": "normal", "K2": "sürüm"}
+    for k, v in kayit.get("kademeler", {}).items():
+        L.append(f"| `{k}` | {adlar.get(k, v)} | — |")
+    L.append("")
+
+    L.append("## 3. Defter (JSONL)\n")
+    L.append("Kayıtlar tek bir **append-only JSONL** dosyasına yazılır "
+             "(`docs/ozel/log.jsonl`); kanal alanıyla ayrılır "
+             "(`log.py`: 11 kanal, hash zincirli). Ayrı ayrı dosya açmak, her "
+             "birine kendi biçimini verir ve üç ay sonra hiçbiri diğeriyle "
+             "konuşamaz.\n")
+    L.append("| Kural | Ne demek |")
+    L.append("|---|---|")
+    L.append("| Append-only | Geçmiş satır silinmez; düzeltme yeni satırla olur |")
+    L.append("| Hash zinciri | Her satır öncekinin özetini taşır; sessiz silme görünür olur |")
+    L.append("| Kanal | `kanal` alanı: ölçüm, karar, hata, sürüm, … |")
+    L.append("| Sır yok | Değer değil **ad** yazılır (`IZN` sözleşmesi İ4) |")
+    L.append("")
+
+    L.append("## 4. Bitiş kapısı\n")
+    L.append("Bir iş 'bitti' sayılmadan önce dört soru:\n")
+    L.append("| # | Soru | Kapı |")
+    L.append("|---|---|---|")
+    L.append("| 1 | Kanıt biçimlerden biriyle yazıldı mı? | `iddia-denetim` |")
+    L.append("| 2 | İddia defterde kayıtlı mı, kanıt komutu çalışıyor mu? | `iddia-denetim --calistir` |")
+    L.append("| 3 | Harita/atlas/yaşam sayfaları tazelendi mi? | `harita`, `atlas`, `yasam` |")
+    L.append("| 4 | Sürüm iddiası gerçek sürümle aynı mı? | `surum-iddia` |")
+    L.append("")
+
+    L.append("## 5. Bağ zorunluluğu\n")
+    L.append("Her sözleşme en az bir bağ kurar; bağsız sözleşme ölü ağırlıktır. "
+             "Bağ grafiği: [`BAGLANTI.md`](BAGLANTI.md). Tam liste: "
+             "[`DIZIN.md`](DIZIN.md).\n")
+    return "\n".join(L)
+
+
 def index_md() -> str:
     L: list[str] = [BASLIK]
     L.append("# Sözleşme ailesi — dizin\n")
@@ -257,6 +330,7 @@ def main() -> int:
     targets: dict[pathlib.Path, str] = {}
     for t in TURLER:
         targets[OUT / f"{t['kod']}-{_ascii(t['ad'])}.md"] = tur_md(t)
+    targets[OUT / "00-CEKIRDEK.md"] = cekirdek_md()
     targets[OUT / "DIZIN.md"] = index_md()
     targets[OUT / "BAGLANTI.md"] = baglanti_md()
     targets[REG] = json.dumps(registry(), ensure_ascii=False, indent=2) + "\n"

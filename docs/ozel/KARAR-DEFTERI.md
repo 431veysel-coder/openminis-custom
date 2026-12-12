@@ -204,7 +204,7 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
 - **Etiket kuralı:** `TODO(ad)` / `TODO [ad]` biçimindeki ad bir **konudur**, kayıt değildir.
   Yük taşıyan TODO gerekçesini yazar (`sameSite` örneği: neden uygulanmadığı 3 satırda).
 
-## K-018 · 2026-11-30 · F8 çekirdeği: muhasebe, kabuk havuzu, ofis ölçeği
+## K-019 · 2026-11-30 · F8 çekirdeği: muhasebe, kabuk havuzu, ofis ölçeği
 - **Karar:** F8'in üç saf parçası yazıldı **ve üretim yoluna bağlandı** (F6'nın dersi: yazılıp
   çağrılmayan sınıf ölü koddur).
   1. `RunLedger` — koşu jeton defteri. `CouncilLoop` her turun harcamasını buraya yazar; `%80`de
@@ -222,3 +222,59 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   `'` karakter sabiti sanılıp süslü parantez yutuluyordu (`GlobalShellThrottleTest` "-1 süslü",
   dosyada 86/86). Düzeltildi, kasıtlı vakalarla sınandı.
 - **Ölçüm:** yerel `kapi.py` 15/16 (1 uyarı: `serpinti` — önceden var olan TODO kayıtları).
+
+## K-020 · 2026-12-12 · Cihaz kataloğu **envanter** olarak bağlandı, kural olarak değil
+- **Karar:** Kullanıcının 85 kurallı cihaz kataloğu `docs/ozel/katalog/` altına arşivlendi; kapıya
+  bağlanan kısmı yalnız **envanter**: `docs/ozel/katalog.json` + `katalog-denetim.py`.
+- **Gerekçe:** Koda karşı ölçüldü — 85 kuralın **15'i VAR, 36'sı KISMI, 28'i YOK, 6'sı
+  DOĞRULANMADI**. Katalog "katalogda olmayan bölüm kısıtlı moda alınır" diyor ama "kısıtlı mod"
+  kodda yok; bu hâliyle yürürlüğe girse 90 ekranın hepsi kendi kuralıyla kısıtlı sayılırdı.
+- **Kapı iki yönlü:** kod→katalog (kayıt dışı ekran) ve katalog→kod (hayalet bölüm). 80'den az
+  ekran görürse KÖR (exit 2). `--kendini-sina` 5/5.
+- **Geri alma:** `kapi.py`'den `katalog` satırını sil, `docs/ozel/katalog.json`'u bırak.
+
+## K-021 · 2026-12-12 · Team 2.0 rol anahtarları çevrildi, katalog çevrilmiş anahtar taşır
+- **Karar:** Paketin 54 rol anahtarının 49'u bu projede yoktu; `TeamRoleAlias` tek çeviri noktası
+  olarak yazıldı (55 giriş → 16 gerçek rol). `TeamTemplateCatalog` yalnız **çevrilmiş** anahtar taşır.
+- **Gerekçe:** Doğrudan yazılsa (1) `MemberToolBelt.rolePreset` `null` döner → çağıran genel kemer
+  verir ("güvenlik denetçisi" tam yetkiyle çalışır), (2) arayüzde `supply_chain_auditor` gibi ham
+  anahtar görünür — şartnamenin kendi yasakladığı şey.
+- **Kapı:** `rol-kapsam` — 66 yuva → `TeamRoles` rolü **ve** `MemberToolBelt` kemeri; `--kendini-sina` 4/4.
+- **Geri alma:** üç dosyayı sil, `kapi.py`'den `rol-kapsam` satırını kaldır.
+
+## K-022 · 2026-12-12 · "Yaz ve unut" yerine **okuyan adım**: dört yeni denetim
+- **Karar:** Belge/kayıt yazmak yetmiyor; her sayıyı okuyan bir adım şart. Eklenenler:
+  `surum-iddia` (README/FORK sürüm satırı ↔ `build.gradle.kts`), `harf-cakismasi` (aynı yolun iki
+  harf biçimi), `build-iddia` (BUILDING.md sürüm tablosu ↔ gradle), `belge-gecikme`.
+- **Gerekçe (ölçüldü):** README `1.15-ozel.7` (37007) derken gerçek `.206` (37286) idi — **199 sürüm**;
+  FORK "73 commit ileride" derken gerçek 475; `.github/`'de `PULL_REQUEST_TEMPLATE.md` (bu çatal) ve
+  `pull_request_template.md` (upstream: "PR kabul etmiyoruz") aynı yolun iki biçimiydi.
+- **İlke:** bir sayıyı sabit yazdıysan onu **okuyan ve kırmızı yanan** bir adım yoksa o sayı yoktur.
+- **Geri alma:** ilgili satırları `kapi.py`'den sil.
+
+## K-023 · 2026-12-12 · Üretilen belge katmanı üçe ayrıldı: harita / atlas / yaşam
+- **Karar:** `docs/harita` (kod ağacı, dilim, kural, izin), `docs/atlas` (ayar, araç, şablon, bağlantı,
+  özellik→fayda), `docs/yasam` (sürüm, değişiklik, bağımlılık, şema, yenilik, istek, dosya, karar, hata,
+  kapı, açık iş, sağlık, mimari). Üçü de **kaynaktan** üretilir; `--check` bayatsa kırmızı.
+- **Gerekçe:** Kullanıcı "dışarıdan biri repo'ya baktığında her şeyi güncel görmeli" dedi. Elle yazılan
+  harita ikinci günde yalan söyler; üretilen harita yalan söyleyemez çünkü üreteç ile disk ayrışırsa CI
+  kırmızı yanar.
+- **Ölçüm:** atlas ilk hâli 78 sn'ydi (28 anahtar × ~1000 dosya ayrı tarama). Tek geçiş + önbellek → 7 sn.
+  **Kapı yavaşsa kapatılmaz, ölçülür.**
+- **Geri alma:** `docs/atlas`, `docs/yasam` klasörlerini ve iki üreteci sil.
+
+## K-024 · 2026-12-12 · Belge politikası: elle / üretilen / sabit — ve **gecikme** ölçümü
+- **Karar:** `docs/belge-politikasi.json` her belgeyi sınıflar. `elle` yazılan belgenin **kaynakları**
+  listelenir; kaynak belgeden sonra 12+ commit (veya 14+ gün) değiştiyse belge **GEÇ KALMIŞ** sayılır.
+- **Gerekçe:** "Bayat" ile "geç kalmış" aynı şey değil. Bayat = kimse bakmadı; geç kalmış = belgenin
+  anlattığı kaynak değişti, belge değişmedi → belge artık **yanlış** şey söylüyor. README/FORK tam bu
+  sınıftaydı.
+- **Yalnız yaş kırmızı değil:** hiçbir şey anlatmayan belge kendiliğinden eskimez; yaşı tek başına
+  kırmızı yapmak kapıyı gürültüye boğar.
+- **Müdahale:** geç kalan belgeyi ölçüp yazmak ajanın işi; kullanıcı "şunu güncelle" demeyecek.
+
+## K-025 · 2026-12-12 · Sözleşmelerin çekirdeği artık üretiliyor (`00-CEKIRDEK.md`)
+- **Karar:** 24 sözleşme "önce `00-CEKIRDEK.md` okunur" diyordu, o dosya **hiç üretilmiyordu**. İçerik
+  uydurulmadı: kanıt biçimleri, kademeler ve reddedilen kanıtlar `sozlesmeler.json`'dan okunuyor.
+- **Ölçüm:** 25 belgede 25 kırık bağlantı; `docs/yasam/90-SAGLIK` bunu ilk üretimde gösterdi.
+- **Geri alma:** `sozlesme_uret.py`'deki `cekirdek_md()` çağrısını kaldır.

@@ -1,0 +1,100 @@
+name: Docs live
+
+# [2026-12-12] "Her şey güncel kalsın" — kullanıcı "şunu güncelle" demeyecek.
+#
+# docs/harita, docs/atlas, docs/yasam ve docs/ozel/sozlesmeler KAYNAKTAN
+# üretilir. Bu iş her push'ta onları yeniden üretir; disk değiştiyse kendisi
+# commit'ler. Böylece:
+#   · okuyan kişi her zaman kaynağın aynasını görür,
+#   · ajanın "belge güncellemeyi unuttum" diye bir borcu kalmaz,
+#   · asıl doğruluk yine `Preflight` kapılarında (üreteç != disk ise kırmızı).
+#
+# Neden ayrı workflow: `apk.yml` dokunulmaz bölge ve 1300+ satır; oraya bir adım
+# eklemek yayın işini bir kez bozdu (14 sürüm yayınlanmadan birikti). Yeni CI işi
+# AYRI dosya olarak açılır — bu deponun kendi kuralı.
+
+on:
+  push:
+    # Yalnız üretilen klasörlerin kaynağı olan yollar; her commit'i izlemek
+    # gereksiz yere kuyruk doldurur.
+    paths:
+      - 'src/android/app/src/main/java/**'
+      - 'scripts/ozel/**'
+      - 'scripts/sozlesme_uret.py'
+      - 'docs/ozel/KARAR-DEFTERI.md'
+      - 'docs/ozel/HATA-DEFTERI.md'
+      - 'docs/ozel/SIRADAKI-ISLER.md'
+      - 'docs/belge-politikasi.json'
+      - 'README.md'
+      - 'FORK.md'
+      - 'CONTRIBUTING.md'
+      - 'BUILDING.md'
+      - 'SECURITY.md'
+      - '.github/workflows/docs-live.yml'
+  workflow_dispatch:
+
+# Gerekçe (contents: write): bu iş üretilen haritaları **kendisi yayınlar**
+# (commit + push); başka yazma yetkisi yok — issue/PR/paket yazmaz.
+permissions:
+  contents: write
+
+# Aynı dalda iki üretim çakışırsa ikincisi bekler; commit yarışı olmaz.
+concurrency:
+  group: docs-live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    name: Regenerate maps and commit if changed
+    runs-on: ubuntu-latest
+    # Elle tetiklenebilir iş asılı kalmasın (is-akisi kapısı).
+    timeout-minutes: 20
+    # Fork'ta/PR'da yazma yok; yalnız bu deponun dallarında çalışır.
+    if: github.repository == '431veysel-coder/openminis-custom'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Geçmiş lazım: yasam/10-SURUMLER ve 50-YENILIK etiketlere bakar,
+          # belge-gecikme commit sayar.
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate
+        run: |
+          set -eu
+          python3 scripts/ozel/harita.py
+          python3 scripts/ozel/atlas.py
+          python3 scripts/ozel/yasam.py --api
+          python3 scripts/sozlesme_uret.py
+          echo "--- üretim sonrası durum"
+          git status --porcelain
+
+      - name: Commit if changed
+        run: |
+          set -eu
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "belgeler zaten güncel; commit yok"
+            exit 0
+          fi
+          git config user.name  "docs-live[bot]"
+          git config user.email "docs-live@users.noreply.github.com"
+          git add docs/harita docs/atlas docs/yasam docs/ozel/sozlesmeler
+          # Üretim sırasında başka bir şey değiştiyse onu dışarıda bırak.
+          # Tek satır: çok satırlı mesaj YAML blok girintisini bozuyordu (ölçüldü).
+          git commit -m "docs: üretilen haritalar tazelendi (harita · atlas · yasam · sözleşmeler)"
+          git push
+
+      - name: Fail if still dirty
+        run: |
+          set -eu
+          # Commit'ten sonra temiz olmalı. Olmuyorsa üreteç deterministik değil:
+          # iki koşu iki farklı çıktı veriyorsa "güncel" kavramı yoktur.
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::üretim deterministik değil — ikinci geçişte dosya değişti"
+            git status --porcelain
+            exit 1
+          fi

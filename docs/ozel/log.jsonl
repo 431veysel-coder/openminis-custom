@@ -287,3 +287,11 @@
 {"i": 287, "at": "2026-12-11T21:46:12Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 14 is akisi", "once": "bdc9d0055b03bbd3", "hash": "ffd06f71feae676d"}
 {"i": 288, "at": "2026-12-11T21:46:43Z", "kanal": "hedef", "seviye": "OK", "ozet": "amac 1 · kisit 7 · sirada 12", "once": "ffd06f71feae676d", "hash": "42fb766119b5aa3e"}
 {"i": 289, "at": "2026-12-11T21:46:44Z", "kanal": "cip", "seviye": "OK", "ozet": "12 gorev · 3 paket", "once": "42fb766119b5aa3e", "hash": "62076a9777099425"}
+{"i": 290, "at": "2026-12-11T22:42:24Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 127 sn", "detay": {"sn": 127, "hata": 496, "yeni": 0}, "once": "62076a9777099425", "hash": "1c0a1a794b43fd46"}
+{"i": 291, "at": "2026-12-12T13:41:14Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 38.4}, "once": "1c0a1a794b43fd46", "hash": "da78afdad98a48bd"}
+{"i": 292, "at": "2026-12-12T14:22:38Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 41.0}, "once": "da78afdad98a48bd", "hash": "c4717d54b771ccff"}
+{"i": 293, "at": "2026-12-12T14:30:41Z", "kanal": "guvenlik", "seviye": "HATA", "ozet": "3 guvenlik sorunu, 18 is akisi", "once": "c4717d54b771ccff", "hash": "93cf6c9b464c15cd"}
+{"i": 294, "at": "2026-12-12T14:33:15Z", "kanal": "guvenlik", "seviye": "HATA", "ozet": "1 guvenlik sorunu, 18 is akisi", "once": "93cf6c9b464c15cd", "hash": "ce8315f912a71fdd"}
+{"i": 295, "at": "2026-12-12T14:33:55Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "ce8315f912a71fdd", "hash": "0dad9cec5f97401d"}
+{"i": 296, "at": "2026-12-12T14:42:16Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 29.9}, "once": "0dad9cec5f97401d", "hash": "6c06e9d5e5c8e956"}
+{"i": 297, "at": "2026-12-12T15:02:37Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "6c06e9d5e5c8e956", "hash": "a21815b15021c25e"}

@@ -185,6 +185,7 @@ deps/             Native dependency build scripts and vendored sources
 docs/specs/       Architecture and interface specifications
 docs/harita/      Generated code map: packages, features, permissions, tests, documents
 docs/atlas/       Generated guides: settings, tools, team templates, routes, feature→benefit
+docs/yasam/       Generated live pages: versions, changes, dependencies, schema, open work
 scripts/          Rootfs preparation and developer tooling
 ```
 
@@ -202,7 +203,13 @@ map fails CI (gates `harita` and `atlas`), so what they say is what the code say
 | [docs/atlas/30-SABLON.md](docs/atlas/30-SABLON.md) | Team templates: slots → roles → tool belt |
 | [docs/atlas/40-BAGLANTI.md](docs/atlas/40-BAGLANTI.md) | Routes → screens; feature flag → how many files read it |
 | [docs/atlas/50-OZELLIK-FAYDA.md](docs/atlas/50-OZELLIK-FAYDA.md) | Feature flag → what it is for |
+| [docs/yasam/00-DURUM.md](docs/yasam/00-DURUM.md) | At a glance: version, last release, gates, tests |
+| [docs/yasam/10-SURUMLER.md](docs/yasam/10-SURUMLER.md) | What shipped, when (GitHub Releases + tags) |
+| [docs/yasam/45-MIMARI.md](docs/yasam/45-MIMARI.md) | Layers, dependency direction, one message's path |
 | [docs/harita/00-GIRIS.md](docs/harita/00-GIRIS.md) | "I am looking for X" → which file |
+
+All three map folders are regenerated on every push by `.github/workflows/docs-live.yml`,
+which commits the result itself; a stale map fails the `harita`/`atlas`/`yasam` gates.
 
 ---
 

@@ -913,3 +913,59 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
   (H-nnn) yoksa ajan onu ya siler ya sonsuza erteler; ikisi de kayıp.
 - **Durum:** açık (bilinçli erteleme) — KAPSIZ değil.
 
+
+---
+
+## H-040 · "Tek doğruluk kaynağı" ilan edilen belge, koda karşı hiç ölçülmemişti
+
+- **Sürüm / tarih:** 1.15-ozel.206 (2026-12-12)
+- **Belirti:** Kullanıcı 85 kurallı bir cihaz kataloğu ve 10 kategorili bir depo kataloğu getirdi;
+  her ikisi de kendini "tek doğruluk kaynağı" ilan ediyor, kataloğa uymayan bölümü "kısıtlı moda"
+  alacağını söylüyordu.
+- **Kök neden:** Belge **niyeti** yazıyordu, **ölçümü** değil. Koda karşı ölçüldüğünde 85 kuralın
+  15'i VAR, 36'sı KISMI, 28'i YOK, 6'sı doğrulanamadı. "Kısıtlı mod" kodda hiç yok; o hâliyle
+  yürürlüğe girse 90 ekranın hepsi kendi kuralıyla kısıtlı sayılırdı.
+- **Kanıt:** `docs/ozel/katalog/katalog-triyaj.md` (85 satır, her "VAR" için dosya:satır).
+  Depo kataloğunda da aynı: "VERSION dosyası çelişiyor" dedi, VERSION dosyası yok; gerçek çelişki
+  README/FORK'ta ve 199 sürüm derindi.
+- **Neden hiçbir kapı görmedi:** belge ile kod arasında karşılaştırma yapan adım yoktu. `harita`
+  kodu okuyordu ama **belgenin ne iddia ettiğini** okumuyordu.
+- **Düzeltme:** katalog **envanter** olarak bağlandı (`katalog` kapısı, iki yönlü); triyaj ve
+  düzeltme belgesi depoda; reddedilen iki kural (C.8 sessiz dil düşürme, C.2 30 gün pasiflik)
+  gerekçesiyle katalogdan çıkarıldı.
+- **Kapı:** `scripts/ozel/katalog-denetim.py` (`kapi.py katalog`), `--kendini-sina` 5/5.
+- **Kural:** "Tek doğruluk kaynağı" diyen belge, koda karşı **tek komutla** ölçülebilir olmalı.
+  Ölçülemiyorsa o belge kaynak değil, temennidir.
+
+## H-041 · Aynı yolun iki harf biçimi: bir belge "PR kabul etmiyoruz" diyordu
+
+- **Sürüm / tarih:** 1.15-ozel.206 (2026-12-12)
+- **Belirti:** Depoya PR açmak isteyen kişi iki farklı şablon görebiliyordu: bu çatalın şablonu
+  (PR kabul eder) ve upstream'in şablonu ("bu depo PR kabul etmiyor, aynadır").
+- **Kök neden:** `.github/PULL_REQUEST_TEMPLATE.md` ve `.github/pull_request_template.md` aynı yolun
+  iki harf biçimiydi. Harf duyarsız dosya sisteminde (macOS/Windows varsayılanı) biri sessizce
+  ezilir; `git status` "değişmedi" der. GitHub hangisini göstereceğini belgelemiyor.
+- **Kanıt:** `git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d` → 1 çakışma; `CONTRIBUTING.md` ise
+  "bu depo PR kabul ediyor" diyor.
+- **Neden hiçbir kapı görmedi:** hiçbir denetim yolları **harf duyarsız** karşılaştırmıyordu.
+- **Düzeltme:** upstream şablonu silindi; `harf-cakismasi` kapısı eklendi (4835 dosya, 0 çakışma).
+- **Kapı:** `scripts/ozel/harf-cakismasi.py`; harf duyarlı ortamda senaryo kurulamazsa "atlandı" der,
+  sahte "geçti" demez.
+- **Kural:** iki yol yalnız harfte farklıysa biri **ölüdür**; hangisinin kalacağına insan karar verir,
+  ama varlığı makine görür.
+
+## H-042 · Elle yazılan belgenin sayıları doğruydu ama **doğrulanmıyordu**
+
+- **Sürüm / tarih:** 1.15-ozel.206 (2026-12-12)
+- **Belirti:** `belge-gecikme` BUILDING.md'yi gecikmiş işaretledi (kaynakları ondan sonra 272 kez
+  değişmiş). Elle bakıldı: tablo **doğruydu** — JDK 17, compileSdk 36, targetSdk 35, minSdk 26,
+  Gradle 8.11.1, AGP 8.7.3, Kotlin 2.1.0.
+- **Kök neden:** belge doğruydu ama onu **okuyan** bir adım yoktu; bir sonraki gradle sürümünde
+  sessizce yanlışlanacaktı.
+- **Neden hiçbir kapı görmedi:** gecikme ölçümü "kaynak değişti" der, "değer tutuyor mu" demez.
+  İkisi farklı soru.
+- **Düzeltme:** `build-iddia` kapısı eklendi: BUILDING.md'deki 7 iddia gradle dosyalarından okunan
+  7 değerle karşılaştırılır; `--kendini-sina` 3/3.
+- **Kapı:** `scripts/ozel/build-iddia.py` (`kapi.py build-iddia`).
+- **Kural:** donmuş sayı yazan belge, o sayıyı **okuyan** bir adım getirir. Gecikme ölçümü yetmez;
+  gecikme "eskimiş olabilir" der, iddia kapısı "çelişiyor" der.
