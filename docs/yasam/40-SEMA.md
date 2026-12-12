@@ -26,8 +26,8 @@
 | `patch_text.py` | 1 | 27 | kök dosyası |
 | `patch_voice.py` | 1 | 37 | kök dosyası |
 | `patch_wire38.py` | 1 | 41 | kök dosyası |
-| `scripts` | 156 | — | Geliştirme ve kapı betikleri |
-| `src` | 3952 | — | Uygulama kaynakları (ios + android + shared) |
+| `scripts` | 157 | — | Geliştirme ve kapı betikleri |
+| `src` | 3954 | — | Uygulama kaynakları (ios + android + shared) |
 | `tools_patch_strings.py` | 1 | 78 | kök dosyası |
 
 ## Uygulama şeması — katmanlar
@@ -35,7 +35,7 @@
 | Paket | Dosya | Satır | Ortalama |
 |---|---|---|---|
 | `ui` | 356 | 160564 | 451 |
-| `agent` | 121 | 26612 | 219 |
+| `agent` | 122 | 26997 | 221 |
 | `sandbox` | 74 | 26411 | 356 |
 | `data` | 106 | 25991 | 245 |
 | `provider` | 51 | 17271 | 338 |

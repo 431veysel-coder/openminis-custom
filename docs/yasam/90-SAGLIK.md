@@ -6,7 +6,7 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Markdown belgesi | 165 |
+| Markdown belgesi | 166 |
 | Kimse bağlantı vermiyor (yetim) | 105 |
 | Arşiv belgesi (kasıtlı yetim) | 16 |
 | Kırık göreli bağlantı | 0 |

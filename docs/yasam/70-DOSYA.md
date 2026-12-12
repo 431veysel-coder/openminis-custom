@@ -75,6 +75,7 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil |
+| `docs/ozel/uygulama-anayasasi.md` | Uygulama Anayasası (ekip anayasası) |
 | `docs/specs/debug-server-api.md` | Debug Server API |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification |

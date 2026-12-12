@@ -31,5 +31,6 @@ Tek doğruluk kaynağı: `docs/ozel/KARAR-DEFTERI.md`. Buradaki satırlar **orad
 | `K-023` | 2026-12-12 | Üretilen belge katmanı üçe ayrıldı: harita / atlas / yaşam |
 | `K-024` | 2026-12-12 | Belge politikası: elle / üretilen / sabit — ve **gecikme** ölçümü |
 | `K-025` | 2026-12-12 | Sözleşmelerin çekirdeği artık üretiliyor (`00-CEKIRDEK.md`) |
+| `K-026` | 2026-12-12 | "Şirket anayasası" → **uygulama/ekip anayasası**, 180 → 24 post |
 
-> **25 karar.** Her kaydın `Geri alma:` satırı olmak zorunda; geri alınamayan işler karar defterine değil onay akışına gider.
+> **26 karar.** Her kaydın `Geri alma:` satırı olmak zorunda; geri alınamayan işler karar defterine değil onay akışına gider.

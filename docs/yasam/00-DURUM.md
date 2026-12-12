@@ -6,9 +6,9 @@
 |---|---|
 | Çalışma ağacı sürümü | `1.15-ozel.206` / `versionCode 37286` |
 | Son yayın | `v1.15-ozel.206` |
-| Kapı sayısı | 83 |
+| Kapı sayısı | 84 |
 | Ekran (`*Screen.kt`) | 90 |
-| Birim test sınıfı | 864 |
+| Birim test sınıfı | 865 |
 
 > **Not:** GitHub Releases okunamadı (`gh` yanıt vermedi (kimlik/ağ yok)); yayın satırı git etiketinden.
 
