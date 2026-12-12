@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 196 dosya
+# Belgeler — 197 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -176,6 +176,7 @@
 | `docs/ozel/sozlesmeler/Z-Zaman.md` | Z · Zaman sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/rapor/F-sozlesme-37091.md` | F-sozlesme-37091 |  |
 | `docs/ozel/sozlesmeler/rapor/G-h96.md` | G-h96 |  |
+| `docs/ozel/uygulama-anayasasi.md` | Uygulama Anayasası (ekip anayasası) | Belge "şirket anayasası" diyordu. Bu depo bir şirket değil, bir **uygulama**; |
 | `docs/ozel/yayin-notu/v1.15-ozel.199.md` | v1.15-ozel.199.md | Bu bir **altyapı sürümü**. Kullanıcıya görünen yeni özellik yok, düzeltilen |
 | `docs/ozel/yayin-notu/v1.15-ozel.200.md` | v1.15-ozel.200.md | Önceden: model veya API anahtarı seçili değilken gönder düğmesi griydi ve |
 | `docs/ozel/yayin-notu/v1.15-ozel.201.md` | v1.15-ozel.201.md | Bir hedef koyduğunuzda altına en çok beş ölçüt ekleyebilirsiniz — |

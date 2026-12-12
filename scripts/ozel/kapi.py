@@ -118,6 +118,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,
     # testler yalnız CI'da. Kapı 66 yuvanın her birini role ve kemere kadar izler.
     "rol-kapsam": ([sys.executable, "scripts/ozel/rol-kapsam.py"], True),
+    # [2026-12-12] Anayasa kadrosu: 180 uyeli sirket belgesi koda karsi olculdu,
+    # 6 mantik hatasi bulundu (eskalasyon hedefi yok, kural koda ters, 36 dalga,
+    # 4 arac yok, 65 uye ciktisini yazamiyor, rol cozulemiyor). Bu kapi
+    # AnayasaOrg'u TeamRoles/MemberToolBelt'e karsi dogrular; yedi kural.
+    "anayasa-kapsam": ([sys.executable, "scripts/ozel/anayasa-kapsam.py"], True),
     # [2026-12-12] Depo kataloğunun #1 tutarsızlığı ("sürüm uyumsuzluğu") ölçüldü
     # ve doğrulandı, ama VERSION dosyasında değil ön kapıda: README `1.15-ozel.7`
     # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay

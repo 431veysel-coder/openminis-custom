@@ -278,3 +278,18 @@ Format: `K-<no> · tarih · karar · gerekçe · geri alma`
   uydurulmadı: kanıt biçimleri, kademeler ve reddedilen kanıtlar `sozlesmeler.json`'dan okunuyor.
 - **Ölçüm:** 25 belgede 25 kırık bağlantı; `docs/yasam/90-SAGLIK` bunu ilk üretimde gösterdi.
 - **Geri alma:** `sozlesme_uret.py`'deki `cekirdek_md()` çağrısını kaldır.
+
+## K-026 · 2026-12-12 · "Şirket anayasası" → **uygulama/ekip anayasası**, 180 → 24 post
+- **Karar:** Kullanıcının 180 üyeli şirket belgesi projeye uyarlandı: 10 alan, 24 post,
+  5 çalışma grubu (`AnayasaOrg`). Adlandırma "şirket"ten çıktı — ortada şirket yok, uygulama var.
+- **Gerekçe (altı ölçülmüş mantık hatası):** (1) kural 3 eskalasyon istiyor ama hedef yok,
+  Hukuk/Pazarlama/Güvenlik/Risk'in üst yönetimde koltuğu yok; (2) kural 6 "doğrudan talep yok"
+  diyor, kodda `ask_teammate` 18 rolün hepsinde; (3) 180 ÷ 5 = 36 dalga, bütçeye sığmaz;
+  (4) 7 araçtan 4'ü kodda yok → 5 üye sıfır araca düşer, 120 üye kısmi; (5) 65 üye "rapor"
+  üretiyor ama `file_write`'ı yok; (6) rol serbest metin → kemer çözülemez, üye tam kemer alır.
+- **Korunan:** `Yasak:` fikri (belgenin en değerli alanı) — `rules` içinde `YAPMA:` önekiyle.
+  Ayrı alan açmak şema+göç demekti; önek bugün çalışıyor ve kapı denetliyor.
+- **Kapı:** `anayasa-kapsam` — yedi kural (rol, araç, yasak, grup tavanı, ad eşsizliği,
+  belge postunun yazabilmesi, kural sayısı). `--kendini-sina` 6/6.
+- **Kesilen 156 ünvan silinmedi:** her biri kalan bir postun kuralı/yasağı içinde alt görev.
+- **Geri alma:** `AnayasaOrg.kt` + `anayasa-kapsam.py` sil, `kapi.py` satırını kaldır.
