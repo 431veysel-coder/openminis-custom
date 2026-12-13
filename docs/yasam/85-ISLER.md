@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.206` → **6 commit** dalda.
+Son etiket `v1.15-ozel.206` → **7 commit** dalda.
+- 76c6d370 feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207
 - 44b83928 feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama
 - 750c53cb fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu)
 - 961bc665 feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani

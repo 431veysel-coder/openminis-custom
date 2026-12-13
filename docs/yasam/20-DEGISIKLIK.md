@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 386 commit.
+Son **60 gün**, 387 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 176 | %46 |
+| `feat` — Yeni özellik | 177 | %46 |
 | `fix` — Düzeltme | 147 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 386 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `76c6d370` | 2026-12-13 | feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207 |
 | `44b83928` | 2026-12-13 | feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama |
 | `750c53cb` | 2026-12-13 | fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu) |
 | `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |
@@ -52,4 +53,3 @@ Son **60 gün**, 386 commit.
 | `ffd0abaa` | 2026-12-10 | fix(p2): androidTest APK yolu — modulde 'github' flavor var, sabit yol tutmadi |
 | `51743a29` | 2026-12-10 | feat(g186,g196): kilitli bolge akisi + 50 action SHA40 |
 | `4bb94789` | 2026-12-10 | feat(g105): data<>ui dongusu KIRILDI — ChatViewModel bolmesinin gercek sebebi |
-| `e691dcbb` | 2026-12-10 | feat(g180): tarama onbellegi + olu-cekirdek 229sn -> 4sn |

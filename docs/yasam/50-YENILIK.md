@@ -2,13 +2,13 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.206` · çalışma ağacı: `1.15-ozel.206`
+Son etiket: `v1.15-ozel.206` · çalışma ağacı: `1.15-ozel.207`
 
-**6 commit** yayınlanmadı.
+**7 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 4 |
+| `feat` | 5 |
 | `fix` | 2 |
 
 ## Dosya alanına göre
@@ -17,10 +17,11 @@ Son etiket: `v1.15-ozel.206` · çalışma ağacı: `1.15-ozel.206`
 |---|---|
 | — | .../app/agent/team/TeamResultComparisonTest.kt     /   93 + |
 | — | .../app/agent/team/TeamTemplateCatalogTest.kt      /   92 + |
-| — | 90 files changed, 11875 insertions(+), 105 deletions(-) |
+| — | 97 files changed, 12106 insertions(+), 114 deletions(-) |
 
 ## Başlıklar
 
+- feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207
 - feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama
 - fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu)
 - feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani
