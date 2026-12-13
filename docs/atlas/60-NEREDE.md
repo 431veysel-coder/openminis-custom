@@ -16,7 +16,7 @@ yetenekte hangi katmanın **eksik** olduğunu söyler.
 | Olu is temizleyici (sessiz kalmis RUNNING) | ✅ | — | ✅ | — | ✅ | — | ekran |
 | Suresi dolan isi uzatma | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | Model envanteri + yoklama | ✅ | ✅ | ✅ | — | ✅ | — | — |
-| Yetenek -> katman haritasi (kod/ekran/test/kapi/belge) | ✅ | — | ✅ | ✅ | ✅ | — | ekran |
+| Yetenek -> katman haritasi (kod/ekran/test/kapi/belge) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ekran |
 | Dosya sorumlulugu / yorum kaybi kapisi | ✅ | — | ✅ | ✅ | ✅ | — | ekran |
 | Uye karnesi (+1/-1 puan, gorev atama) | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | Yetim kapi denetimi | ✅ | — | ✅ | ✅ | ✅ | — | ekran |

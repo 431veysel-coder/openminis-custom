@@ -129,6 +129,22 @@ fun ReadyTeamsScreen(
                     ),
                 )
             }
+            // [2026-12-13] **FISE** — 6 masa × (lider + 4 uzman). Belge koda
+            // çevrildi; listede görünmezse kullanıcı ona ulaşamaz (nerede-yasar:
+            // "ekran eksik" sınıfı).
+            com.openminis.app.agent.team.FinansOrg.desks
+                .filter { it != "lider" }
+                .forEach { d ->
+                    add(
+                        ReadyTemplate(
+                            id = "fise:$d",
+                            title = "FISE · $d masası",
+                            subtitle = "${com.openminis.app.agent.team.FinansOrg.byDesk(d).size} uzman + lider",
+                            source = ReadySource.Finans,
+                            key = d,
+                        ),
+                    )
+                }
             TeamTemplateCatalog.templates.forEach { t ->
                 add(
                     ReadyTemplate(
@@ -200,12 +216,27 @@ fun ReadyTeamsScreen(
                         showDivider = false,
                     )
                 } else {
+                    // Rol kademesi → beklenen süre. Ölçüm dayanağı ContextBudget.
+                    SettingsRow(
+                        title = "Rol başına beklenen süre",
+                        subtitle = "Muhakeme " + com.openminis.app.agent.team.ModelInventory
+                            .expectedFor(com.openminis.app.agent.team.TeamPresets.Tier.REASONING) +
+                            " · Dengeli " + com.openminis.app.agent.team.ModelInventory
+                            .expectedFor(com.openminis.app.agent.team.TeamPresets.Tier.BALANCED) +
+                            " · Hızlı " + com.openminis.app.agent.team.ModelInventory
+                            .expectedFor(com.openminis.app.agent.team.TeamPresets.Tier.FAST),
+                        showDivider = true,
+                    )
                     groups.forEachIndexed { i, g ->
                         SettingsRow(
                             title = "${g.providerLabel} · ${g.readyCount}/${g.total} hazır",
                             subtitle = g.rows.take(3)
                                 .joinToString(" · ") { "${it.modelId} (${it.usability.label})" } +
                                 if (g.rows.size > 3) " …" else "",
+                            // [2026-12-13] Rol için beklenen süre — ölçülmüş
+                            // katsayıyla (ContextBudget). Aynı görevde modeller
+                            // arasında 63 kat fark ölçüldü; süre gizlenirse
+                            // kullanıcı neden beklediğini bilmiyor.
                             showDivider = i < groups.lastIndex,
                         )
                     }
@@ -395,6 +426,7 @@ private fun install(
 
     val built = when (t.source) {
         ReadySource.Anayasa -> AnayasaOrg.build(t.key)
+        ReadySource.Finans -> com.openminis.app.agent.team.FinansOrg.build(t.key)
         ReadySource.Template -> TeamTemplateCatalog.createTeam(t.key)
     } ?: return run {
         val bos = TeamStore.create(context, t.title)
@@ -424,7 +456,7 @@ private fun install(
     return kayit to warnings
 }
 
-private enum class ReadySource { Anayasa, Template }
+private enum class ReadySource { Anayasa, Finans, Template }
 
 private data class ReadyTemplate(
     val id: String,

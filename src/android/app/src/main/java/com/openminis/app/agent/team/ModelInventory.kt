@@ -76,6 +76,27 @@ object ModelInventory {
         val note: String,
     )
 
+    /**
+     * [2026-12-13] **Rol için beklenen süre.**
+     *
+     * Ölçüm: aynı gerçek görevde modeller arasında **63 kat** fark var
+     * (gemini-3.5-flash-lite 1.1 s ↔ qwen3.8-flash-next 69.6 s). Bu yüzden
+     * "hangi model" sorusu bir hız sorusudur ve süre tahmini **kullanıcıya
+     * görünmeli** — aksi hâlde yavaş modeli seçip "neden 70 s bekledim"
+     * diye sorulur.
+     *
+     * Hesap `ContextBudget`'ta (ölçülmüş katsayılar); burada yalnız sunum.
+     */
+    fun expectedFor(tier: TeamPresets.Tier, inputTokens: Int = 8_000): String {
+        // Rol kademesi çıktı uzunluğunu belirler: muhakeme uzun yazar.
+        val cikti = when (tier) {
+            TeamPresets.Tier.REASONING -> 800
+            TeamPresets.Tier.BALANCED -> 400
+            TeamPresets.Tier.FAST -> 200
+        }
+        return com.openminis.app.agent.ContextBudget.describe(inputTokens, cikti)
+    }
+
     data class Group(
         val providerInstanceId: String,
         val providerLabel: String,

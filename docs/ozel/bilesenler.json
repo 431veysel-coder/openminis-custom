@@ -113,6 +113,14 @@
    "yorum": 308,
    "yorum_taban": 308
   },
+  "src/android/app/src/main/java/com/openminis/app/agent/team/FinansOrg.kt": {
+   "katman": "davranış",
+   "sahip": "",
+   "satir": 435,
+   "sorumluluk": "**FISE — Finansal İstihbarat ve Sinyal Ekibi.** Kullanıcının belgesi (`docs/ozel/fise.md`, v3.0.0) koda çevrildi:",
+   "yorum": 79,
+   "yorum_taban": 79
+  },
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamLoop.kt": {
    "katman": "davranış",
    "sahip": "",
@@ -1804,9 +1812,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 435,
+   "satir": 467,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 67,
+   "yorum": 75,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {

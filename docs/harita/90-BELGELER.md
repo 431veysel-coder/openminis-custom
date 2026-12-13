@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 206 dosya
+# Belgeler — 208 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -140,6 +140,7 @@
 | `docs/ozel/ayristirma/g194.md` | g194.md |  |
 | `docs/ozel/ayristirma/g195.md` | g195.md |  |
 | `docs/ozel/ayristirma/g196.md` | g196.md |  |
+| `docs/ozel/bolum-plani.md` | Uygulama geneli bölüm planı (2026-12-13) | Bir bölüm "bitti" sayılmaz, şu dördü tamamlanmadan: |
 | `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez | Yani bugün kullanılan yeteneklerin **büyük çoğunluğu** APK'da değil. Buna |
 | `docs/ozel/ekip-gorevleri.md` | Ekip görevleri — 24 post, ayrı bölüm (2026-12-13) | Her bölüm o postun **kendi araç setiyle** yapılabilir ve sonucu **denetlenebilir** |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
@@ -193,6 +194,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.208.md` | v1.15-ozel.208.md | Önceki sürümde alt ajan "süre doldu" diye durunca yapılacak bir şey yoktu: |
 | `docs/ozel/yayin-notu/v1.15-ozel.209.md` | v1.15-ozel.209.md | Bir özellik şu yerlere ihtiyaç duyabilir: **kod**, **ekran**, **test**, **denetim**, |
 | `docs/ozel/yayin-notu/v1.15-ozel.210.md` | v1.15-ozel.210.md | gerçek model katalogları taranabiliyor.** |
+| `docs/ozel/yayin-notu/v1.15-ozel.211.md` | v1.15-ozel.211.md | Sohbetin altındaki alt ajan şeridinde artık şu satır var: *"yetişir · 1:20/10:00 · |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

@@ -91,6 +91,30 @@ internal fun ChatSubAgentBar(
                 text = buildString {
                     append("Alt ajan ${children.size}")
                     append(" · ")
+                    // [2026-12-13] Uygulama geneli süre çizelgesi: verilen bütçe,
+                    // geçen süre, alınan ek süre ve "yetişir/riskli/süre doldu"
+                    // bandı tek satırda. Kullanıcı "görev bitti mi, ne kadar
+                    // kaldı" sorusunun cevabını buradan okur.
+                    append(
+                        com.openminis.app.agent.TaskTimeline.Snapshot(
+                            budgetMs = first.budgetMinutes * 60_000L,
+                            extendedMs = 0L,
+                            elapsedMs = first.elapsedMs ?: 0L,
+                            owner = "",
+                            modelId = null,
+                            role = "",
+                            finished = first.state == AgentJobState.DONE,
+                            failed = first.state == AgentJobState.FAILED ||
+                                first.state == AgentJobState.TIMEOUT,
+                        ).outlook.label,
+                    )
+                    append(" · ")
+                    append(com.openminis.app.agent.TaskTimeline.clock(first.elapsedMs ?: 0L))
+                    if (first.budgetMinutes > 0) {
+                        append("/")
+                        append(com.openminis.app.agent.TaskTimeline.clock(first.budgetMinutes * 60_000L))
+                    }
+                    append(" · ")
                     append(stateLabel(first.state))
                     append(" · ")
                     append((first.title.ifBlank { first.label ?: "görev" }).take(42))
