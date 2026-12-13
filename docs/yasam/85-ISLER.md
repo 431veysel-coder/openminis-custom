@@ -28,7 +28,10 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.209` → **7 commit** dalda.
+Son etiket `v1.15-ozel.209` → **10 commit** dalda.
+- ee63d529 feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215
+- 5b51f289 fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi)
+- 8fa26e3c fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi
 - 5204e87f feat(ekip): planlayici + genel yonetici + bekci (v214)
 - 3984b256 fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu
 - 2ba0c010 feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)

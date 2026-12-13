@@ -2,13 +2,13 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 398 commit.
+Son **60 gün**, 401 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 184 | %46 |
-| `fix` — Düzeltme | 151 | %38 |
-| `test` — Test | 6 | %2 |
+| `feat` — Yeni özellik | 185 | %46 |
+| `fix` — Düzeltme | 153 | %38 |
+| `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
 | `chore` — Bakım | 17 | %4 |
@@ -33,6 +33,9 @@ Son **60 gün**, 398 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
+| `5b51f289` | 2026-12-14 | fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi) |
+| `8fa26e3c` | 2026-12-14 | fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi |
 | `5204e87f` | 2026-12-14 | feat(ekip): planlayici + genel yonetici + bekci (v214) |
 | `3984b256` | 2026-12-14 | fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu |
 | `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
@@ -50,6 +53,3 @@ Son **60 gün**, 398 commit.
 | `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |
 | `118abc4a` | 2026-12-12 | feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post |
 | `e91f3053` | 2026-12-12 | fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi |
-| `78142d47` | 2026-12-12 | feat(ekip): Team 2.0 sablon katalogu — roller cevrilmis, kadro cihaza uygun |
-| `31141a13` | 2026-12-12 | fix(ci): yayin adimi artefakti olcsun, kosu kimligini degil |
-| `10bce05b` | 2026-12-11 | perf(p24): estimateTokens onbellegi (%99,8 olculdu) + native karar kurali |

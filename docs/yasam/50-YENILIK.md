@@ -2,14 +2,14 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.214`
+Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.215`
 
-**7 commit** yayınlanmadı.
+**10 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 4 |
-| `fix` | 3 |
+| `feat` | 5 |
+| `fix` | 5 |
 
 ## Dosya alanına göre
 
@@ -17,10 +17,13 @@ Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.214`
 |---|---|
 | — | .../openminis/app/data/ProviderKeyMirrorTest.kt    /  61 +++ |
 | — | .../openminis/app/data/memory/MemoryLayersTest.kt  / 149 +++++++ |
-| — | 70 files changed, 4855 insertions(+), 123 deletions(-) |
+| — | 83 files changed, 6004 insertions(+), 139 deletions(-) |
 
 ## Başlıklar
 
+- feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215
+- fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi)
+- fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi
 - feat(ekip): planlayici + genel yonetici + bekci (v214)
 - fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu
 - feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)
