@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.209` → **6 commit** dalda.
+Son etiket `v1.15-ozel.209` → **7 commit** dalda.
+- 5204e87f feat(ekip): planlayici + genel yonetici + bekci (v214)
 - 3984b256 fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu
 - 2ba0c010 feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)
 - 74eba431 fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212)

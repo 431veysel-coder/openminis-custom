@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 397 commit.
+Son **60 gün**, 398 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 183 | %46 |
+| `feat` — Yeni özellik | 184 | %46 |
 | `fix` — Düzeltme | 151 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 397 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `5204e87f` | 2026-12-14 | feat(ekip): planlayici + genel yonetici + bekci (v214) |
 | `3984b256` | 2026-12-14 | fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu |
 | `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
 | `74eba431` | 2026-12-13 | fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212) |
@@ -52,4 +53,3 @@ Son **60 gün**, 397 commit.
 | `78142d47` | 2026-12-12 | feat(ekip): Team 2.0 sablon katalogu — roller cevrilmis, kadro cihaza uygun |
 | `31141a13` | 2026-12-12 | fix(ci): yayin adimi artefakti olcsun, kosu kimligini degil |
 | `10bce05b` | 2026-12-11 | perf(p24): estimateTokens onbellegi (%99,8 olculdu) + native karar kurali |
-| `ddae4b0f` | 2026-12-11 | chore: surum .204 — yayinlanmis versionCode yeniden kullanilamaz |

@@ -2,14 +2,14 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.213`
+Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.214`
 
-**6 commit** yayınlanmadı.
+**7 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
+| `feat` | 4 |
 | `fix` | 3 |
-| `feat` | 3 |
 
 ## Dosya alanına göre
 
@@ -17,10 +17,11 @@ Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.213`
 |---|---|
 | — | .../openminis/app/data/ProviderKeyMirrorTest.kt    /  61 +++ |
 | — | .../openminis/app/data/memory/MemoryLayersTest.kt  / 149 +++++++ |
-| — | 64 files changed, 3968 insertions(+), 122 deletions(-) |
+| — | 70 files changed, 4855 insertions(+), 123 deletions(-) |
 
 ## Başlıklar
 
+- feat(ekip): planlayici + genel yonetici + bekci (v214)
 - fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu
 - feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)
 - fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212)
