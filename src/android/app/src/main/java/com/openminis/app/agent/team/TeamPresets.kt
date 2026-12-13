@@ -208,7 +208,9 @@ object TeamPresets {
         // Bu tablo ölçümle yazılır: yeni model eklenince bir satır eklenir.
         // Satır yoksa eski heuristiğe düşer (davranış bozulmaz, sadece iyileşmez).
         val id = modelId.lowercase()
-        AILA_KADEME.entries.firstOrNull { (parca, _) -> parca in id }?.let { return it.value }
+        // `List`'te `.entries` YOKTUR (o `Map` özelliği). İlk sürümde yazdım,
+        // CI yakaladı: "Unresolved reference 'entries'". Doğrusu doğrudan demo.
+        AILA_KADEME.firstOrNull { (parca, _) -> parca in id }?.let { return it.second }
 
         val strong = listOf("opus", "-pro", "gpt-5", "o3", "o4", "-max", "ultra", "r1", "reason")
         val fast = listOf("mini", "lite", "nano", "turbo", "small", "haiku", "-air")

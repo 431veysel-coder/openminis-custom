@@ -133,7 +133,8 @@ object ProviderKeyMirror {
         val satir = env.entries.value.firstOrNull {
             it.key.equals(ad, ignoreCase = true) && it.note == isaret
         } ?: return
-        runCatching { env.remove(satir.id) }
+        // `remove` depolar katmanında; public API `delete(id)`.
+        runCatching { env.delete(satir.id) }
             .onFailure { AppLogger.warning(TAG, "$ad silinemedi: ${it.message}") }
     }
 
