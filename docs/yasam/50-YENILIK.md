@@ -2,22 +2,23 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.207` · çalışma ağacı: `1.15-ozel.207`
+Son etiket: `v1.15-ozel.207` · çalışma ağacı: `1.15-ozel.208`
 
-**1 commit** yayınlanmadı.
+**2 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 1 |
+| `feat` | 2 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | docs/ozel/bilesenler.json                          /  8 +++ |
-| — | .../com/openminis/app/ui/team/ReadyTeamsScreen.kt  / 71 ++++++++++++++++++++++ |
-| — | 2 files changed, 79 insertions(+) |
+| — | .../com/openminis/app/ui/team/ReadyTeamsScreen.kt  /  80 +++++++++++++ |
+| — | .../com/openminis/app/agent/jobs/JobExtendTest.kt  /  78 ++++++++++++ |
+| — | 27 files changed, 448 insertions(+), 127 deletions(-) |
 
 ## Başlıklar
 
+- feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208
 - feat(ekip): model envanterinde 'yokla' dugmesi

@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.207` → **1 commit** dalda.
+Son etiket `v1.15-ozel.207` → **2 commit** dalda.
+- 8d87106e feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208
 - d883c56a feat(ekip): model envanterinde 'yokla' dugmesi
