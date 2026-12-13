@@ -62,7 +62,7 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 | Paket | Onu import eden satır |
 |---|---|
 | `data` | 771 |
-| `logging` | 200 |
+| `logging` | 201 |
 | `agent` | 151 |
 | `provider` | 77 |
 | `sandbox` | 69 |

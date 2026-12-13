@@ -72,8 +72,11 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/YOL-HARITASI.md` | YOL HARİTASI — Minis X |
 | `docs/ozel/YONLENDIRME-VE-PAKETLEME.md` | Yönlendirme ve Paketleme Kuralı — ayrıntılı |
 | `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez |
+| `docs/ozel/ekip-gorevleri.md` | Ekip görevleri — 24 post, ayrı bölüm (2026-12-13) |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi |
+| `docs/ozel/katalog-tarama.md` | Sağlayıcı katalog taraması |
+| `docs/ozel/model-secimi.md` | Model seçimi — ölçülmüş döküm (2026-12-13) |
 | `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil |
 | `docs/ozel/uygulama-anayasasi.md` | Uygulama Anayasası (ekip anayasası) |

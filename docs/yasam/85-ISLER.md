@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.208` → **1 commit** dalda.
-- 6f8a236a feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209
+Son etiket `v1.15-ozel.209` → **1 commit** dalda.
+- 7551527a feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210)

@@ -14,9 +14,9 @@
 | Paket | Dosya | Satır | Pay |
 |---|---|---|---|
 | `ui` | 357 | 161116 | %45.9 |
-| `agent` | 128 | 27715 | %7.9 |
+| `agent` | 128 | 27765 | %7.9 |
 | `sandbox` | 74 | 26411 | %7.5 |
-| `data` | 106 | 25991 | %7.4 |
+| `data` | 107 | 26149 | %7.5 |
 | `provider` | 51 | 17271 | %4.9 |
 | `speech` | 42 | 11106 | %3.2 |
 | `config` | 28 | 8707 | %2.5 |
@@ -35,7 +35,7 @@
 | `policy` | 10 | 1954 | %0.6 |
 | `crash` | 6 | 1713 | %0.5 |
 | `share` | 7 | 1593 | %0.5 |
-| `mcp` | 7 | 1579 | %0.5 |
+| `mcp` | 7 | 1579 | %0.4 |
 | `webapp` | 5 | 1316 | %0.4 |
 | `screen` | 6 | 1063 | %0.3 |
 | `accessibility` | 4 | 897 | %0.3 |
@@ -77,7 +77,7 @@ Kural: **yukarıdan aşağı** bağımlılık. Aşağı katman yukarıyı import
 
 | Kaynak | Hedef | Yön |
 |---|---|---|
-| `data` | `logging` | **geri** (17) |
+| `data` | `logging` | **geri** (18) |
 
 ## Bir mesajın yolu
 
