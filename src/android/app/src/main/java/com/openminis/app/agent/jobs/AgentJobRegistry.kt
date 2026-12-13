@@ -752,6 +752,21 @@ object AgentJobRegistry {
     fun missedSteersFor(jobId: String): List<String> = missedSteers[jobId].orEmpty().toList()
 
     /** Close a job. Idempotent; emits exactly one [AgentJobCompletion]. */
+    /**
+     * [2026-12-13] **Kapanış gözlemcisi — uygulamanın tek bitiş noktası.**
+     *
+     * Neden burada: `finish()` her işin geçtiği tek kapı (sohbet, alt ajan,
+     * ekip, zamanlanmış — hepsi). Üretimde kimsenin çağırmadığı çekirdekler
+     * (`TaskTimeline.completionSignal`, `MemberScore.entryFor`) buraya
+     * bağlanınca dört yüzeyde birden çalışır; her yüzeye ayrı çağrı yazmak
+     * aynı olgunun dört tanımı olurdu.
+     *
+     * Gözlemci **hataya dayanıklı** çağrılır: kapanışı hiçbir zaman bozamaz.
+     * `null` = gözlemci yok (testler, erken açılış) — davranış eskisi gibi.
+     */
+    @Volatile
+    var closer: ((AgentJob) -> Unit)? = null
+
     fun finish(jobId: String, state: AgentJobState, result: String?) {
         val cur = _jobs.value[jobId] ?: return
         if (!cur.isActive) return
@@ -770,6 +785,10 @@ object AgentJobRegistry {
             recordMissedSteers(jobId, runCatching { drain() }.getOrDefault(emptyList()))
         }
         AppLogger.info(TAG, "FINISH ${job.logLabel} elapsed=${(job.elapsedMs ?: 0) / 1000}s result=${result?.length ?: 0}ch")
+        // [2026-12-13] Kapanış gözlemcisi: karne + bitiş tetiklemesi. Sıra
+        // önemli — ebeveyn callback'inden (runThen) ÖNCE çağrılır ki lider
+        // raporu "sonuç geldi" anında hazır olsun.
+        closer?.let { c -> runCatching { c(_jobs.value[jobId] ?: job) } }
         completionHooks.remove(jobId)?.let { hook -> runCatching { hook(_jobs.value[jobId] ?: job) } }
         // Every terminal state reports back — a parent that delegated in the
         // background must learn about a cancel / timeout / failure just as it

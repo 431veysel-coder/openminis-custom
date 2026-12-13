@@ -66,8 +66,41 @@ object FsSpace {
     /** Root directory name under `filesDir` for chat session spaces. */
     const val SESSIONS_ROOT = "minis-sessions"
 
+    /**
+     * [2026-12-13] **Profil ve grup alanları.**
+     *
+     * Neden burada: kullanıcı "her profilin kendi hafızası, kendi dosyaları
+     * olsun; sohbetleri gruplara ayıralım" dedi. `MemoryLayers` bu iki katmanı
+     * `profile:<id>` / `group:<id>` anahtarıyla adlandırıyor. Bu dosya anahtarı
+     * dizin adına çeviriyor ve kendi yorumuyla uyarıyor: *"`:` dizin adında
+     * yasak — kabuk alıntılamasında ve `minis://` URL'lerinde düşmanca."*
+     * Öneki tanımasaydık `profile:abc` diye bir dizin açılırdı.
+     */
+    const val PROFILE_PREFIX = "profile:"
+    const val GROUP_PREFIX = "group:"
+
+    /** Profil ve grup alanları bu kök altında yaşar. */
+    const val PROFILES_ROOT = "minis-profiles"
+    const val GROUPS_ROOT = "minis-groups"
+
+    /** Bir alan anahtarının türü — tek yerden söylenir. */
+    fun kindOf(key: String): String = when {
+        key.startsWith(PROJECT_PREFIX) -> "project"
+        key.startsWith(PROFILE_PREFIX) -> "profile"
+        key.startsWith(GROUP_PREFIX) -> "group"
+        else -> "session"
+    }
+
+    /** Profil/grup anahtarı üretir; boş kimlik `null`. */
+    fun profileKey(id: String?): String? = id?.takeIf { it.isNotBlank() }?.let { PROFILE_PREFIX + it }
+    fun groupKey(id: String?): String? = id?.takeIf { it.isNotBlank() }?.let { GROUP_PREFIX + it }
+
     /** True when [key] names a project space rather than a chat session. */
     fun isProject(key: String): Boolean = key.startsWith(PROJECT_PREFIX)
+
+    /** Profil/grup anahtarı mı — bunlar proje gibi kendi köklerinde yaşar. */
+    fun isProfile(key: String): Boolean = key.startsWith(PROFILE_PREFIX)
+    fun isGroup(key: String): Boolean = key.startsWith(GROUP_PREFIX)
 
     /**
      * Translate a project (folder) id into a space key.
@@ -101,7 +134,12 @@ object FsSpace {
      * quoting and in `minis://` URLs).
      */
     fun dirName(key: String): String {
-        val raw = if (isProject(key)) key.removePrefix(PROJECT_PREFIX) else key
+        val raw = when (kindOf(key)) {
+            "project" -> key.removePrefix(PROJECT_PREFIX)
+            "profile" -> key.removePrefix(PROFILE_PREFIX)
+            "group" -> key.removePrefix(GROUP_PREFIX)
+            else -> key
+        }
         // Defence in depth: a malicious/typo'd id must not escape the root.
         require(raw.isNotEmpty()) { "empty space key" }
         require('/' !in raw && '\\' !in raw && raw != "." && raw != "..") {
@@ -112,7 +150,12 @@ object FsSpace {
 
     /** Host root of [key]'s space, without any subdirectory. */
     fun baseDir(filesDir: File, key: String): File {
-        val root = if (isProject(key)) SPACES_ROOT else SESSIONS_ROOT
+        val root = when (kindOf(key)) {
+            "project" -> SPACES_ROOT
+            "profile" -> PROFILES_ROOT
+            "group" -> GROUPS_ROOT
+            else -> SESSIONS_ROOT
+        }
         return File(filesDir, "$root/${dirName(key)}")
     }
 
@@ -125,7 +168,7 @@ object FsSpace {
      * storage screen and the orphan reporters, which must not silently skip a
      * root that is new in this build.
      */
-    fun roots(): List<String> = listOf(SESSIONS_ROOT, SPACES_ROOT)
+    fun roots(): List<String> = listOf(SESSIONS_ROOT, SPACES_ROOT, PROFILES_ROOT, GROUPS_ROOT)
 
     /** Human-readable label for logs and tool output ("proje" vs "sohbet"). */
     fun label(key: String): String =

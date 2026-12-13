@@ -800,8 +800,28 @@ class CouncilLoop(
          * bitmeyen iş "daha çok pencere" sorunu değil **kapsam** sorunudur.
          */
         const val MAX_CHAIR_HANDOFFS = 3
+        /**
+         * [2026-12-13] **Ölçülmüş bütçeyle sınırlanır.** Ölçüm: çıktı jetonu
+         * girdiden ~250× pahalı (120 ms vs 0.45 ms). Sabit 6000 jeton isteği
+         * ~12 dakika sürebilir; 10 dakikalık koşu bütçesinde cevap gelmeden
+         * süre dolar. `ContextBudget.outputTokenCap` bunu bütçeye göre kısar.
+         * Sabitler yalnız **tavan** olarak kalıyor.
+         */
         const val CHAIR_MAX_TOKENS = 3000
         const val SYNTHESIS_MAX_TOKENS = 6000
+
+        /**
+         * Bütçeye göre gerçek çıktı sınırı. Sarmalama payı `WorkerSpec`'ten
+         * gelir — ayrı bir oran yazmak ikinci tanım olurdu.
+         */
+        fun synthesisTokensFor(budgetMs: Int, inputTokens: Int): Int {
+            val hesap = com.openminis.app.agent.ContextBudget.outputTokenCap(
+                budgetMs = budgetMs,
+                inputTokens = inputTokens,
+                reserveFraction = com.openminis.app.agent.team.WorkerSpec.WRAPUP_FRACTION,
+            )
+            return if (hesap <= 0) SYNTHESIS_MAX_TOKENS else minOf(SYNTHESIS_MAX_TOKENS, hesap)
+        }
         const val MAX_EVIDENCE = 120
     }
 }

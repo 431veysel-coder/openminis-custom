@@ -168,18 +168,14 @@ fun ReadyTeamsScreen(
             // yazıldı ama hiçbir ekran okumuyordu (`olu-cekirdek` kapısı bunu
             // yakaladı: "üreten var, kullanan yok"). Kaynak: mevcut ekiplerin
             // üyeleri + `MemberScore` defteri.
-            val karneler = remember(teamsSnapshot) {
-                val uyeler = teamsSnapshot.flatMap { t -> t.members.map { it.name } }.distinct()
-                MemberScore.byMember(
-                    uyeler.map { ad ->
-                        MemberScore.Entry(
-                            member = ad,
-                            task = "(henüz iş yok)",
-                            outcome = com.openminis.app.agent.jobs.AgentJobState.PENDING,
-                            delta = 0,
-                        )
-                    },
-                )
+            // [2026-12-13] **Gerçek karne.** Önceki sürüm üyeler için
+            // `PENDING`/0 satır UYDURUYORDU: ekran dolu görünüyor, hiçbir iş
+            // ölçülmemiş oluyordu. Artık satırlar `JobCloseObserver`'ın diskte
+            // tuttuğu bitiş kayıtlarından geliyor (jsonl). Hiç iş yoksa ekran
+            // bunu açıkça söyler.
+            val karneler = remember(teamsSnapshot, generation) {
+                val gecmis = com.openminis.app.agent.JobCloseObserver.read(context)
+                MemberScore.byMember(gecmis)
             }
             SettingsSection(
                 header = "Üye karnesi",
@@ -188,8 +184,8 @@ fun ReadyTeamsScreen(
             ) {
                 if (karneler.isEmpty()) {
                     SettingsRow(
-                        title = "Henüz üye yok",
-                        subtitle = "Bir ekip kur, karne işler bitince dolar",
+                        title = "Henüz ölçülmüş iş yok",
+                        subtitle = "Karne, biten işlerden dolar: +1 başarı, −1 hata/süre aşımı, iptal 0",
                         showDivider = false,
                     )
                 } else {

@@ -774,6 +774,9 @@ class MinisApp : Application(), ImageLoaderFactory {
         com.openminis.app.data.EnvVarRedactor.envVarRepository = envVarRepository
         // [2026-12-13] Sağlayıcı anahtarı → `MINIS_P_<ETIKET>_KEY` aynası.
         com.openminis.app.data.ProviderKeyMirror.env = envVarRepository
+        // [2026-12-13] Her iş kapanışında karne satırı + bitiş tetiklemesi.
+        // Üretimde kimsenin çağırmadığı iki çekirdek burayla canlanır.
+        com.openminis.app.agent.JobCloseObserver.install(this)
 
         // Start network monitoring — mirrors iOS NetworkMonitor.shared.start().
         // The monitor writes /etc/resolv.conf immediately and on every

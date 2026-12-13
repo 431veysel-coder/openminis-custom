@@ -95,6 +95,48 @@ class MemoryScopeResolver(
         FsSpace.projectKey(folderId)?.let { cache.remove(it) }
     }
 
+    /**
+     * [2026-12-13] **Katman zinciri — kararı [MemoryLayers] verir.**
+     *
+     * Okuma sırası genel → özel. Var olmayan katman atlanır (boş dizin
+     * açılmaz); bellek kapalıysa zincir boştur.
+     */
+    fun chain(scope: MemoryLayers.Scope): List<Pair<MemoryLayers.Layer, MemoryRepository>> {
+        val out = ArrayList<Pair<MemoryLayers.Layer, MemoryRepository>>()
+        scope.readChain.forEach { l ->
+            val repo = when (l) {
+                MemoryLayers.Layer.PROFILE -> layerRepo(scope.profileId, "profile")
+                MemoryLayers.Layer.GROUP -> layerRepo(scope.groupId, "group")
+                MemoryLayers.Layer.PROJECT -> project(scope.projectId, null, true)
+                MemoryLayers.Layer.SESSION -> layerRepo(scope.sessionId, "session")
+            }
+            if (repo != null) out.add(l to repo)
+        }
+        return out
+    }
+
+    /**
+     * Yazma hedefi — [MemoryLayers.Scope.writeLayer] ne derse o.
+     *
+     * Aynı dizin mantığı, aynı önbellek: grup ve profil de proje gibi sıradan
+     * bir [MemoryRepository]. Yeni sınıf yok.
+     */
+    fun writeRepo(scope: MemoryLayers.Scope): MemoryRepository? =
+        scope.writeLayer?.let { l ->
+            chain(scope).firstOrNull { it.first == l }?.second
+        }
+
+    /** Profil / grup / oturum katmanının diski; `null` kimlik yoksa `null`. */
+    private fun layerRepo(id: String?, kind: String): MemoryRepository? {
+        if (id.isNullOrBlank()) return null
+        val key = when (kind) {
+            "profile" -> MemoryLayers.spaceKey(MemoryLayers.Layer.PROFILE, id)
+            "group" -> MemoryLayers.spaceKey(MemoryLayers.Layer.GROUP, id)
+            else -> id
+        }
+        return cache.getOrPut(key) { MemoryRepository(memoryDirFor(key)) }
+    }
+
     /** Test/debug: how many project repositories are live. */
     internal fun cachedCount(): Int = cache.size
 }
