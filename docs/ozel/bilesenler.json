@@ -1801,6 +1801,14 @@
    "yorum": 313,
    "yorum_taban": 313
   },
+  "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
+   "katman": "ekran",
+   "sahip": "",
+   "satir": 426,
+   "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
+   "yorum": 62,
+   "yorum_taban": 62
+  },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {
    "katman": "ekran",
    "sahip": "",

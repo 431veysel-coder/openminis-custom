@@ -82,6 +82,12 @@ fun ReadyTeamsScreen(
     var health by remember { mutableStateOf(emptyMap<String, ModelHealthProbe.Record>()) }
     // Ekipler: karne bölümü üye adlarını buradan okur.
     var teamsSnapshot by remember { mutableStateOf<List<com.openminis.app.data.team.Team>>(emptyList()) }
+    // [2026-12-13] Yoklama durumu: liste "kaç model var" der, yoklama "kaçı
+    // gerçekten cevap veriyor" der. İkincisi olmadan "hazır" yalnız bir umut.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var probing by remember { mutableStateOf(false) }
+    var probeDone by remember { mutableStateOf(0) }
+    var probeTotal by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             health = ModelHealthProbe.load(context)
@@ -197,6 +203,71 @@ fun ReadyTeamsScreen(
                         )
                     }
                 }
+            }
+
+            // [2026-12-13] Yoklama düğmesi. `ModelHealthScreen` aynı işi tam
+            // olarak yapıyor; buradaki fark YER: ekip kurmadan önce "hangi
+            // model gerçekten cevap veriyor" sorusu bu ekranda sorulur. Ayrı
+            // ekrana göndermek, kullanıcıyı kurulum akışından koparırdı.
+            SettingsSection(
+                header = "Yoklama",
+                footer = when {
+                    probing -> "Yoklanıyor… $probeDone/$probeTotal"
+                    probeTotal > 0 && probeDone == probeTotal -> "Bitti: $probeTotal model yoklandı"
+                    else -> "Ekip kurmadan önce modellerin gerçekten cevap verdiğini ölç. " +
+                        "Katalogda olmayan model token harcamadan 'yok' sayılır."
+                },
+            ) {
+                SettingsRow(
+                    title = if (probing) "Yoklanıyor…" else "Modelleri şimdi yokla",
+                    subtitle = if (probing) "$probeDone/$probeTotal"
+                    else "Her modele tek küçük istek atılır",
+                    showDivider = false,
+                    onClick = {
+                        if (probing) return@SettingsRow
+                        probing = true
+                        probeDone = 0
+                        // Toplam, ağ işine girmeden ANA iş parçacığında hesaplanır:
+                        // Compose durumu arka plandan yazılmaz.
+                        val isler0 = config.instances.filter { it.isEnabled }.mapNotNull { inst ->
+                            val list = config.modelEntries.filter { it.providerInstanceId == inst.id }
+                            if (list.isEmpty()) null else inst to list
+                        }
+                        probeTotal = isler0.sumOf { it.second.size }
+                        val sayac = java.util.concurrent.atomic.AtomicInteger(0)
+                        scope.launch {
+                            // Ağ + disk IO kendi bağlamında; Compose durumu
+                            // (health/probeDone) ana iş parçacığında yazılır.
+                            val sonuc = withContext(Dispatchers.IO) {
+                                val isler = isler0
+                                var birikim = com.openminis.app.provider.ModelHealthProbe.load(context).toMutableMap()
+                                isler.forEach { (inst, list) ->
+                                    val listed = com.openminis.app.provider.ModelHealthProbe.listedModelIds(
+                                        baseURL = inst.effectiveBaseURL,
+                                        apiKey = providerRepository.loadApiKey(inst.id),
+                                    )
+                                    val taze = com.openminis.app.provider.ModelHealthProbe.probeEntries(
+                                        ctx = context,
+                                        baseURL = inst.effectiveBaseURL,
+                                        apiKey = providerRepository.loadApiKey(inst.id),
+                                        entries = list.map { it.id to it.modelId },
+                                        catalogueIds = listed,
+                                        // Arka plandan Compose durumu yazılmaz:
+                                        // sayaç atomik tutulur, ana iş parçacığı okur.
+                                        onProgress = { d, _ -> sayac.set(d) },
+                                    )
+                                    taze.forEach { birikim[it.entryId] = it }
+                                }
+                                // `save` özel; `merge` hem birleştirir hem kaydeder.
+                                com.openminis.app.provider.ModelHealthProbe
+                                    .merge(context, birikim.values.toList())
+                            }
+                            probeDone = sayac.get()
+                            health = sonuc
+                            probing = false
+                        }
+                    },
+                )
             }
 
             SettingsSection(
