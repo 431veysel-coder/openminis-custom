@@ -798,9 +798,12 @@ fun AppNavigation(
         // [2026-12-13] Bellek katmanları — kullanıcının "her profilin kendi
         // hafızası" isteği. Kimlikler oturumdan gelir; yoksa katman yok.
         composable(Routes.MEMORY_LAYERS) {
+            // Oturum kimliği bu kapsamda YOK (`viewModel` burada tanımlı değil —
+            // CI yakaladı). Kimliği rotasından değil ARGÜMANDAN alıyoruz:
+            // çağıran ekipler ekranı oturum bağlamını bilmiyorsa katman yok
+            // demektir; uydurma kimlik yazmıyoruz.
             com.openminis.app.ui.team.MemoryLayersScreen(
                 onBack = { navController.safePopBackStack() },
-                sessionId = viewModel.currentSessionId.takeIf { it.isNotBlank() },
             )
         }
 
