@@ -259,7 +259,7 @@ fun ReadyTeamsScreen(
                                         ctx = context,
                                         baseURL = inst.effectiveBaseURL,
                                         apiKey = apiKeyOf(inst.id),
-                                        entries = list.map { it.id to it.modelId },
+                                        entries = list.map { it.id to it.baseModel.id },
                                         catalogueIds = listed,
                                         // Arka plandan Compose durumu yazılmaz:
                                         // sayaç atomik tutulur, ana iş parçacığı okur.
