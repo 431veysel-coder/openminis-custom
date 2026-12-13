@@ -1812,9 +1812,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 471,
+   "satir": 515,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 82,
+   "yorum": 88,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {

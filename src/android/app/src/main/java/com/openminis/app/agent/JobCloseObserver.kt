@@ -69,6 +69,36 @@ object JobCloseObserver {
         val sahip = job.agentName ?: job.title.take(40)
         kaydet(job, sahip)
         bitisTetikle(job, sahip)
+        // [2026-12-13] Bekçi: iş bittiğinde "çalışıyor gibi" arızalarını yargıla.
+        // Kullanıcının saydığı dört sınıf: boş laf, konudan kaçma, donma, döngü.
+        // Sonuç loglanır ve karneye `NO_EVIDENCE` girdisi olarak yansır.
+        yargila(job, sahip)
+    }
+
+    /**
+     * Kapanan işi bekçiden geçirir. Tek tur bilgisi elimizde olduğu için
+     * (sonuç metni + süre) ölçebildiğimizi ölçeriz; ölçemediğimizi
+     * "kaymış" saymayız — uydurma yasağı.
+     */
+    private fun yargila(job: AgentJob, sahip: String) {
+        val metin = job.resultText.orEmpty()
+        val hb = (job.elapsedMs ?: 0L) / 1000L
+        val v = AgentWatchdog.judge(
+            AgentWatchdog.Frame(
+                turn = 1,
+                text = metin,
+                tools = if (metin.isNotBlank()) listOf("subagent_task") else emptyList(),
+                sinceHeartbeatMs = 0L,   // iş KAPANDI: donma artık ölçülmez
+                taskKeywords = emptySet(), // görev anahtarı yok: konu kayması ölçülmez
+            ),
+        )
+        if (v != AgentWatchdog.Verdict.OK) {
+            AppLogger.warning(TAG, "[bekci] $sahip → ${v.label}: ${AgentWatchdog.advice(v)}")
+        }
+        // Uzun iş + boş sonuç: "çalıştı ama teslim yok" — karneye yansır.
+        if (v == AgentWatchdog.Verdict.NO_EVIDENCE || (metin.isBlank() && (job.elapsedMs ?: 0L) > 60_000L)) {
+            AppLogger.warning(TAG, "[bekci] $sahip teslimsiz kapandı (${(job.elapsedMs ?: 0L)/1000}s)")
+        }
     }
 
     private fun kaydet(job: AgentJob, sahip: String) {

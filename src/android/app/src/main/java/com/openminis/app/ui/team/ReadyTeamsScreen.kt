@@ -145,6 +145,17 @@ fun ReadyTeamsScreen(
                         ),
                     )
                 }
+            // [2026-12-13] **Planlayıcı** — kullanıcının "en büyük eksik" dediği
+            // süreç ekibi: işi böler, ekiplere dağıtır, planı çürütür.
+            add(
+                ReadyTemplate(
+                    id = "planlayici",
+                    title = "Planlayıcı",
+                    subtitle = "${com.openminis.app.agent.team.PlanlayiciOrg.posts.size} aşama: çözümle → böl → eşle → eleştir",
+                    source = ReadySource.Planlayici,
+                    key = "planlayici",
+                ),
+            )
             TeamTemplateCatalog.templates.forEach { t ->
                 add(
                     ReadyTemplate(
@@ -331,6 +342,38 @@ fun ReadyTeamsScreen(
                 )
             }
 
+            // [2026-12-13] Genel Yönetici: ekipleri sıraya koyar, çakışmayı
+            // işaretler. Karar mercii değil — o yüzden bir "ekip" değil, satır.
+            SettingsSection(
+                header = "Genel yönetici",
+                footer = "Ekipleri sıraya koyar ve çakışmayı işaretler; çelişkiyi kendisi " +
+                    "çözmez. Eşzamanlılık ölçülen boş RAM'den hesaplanır.",
+            ) {
+                // Kullanıcı ekipleri listeliyor; sıra gerçekten hesaplanıyor.
+                val durumlar = teamsSnapshot.map { t ->
+                    com.openminis.app.agent.team.GenelYonetici.TeamState(
+                        id = t.id, name = t.name,
+                        pending = t.members.size, running = false,
+                        waitsFor = emptyList(), hasReport = false,
+                    )
+                }
+                val sira = com.openminis.app.agent.team.GenelYonetici.order(durumlar)
+                // Eşzamanlılık: gerçek RAM + profil tavanı. Sabit sayı yok.
+                val anlik = com.openminis.app.power.DeviceResourceSnapshot.read(context)
+                val limitler = com.openminis.app.power.ResourceGovernor.decide(
+                    anlik, com.openminis.app.power.ResourceProfile.BALANCED,
+                )
+                val kap = com.openminis.app.agent.team.GenelYonetici.capacity(
+                    freeRamMb = anlik.freeRamMb,
+                    profileCeiling = limitler.maxAgentCommands,
+                )
+                SettingsRow(
+                    title = "Tüm ekipleri yönet",
+                    subtitle = "Sıra: ${sira.describe()} · eşzamanlı ${kap.maxTeams}",
+                    showDivider = false,
+                )
+            }
+
             SettingsSection(header = "Anayasa grupları") {
                 val anayasa = ready.filter { it.source == ReadySource.Anayasa }
                 anayasa.forEachIndexed { i, t ->
@@ -430,6 +473,7 @@ private fun install(
 
     val built = when (t.source) {
         ReadySource.Anayasa -> AnayasaOrg.build(t.key)
+        ReadySource.Planlayici -> com.openminis.app.agent.team.PlanlayiciOrg.build()
         ReadySource.Finans -> com.openminis.app.agent.team.FinansOrg.build(t.key)
         ReadySource.Template -> TeamTemplateCatalog.createTeam(t.key)
     } ?: return run {
@@ -460,7 +504,7 @@ private fun install(
     return kayit to warnings
 }
 
-private enum class ReadySource { Anayasa, Finans, Template }
+private enum class ReadySource { Anayasa, Finans, Planlayici, Template }
 
 private data class ReadyTemplate(
     val id: String,
