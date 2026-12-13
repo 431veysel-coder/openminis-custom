@@ -4,12 +4,12 @@
 
 Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.215`
 
-**10 commit** yayınlanmadı.
+**11 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
+| `fix` | 6 |
 | `feat` | 5 |
-| `fix` | 5 |
 
 ## Dosya alanına göre
 
@@ -17,10 +17,11 @@ Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.215`
 |---|---|
 | — | .../openminis/app/data/ProviderKeyMirrorTest.kt    /  61 +++ |
 | — | .../openminis/app/data/memory/MemoryLayersTest.kt  / 149 +++++++ |
-| — | 83 files changed, 6004 insertions(+), 139 deletions(-) |
+| — | 83 files changed, 6022 insertions(+), 147 deletions(-) |
 
 ## Başlıklar
 
+- fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi
 - feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215
 - fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi)
 - fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi

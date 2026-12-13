@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 401 commit.
+Son **60 gün**, 402 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 185 | %46 |
-| `fix` — Düzeltme | 153 | %38 |
+| `fix` — Düzeltme | 154 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 401 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |
 | `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
 | `5b51f289` | 2026-12-14 | fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi) |
 | `8fa26e3c` | 2026-12-14 | fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi |
@@ -52,4 +53,3 @@ Son **60 gün**, 401 commit.
 | `750c53cb` | 2026-12-13 | fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu) |
 | `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |
 | `118abc4a` | 2026-12-12 | feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post |
-| `e91f3053` | 2026-12-12 | fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi |

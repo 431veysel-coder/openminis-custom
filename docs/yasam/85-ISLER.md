@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.209` → **10 commit** dalda.
+Son etiket `v1.15-ozel.209` → **11 commit** dalda.
+- 8822343e fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi
 - ee63d529 feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215
 - 5b51f289 fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi)
 - 8fa26e3c fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi
