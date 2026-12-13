@@ -1,0 +1,107 @@
+{
+ "_aciklama": "Her yetenegin yasam yeri. Deger bicimi: [baslik, [izler], [gerekmez-katmanlar]]. 'izler' = o yetenegi kaynakta tanitan dizgiler. Bu dosya ELLE yazilir: yeni yetenek eklerken buraya girmek zorunludur, yoksa hicbir yer onu aramaz.",
+ "yetenekler": {
+  "anayasa": [
+   "Uygulama anayasasi — 24 post, 5 grup",
+   [
+    "AnayasaOrg"
+   ],
+   [],
+   false
+  ],
+  "ekip-kopru": [
+   "Ekip uyesi -> alt ajan koprusu",
+   [
+    "TeamAgentBridge"
+   ],
+   [
+    "ekran"
+   ],
+   false
+  ],
+  "uye-karne": [
+   "Uye karnesi (+1/-1 puan, gorev atama)",
+   [
+    "MemberScore"
+   ],
+   [],
+   false
+  ],
+  "hazir-ekip": [
+   "Hazir ekipler ekrani (sablon sec, model ata, kur)",
+   [
+    "ReadyTeamsScreen",
+    "ReadyTeamsDataTest"
+   ],
+   [],
+   false
+  ],
+  "model-envanter": [
+   "Model envanteri + yoklama",
+   [
+    "ModelInventory",
+    "ModelHealthProbe"
+   ],
+   [],
+   false
+  ],
+  "is-temizleyici": [
+   "Olu is temizleyici (sessiz kalmis RUNNING)",
+   [
+    "JobReaper"
+   ],
+   [
+    "ekran"
+   ],
+   false
+  ],
+  "is-uzatma": [
+   "Suresi dolan isi uzatma",
+   [
+    "JobExtend"
+   ],
+   [],
+   false
+  ],
+  "bagimlilik-kaymasi": [
+   "Bagimlilik surum kaymasi denetimi",
+   [
+    "bagimlilik-kaymasi"
+   ],
+   [
+    "ekran"
+   ],
+   true
+  ],
+  "yetim-kapi": [
+   "Yetim kapi denetimi",
+   [
+    "yetim-kapi"
+   ],
+   [
+    "ekran"
+   ],
+   true
+  ],
+  "sorumluluk": [
+   "Dosya sorumlulugu / yorum kaybi kapisi",
+   [
+    "sorumluluk"
+   ],
+   [
+    "ekran"
+   ],
+   true
+  ],
+  "nerede-yasar": [
+   "Yetenek -> katman haritasi (kod/ekran/test/kapi/belge)",
+   [
+    "nerede-yasar"
+   ],
+   [
+    "ekran"
+   ],
+   true
+  ]
+ }
+}

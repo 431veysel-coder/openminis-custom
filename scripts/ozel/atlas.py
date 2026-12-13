@@ -445,7 +445,11 @@ def main() -> int:
         eski = sorted(p.name for p in OUT.glob("*.md")) if OUT.is_dir() else []
         fark = [ad for ad, metin in beklenen.items()
                 if not (OUT / ad).exists() or (OUT / ad).read_text(encoding="utf-8") != metin]
-        fazla = [ad for ad in eski if ad not in beklenen]
+        # `docs/atlas/` tek üretecin malı değil: `nerede-yasar.py` buraya
+        # 60-NEREDE.md yazar. Sahip olmadığımız sayfayı "artık üretilmiyor"
+        # diye silmek, iki üreteci birbirine düşürür (ölçüldü: 60-NEREDE.md).
+        BASKA_URETEC = {"60-NEREDE.md"}
+        fazla = [ad for ad in eski if ad not in beklenen and ad not in BASKA_URETEC]
         if fark or fazla:
             if not a.quiet:
                 print("atlas: BAYAT — üret: python3 scripts/ozel/atlas.py")

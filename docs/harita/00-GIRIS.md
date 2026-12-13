@@ -45,6 +45,6 @@ python3 scripts/ozel/harita.py --check  # bayat mı?
 | Risk kuralı | 43 (DENY 5 · karta düşen 38) |
 | Özellik anahtarı | 25 (açık 21) |
 | İzin | 27 Android + 2 özel |
-| Test | 7 706 birim (883 dosya) + 124 cihaz |
+| Test | 7 711 birim (884 dosya) + 124 cihaz |
 | Çeviri | en 3443 · tr 3003 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |

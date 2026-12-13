@@ -231,7 +231,7 @@ jobs:
           # denetleyen kapı) de buraya. `derleme-sure`/`pano`/`tip`/`io` yavaş
           # (>25 s); onlar `docs-health` yerine ayrı bir "ağır kapılar" işine
           # taşınacak — burada zaman bütçesini patlatırlardı.
-          action-sha yetim-kapi derleme-sure
+          action-sha yetim-kapi derleme-sure nerede-yasar
           # `io` ve `tip` BİLEREK dışarıda:
           #  · `io` sandbox'a özgü (`/var/minis` yolu CI'da yok) — CI'da "0
           #    sorun" demesi sahte bir yeşil olurdu.

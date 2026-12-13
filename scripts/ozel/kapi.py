@@ -132,6 +132,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # surum (+ / latest / aralik), sabitlenmemis (BOM/katalog). Olcum: 49 beyan,
     # 0 cakisma, 0 dinamik, 7 sabitlenmemis.
     "bagimlilik-kaymasi": ([sys.executable, "scripts/ozel/bagimlilik-kaymasi.py"], True),
+    # [2026-12-13] **"Nerede yaşar"** — her yeteneğin kod/ekran/test/kapı/belge
+    # katmanlarından hangisine sahip olduğu. Kullanıcının sözü: "her şey kodda
+    # olmaz; bazı şeylerin ekrana ihtiyacı var." Ölçülen arıza: `AnayasaOrg`
+    # yazıldı ama ekranda yoktu, `TeamAgentBridge` yazıldı ama çağrılmıyordu.
+    # `--check` eksik katman bulursa kırmızı.
+    "nerede-yasar": ([sys.executable, "scripts/ozel/nerede-yasar.py", "--check"], False),
     # [2026-12-12] Depo kataloğunun #1 tutarsızlığı ("sürüm uyumsuzluğu") ölçüldü
     # ve doğrulandı, ama VERSION dosyasında değil ön kapıda: README `1.15-ozel.7`
     # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay

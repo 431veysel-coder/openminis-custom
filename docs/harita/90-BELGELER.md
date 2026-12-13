@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 199 dosya
+# Belgeler — 202 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -10,6 +10,7 @@
 | `docs/atlas/30-SABLON.md` | Şablon haritası — ekip şablonu → yuva → rol | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
 | `docs/atlas/40-BAGLANTI.md` | Bağlantı haritası — rota ve özellik tüketicisi | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
 | `docs/atlas/50-OZELLIK-FAYDA.md` | Özellik → fayda | <!-- ÜRETİLDİ: scripts/ozel/atlas.py — elle düzenlemeyin. --> |
+| `docs/atlas/60-NEREDE.md` | Nerede yaşar — yetenek → katman haritası | bozulmaması için test, bilinmesi için belge gerekir. Aşağıdaki tablo hangi |
 | `docs/ozel/37094-YAYIN-HATTI-DENETIMI.md` | 37094 — yayın hattı denetimi (push öncesi) | `pipefail` eklemeden önce dosyada 10 `| head` ve 8 `| grep -q` vardı. |
 | `docs/ozel/AYRISTIRMA-EKSENLERI.md` | Ayrıştırma eksenleri — 7 çekirdek + 8 koşullu | `scripts/ozel/ayristirma-denetim.py` — her açık görev için dosya arar, eksenleri |
 | `docs/ozel/BUILD-GECMISI.md` | DERLEME GEÇMİŞİ | `python3 scripts/build_digest.py` ile üretilir. **Elle düzenlemeyin.** |
@@ -146,6 +147,7 @@
 | `docs/ozel/katalog/katalog-repo-v1.md` | 📁 REPO YAPISI VE KURAL KATALOĞU — TEK DOSYA SÜRÜMÜ | Her dosya; **otomatik güncellenir, otomatik takip edilir, otomatik kontrol edilir ve otomatik test edilir.** |
 | `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
 | `docs/ozel/katalog/katalog-triyaj.md` | Katalog Kural Triyajı — 85 kural × Android kod | Kural kimliği toplamı: 75 (KURAL x.y.z) + 10 (C.1–C.10) = 85 ✓ |
+| `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları | Kullanıcının sözü: *"her şey kodda olmaz; bazı şeylerin ekrana ihtiyacı vardır."* |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |
 | `docs/ozel/sozlesmeler/00-CEKIRDEK.md` | 00 · Çekirdek — bütün sözleşmelerin ortak zemini | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
 | `docs/ozel/sozlesmeler/A-Ayar.md` | A · Ayar sözleşmesi | <!-- ÜRETİLDİ: scripts/sozlesme_uret.py — elle düzenlemeyin --> |
@@ -186,6 +188,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.206.md` | v1.15-ozel.206.md | Önceki sürümün yayını başarılı olduğu hâlde "başarısız" göründü. Sebep |
 | `docs/ozel/yayin-notu/v1.15-ozel.207.md` | v1.15-ozel.207.md | Bu sürümde dört şey değişti: dosya bütünlüğü ölçüsü, hazır ekip ekranı, |
 | `docs/ozel/yayin-notu/v1.15-ozel.208.md` | v1.15-ozel.208.md | Önceki sürümde alt ajan "süre doldu" diye durunca yapılacak bir şey yoktu: |
+| `docs/ozel/yayin-notu/v1.15-ozel.209.md` | v1.15-ozel.209.md | Bir özellik şu yerlere ihtiyaç duyabilir: **kod**, **ekran**, **test**, **denetim**, |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |
