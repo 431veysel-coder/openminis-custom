@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 389 commit.
+Son **60 gün**, 390 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 179 | %46 |
-| `fix` — Düzeltme | 147 | %38 |
+| `fix` — Düzeltme | 148 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 389 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `c00676cd` | 2026-12-13 | fix(ekip): yoklama ModelEntry.modelId -> baseModel.id |
 | `8d87106e` | 2026-12-13 | feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208 |
 | `d883c56a` | 2026-12-13 | feat(ekip): model envanterinde 'yokla' dugmesi |
 | `76c6d370` | 2026-12-13 | feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207 |
@@ -52,4 +53,3 @@ Son **60 gün**, 389 commit.
 | `e7853704` | 2026-12-10 | feat(p5,p1): soluk gonder dugmesi sebebini soyluyor + v1.15-ozel.200 |
 | `938886cb` | 2026-12-10 | fix(p2): testBuildType=itest — Android androidTest varyantini yalniz testBuildType icin uretir |
 | `e53203c8` | 2026-12-10 | feat(p2): itest varyanti — test APK'si kurulu uygulamanin UZERINE YAZMASIN |
-| `ffd0abaa` | 2026-12-10 | fix(p2): androidTest APK yolu — modulde 'github' flavor var, sabit yol tutmadi |
