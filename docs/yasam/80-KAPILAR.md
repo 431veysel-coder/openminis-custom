@@ -26,6 +26,7 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `anayasa-kapsam` | zorunlu | `anayasa-kapsam.py` | var | anayasa-kapsam.py — anayasa kadrosu gerçekten çalıştırılabilir mi? |
 | `yetim-kapi` | uyarı | `yetim-kapi.py` | var | yetim-kapi.py — kayıtlı ama CI'da hiç koşmayan kapı var mı? |
 | `bagimlilik-kaymasi` | zorunlu | `bagimlilik-kaymasi.py` | var | bagimlilik-kaymasi.py — sürümler sabit mi, iki modülde çakışıyor mu? |
+| `nerede-yasar` | uyarı | `nerede-yasar.py` | var | nerede-yasar.py — her yeteneğin **yaşam yeri** ve eksik katmanları. |
 | `surum-iddia` | zorunlu | `surum-iddia.py` | var | surum-iddia.py — README/FORK "mevcut sürüm" satırı gerçekten mevcut mu? |
 | `harf-cakismasi` | zorunlu | `harf-cakismasi.py` | var | harf-cakismasi.py — yalnız büyük/küçük harfte farklı iki yol var mı? |
 | `entegrasyon` | zorunlu | `—` | yok | — |
@@ -92,4 +93,4 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `pano` | uyarı | `durum-panosu.py` | var | [2026-12-08 · g181/g182] **pano** — renk kodlu tek sayfa: sorunlar aramadan geli |
 | `istisna` | zorunlu | `istisna-denetim.py` | var | [2026-12-08 · g185] **istisna** — her yazılı istisna gerçek mi, test edilmiş mi? |
 
-> **85 kapı · 67 zorunlu · 18 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.
+> **86 kapı · 67 zorunlu · 19 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.

@@ -2,25 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.207` · çalışma ağacı: `1.15-ozel.208`
+Son etiket: `v1.15-ozel.208` · çalışma ağacı: `1.15-ozel.209`
 
-**3 commit** yayınlanmadı.
+**1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 2 |
-| `fix` | 1 |
+| `feat` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../com/openminis/app/ui/team/ReadyTeamsScreen.kt  /  80 +++++++++++++ |
-| — | .../com/openminis/app/agent/jobs/JobExtendTest.kt  /  78 ++++++++++++ |
-| — | 28 files changed, 461 insertions(+), 138 deletions(-) |
+| — | src/android/app/build.gradle.kts                   /   4 +- |
+| — | .../openminis/app/ui/team/ReadyTeamsDataTest.kt    /  76 ++++++++ |
+| — | 19 files changed, 543 insertions(+), 26 deletions(-) |
 
 ## Başlıklar
 
-- fix(ekip): yoklama ModelEntry.modelId -> baseModel.id
-- feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208
-- feat(ekip): model envanterinde 'yokla' dugmesi
+- feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209

@@ -74,6 +74,7 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi |
+| `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil |
 | `docs/ozel/uygulama-anayasasi.md` | Uygulama Anayasası (ekip anayasası) |
 | `docs/specs/debug-server-api.md` | Debug Server API |
