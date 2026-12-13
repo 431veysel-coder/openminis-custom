@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.209` → **1 commit** dalda.
+Son etiket `v1.15-ozel.209` → **2 commit** dalda.
+- 30725198 fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle
 - 7551527a feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210)

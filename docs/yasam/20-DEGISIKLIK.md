@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 392 commit.
+Son **60 gün**, 393 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 181 | %46 |
-| `fix` — Düzeltme | 148 | %38 |
+| `fix` — Düzeltme | 149 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 392 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `30725198` | 2026-12-13 | fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle |
 | `7551527a` | 2026-12-13 | feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210) |
 | `6f8a236a` | 2026-12-13 | feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209 |
 | `c00676cd` | 2026-12-13 | fix(ekip): yoklama ModelEntry.modelId -> baseModel.id |
@@ -52,4 +53,3 @@ Son **60 gün**, 392 commit.
 | `913b65c8` | 2026-12-11 | feat(p19,p21,p22): iki ortak + uye karsitligi + model ailesi tek kaynak |
 | `44ee659c` | 2026-12-11 | feat(p15..p20): saglayici zamanasimi + rakip rolu + saglayici incelemesi |
 | `bbbc8a23` | 2026-12-11 | feat(p7,p8,p9): hedef olcutleri, gorev sonrasi temizlik, Bakim Yolu |
-| `e7853704` | 2026-12-10 | feat(p5,p1): soluk gonder dugmesi sebebini soyluyor + v1.15-ozel.200 |
