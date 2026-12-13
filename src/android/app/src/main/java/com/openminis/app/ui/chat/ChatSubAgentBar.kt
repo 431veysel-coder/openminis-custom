@@ -5,12 +5,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -43,7 +45,19 @@ import com.openminis.app.agent.jobs.AgentJobState
  *   Detay zaten sohbetin kendi alt ajan kartında (SubAgentRunDetail).
  */
 @Composable
-internal fun ChatSubAgentBar(parentSessionId: String) {
+internal fun ChatSubAgentBar(
+    parentSessionId: String,
+    /**
+     * [2026-12-13] **Süre dolduğunda tek dokunuşla uzat.**
+     *
+     * Kullanıcının şikâyeti: alt ajan "süreden dolayı durdu" ve yapılacak bir
+     * şey yoktu — iş bitti sayılıyor, kısmi çıktı kalıyordu. Yeniden denemek
+     * için görevi elle yeniden yazmak gerekiyordu.
+     *
+     * `null` verilirse düğme çizilmez (eski çağrı yerleri bozulmaz).
+     */
+    onExtend: ((jobId: String, extraMinutes: Int) -> Unit)? = null,
+) {
     val jobs by AgentJobRegistry.jobs.collectAsState()
     if (parentSessionId.isBlank()) return
     // Depodan her değişimde yeniden okunur: iş listesi küçük, önbellek bayatlar.
@@ -61,6 +75,16 @@ internal fun ChatSubAgentBar(parentSessionId: String) {
         ) {
             if (children.any { it.state == AgentJobState.RUNNING || it.state == AgentJobState.PENDING }) {
                 CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
+            }
+            // Süresi dolan iş varsa düğme: durumu okumak yetmez, düzeltmek gerek.
+            val dolmus = children.firstOrNull { it.state == AgentJobState.TIMEOUT }
+            if (dolmus != null && onExtend != null) {
+                TextButton(
+                    onClick = { onExtend(dolmus.id, EXTEND_MINUTES) },
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                ) {
+                    Text("+${EXTEND_MINUTES} dk", style = MaterialTheme.typography.labelMedium)
+                }
             }
             val first = children.first()
             Text(
@@ -91,11 +115,21 @@ internal fun ChatSubAgentBar(parentSessionId: String) {
     }
 }
 
+/**
+ * Tek dokunuşluk uzatma süresi.
+ *
+ * 5 dakika: kısa bir kuyruk işi (derleme beklemesi, tek dosya düzeltmesi) için
+ * yeter; 15 dakika vermek "tekrar dene" düğmesini gizli bir yarım saat yapar.
+ * Kullanıcı tekrar basabilir — bu yüzden uzatma birikimlidir.
+ */
+private const val EXTEND_MINUTES = 5
+
 private fun stateLabel(state: AgentJobState): String = when (state) {
     AgentJobState.PENDING -> "sırada"
     AgentJobState.RUNNING -> "çalışıyor"
     AgentJobState.DONE -> "bitti"
     AgentJobState.FAILED -> "hata"
     AgentJobState.CANCELLED -> "iptal"
-    AgentJobState.TIMEOUT -> "süre doldu"
+    // "Süre doldu" bir hata değil bir DURAK: iş yarıda, uzatılabilir.
+    AgentJobState.TIMEOUT -> "süre doldu — uzatılabilir"
 }

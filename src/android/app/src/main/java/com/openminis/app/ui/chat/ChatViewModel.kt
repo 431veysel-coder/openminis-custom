@@ -3477,6 +3477,33 @@ class ChatViewModel(
      * interrupted at once; a queued one leaves the block reading "interrupted"
      * until it starts, so the queue is checked by key first.
      */
+    /**
+     * [2026-12-13] **Süresi dolmuş işi kaldığı yerden sürdür.**
+     *
+     * Kullanıcının şikâyeti: alt ajan süre dolunca duruyor ve yapılacak bir şey
+     * yoktu. Karar mantığı `JobExtend`'te (saf, testli); burada yalnız köprü
+     * var: iş → çocuk oturumu → mevcut sürdürme yolu.
+     *
+     * Yeniden koşmak yerine sürdürme: çocuk ilk N dakikadaki işini tekrar
+     * yapmaz. Yuva doluysa kuyruğa alınır (sessizce reddetmek yerine).
+     */
+    fun extendTimedOutJob(jobId: String): Boolean {
+        val job = com.openminis.app.agent.jobs.AgentJobRegistry.jobs.value[jobId]
+        if (job == null || !com.openminis.app.agent.jobs.JobExtend.canExtend(job)) {
+            AppLogger.info(TAG, "[subagent_task] extend: $jobId uzatılamaz (durum ${job?.state})")
+            return false
+        }
+        val childId = job.runSessionId ?: return false
+        val outcome = when {
+            com.openminis.app.agent.jobs.AgentJobRegistry.canStartChildJob(activeSessionId) ->
+                if (resumeInterruptedChild(childId)) "sürdürüldü" else "reddedildi"
+            enqueueResume(childId) -> "kuyruğa alındı"
+            else -> "reddedildi"
+        }
+        AppLogger.info(TAG, "[subagent_task] extend job=${jobId.take(8)} child=${childId.take(8)} -> $outcome")
+        return outcome != "reddedildi"
+    }
+
     fun resumeInterruptedFromCard(block: AssistantBlock): CardResume {
         val childId = com.openminis.app.agent.jobs.HelperRunner.childSessionIdFrom(block.content)
             ?: return CardResume.REFUSED

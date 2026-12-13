@@ -792,6 +792,8 @@ fun AppNavigation(
                 onBack = { navController.safePopBackStack() },
                 onOpenTeam = { teamId -> navController.safeNavigate(Routes.teamEditor(teamId)) },
                 providerConfig = cfg,
+                // Anahtar depodan; ekran depoyu tanımaz.
+                apiKeyOf = { id -> providerRepository.loadApiKey(id) },
             )
         }
 

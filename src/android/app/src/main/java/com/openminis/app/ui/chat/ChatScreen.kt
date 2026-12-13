@@ -3810,7 +3810,11 @@ fun ChatScreen(
             // draft id - so the pill matched no task in a chat started fresh.
             ScheduledTaskPill(currentSessionId = { viewModel.currentSessionId })
             // [g60/g42 · 2026-12-06] Alt ajan çalışırken görünür şerit.
-            ChatSubAgentBar(parentSessionId = viewModel.currentSessionId)
+            ChatSubAgentBar(
+                parentSessionId = viewModel.currentSessionId,
+                // [2026-12-13] Süre dolduysa uzat: durumu okumak yetmez.
+                onExtend = { jobId, _ -> viewModel.extendTimedOutJob(jobId) },
+            )
         } },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->

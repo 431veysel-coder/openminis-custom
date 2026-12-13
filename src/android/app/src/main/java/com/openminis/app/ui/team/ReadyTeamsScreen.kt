@@ -28,6 +28,7 @@ import com.openminis.app.agent.team.MemberScore
 import com.openminis.app.agent.team.ModelInventory
 import com.openminis.app.provider.ModelHealthProbe
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.openminis.app.agent.team.TeamSeed
 import com.openminis.app.agent.team.TeamTemplateCatalog
@@ -70,6 +71,12 @@ fun ReadyTeamsScreen(
     onBack: () -> Unit,
     onOpenTeam: (String) -> Unit,
     providerConfig: ProviderConfig?,
+    /**
+     * [2026-12-13] Yoklama anahtar ister. Ekran depoyu tanımıyor (ekranın işi
+     * çizmek); anahtar enjeksiyonu çağırandan gelir. Varsayılan `null`:
+     * yoklama düğmesi anahtarsız çalışır ve "anahtar yok" diye dürüst davranır.
+     */
+    apiKeyOf: (String) -> String? = { null },
 ) {
     val context = LocalContext.current
     var generation by remember { mutableStateOf(0) }
@@ -229,8 +236,10 @@ fun ReadyTeamsScreen(
                         probeDone = 0
                         // Toplam, ağ işine girmeden ANA iş parçacığında hesaplanır:
                         // Compose durumu arka plandan yazılmaz.
-                        val isler0 = config.instances.filter { it.isEnabled }.mapNotNull { inst ->
-                            val list = config.modelEntries.filter { it.providerInstanceId == inst.id }
+                        val cfgNow = providerConfig
+                        if (cfgNow == null) { probing = false; return@SettingsRow }
+                        val isler0 = cfgNow.instances.filter { it.isEnabled }.mapNotNull { inst ->
+                            val list = cfgNow.modelEntries.filter { it.providerInstanceId == inst.id }
                             if (list.isEmpty()) null else inst to list
                         }
                         probeTotal = isler0.sumOf { it.second.size }
@@ -244,12 +253,12 @@ fun ReadyTeamsScreen(
                                 isler.forEach { (inst, list) ->
                                     val listed = com.openminis.app.provider.ModelHealthProbe.listedModelIds(
                                         baseURL = inst.effectiveBaseURL,
-                                        apiKey = providerRepository.loadApiKey(inst.id),
+                                        apiKey = apiKeyOf(inst.id),
                                     )
                                     val taze = com.openminis.app.provider.ModelHealthProbe.probeEntries(
                                         ctx = context,
                                         baseURL = inst.effectiveBaseURL,
-                                        apiKey = providerRepository.loadApiKey(inst.id),
+                                        apiKey = apiKeyOf(inst.id),
                                         entries = list.map { it.id to it.modelId },
                                         catalogueIds = listed,
                                         // Arka plandan Compose durumu yazılmaz:
