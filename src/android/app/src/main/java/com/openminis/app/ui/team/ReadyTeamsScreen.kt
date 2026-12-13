@@ -213,6 +213,14 @@ fun ReadyTeamsScreen(
                     )
                 } else {
                     // Rol kademesi → beklenen süre. Ölçüm dayanağı ContextBudget.
+                    // [2026-12-13] Her modelin KENDİ sınırı: okuma/yazma jetonu.
+                    // Uydurma bütçe yok — değer model verisinden (ModelLimits).
+                    SettingsRow(
+                        title = "Model sınırları",
+                        subtitle = "Okuma/yazma tavanı modelin kendisinde; fazlası " +
+                            "reddedilir (Gemini sessizce kırpar — tavanı biz uygularız)",
+                        showDivider = true,
+                    )
                     SettingsRow(
                         title = "Rol başına beklenen süre",
                         subtitle = "Muhakeme " + com.openminis.app.agent.team.ModelInventory

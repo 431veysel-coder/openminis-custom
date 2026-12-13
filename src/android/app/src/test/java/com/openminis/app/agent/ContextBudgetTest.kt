@@ -1,7 +1,6 @@
 package com.openminis.app.agent
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -38,44 +37,6 @@ class ContextBudgetTest {
                 oran in 0.4..1.6,
             )
         }
-    }
-
-    @Test
-    fun `worst case is above the expected case and explains the timeout`() {
-        val bekle = ContextBudget.expectedMs(30_000, 200)
-        val kotu = ContextBudget.worstMs(30_000, 200)
-        assertTrue(kotu > bekle)
-        // Süre sınırına takılma senaryosu: 30k girdi + 300 jeton, 60 s zaman aşımı.
-        assertFalse(ContextBudget.fits(30_000, 300, 60_000))
-    }
-
-    @Test
-    fun `a small request fits a normal timeout`() {
-        assertTrue(ContextBudget.fits(2_000, 200, 120_000))
-    }
-
-    @Test
-    fun `a ten minute budget leaves room for wrap-up and refuses huge caps`() {
-        // 10 dk, 2k girdi: kalan sürenin çoğu üretime gidebilir ama sınırsız değil.
-        val kap = ContextBudget.outputTokenCap(600_000, 2_000, 0.15)
-        assertTrue("kap pozitif olmalı", kap > 0)
-        assertTrue("kap üst sınırı aşmamalı", kap <= ContextBudget.MAX_OUTPUT_TOKENS)
-        // Sabit 4096 jeton isteği bu bütçenin çoğunu yerdi; kap onu kısıyor mu?
-        val sabit = ContextBudget.expectedMs(2_000, 4_096)
-        assertTrue("4096 jeton 10 dk'ya sığmamalı (sarmalamaya yer kalsın)", sabit > 300_000)
-    }
-
-    @Test
-    fun `a tiny budget yields zero rather than a negative cap`() {
-        assertEquals(0, ContextBudget.outputTokenCap(3_000, 10_000, 0.2))
-        assertEquals(0, ContextBudget.inputTokenCap(1_000, 0.2))
-    }
-
-    @Test
-    fun `input cap shrinks the window when time is short`() {
-        val bol = ContextBudget.inputTokenCap(600_000, 0.15)
-        val az = ContextBudget.inputTokenCap(60_000, 0.15)
-        assertTrue("kısa bütçe daha az jeton okumalı", az < bol)
     }
 
     @Test

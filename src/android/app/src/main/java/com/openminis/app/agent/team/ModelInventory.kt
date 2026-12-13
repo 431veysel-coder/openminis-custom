@@ -87,6 +87,15 @@ object ModelInventory {
      *
      * Hesap `ContextBudget`'ta (ölçülmüş katsayılar); burada yalnız sunum.
      */
+    /**
+     * [2026-12-13] Modelin **kendi** sınırları — okuma/yazma tavanı.
+     *
+     * Uydurma bütçe yok: değer `LLMModel`den gelir. Bilinmiyorsa "bilinmiyor"
+     * der, `0` yazmaz (`ModelLimits.describe`).
+     */
+    fun limitsOf(model: com.openminis.app.data.model.LLMModel, providerType: String? = null): String =
+        com.openminis.app.agent.ModelLimits.of(model, providerType).describe()
+
     fun expectedFor(tier: TeamPresets.Tier, inputTokens: Int = 8_000): String {
         // Rol kademesi çıktı uzunluğunu belirler: muhakeme uzun yazar.
         val cikti = when (tier) {

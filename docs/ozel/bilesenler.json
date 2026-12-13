@@ -100,9 +100,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLoop.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 827,
+   "satir": 816,
    "sorumluluk": "What a member's model call actually returned. Parsing happens in the loop, not here. */ data class RawReply(",
-   "yorum": 274,
+   "yorum": 272,
    "yorum_taban": 263
   },
   "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilModels.kt": {
@@ -1812,9 +1812,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 463,
+   "satir": 471,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 80,
+   "yorum": 82,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {

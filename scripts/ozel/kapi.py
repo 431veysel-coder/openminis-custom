@@ -138,6 +138,11 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # yazıldı ama ekranda yoktu, `TeamAgentBridge` yazıldı ama çağrılmıyordu.
     # `--check` eksik katman bulursa kırmızı.
     "nerede-yasar": ([sys.executable, "scripts/ozel/nerede-yasar.py", "--check"], False),
+    # [2026-12-13] **UYDURMA YASAK** — kullanıcının kesin kuralı. Bu turda iki kez
+    # uydurdum ve ikisini de kullanıcı yakaladı: olmayan `budgetMs` kavramı ve
+    # PENDING/0 ile doldurulmus sahte karne. Sınıflar: sahte-karne, uydurma-butce
+    # (KIRMIZI) + getOrDefault(0) envanteri (uyarı).
+    "uydurma": ([sys.executable, "scripts/ozel/uydurma-denetim.py"], False),
     # [2026-12-12] Depo kataloğunun #1 tutarsızlığı ("sürüm uyumsuzluğu") ölçüldü
     # ve doğrulandı, ama VERSION dosyasında değil ön kapıda: README `1.15-ozel.7`
     # (37007), FORK `1.15-ozel.17` (37098), gerçek `.206` (37286). Iki ay

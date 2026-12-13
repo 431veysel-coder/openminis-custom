@@ -31,6 +31,16 @@ import kotlin.math.roundToInt
  * Çıktı tarafı ayrı ve **daha pahalı**: 512 `max_tokens` istenince 329 jeton
  * üretip 40.0 s sürdü (~120 ms/jeton) — çıktı jetonu girdiden ~250 kat pahalı.
  *
+ * ## [2026-12-13 · DÜZELTME] `budgetMs` KAVRAMI KALDIRILDI
+ *
+ * Kullanıcı haklı olarak uyardı: *"bütçe yok; sadece modelin o sohbette
+ * verebileceği cevap limiti ve okuyabileceği bağlam boyutu var."*
+ *
+ * Bu dosyanın ilk sürümü `outputTokenCap(budgetMs, …)` ile **olmayan** bir
+ * duvar saati bütçesi uydurup sabit `max_tokens`ı ona kıstı. Sınır modeldedir;
+ * [[ModelLimits]] onu okur. Buradaki katsayılar artık yalnız **süre tahmini**
+ * içindir — hiçbir isteği kısmaz.
+ *
  * **Sonuç kuralı:** süreyi asıl belirleyen *girdi* değil, *üretilen jeton*.
  * Bu yüzden "kısa cevap" istemek gecikmeyi yarıya indirir; bağlamı kırpmak
  * (%0.45 ms/jeton) neredeyse hiçbir şey kazandırmaz. Eski `max_tokens` sabitleri
@@ -91,46 +101,15 @@ object ContextBudget {
     // ── Bütçe → jeton ──────────────────────────────────────────────────────
 
     /**
-     * Bir **zaman bütçesinde** üretilebilecek en fazla çıktı jetonu.
+     * [2026-12-13] **Bütçe yok — sınır modelde.**
      *
-     * Neden gerekli: sabit `max_tokens` (ör. 4096) 10 dakikalık bütçede
-     * ~8 dakika harcar ve sarmalama için yer bırakmaz; sonuç "süre doldu,
-     * cevap yok". Ölçüm bu hesabı zorunlu kılıyor.
+     * Eski API (`outputTokenCap` / `inputTokenCap` / `fits`) olmayan bir
+     * `budgetMs` üzerine kuruluydu ve çağrılmıyordu (ölçüldü: üretimde 0
+     * tüketici). Yerine [[ModelLimits]] geçti: tavanı sağlayıcı söyler,
+     * fazlası reddedilir ya da bilerek kırpılır.
      *
-     * @param budgetMs toplam süre (ör. `HelperRunner.DEFAULT_MINUTES * 60_000`)
-     * @param inputTokens bu turdaki girdi
-     * @param reserveFraction sarmalama için ayrılan pay (WorkerSpec oranı)
+     * Burada yalnız **süre tahmini** kalıyor; hiçbir isteği kısmaz.
      */
-    fun outputTokenCap(
-        budgetMs: Int,
-        inputTokens: Int,
-        reserveFraction: Double,
-    ): Int {
-        val kalan = budgetMs * (1.0 - reserveFraction) - BASE_MS -
-            inputTokens * MS_PER_INPUT_TOKEN
-        if (kalan <= 0) return 0
-        return (kalan / MS_PER_OUTPUT_TOKEN).toInt().coerceIn(0, MAX_OUTPUT_TOKENS)
-    }
-
-    /**
-     * Kaç jeton girdi `budgetMs` içinde **rahat** okunur (kötü durum payıyla).
-     * Uzun dosya okumalarında `take` sınırını seçmek için.
-     */
-    fun inputTokenCap(budgetMs: Int, reserveFraction: Double): Int {
-        val kalan = budgetMs * (1.0 - reserveFraction) - BASE_MS * JITTER_FACTOR
-        if (kalan <= 0) return 0
-        return (kalan / (MS_PER_INPUT_TOKEN * JITTER_FACTOR)).toInt().coerceAtLeast(0)
-    }
-
-    /**
-     * Bir sağlayıcı yanıtı `timeoutMs`e sığar mı.
-     *
-     * Taşacaksa **çağıran küçültmeli** — sessizce gönderip zaman aşımına
-     * uğramak, kullanıcının "bazen kopuyoruz" dediği şey.
-     */
-    fun fits(inputTokens: Int, outputTokens: Int, timeoutMs: Int): Boolean =
-        worstMs(inputTokens, outputTokens) <= timeoutMs
-
     /** Üst sınır: bir modelin makul tek yanıtı. Sağlayıcı tavanı ayrıca uygular. */
     const val MAX_OUTPUT_TOKENS: Int = 16_000
 
