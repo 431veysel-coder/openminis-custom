@@ -29,9 +29,16 @@ class TeamPresetsTest {
 
     @Test
     fun `kademe addan cikarilir`() {
+        // [2026-12-13 · ÖLÇÜMLE GÜNCELLENDİ] Eski beklenti `deepseek-v4.1-flash`
+        // için FAST diyordu — adında "flash" olduğu için. Ölçüm çürüttü:
+        // 1M bağlamlı ana model, 15-45 s yanıt; uzun belge okuyan rollere
+        // (mimari, inceleme) atanıyor. `AILA_KADEME` onu REASONING yapar.
+        // Test artık ÖLÇÜLEN davranışı korur, eski varsayımı değil.
         assertEquals(TeamPresets.Tier.REASONING, TeamPresets.inferTier("claude-opus-4-8"))
-        assertEquals(TeamPresets.Tier.FAST, TeamPresets.inferTier("deepseek-v4.1-flash"))
+        assertEquals(TeamPresets.Tier.REASONING, TeamPresets.inferTier("deepseek-v4.1-flash"))
         assertEquals(TeamPresets.Tier.BALANCED, TeamPresets.inferTier("glm-5.3"))
+        // Gerçekten hızlı olan (ölçüldü: 1.1 s) FAST kalır.
+        assertEquals(TeamPresets.Tier.FAST, TeamPresets.inferTier("gemini-3.5-flash-lite"))
     }
 
     @Test
@@ -58,7 +65,12 @@ class TeamPresetsTest {
 
     @Test
     fun `istenen kademe varsa o secilir`() {
-        val p = TeamPresets.pick(pool, TeamPresets.Tier.FAST, emptySet())
+        // [2026-12-13] Havuzda artık FAST aday yok (deepseek REASONING'e geçti,
+        // glm BALANCED, opus REASONING). Bu yüzden gerçekten hızlı bir aday
+        // ekleyip onun seçildiğini doğruluyoruz — yoksa test, kademe
+        // komşuluğunu değil eski ad heuristiğini test ediyor olurdu.
+        val havuz = pool + cand("gemini-3.5-flash-lite")
+        val p = TeamPresets.pick(havuz, TeamPresets.Tier.FAST, emptySet())
         assertEquals(TeamPresets.Tier.FAST, TeamPresets.inferTier(p!!.modelId))
     }
 
