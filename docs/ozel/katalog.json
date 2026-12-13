@@ -144,7 +144,9 @@
       "tur": "ekran",
       "ekranlar": [
         "settings/SubAgentsScreen.kt",
+        "team/MemoryLayersScreen.kt",
         "team/ReadyTeamsScreen.kt",
+        "team/RunningTeamsScreen.kt",
         "team/TaskHallScreen.kt",
         "team/TeamBoardScreen.kt",
         "team/TeamsScreen.kt"

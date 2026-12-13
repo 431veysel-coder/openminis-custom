@@ -117,7 +117,10 @@ internal fun ChatSubAgentBar(
                     append(" · ")
                     append(stateLabel(first.state))
                     append(" · ")
-                    append((first.title.ifBlank { first.label ?: "görev" }).take(42))
+                    append((first.title.ifBlank { first.label ?: "görev" }).take(30))
+                    // [2026-12-13] Hangi model konuşuyor — kullanıcının isteği.
+                    append(" · ")
+                    append(com.openminis.app.agent.jobs.JobModelLabel.short(first, max = 22))
                     if (children.size > 1) append(" +${children.size - 1}")
                 },
                 style = MaterialTheme.typography.labelMedium,

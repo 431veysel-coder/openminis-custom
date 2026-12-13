@@ -103,7 +103,20 @@ internal data class SubAgentRunDigest(
     val tokensOut: Long = 0,
     /** The sub agent's newest text, trimmed; null when it has written none. */
     val latestText: String? = null,
+    /**
+     * [2026-12-13] **Hangi model konuştu.** Kullanıcının açık isteği.
+     * `AgentJob.modelOrigin`'dan gelir; bilinmiyorsa null (uydurma yok).
+     */
+    val modelId: String? = null,
+    /** Üye adı (hangi üye alt ajan olarak çağrıldı). */
+    val agentName: String? = null,
 ) {
+    /** Kartın alt satırı: "Araştırmacı · deepseek-v4.1-flash". */
+    val modelLabel: String
+        get() = com.openminis.app.agent.jobs.JobModelLabel.of(modelId, null).let { m ->
+            if (agentName.isNullOrBlank()) m else "$agentName · $m"
+        }
+
     enum class CallState { RUNNING, OK, FAILED, CANCELLED }
 
     /** One tool call the sub agent made. */

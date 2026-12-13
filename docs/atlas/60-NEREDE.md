@@ -17,7 +17,7 @@ yetenekte hangi katmanın **eksik** olduğunu söyler.
 | Suresi dolan isi uzatma | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | Model envanteri + yoklama | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | Yetenek -> katman haritasi (kod/ekran/test/kapi/belge) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ekran |
-| Dosya sorumlulugu / yorum kaybi kapisi | ✅ | — | ✅ | ✅ | ✅ | — | ekran |
+| Dosya sorumlulugu / yorum kaybi kapisi | ✅ | ✅ | ✅ | ✅ | ✅ | — | ekran |
 | Uye karnesi (+1/-1 puan, gorev atama) | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | Yetim kapi denetimi | ✅ | — | ✅ | ✅ | ✅ | — | ekran |
 

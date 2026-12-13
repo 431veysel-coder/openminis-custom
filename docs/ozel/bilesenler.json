@@ -1260,9 +1260,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/chat/SubAgentRunDetail.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 672,
+   "satir": 685,
    "sorumluluk": "",
-   "yorum": 108,
+   "yorum": 114,
    "yorum_taban": 108
   },
   "src/android/app/src/main/java/com/openminis/app/ui/chat/TaskPlanChip.kt": {
@@ -1404,9 +1404,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2195,
+   "satir": 2219,
    "sorumluluk": "",
-   "yorum": 475,
+   "yorum": 480,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {

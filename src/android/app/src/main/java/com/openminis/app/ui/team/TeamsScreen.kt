@@ -65,6 +65,10 @@ fun TeamsScreen(
      * her durumda görünür çünkü kullanıcı ikinci, üçüncü ekibi de kurabilir.
      */
     onOpenReady: () -> Unit = {},
+    /** [2026-12-13] Çalışan ekipler: canlı yük + sıra + durdur/sürdür. */
+    onOpenRunning: () -> Unit = {},
+    /** [2026-12-13] Bellek katmanları görünümü. */
+    onOpenMemory: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -161,6 +165,20 @@ fun TeamsScreen(
                 header = stringResource(R.string.teams_section_rosters),
                 footer = stringResource(R.string.teams_footer),
             ) {
+                // Bellek katmanları — hangi katman var, yazma nereye gider.
+                SettingsRow(
+                    title = "Bellek katmanları",
+                    subtitle = "Profil · grup · proje · oturum — okuma yukarı, yazma aşağı",
+                    showDivider = true,
+                    onClick = onOpenMemory,
+                )
+                // Çalışan ekipler — canlı yük ve sıra.
+                SettingsRow(
+                    title = "Çalışan ekipler",
+                    subtitle = "Kim çalışıyor, kaç üye, ne kadar RAM, sırada ne var",
+                    showDivider = true,
+                    onClick = onOpenRunning,
+                )
                 // Hazır ekipler girişi — listenin ÜSTÜNDE, çünkü boş ekranda
                 // ilk yapılacak şey odur ve dolu ekranda da yeni ekip yolu budur.
                 SettingsRow(

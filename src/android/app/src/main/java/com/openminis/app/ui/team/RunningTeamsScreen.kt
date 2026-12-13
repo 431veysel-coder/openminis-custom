@@ -1,0 +1,143 @@
+package com.openminis.app.ui.team
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.openminis.app.agent.team.RunningTeams
+import com.openminis.app.agent.team.TeamOrder
+import com.openminis.app.data.team.TeamStore
+import com.openminis.app.power.DeviceResourceSnapshot
+import com.openminis.app.power.ResourceGovernor
+import com.openminis.app.power.ResourceProfile
+import com.openminis.app.ui.settings.SettingsRow
+import com.openminis.app.ui.settings.SettingsScaffold
+import com.openminis.app.ui.settings.SettingsSection
+
+/**
+ * [2026-12-13] **Çalışan ekipler — canlı yük ve sıra.**
+ *
+ * Kullanıcının isteği: *"hangi ekip çalışıyorsa o ekibin ne kadarlık RAM/CPU
+ * kullandığı görünebilmeli; sıradaki ekipler de görünebilmeli; toplam kaç üye
+ * çalışıyor görebilmek; istediğimiz zaman ekibi devreye sokabilmek,
+ * durdurabilmek, sıraya alabilmek."*
+ *
+ * ## Dürüstlük kuralı (bu ekranın asıl işi)
+ *
+ * Android ekip düzeyinde bellek vermez. Ekran **cihaz** belleğini gerçek
+ * gösterir, ekip başına değeri **"(tahmin)"** etiketiyle verir. Ölçülmeyen bir
+ * sayıyı ölçüm gibi göstermek yasak — bu yüzden etiket kaldırılamaz.
+ *
+ * Niyet değişiklikleri (`TeamOrder.start/stop/queue`) burada yalnız **görünür**;
+ * kalıcı saklama uygulama katmanının işi. Ekran kendi kendine ekip başlatmaz.
+ */
+@Composable
+fun RunningTeamsScreen(
+    onBack: () -> Unit,
+    onOpenTeam: (String) -> Unit = {},
+) {
+    val context = LocalContext.current
+    val ekipler = remember { runCatching { TeamStore.list(context) }.getOrDefault(emptyList()) }
+
+    // Niyetler bu oturumda tutulur; disk'e yazmak ayrı bir sorumluluk.
+    var niyetler by remember { mutableStateOf<Map<String, TeamOrder.Intent>>(emptyMap()) }
+
+    val slotlar = ekipler.map { t ->
+        TeamOrder.Slot(
+            teamId = t.id,
+            name = t.name,
+            intent = niyetler[t.id] ?: TeamOrder.Intent.IDLE,
+            pending = t.members.size,
+        )
+    }
+    val anlik = remember { DeviceResourceSnapshot.read(context) }
+    val limitler = remember {
+        ResourceGovernor.decide(anlik, ResourceProfile.BALANCED)
+    }
+    // Üye başına çalışan sayısı: kayıtlı kadro kadar (gerçek alt ajan sayısı
+    // registry'den gelmeli; burada ekip "çalışıyor" ise kadrosu kadar sayılır).
+    val calisanUye = slotlar.filter { it.intent == TeamOrder.Intent.RUNNING }
+        .associate { it.teamId to ekipler.first { t -> t.id == it.teamId }.members.size }
+    val kadro = ekipler.associate { it.id to it.members.size }
+
+    val rapor = RunningTeams.report(
+        device = anlik,
+        limits = limitler,
+        teams = slotlar,
+        runningMembers = calisanUye,
+        membersTotal = kadro,
+    )
+
+    SettingsScaffold(title = "Çalışan ekipler", onBack = onBack) {
+        SettingsSection(
+            header = "Cihaz",
+            footer = "Boş RAM ve eşzamanlı limit gerçek ölçümden gelir. " +
+                "Ekip başına bellek değeri Android'de süreç düzeyinde ölçüldüğü için " +
+                "TAHMİNDİR ve öyle etiketlenir.",
+        ) {
+            SettingsRow(
+                title = rapor.headline(),
+                subtitle = "${rapor.ramLabel()} · limit ${rapor.capacity.maxTeams} ekip " +
+                    "(${rapor.capacity.reason})",
+                showDivider = false,
+            )
+        }
+
+        SettingsSection(header = "Ekipler", footer = TeamOrder.summary(slotlar)) {
+            val sirali = RunningTeams.sorted(rapor.teams)
+            if (sirali.isEmpty()) {
+                SettingsRow(
+                    title = "Ekip yok",
+                    subtitle = "Önce bir ekip kur",
+                    showDivider = false,
+                )
+            } else {
+                sirali.forEachIndexed { i, l ->
+                    Column {
+                        SettingsRow(
+                            title = l.line(),
+                            subtitle = when (l.intent) {
+                                TeamOrder.Intent.RUNNING -> "dokun: durdur"
+                                TeamOrder.Intent.STOPPED -> "dokun: kaldığı yerden sürdür"
+                                TeamOrder.Intent.QUEUED -> "dokun: sıradan çıkar"
+                                else -> "dokun: sıraya al"
+                            },
+                            showDivider = i < sirali.lastIndex,
+                            onClick = {
+                                val mevcut = niyetler[l.teamId] ?: TeamOrder.Intent.IDLE
+                                val yeni = when (mevcut) {
+                                    TeamOrder.Intent.RUNNING -> TeamOrder.Intent.STOPPED
+                                    TeamOrder.Intent.STOPPED -> TeamOrder.Intent.RUNNING
+                                    TeamOrder.Intent.QUEUED -> TeamOrder.Intent.IDLE
+                                    else -> TeamOrder.Intent.QUEUED
+                                }
+                                niyetler = niyetler + (l.teamId to yeni)
+                            },
+                        )
+                    }
+                }
+            }
+        }
+
+        if (rapor.teams.any { it.intent == TeamOrder.Intent.QUEUED }) {
+            val kabul = TeamOrder.admit(slotlar, rapor.capacity.maxTeams)
+            SettingsSection(
+                header = "Sıra",
+                footer = if (kabul.isEmpty()) {
+                    "Limit dolu — sıradakiler bir ekip bitince başlar."
+                } else {
+                    "${kabul.size} ekip başlayabilir (limit ${rapor.capacity.maxTeams})"
+                },
+            ) {
+                SettingsRow(
+                    title = if (kabul.isEmpty()) "Yer yok" else "Başlatılabilir: ${kabul.size}",
+                    subtitle = kabul.joinToString { id -> ekipler.firstOrNull { it.id == id }?.name ?: id },
+                    showDivider = false,
+                )
+            }
+        }
+    }
+}

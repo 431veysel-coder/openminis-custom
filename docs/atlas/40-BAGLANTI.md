@@ -48,6 +48,7 @@
 | `MCP` | `mcp` | `MCPIntegrationsScreen` |
 | `MEMORY` | `memory` | `MemoryManagementScreen` |
 | `MEMORY_FILE_EDIT` | `memory_file/{fileName}/{isGlobal}` | `MemoryFileEditScreen` |
+| `MEMORY_LAYERS` | `memory_layers` | `MemoryLayersScreen` |
 | `MINIS_SKILLS_BROWSER` | `minis_skills_browser` | `MinisSkillsBrowserScreen` |
 | `MIRROR_CATEGORY_DETAIL` | `mirror_category/{categoryKey}` | `MirrorCategoryDetailScreen` |
 | `MODEL_ENTRY_DETAIL` | `model_entry/{instanceId}/{entryId}` | `ModelEntryDetailScreen` |
@@ -96,6 +97,7 @@
 | `TASK_HALL` | `task_hall` | `TaskHallScreen` |
 | `TEAMS` | `teams` | `TeamsScreen` |
 | `TEAMS_READY` | `teams_ready` | `ReadyTeamsScreen` |
+| `TEAMS_RUNNING` | `teams_running` | `RunningTeamsScreen` |
 | `TEAM_BOARD` | `team_board` | `TeamBoardScreen` |
 | `TEAM_EDITOR` | `team/{teamId}` | `TeamEditorScreen` |
 | `TEAM_MEMBER_TERMINAL` | `team_member_terminal/{sessionId}` | `TerminalScreen` |
@@ -111,7 +113,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 104 rota tanımlı, 101 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 106 rota tanımlı, 103 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 
