@@ -171,10 +171,24 @@ def uyum():
             if son > ilk:
                 doc_aralik = set(range(s[:ilk].count(chr(10)) + 1,
                                        s[:son].count(chr(10)) + 2))
+        # [2026-12-12] `--kendini-sina` içindeki ÖRNEK veri gerçek kod değildir.
+        # Ölçüldü: `surum-iddia.py` kendi sınavında `versionCode = 37286` ve
+        # `1.15-ozel.206` dizgelerini taşıyor; kapı bunları "elma-armut" sandı.
+        # Sınav fonksiyonu içindeki satırlar bu denetimden muaftır.
+        sina_aralik = set()
+        m_sina = re.search(r"^def (kendini_sina|self_test|sina)\(", s, re.M)
+        if m_sina:
+            bas = s[:m_sina.start()].count(chr(10)) + 1
+            # Fonksiyon gövdesi: aynı girintideki bir sonraki `def`e kadar.
+            sonraki = re.search(r"^def \w+\(", s[m_sina.end():], re.M)
+            son = (s[:m_sina.end() + sonraki.start()].count(chr(10)) + 1
+                   if sonraki else len(s.splitlines()))
+            sina_aralik = set(range(bas, son + 1))
         elma = any(
             "versionCode" in l and "ozel." in l
             for i, l in enumerate(s.splitlines(), 1)
-            if i not in doc_aralik and not l.strip().startswith("#")
+            if i not in doc_aralik and i not in sina_aralik
+            and not l.strip().startswith("#")
         )
         if elma and "serial" not in s:
             hatalar.append(f"{konum(p)}: versionCode ile ozel.NNN aynı ifadede — "

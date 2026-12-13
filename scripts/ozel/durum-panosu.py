@@ -68,7 +68,7 @@ SIDIYET = {
 # `/tur.py tamam` sırasında koşan hızlı kapılar (CI yok).
 HIZLI = [
     "defter", "sayi", "paket", "harita", "kotlin", "import", "uye", "xml",
-    "ceviri", "ceviri-kapsam", "duyuru", "entegrasyon", "mimari", "proot-argv",
+    "ceviri", "ceviri-kapsam", "duyuru", "entegrasyon", "sorumluluk", "proot-argv",
     "hata-alani", "serpinti", "varlik-parite", "cift-tanim", "olu-kod",
     "olu-cekirdek", "test-kalite", "ayristirma", "is-akisi", "yayin",
     "derleme-sure", "io", "sessiz", "baglam", "uzanti", "yol", "eksen",
@@ -78,9 +78,21 @@ HIZLI = [
 
 def kapi_calistir(adlar):
     """→ [(ad, durum, mesaj)]. durum: HATA/YARIM/UYARI/OLCULMEDI/OK."""
+    # [2026-12-12] `--seri`: sıralı koş. Paralel varsayılanda çıktı satırları
+    # iç içe geçiyor ve ayrıştırıcı hiçbir satırı tanımıyordu — pano bu yüzden
+    # "kapi.py: çıktı ayrıştırılamadı" diyordu (yani HİÇBİR kapıyı görmüyordu).
     p = subprocess.run(
-        [sys.executable, str(KAPI)] + adlar,
+        [sys.executable, str(KAPI), "--seri"] + adlar,
         capture_output=True, text=True, cwd=str(ROOT))
+    if "bilinmeyen kapı" in (p.stderr or ""):
+        # Bir ad silinmiş olabilir (mimari → sorumluluk gibi). Tek eksik ad
+        # yüzünden panonun TAMAMEN kör olması kabul edilemez: eksikleri ayıkla.
+        eksik = set(re.findall(r"bilinmeyen kapı: (\S+)", p.stderr))
+        adlar = [a for a in adlar if a not in eksik]
+        if adlar:
+            p = subprocess.run(
+                [sys.executable, str(KAPI), "--seri"] + adlar,
+                capture_output=True, text=True, cwd=str(ROOT))
     cikti = (p.stdout or "") + (p.stderr or "")
     sonuc = []
     for l in cikti.splitlines():

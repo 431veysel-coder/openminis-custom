@@ -214,6 +214,29 @@ jobs:
           korpus yapisal ceviri apk-butce harita entegrasyon etiket
           gorunurluk oda-sozlesmesi parite kotlin cift-tanim test-kalite
           olu-kod olu-kod-sina varlik-parite serpinti yapilacaklar durum
+          # [2026-12-12] `yetim-kapi` dedi: 84 kayıtlı kapının 52'si hiçbir
+          # iş akışında koşmuyordu. Aşağıdakiler **hızlı ve deterministik**
+          # olanlar (hepsi <8 s); "kayıtlı ama koşmayan kapı" yeşil değil
+          # "ölçülmedi" demektir. Yavaş olanlar (tip 99 s, pano 36 s,
+          # derleme-sure 27 s) BİLEREK dışarıda: preflight "saniyeler" sözü
+          # verir, onlar ayrı bir iş kolu.
+          sorumluluk karar katalog rol-kapsam anayasa-kapsam surum-iddia
+          harf-cakismasi build-iddia bagimlilik-kaymasi import is-akisi
+          dokunulmaz aile algoritma apk-arsiv ayristirma ayristirma-sina bag
+          baglam baglam-sina baglanti bakim bolge ceviri-kapsam cokme-veri
+          degisim depo durum-asset duyuru eksen iddia iliski istisna
+          kesif kilitli kok kural mimari olu-cekirdek ortak paket
+          proot-argv risk sabitleyici sayi tarama uye uzanti yol
+          # `action-sha` (iş akışı sürüm sabitleme) ve `yetim-kapi` (bu listeyi
+          # denetleyen kapı) de buraya. `derleme-sure`/`pano`/`tip`/`io` yavaş
+          # (>25 s); onlar `docs-health` yerine ayrı bir "ağır kapılar" işine
+          # taşınacak — burada zaman bütçesini patlatırlardı.
+          action-sha yetim-kapi derleme-sure
+          # `io` ve `tip` BİLEREK dışarıda:
+          #  · `io` sandbox'a özgü (`/var/minis` yolu CI'da yok) — CI'da "0
+          #    sorun" demesi sahte bir yeşil olurdu.
+          #  · `tip` yerel kotlinc ister; CI'da Gradle derlemesi onun yerini
+          #    tutar, iki kez tip denetimi 4 dakika ekler.
 
   version-gate:
     name: Version gate (fast)

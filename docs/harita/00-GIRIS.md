@@ -39,7 +39,7 @@ python3 scripts/ozel/harita.py --check  # bayat mı?
 
 | | |
 |---|---|
-| Kotlin dosyası (main) | 1055 · 350 485 satır |
+| Kotlin dosyası (main) | 1055 · 350 561 satır |
 | Ekran | 92 · UI paketi 20 |
 | Dilim | 13 |
 | Risk kuralı | 43 (DENY 5 · karta düşen 38) |

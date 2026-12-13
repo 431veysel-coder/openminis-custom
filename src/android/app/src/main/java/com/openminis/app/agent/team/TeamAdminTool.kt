@@ -34,7 +34,22 @@ object TeamAdminTool {
 
     const val NAME = "team_admin"
 
-    enum class Op { LIST, ADD, SET_MODEL, SET_RULES, PAUSE, RESUME, ARCHIVE, RESTORE }
+    enum class Op {
+        LIST, ADD, SET_MODEL, SET_RULES, PAUSE, RESUME, ARCHIVE, RESTORE,
+
+        /**
+         * [2026-12-12] **Ekibi alt ajan roster'ına çevir.**
+         *
+         * Kullanıcı: *"her ekip üyesi bir alt ajan demektir; lider hangi
+         * kategorilere lazımsa o üyeyi çağırıp kullanabilsin."*
+         * Bu işlem üyeleri `subagent_task(agent = …)` ile çağrılabilir hale
+         * getirir: ad, açıklama (rol + yasak) ve talimat (kurallar) üretir.
+         *
+         * Neden `roster` adı: "spawn" yanlış olurdu — burada yeni bir süreç
+         * başlamıyor, mevcut kadro modele görünür hale geliyor.
+         */
+        ROSTER,
+    }
 
     data class Command(
         val op: Op,
@@ -66,7 +81,7 @@ object TeamAdminTool {
         parameters = mapOf(
             "op" to AgentToolParam(
                 type = "string",
-                description = "list | add | set_model | set_rules | pause | resume | archive | restore",
+                description = "list | add | set_model | set_rules | pause | resume | archive | restore | roster",
             ),
             "member" to AgentToolParam(type = "string", description = "Hedef üye adı"),
             "name" to AgentToolParam(type = "string", description = "add için yeni üye adı"),
@@ -99,9 +114,10 @@ object TeamAdminTool {
             "resume" -> Op.RESUME
             "archive" -> Op.ARCHIVE
             "restore" -> Op.RESTORE
+            "roster" -> Op.ROSTER
             else -> return Parsed.Bad(
                 "bilinmeyen işlem '${rawOp ?: "(boş)"}' — " +
-                    "list/add/set_model/set_rules/pause/resume/archive/restore",
+                    "list/add/set_model/set_rules/pause/resume/archive/restore/roster",
             )
         }
         @Suppress("UNCHECKED_CAST")
@@ -231,6 +247,20 @@ object TeamAdminTool {
             )
 
             Op.LIST -> Result.Ok(team, list(team))
+            Op.ROSTER -> {
+                val c = TeamAgentBridge.toRoster(team)
+                val govde = buildString {
+                    append("Alt ajan roster'ı: ").append(c.agents.size).append(" üye\n")
+                    c.agents.forEach { a ->
+                        append("· ").append(a.name).append(" — ").append(a.description).append('\n')
+                    }
+                    if (c.dropped.isNotEmpty()) {
+                        append("Giremeyen: ")
+                        append(c.dropped.joinToString(", ") { "${it.member} (${it.why})" })
+                    }
+                }
+                Result.Ok(team, govde)
+            }
             Op.ADD -> Result.Failed("ulaşılamaz")
         }
     }

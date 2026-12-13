@@ -36,6 +36,15 @@ WF = os.path.join(ROOT, ".github/workflows")
 
 ASGARI_KAPI = 40
 
+# [2026-12-12] Bilerek CI'da koşmayan kapılar — GEREKÇESİ ZORUNLU.
+# Gerekçesiz muafiyet kapının kendisini öldürür (bu deponun kuralı).
+BILEREK_DISARIDA = {
+    "io": "sandbox'a özgü (/var/minis yolu CI'da yok); CI'da '0 sorun' sahte yeşil olurdu",
+    "tip": "yerel kotlinc ister; CI'da Gradle derlemesi onun yerini tutar (4 dk tasarruf)",
+    "pano": "yerel özet aracı: kapıları koşar ve renkli tek ekran basar; "
+            "CI'da faydası yok (raporu GitHub zaten veriyor)",
+}
+
 
 def oku(yol):
     try:
@@ -134,8 +143,16 @@ def denetle():
         else:
             yetim.append(ad)
 
-    print("yetim-kapi: %d kayıtlı · %d koşuyor (%d kapi.py, %d doğrudan) · %d yetim · %d dış yol"
-          % (len(kayitli), len(kosan), len(kapi_ile), len(dogrudan), len(yetim), len(dis_yol)))
+    # Gerekçeli istisnaları ayrı say — yetim listesini şişirmesinler.
+    gerekceli = [a for a in yetim if a in BILEREK_DISARIDA]
+    yetim = [a for a in yetim if a not in BILEREK_DISARIDA]
+    print("yetim-kapi: %d kayıtlı · %d koşuyor (%d kapi.py, %d doğrudan) · %d yetim · "
+          "%d gerekçeli-istisna · %d dış yol"
+          % (len(kayitli), len(kosan), len(kapi_ile), len(dogrudan),
+             len(yetim), len(gerekceli), len(dis_yol)))
+    if gerekceli:
+        for a in sorted(gerekceli):
+            print("  gerekçeli: %s — %s" % (a, BILEREK_DISARIDA[a]))
 
     if dis_yol:
         print("  dış yol (betik depoda yok, CI'da koşamaz): %s" % ", ".join(sorted(dis_yol)))

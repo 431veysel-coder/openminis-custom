@@ -12,7 +12,7 @@
 | Platform | Yalnız Android (iOS macOS/Xcode ister, kapsam dışı) |
 | Uygulama kimliği | `com.minis.x` — resmî uygulamayla **yan yana** kurulur |
 | Görünen ad | Minis X |
-| Mevcut sürüm | `1.15-ozel.206` / `versionCode 37286` |
+| Mevcut sürüm | `1.15-ozel.207` / `versionCode 37287` |
 | Durum | Upstream v1.15 tabanı · sürüm geçmişi bu dosyada (aşağıda) |
 
 ---

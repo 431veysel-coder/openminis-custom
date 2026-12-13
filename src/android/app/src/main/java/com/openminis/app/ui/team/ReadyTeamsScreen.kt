@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.LaunchedEffect
 import com.openminis.app.agent.team.AnayasaOrg
+import com.openminis.app.agent.team.MemberScore
 import com.openminis.app.agent.team.ModelInventory
 import com.openminis.app.provider.ModelHealthProbe
 import kotlinx.coroutines.Dispatchers
@@ -79,8 +80,13 @@ fun ReadyTeamsScreen(
     // ModelHealthProbe (mevcut yoklama); burada yalnız okunur, yeni ağ çağrısı
     // yok. Boş kayıt = "ölçülmedi" — sıfır değil.
     var health by remember { mutableStateOf(emptyMap<String, ModelHealthProbe.Record>()) }
+    // Ekipler: karne bölümü üye adlarını buradan okur.
+    var teamsSnapshot by remember { mutableStateOf<List<com.openminis.app.data.team.Team>>(emptyList()) }
     LaunchedEffect(Unit) {
-        health = withContext(Dispatchers.IO) { ModelHealthProbe.load(context) }
+        withContext(Dispatchers.IO) {
+            health = ModelHealthProbe.load(context)
+            teamsSnapshot = TeamStore.list(context)
+        }
     }
     val groups = remember(providerConfig, health) {
         ModelInventory.build(providerConfig, health)
@@ -128,6 +134,46 @@ fun ReadyTeamsScreen(
         // Scaffold kendisi kaydırır (scrollable = true); burada verticalScroll
         // eklemek çift kaydırma olurdu.
         Column(Modifier.fillMaxWidth()) {
+            // [2026-12-12] **Üye karnesi.** Kullanıcı: "her başarılı iş +1, her
+            // yanlış iş −1; kim nerede başarılıysa görev oraya verilir." Karne
+            // yazıldı ama hiçbir ekran okumuyordu (`olu-cekirdek` kapısı bunu
+            // yakaladı: "üreten var, kullanan yok"). Kaynak: mevcut ekiplerin
+            // üyeleri + `MemberScore` defteri.
+            val karneler = remember(teamsSnapshot) {
+                val uyeler = teamsSnapshot.flatMap { t -> t.members.map { it.name } }.distinct()
+                MemberScore.byMember(
+                    uyeler.map { ad ->
+                        MemberScore.Entry(
+                            member = ad,
+                            task = "(henüz iş yok)",
+                            outcome = com.openminis.app.agent.jobs.AgentJobState.PENDING,
+                            delta = 0,
+                        )
+                    },
+                )
+            }
+            SettingsSection(
+                header = "Üye karnesi",
+                footer = "Puan: biten iş +1, başarısız/süre aşımı −1, iptal 0. " +
+                    "Görev ataması önce bu karnedeki benzer işlere, sonra puana bakar.",
+            ) {
+                if (karneler.isEmpty()) {
+                    SettingsRow(
+                        title = "Henüz üye yok",
+                        subtitle = "Bir ekip kur, karne işler bitince dolar",
+                        showDivider = false,
+                    )
+                } else {
+                    karneler.take(6).forEachIndexed { i, t ->
+                        SettingsRow(
+                            title = MemberScore.summary(t),
+                            subtitle = if (t.total == 0) "ölçülmedi — iş bekliyor" else "görev benzerliğine göre atanır",
+                            showDivider = i < minOf(karneler.size, 6) - 1,
+                        )
+                    }
+                }
+            }
+
             SettingsSection(
                 header = "Model envanteri",
                 footer = ModelInventory.summary(groups) +
