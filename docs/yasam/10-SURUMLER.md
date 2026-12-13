@@ -17,6 +17,7 @@ Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) ve **
 
 | Etiket | Tarih |
 |---|---|
+| `v1.15-ozel.207` | 2026-12-13 |
 | `v1.15-ozel.206` | 2026-12-12 |
 | `v1.15-ozel.205` | 2026-12-11 |
 | `v1.15-ozel.204` | 2026-12-11 |
@@ -31,7 +32,6 @@ Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) ve **
 | `v1.15-ozel.161` | 2026-12-07 |
 | `v1.15-ozel.148` | 2026-12-07 |
 | `v1.15-ozel.146` | 2026-12-06 |
-| `v1.15-ozel.143` | 2026-12-06 |
 
 **Çalışma ağacı:** `1.15-ozel.207` / `versionCode 37287`.
 

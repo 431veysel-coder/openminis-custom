@@ -28,11 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.206` → **7 commit** dalda.
-- 76c6d370 feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207
-- 44b83928 feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama
-- 750c53cb fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu)
-- 961bc665 feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani
-- 118abc4a feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post
-- e91f3053 fix(belge): surum iddiasi 199 surum geriydi — okuyan kapi eklendi
-- 78142d47 feat(ekip): Team 2.0 sablon katalogu — roller cevrilmis, kadro cihaza uygun
+Son etiket `v1.15-ozel.207` → **1 commit** dalda.
+- d883c56a feat(ekip): model envanterinde 'yokla' dugmesi
