@@ -41,10 +41,44 @@ object TeamPresets {
     // ── Türler ──────────────────────────────────────────────────────────────
 
     /**
+     * [2026-12-13] **Ölçülmüş aile → kademe tablosu.**
+     *
+     * Anahtar model kimliğinde geçen parçadır (küçük harf). Sıra önemlidir:
+     * ilk eşleşen kazanır, o yüzden daha özel parçalar üstte.
+     *
+     * Dayanak: `docs/ozel/model-secimi.md` — 33 model gerçek istekle yoklandı,
+     * adaylar sıralı gecikmeyle ölçüldü.
+     */
+    private val AILA_KADEME: List<Pair<String, Tier>> = listOf(
+        // Derin muhakeme; yavaş ama sentez/eleştiri/son söz için doğru yer.
+        "kimi-k3" to Tier.REASONING,
+        "kimi-k2" to Tier.REASONING,
+        "nemotron-3-ultra" to Tier.REASONING,
+        // 1M bağlamlı ana model: uzun belge okuyan roller (mimari, inceleme).
+        "deepseek-v4" to Tier.REASONING,
+        "gemini-3.8" to Tier.REASONING,
+        "gemini-3.7" to Tier.REASONING,
+        // Dengeli: hızlı ama "küçük" değil; araştırma/analiz/test.
+        "qwen3.8-flash" to Tier.BALANCED,
+        "minimax-m3" to Tier.BALANCED,
+        "glm-5.3" to Tier.BALANCED,
+        "glm-4" to Tier.BALANCED,
+        // Gerçekten hızlı olanlar (ölçüldü: 0.7-4.4 s).
+        "gemini-3.5-flash-lite" to Tier.FAST,
+        "gemini-3.1-flash-lite" to Tier.FAST,
+        "laguna-xs" to Tier.FAST,
+        "lightning" to Tier.FAST,
+        "inkling-2-small" to Tier.FAST,
+        "nano-omni" to Tier.FAST,
+        "content-safety" to Tier.FAST,
+    )
+
+    /**
      * Model gücü kademesi. Rol → kademe eşlemesi [tierFor]'da **tek kaynak**;
      * ekran da bu eşlemeyi okur, böylece "araştırmacı neden zayıf modelde"
      * sorusunun tek cevabı olur.
      */
+
     enum class Tier(val wire: String) {
         /** Muhakeme: planlama, sentez, hata ayıklama, güvenlik. */
         REASONING("reasoning"),
@@ -161,12 +195,28 @@ object TeamPresets {
      * güçlü sanılan zayıf modeli baş role koymak olurdu.
      */
     fun inferTier(modelId: String): Tier {
+        // [2026-12-13] **Aile tablosu ÖNCE, ad heuristiği sonra.**
+        //
+        // Ölçülen arıza (33 modelin hepsine gerçek istek atıldı):
+        // ad heuristiği `flash` görünce FAST diyordu; oysa DeepSeek V4.1 Flash,
+        // GLM 5.3 Flash, Qwen3.8 Flash ve Minimax M3.1 Flash **15-45 s**
+        // sürüyor — "hızlı" değiller, sadece adlarında flash var. Sonuç: 16
+        // çalışan modelin **9'u** yanlış kademeye düştü ve eleştirmen/sentezci/
+        // güvenlik/mimar/hata-ayıklayıcı rollerinin hepsi tek sağlayıcıya
+        // (NVIDIA NIM 1) gitti. Yani "çeşitlilik" görünen bir yanılsamaydı.
+        //
+        // Bu tablo ölçümle yazılır: yeni model eklenince bir satır eklenir.
+        // Satır yoksa eski heuristiğe düşer (davranış bozulmaz, sadece iyileşmez).
         val id = modelId.lowercase()
+        AILA_KADEME.entries.firstOrNull { (parca, _) -> parca in id }?.let { return it.value }
+
         val strong = listOf("opus", "-pro", "gpt-5", "o3", "o4", "-max", "ultra", "r1", "reason")
-        val fast = listOf("flash", "mini", "lite", "nano", "turbo", "small", "haiku", "-air")
+        val fast = listOf("mini", "lite", "nano", "turbo", "small", "haiku", "-air")
         return when {
             strong.any { id.contains(it) } -> Tier.REASONING
             fast.any { id.contains(it) } -> Tier.FAST
+            // Çıplak `flash` artık FAST değil: ölçüm gösterdi ki sağlayıcıya
+            // göre 0.7 s de olabilir 45 s de. Karar [AILA_KADEME]'ye bırakılır.
             else -> Tier.BALANCED
         }
     }

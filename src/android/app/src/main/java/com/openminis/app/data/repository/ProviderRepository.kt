@@ -3134,6 +3134,16 @@ class ProviderRepository(private val context: Context) {
     // API Key management
     fun saveApiKey(instanceId: String, key: String) {
         encryptedPrefs.edit().putString("apikey_$instanceId", key).apply()
+        // [2026-12-13] Anahtar kaydedilirken ortam değişkenine de aynalanır:
+        // `MINIS_P_<SAĞLAYICI>_KEY`. Amaç katalog taraması — sağlayıcının
+        // GERÇEK model listesini sorgulamak anahtar ister. Değer loglanmaz;
+        // kullanıcının elle yazdığı bir değişken asla ezilmez.
+        com.openminis.app.data.ProviderKeyMirror.env?.let { env ->
+            val etiket = instance(instanceId)?.label ?: ""
+            if (etiket.isNotBlank()) {
+                runCatching { com.openminis.app.data.ProviderKeyMirror.mirror(env, instanceId, etiket, key) }
+            }
+        }
         // [T-provider-quota] A new key is a new quota subject.
         com.openminis.app.quota.QuotaStore.credentialsChanged()
         ProviderCredentialEdits.changed(instanceId)

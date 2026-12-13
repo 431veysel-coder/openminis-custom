@@ -12,9 +12,9 @@
   "src/android/app/src/main/java/com/openminis/app/MinisApp.kt": {
    "katman": "MinisApp.kt",
    "sahip": "",
-   "satir": 1434,
+   "satir": 1436,
    "sorumluluk": "T-android-safemode-lateinit-crash: true once the heavy subsystem block in [onCreate] has fully run (DB + every repository assigned).",
-   "yorum": 679,
+   "yorum": 680,
    "yorum_taban": 679
   },
   "src/android/app/src/main/java/com/openminis/app/agent/SoulIcon.kt": {
@@ -444,9 +444,9 @@
   "src/android/app/src/main/java/com/openminis/app/data/repository/ProviderRepository.kt": {
    "katman": "veri",
    "sahip": "",
-   "satir": 3989,
+   "satir": 3999,
    "sorumluluk": "The Codex discovery endpoint rejected the stored OAuth credential (HTTP 401/403).",
-   "yorum": 1539,
+   "yorum": 1543,
    "yorum_taban": 1539
   },
   "src/android/app/src/main/java/com/openminis/app/data/repository/SessionSearch.kt": {

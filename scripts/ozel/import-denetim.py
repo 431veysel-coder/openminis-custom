@@ -81,6 +81,11 @@ def declared_in(text: str) -> set:
     # Ölçüldü: `ReadyTeamsScreen.kt`teki `ReadySource { Anayasa, Template }`
     # yüzünden kapı iki yanlış pozitif verdi (A/T satır başında değil). Yanlış
     # pozitif üreten kapı susturulur; kural burada gerçekten uygulanır.
+    # [2026-12-13] **Alias import** — `import a.b.Slot as CredentialSlot`.
+    # Ölçüldü: `ProviderRepository.kt` bu biçimi kullanıyor ve kapı
+    # `CredentialSlot` için "hiçbir yerde tanımlı değil" dedi. Tanım gerçekten
+    # var, adı farklı. Alias'ın kendisi de bir tanımdır.
+    names.update(re.findall(r"^\s*import\s+[\w.]+\s+as\s+(\w+)", text, re.M))
     for m in re.finditer(r"enum\s+class\s+\w+[^{]*\{(.*?)\}", text, re.S):
         for parca in m.group(1).split(","):
             ad = parca.strip().split("(")[0].split()[0].strip() if parca.strip() else ""
