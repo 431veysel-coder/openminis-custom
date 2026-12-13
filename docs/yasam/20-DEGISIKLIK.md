@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 396 commit.
+Son **60 gün**, 397 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 183 | %46 |
-| `fix` — Düzeltme | 150 | %38 |
+| `fix` — Düzeltme | 151 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 396 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `3984b256` | 2026-12-14 | fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu |
 | `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
 | `74eba431` | 2026-12-13 | fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212) |
 | `8c540d89` | 2026-12-13 | feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211) |
@@ -52,4 +53,3 @@ Son **60 gün**, 396 commit.
 | `31141a13` | 2026-12-12 | fix(ci): yayin adimi artefakti olcsun, kosu kimligini degil |
 | `10bce05b` | 2026-12-11 | perf(p24): estimateTokens onbellegi (%99,8 olculdu) + native karar kurali |
 | `ddae4b0f` | 2026-12-11 | chore: surum .204 — yayinlanmis versionCode yeniden kullanilamaz |
-| `b0d91efe` | 2026-12-11 | fix(team): TeamLoop ctor parametresi sona alindi — pozisyonel cagrilar kaymasin |
