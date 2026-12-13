@@ -115,9 +115,12 @@ class FinansOrgTest {
 
     @Test
     fun `wave size respects the document's four and the hard ceiling`() {
-        val t = FinansOrg.build("kripto")!!.team
-        assertTrue("eşzamanlı dalga 4'ü aşmamalı", t.waveSize <= 4)
-        assertTrue("sert tavan", t.waveSize <= TeamRoles.HARD_MAX_PARALLEL)
+        // `Team.waveSize` NULLABLE (TeamStore): eski kayıtlarda yok.
+        // Derleyici yakaladı: `Int? <= Int` yasak. Önce nullable'i açıyoruz.
+        val dalga = FinansOrg.build("kripto")!!.team.waveSize
+        assertNotNull("dalga boyu yazılmalı", dalga)
+        assertTrue("eşzamanlı dalga 4'ü aşmamalı", dalga!! <= 4)
+        assertTrue("sert tavan", dalga <= TeamRoles.HARD_MAX_PARALLEL)
     }
 
     @Test

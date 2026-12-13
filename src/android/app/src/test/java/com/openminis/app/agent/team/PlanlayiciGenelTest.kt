@@ -55,7 +55,7 @@ class PlanlayiciGenelTest {
     @Test
     fun `planner runs one stage at a time because stages are sequential`() {
         val t = PlanlayiciOrg.build().team
-        assertEquals(1, t.waveSize)
+        assertEquals(1, t.waveSize ?: -1)   // nullable: varsayılan yoksa -1
         assertEquals(4, t.members.size)
     }
 
