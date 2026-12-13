@@ -28,6 +28,9 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.209` → **2 commit** dalda.
+Son etiket `v1.15-ozel.209` → **5 commit** dalda.
+- 2ba0c010 feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)
+- 74eba431 fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212)
+- 8c540d89 feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211)
 - 30725198 fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle
 - 7551527a feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210)

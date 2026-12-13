@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 393 commit.
+Son **60 gün**, 396 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 181 | %46 |
-| `fix` — Düzeltme | 149 | %38 |
+| `feat` — Yeni özellik | 183 | %46 |
+| `fix` — Düzeltme | 150 | %38 |
 | `test` — Test | 6 | %2 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,9 @@ Son **60 gün**, 393 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
+| `74eba431` | 2026-12-13 | fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212) |
+| `8c540d89` | 2026-12-13 | feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211) |
 | `30725198` | 2026-12-13 | fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle |
 | `7551527a` | 2026-12-13 | feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210) |
 | `6f8a236a` | 2026-12-13 | feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209 |
@@ -50,6 +53,3 @@ Son **60 gün**, 393 commit.
 | `10bce05b` | 2026-12-11 | perf(p24): estimateTokens onbellegi (%99,8 olculdu) + native karar kurali |
 | `ddae4b0f` | 2026-12-11 | chore: surum .204 — yayinlanmis versionCode yeniden kullanilamaz |
 | `b0d91efe` | 2026-12-11 | fix(team): TeamLoop ctor parametresi sona alindi — pozisyonel cagrilar kaymasin |
-| `913b65c8` | 2026-12-11 | feat(p19,p21,p22): iki ortak + uye karsitligi + model ailesi tek kaynak |
-| `44ee659c` | 2026-12-11 | feat(p15..p20): saglayici zamanasimi + rakip rolu + saglayici incelemesi |
-| `bbbc8a23` | 2026-12-11 | feat(p7,p8,p9): hedef olcutleri, gorev sonrasi temizlik, Bakim Yolu |

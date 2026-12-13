@@ -71,6 +71,7 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/YAPILACAKLAR.md` | YAPILACAKLAR — geniş kapsamlı, kategori kategori |
 | `docs/ozel/YOL-HARITASI.md` | YOL HARİTASI — Minis X |
 | `docs/ozel/YONLENDIRME-VE-PAKETLEME.md` | Yönlendirme ve Paketleme Kuralı — ayrıntılı |
+| `docs/ozel/bolum-plani.md` | Uygulama geneli bölüm planı (2026-12-13) |
 | `docs/ozel/derlemesiz-yetenek.md` | Derlemesiz yetenek — ne APK ister, ne istemez |
 | `docs/ozel/ekip-gorevleri.md` | Ekip görevleri — 24 post, ayrı bölüm (2026-12-13) |
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) |

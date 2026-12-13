@@ -61,8 +61,8 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 
 | Paket | Onu import eden satır |
 |---|---|
-| `data` | 771 |
-| `logging` | 201 |
+| `data` | 775 |
+| `logging` | 202 |
 | `agent` | 151 |
 | `provider` | 77 |
 | `sandbox` | 69 |
@@ -84,7 +84,7 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 | `ui` → `data` | 429 |
 | `ui` → `agent` | 109 |
 | `provider` → `data` | 79 |
-| `agent` → `data` | 65 |
+| `agent` → `data` | 69 |
 | `ui` → `logging` | 50 |
 | `ui` → `provider` | 46 |
 | `tools` → `data` | 45 |
@@ -100,7 +100,7 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 | `MinisApp.kt` → `sandbox` | 23 |
 | `sandbox` → `logging` | 20 |
 | `ui` → `offload` | 20 |
-| `ui` → `network` | 19 |
+| `agent` → `logging` | 19 |
 
 ## Bağımsızlık
 

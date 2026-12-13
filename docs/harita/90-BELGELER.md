@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 208 dosya
+# Belgeler — 209 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -195,6 +195,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.209.md` | v1.15-ozel.209.md | Bir özellik şu yerlere ihtiyaç duyabilir: **kod**, **ekran**, **test**, **denetim**, |
 | `docs/ozel/yayin-notu/v1.15-ozel.210.md` | v1.15-ozel.210.md | gerçek model katalogları taranabiliyor.** |
 | `docs/ozel/yayin-notu/v1.15-ozel.211.md` | v1.15-ozel.211.md | Sohbetin altındaki alt ajan şeridinde artık şu satır var: *"yetişir · 1:20/10:00 · |
+| `docs/ozel/yayin-notu/v1.15-ozel.213.md` | v1.15-ozel.213.md | Bu turda iki kez uydurdum; ikisini de kullanıcı yakaladı — otomatik denetim değil: |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

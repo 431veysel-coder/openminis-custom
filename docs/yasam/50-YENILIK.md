@@ -2,24 +2,27 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.210`
+Son etiket: `v1.15-ozel.209` · çalışma ağacı: `1.15-ozel.213`
 
-**2 commit** yayınlanmadı.
+**5 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `fix` | 1 |
-| `feat` | 1 |
+| `feat` | 3 |
+| `fix` | 2 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../app/agent/team/TeamPresetsTierTest.kt          /  75 ++++++ |
-| — | .../openminis/app/data/ProviderKeyMirrorTest.kt    /  61 +++++ |
-| — | 38 files changed, 1563 insertions(+), 77 deletions(-) |
+| — | .../openminis/app/data/ProviderKeyMirrorTest.kt    /  61 +++ |
+| — | .../openminis/app/data/memory/MemoryLayersTest.kt  / 149 +++++++ |
+| — | 63 files changed, 3915 insertions(+), 106 deletions(-) |
 
 ## Başlıklar
 
+- feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213)
+- fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212)
+- feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211)
 - fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle
 - feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210)
