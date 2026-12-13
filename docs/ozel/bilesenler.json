@@ -116,9 +116,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/team/FinansOrg.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 435,
+   "satir": 439,
    "sorumluluk": "**FISE — Finansal İstihbarat ve Sinyal Ekibi.** Kullanıcının belgesi (`docs/ozel/fise.md`, v3.0.0) koda çevrildi:",
-   "yorum": 79,
+   "yorum": 83,
    "yorum_taban": 79
   },
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamLoop.kt": {

@@ -70,6 +70,10 @@ object FinansOrg {
      */
     private val ORTAK_YASAK = yapma("kesin getiri ya da garanti yön vaat etmek")
 
+    // [2026-12-13 · DERLEYİCİ YAKALADI] `ReplyFormat.Table` **yok**: enum yalnız
+    // Free / Lines / Json. Finans raporlarını tablo diye işaretledim çünkü
+    // "tablo" isteyen bir belge vardı — var olmayan bir biçimi uydurmuş oldum.
+    // Tablo çıktısı `Lines` ile istenir ("- iddia | kanıt"); biçim uydurmuyoruz.
     data class Post(
         val name: String,
         /** [TeamRoles] kataloğunda var olan anahtar. */
@@ -122,7 +126,7 @@ object FinansOrg {
                 yapma("likiditesi ölçülmemiş token önermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Dijital Varlık Analisti", "data_engineer", "kripto",
@@ -133,7 +137,7 @@ object FinansOrg {
                 yapma("doğrulanmamış varlık önermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Airdrop ve Topluluk Avcısı", "researcher", "kripto", TARA,
@@ -175,7 +179,7 @@ object FinansOrg {
                 yapma("kriter dışı hisse önermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Temel Analist", "analyst", "borsa",
@@ -186,7 +190,7 @@ object FinansOrg {
                 yapma("verisiz görüş sunmak"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Teknik Analist (Hisse)", "analyst", "borsa", HESAP,
@@ -229,7 +233,7 @@ object FinansOrg {
                 yapma("veriyi çarpıtmak"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Kur ve Emtia Takipçisi", "data_engineer", "doviz",
@@ -252,7 +256,7 @@ object FinansOrg {
                 yapma("tek sinyale dayalı karar önermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Anlık Fırsat Avcısı", "researcher", "sinyal", TARA,
@@ -272,7 +276,7 @@ object FinansOrg {
                 yapma("stop-loss'suz işlem önermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Sinyal Doğrulayıcı ve Performans Takipçisi", "fact_checker", "sinyal", DOGRULA,
@@ -346,7 +350,7 @@ object FinansOrg {
                 yapma("göstergeyi yanlış yorumlamak"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
         Post(
             "Mum Çubuğu ve Hacim Analisti", "analyst", "grafik", HESAP,
@@ -367,7 +371,7 @@ object FinansOrg {
                 yapma("geçmiş performansı garanti göstermek"),
                 ORTAK_YASAK,
             ),
-            EvidenceRule.Number, ReplyFormat.Table,
+            EvidenceRule.Number, ReplyFormat.Lines,
         ),
     )
 

@@ -132,10 +132,10 @@ object TaskTimeline {
         deliverable: String?,
     ): Signal? {
         if (!s.finished) return null
-        if (s.failed) return Signal(s.owner, null, "Görev başarısız — lider incelemesi gerek")
+        if (s.failed) return Signal(s.owner, "", "Görev başarısız — lider incelemesi gerek")
         if (!hasEvidence) {
             // "Bitti" dedi ama kanıt yok: panoya göre bitmedi. Lider bunu bilmeli.
-            return Signal(s.owner, null, "Bitti bildirildi ama kanıt yok — lider onayı bekliyor")
+            return Signal(s.owner, "", "Bitti bildirildi ama kanıt yok — lider onayı bekliyor")
         }
         return Signal(s.owner, deliverable ?: "", "Görev bitti — rapor lidere sunuldu")
     }

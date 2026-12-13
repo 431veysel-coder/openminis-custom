@@ -50,6 +50,12 @@ AFFEDILEN = {
 
 
 ENUM_PKG: dict[str, str] = {}
+# KAPALI dünya: enum tip adları. Bunlarda "depoda bir yerde var" kaçışı uygulanmaz.
+ENUM_NAMES: set[str] = set()
+# Aynı basit ad hem enum hem sınıf olarak tanımlıysa (`CheckResult`:
+# ContextPolicy'de enum, UpdateChecker'da sealed class) kapalı-dünya kuralı
+# uygulanmaz — tip çözülemez, yanlış pozitif üretir.
+NON_ENUM_NAMES: set[str] = set()
 
 # Yalnız birden fazla pakette tanımlı basit adlar — elle değil, ölçümle:
 # aynı adı taşıyan enum sayısı >1 ise tip çözümü belirsizdir.
@@ -69,6 +75,13 @@ def enums():
 
     for p in MAIN.rglob("*.kt"):
         lines = p.read_text(encoding="utf-8", errors="ignore").splitlines()
+        # Aynı adın sınıf/arayüz bildirimlerini de topla (çakışma tespiti).
+        for ln in lines:
+            m2 = re.match(r"^\s*(?:public |internal |private |protected )?"
+                          r"(?:data |sealed |abstract |open )*"
+                          r"(?:class|interface)\s+([A-Z][A-Za-z0-9_]*)", ln)
+            if m2:
+                NON_ENUM_NAMES.add(m2.group(1))
         pkg = ""
         for ln in lines[:5]:
             mm = re.match(r"package\s+([\w.]+)", ln)
@@ -82,6 +95,7 @@ def enums():
                 cur = m.group(1)
                 out.setdefault(cur, set())
                 ENUM_PKG.setdefault(cur, pkg)
+                ENUM_NAMES.add(cur)
                 # TEK SATIRLIK enum: `enum class Action { A, B, C }` — ilk sürüm
                 # bunları hiç görmüyordu (224 yanlış pozitifin ana kaynağı).
                 if "{" in line:
@@ -190,9 +204,19 @@ def scan(types: dict[str, set[str]]):
                     continue
                 # İç içe tip bildirimi (`AgentContentPart.Text` bir nested class):
                 # tek düzeyli ayrıştırıcı bunu kaçırıyordu → 1341 yanlış pozitif.
-                # Depoda HERHANGİ bir yerde bildirilmiş ad geçerli sayılır.
-                if member in _declared_names():
-                    continue
+                #
+                # [2026-12-13 · ÖLÇÜLDÜ, KAPI ÖLMÜŞTÜ] Bu kaçış **depo geneliydi**:
+                # herhangi bir dosyada `Table` diye bir ad varsa `ReplyFormat.Table`
+                # kabul ediliyordu. Oysa **enum'un girdi listesi KAPALIDIR** — enum'a
+                # başka dosyadan girdi eklenemez, yalnız uzantı fonksiyonu eklenir.
+                # Sonuç: `ReplyFormat.Table` (var olmayan üye) kapıdan geçti, ancak
+                # CI'da derleyici yakaladı. Kanıt: `_declared_names()` içinde 'Table'
+                # True dönüyordu.
+                #
+                # Düzeltme: enum için kaçış YOK; sınıf/arayüz için dosya kapsamlı.
+                if typ not in ENUM_NAMES or typ in NON_ENUM_NAMES:
+                    if member in _declared_names():
+                        continue
                 # Tipin kendi içinde tanımı (dosya düzeyinde `fun X.y()` uzantısı)
                 if re.search(r"fun\s+" + typ + r"\." + member, _all_text(), re.S):
                     continue
