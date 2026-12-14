@@ -77,6 +77,8 @@ fun TeamsScreen(
     onOpenRoster: () -> Unit = {},
     /** [2026-12-14] Sağlayıcı tarama — ücretsiz katman, limit, model listesi. */
     onOpenScan: () -> Unit = {},
+    /** [2026-12-14] Model radarı — sağlayıcı başına model/kategori/ücretsiz. */
+    onOpenRadar: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -211,6 +213,13 @@ fun TeamsScreen(
                 // [2026-12-14] Tarama — "hangi model var, hangisi ücretsiz,
                 // limiti ne". Ayrı ekran: sonuç listesi uzun ve sayfa
                 // yığınını bozuyordu.
+                SettingsRow(
+                    title = "Model radarı",
+                    subtitle = "Sağlayıcı başına: kaç model · kaçı kullanılabilir · " +
+                        "kaçı ücretsiz · kategori kategori",
+                    showDivider = true,
+                    onClick = onOpenRadar,
+                )
                 SettingsRow(
                     title = "Sağlayıcı tarama",
                     subtitle = "Hangi model var · hangisi ücretsiz · limit ne · kaynaklı",

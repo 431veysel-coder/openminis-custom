@@ -87,8 +87,8 @@ class TeamRolesTest {
         )
         // İkinci sabit aynı sayıyı göstermeli: iki kaynak = iki cevap.
         assertEquals(
-            "Team.MAX_WAVE_SIZE ile TeamRoles.HARD_MAX_PARALLEL ayrisiyor",
-            TeamRoles.HARD_MAX_PARALLEL,
+            "Team.MAX_WAVE_SIZE ile yürürlükteki tavan ayrışıyor",
+            TeamRoles.effectiveMaxParallel(),
             com.openminis.app.data.team.Team.MAX_WAVE_SIZE,
         )
     }
@@ -97,14 +97,17 @@ class TeamRolesTest {
     fun `istek sinirlanir ve kirpildigi soylenir`() {
         assertEquals(null to "", TeamRoles.clampWave(null))
         assertEquals(1 to "", TeamRoles.clampWave(1))
-        val cap = TeamRoles.HARD_MAX_PARALLEL
+        // [2026-12-14] Tavan artık sabit değil: eşzamanlılık ayarından türer
+        // (`effectiveMaxParallel` = yuva − 1). Test sabite bağlanırsa ayar
+        // değişince yalancı kırmızı verir.
+        val cap = TeamRoles.effectiveMaxParallel()
         val (atCap, whyAtCap) = TeamRoles.clampWave(cap)
         assertEquals(cap, atCap)
         assertEquals("sinir icinde uyari olmamali", "", whyAtCap)
 
         val (over, whyOver) = TeamRoles.clampWave(cap + 3)
         assertEquals(cap, over)
-        assertTrue("kirpma sessiz olmamali", whyOver.contains("sert tavan"))
+        assertTrue("kirpma sessiz olmamali", whyOver.contains("tavan"))
 
         val (zero, _) = TeamRoles.clampWave(0)
         assertEquals(1, zero)
@@ -118,7 +121,7 @@ class TeamRolesTest {
             reason = "cihaz",
         )
         // Yükseltme: cihaz 3 dedi, kullanıcı tavanı istedi.
-        val cap = TeamRoles.HARD_MAX_PARALLEL
+        val cap = TeamRoles.effectiveMaxParallel()
         val up = CouncilScaling.applyUserWave(base, cap)
         assertEquals(cap, up.budget.waveSize)
         assertEquals("tur sayisi degismemeli", 3, up.budget.maxRounds)
@@ -132,7 +135,7 @@ class TeamRolesTest {
         // Sert tavan: aşan istek kırpılır, ve sebep yazılı.
         val capped = CouncilScaling.applyUserWave(base, cap + 4)
         assertEquals(cap, capped.budget.waveSize)
-        assertTrue(capped.reason.contains("sert tavan"))
+        assertTrue(capped.reason.contains("tavan"))
     }
 
     @Test

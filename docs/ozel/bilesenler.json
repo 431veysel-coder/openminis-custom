@@ -68,9 +68,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/org/OrgRoster.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 696,
+   "satir": 736,
    "sorumluluk": "**Kadro — her alan için ekip, her ekibe lider, her üyeye alt ajan.** *\"her alan için üye her alan için ekip olmalı; her ekip kendi alanında üyeler",
-   "yorum": 137,
+   "yorum": 146,
    "yorum_taban": 91
   },
   "src/android/app/src/main/java/com/openminis/app/agent/plan/TaskPlan.kt": {
@@ -1412,9 +1412,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2268,
+   "satir": 2281,
    "sorumluluk": "",
-   "yorum": 492,
+   "yorum": 494,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {

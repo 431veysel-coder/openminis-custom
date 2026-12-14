@@ -175,7 +175,47 @@ object OrgRoster {
                 // çekişme kaybolur (Team 2.0 dersi, PlanlayiciOrg'da da yazılı).
             ),
         ),
-        synergy = listOf("anayasa:arastirma", "anayasa:karar"),
+
+            // ── [2026-12-14] Planlayıcı genişletildi ──────────────────────
+            //
+            // Kullanıcı: *"planlayıcı ekibi için üyeleri biraz daha genişletelim,
+            // detaylandıralım."* Dört aşama korunuyor; üstüne ölçülmüş üç boşluk
+            // kapatılıyor:
+            //
+            // 1. **Bütçe** — plan "ne kadar sürer" sorusunu hiç sormuyordu.
+            // 2. **Risk** — bir parça patlarsa plan ne olacak, yazılmıyordu.
+            // 3. **Kabul** — "bitti" nasıl anlaşılır, ölçüt yoktu.
+            Member(
+                name = "Bütçe Planlayıcı",
+                role = "data_engineer",
+                rules = listOf(
+                    "Her parçaya süre ve jeton **tahmini** yaz; tahmin olduğunu etiketle.",
+                    "Ölçülmüş geçmiş koşu varsa ondan oku; yoksa 'ölçülmedi' yaz, sayı uydurma.",
+                ),
+                tools = listOf("file_read", "shell_execute", "note"),
+                subagents = listOf(
+                    SubAgent("Geçmiş Koşu Okuyucu", "data_engineer", "benzer işlerin gerçek süresini iş kaydından çıkarır"),
+                ),
+            ),
+            Member(
+                name = "Risk Planlayıcı",
+                role = "security",
+                rules = listOf(
+                    "Her parçanın 'patlarsa ne olur' satırını yaz; boş bırakma.",
+                    "Geri dönüşü olmayan adımı **açıkça** işaretle.",
+                ),
+                tools = listOf("file_read", "note"),
+            ),
+            Member(
+                name = "Kabul Ölçütü Yazarı",
+                role = "tester",
+                rules = listOf(
+                    "Her parçaya tek cümlelik, ölçülebilir kabul ölçütü yaz.",
+                    "'Çalışıyor' gibi ölçülemez ifade kabul değildir.",
+                ),
+                tools = listOf("file_read", "verify", "note"),
+            ),
+        synergy = listOf("anayasa:arastirma", "anayasa:karar", "anayasa:isletim", "anayasa:belge"),
     )
 
     // ── 1 · ANAYASA GRUPLARI ────────────────────────────────────────────

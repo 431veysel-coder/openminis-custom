@@ -162,6 +162,7 @@
       "durum": "var",
       "tur": "ekran",
       "ekranlar": [
+        "team/ModelRadarScreen.kt",
         "team/OrgRosterScreen.kt",
         "team/ProviderScanScreen.kt",
         "team/TeamEditorScreen.kt"

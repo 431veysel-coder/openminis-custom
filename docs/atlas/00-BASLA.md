@@ -29,12 +29,12 @@ Bu klasör **kaynaktan üretilir**; elle düzenlenmez. Bayatlarsa
 
 | Ölçüm | Değer |
 |---|---|
-| Ekran (`*Screen.kt`) | 97 |
+| Ekran (`*Screen.kt`) | 98 |
 | Test sınıfı (`*Test.kt`) | 889 |
 | Ajan aracı tanımı | 14 |
 | Hazır ekip şablonu | 6 |
 | Özellik anahtarı | 25 |
-| Navigasyon rotası | 110 |
+| Navigasyon rotası | 111 |
 
 ## Bir şey eklerken
 

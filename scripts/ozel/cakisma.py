@@ -78,20 +78,39 @@ def dosyalar(kok: Path, desen: str = "*.kt") -> list[Path]:
     return sorted(kok.rglob(desen))
 
 
+# [2026-12-14] Metin önbelleği. Önceki sürüm `metin()`'i her referans
+# sorgusunda yeniden okuyordu: 1088 dosya × 13 dosya = ~14 000 okuma, 900 sn
+# zaman aşımına takıldı. Kapı yavaşsa kapatılmaz — **ölçülür ve hızlandırılır**.
+_ONBELLEK: dict[Path, str] = {}
+
+
 def metin(p: Path) -> str:
+    if p in _ONBELLEK:
+        return _ONBELLEK[p]
     try:
-        return p.read_text(encoding="utf-8")
+        v = p.read_text(encoding="utf-8")
     except Exception:
-        return ""
+        v = ""
+    _ONBELLEK[p] = v
+    return v
+
+
+_RE_ONBELLEK: dict[str, re.Pattern] = {}
 
 
 def referans_sayisi(ad: str, hedef: Path, tarama: list[Path]) -> int:
     """`hedef` dosyasındaki `object/class Ad` kaç yerde kullanılıyor (kendisi hariç)."""
+    if not ad:
+        return 0
+    rx = _RE_ONBELLEK.get(ad)
+    if rx is None:
+        rx = re.compile(rf"(?<![A-Za-z]){re.escape(ad)}(?![A-Za-z])")
+        _RE_ONBELLEK[ad] = rx
     n = 0
     for f in tarama:
         if f == hedef:
             continue
-        if re.search(rf"(?<![A-Za-z]){re.escape(ad)}(?![A-Za-z])", metin(f)):
+        if rx.search(metin(f)):
             n += 1
     return n
 

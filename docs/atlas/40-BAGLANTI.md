@@ -56,6 +56,7 @@
 | `MODEL_GROUPS` | `model_groups` | `ModelGroupsScreen` |
 | `MODEL_GROUP_DETAIL` | `model_group/{groupId}` | `ModelGroupDetailScreen` |
 | `MODEL_HEALTH` | `model_health` | `ModelHealthScreen` |
+| `MODEL_RADAR` | `model_radar` | `ModelRadarScreen` |
 | `MOUNTED_FOLDERS` | `mounted_folders` | `MountedFoldersScreen` |
 | `MOUNTED_FOLDERS_DETAIL` | `mounted_folders_detail/{mountId}` | `MountDetailScreen` |
 | `NETWORK` | `network` | `NetworkSettingsScreen` |
@@ -117,7 +118,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 110 rota tanımlı, 107 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 111 rota tanımlı, 108 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

@@ -177,7 +177,7 @@ object CouncilScaling {
      *
      * ## Neden sessizce kırpılmıyor
      *
-     * Sert tavan [TeamRoles.HARD_MAX_PARALLEL] = akış yuvası sayısı. İstenen
+     * Yürürlükteki tavan [TeamRoles.effectiveMaxParallel] = akış yuvası − 1. İstenen
      * değer tavanın üstündeyse `reason` bunu **yazar**; sessiz kırpma,
      * "8 seçtim ama 6 çalışıyor" sorusunun cevapsız kalması demektir.
      *
