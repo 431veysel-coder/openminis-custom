@@ -179,7 +179,6 @@ object ModelHealthProbe {
      *   atlanır ve her model doğrudan denenir (ağ hatasında tek yol bu).
      */
     suspend fun probeEntries(
-        ctx: Context,
         baseURL: String?,
         apiKey: String?,
         entries: List<Pair<String, String>>, // entryId -> modelId
@@ -218,8 +217,10 @@ object ModelHealthProbe {
                 }
             }
         }
-        // `coroutineScope` bütün launch'ları bekler.
-        save(ctx, out.toList())
+        // [2026-12-14] Yazma BURADA YAPILMAZ. İlk sürüm burada `save`,
+        // çağıranda da `merge` çağırıyordu: iki yazma, ve arada ekran
+        // yeniden çizilince sayaç sıfırlanmış görünüyordu ("tekrar başa
+        // atıyor" şikâyeti). Tek sahip: çağıran.
         out.toList()
     }
 

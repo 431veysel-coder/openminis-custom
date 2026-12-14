@@ -117,7 +117,6 @@ fun ModelHealthScreen(
                         apiKey = providerRepository.loadApiKey(inst.id),
                     )
                     val fresh = ModelHealthProbe.probeEntries(
-                        ctx = context,
                         baseURL = inst.effectiveBaseURL,
                         apiKey = providerRepository.loadApiKey(inst.id),
                         entries = entries.map { it.id to it.model.id },

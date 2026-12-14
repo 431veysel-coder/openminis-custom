@@ -339,6 +339,78 @@ object OrgRoster {
         synergy = listOf("planlayici", "anayasa:karar", "anayasa:belge"),
     )
 
+    // ── 2b · İŞLETİM (7/24) — sürekli lazım olan üyeler ─────────────────
+    //
+    // Kullanıcı: *"bize sürekli lazım olabilecek üyeler olmalı mı, hangi
+    // üyeler olmalı amaçları"* + *"uygulama arka planda 7/24 çalışabilir,
+    // arka planda çalıştığı zaman dahi ön planda çalışıyormuş gibi tüm
+    // işlemleri yapabilecek."*
+    //
+    // Bu beş iş **hiçbir alan ekibinin** işi değil, hepsinin ortak altyapısı:
+    // hafıza büyür, gözcü donmayı yakalar, yedek alınır, jeton harcanır,
+    // kullanıcı ne istediğini birinin hatırlaması gerekir. Bugün bu işlerin
+    // sahibi **yoktu** — `AgentWatchdog` kodda vardı ama onu okuyup karar
+    // veren bir üye tanımlı değildi.
+    private val isletim = TeamSpec(
+        id = "anayasa:isletim", field = "isletim",
+        leader = Member(
+            "İşletim Lideri", "synthesizer",
+            rules = listOf(
+                "Her satırı ölçümle bağla: disk, RAM, süre, hata sayısı.",
+                "Bir arıza varsa önce TEŞHİS yaz, sonra düzeltme öner.",
+            ),
+            tools = listOf("file_read", "note", "shell_execute", "task_update"),
+            subagents = listOf(
+                SubAgent("Durum Toplayıcısı", "data_engineer", "disk/RAM/iş sayısını tek tabloya indirir"),
+            ),
+        ),
+        members = listOf(
+            Member(
+                "Hafıza Bekçisi", "analyst",
+                listOf(
+                    "Hangi katman doldu, hangisi sıkıştırıldı — adıyla yaz.",
+                    "Kesilen bilgi varsa kaybı açıkça yaz; sessiz kırpma yasak.",
+                ),
+                listOf("file_read", "memory_get", "memory_write", "note"),
+                listOf(SubAgent("Katman Tarayıcısı", "researcher", "hangi oturum hangi katmanı kullanıyor çıkarır")),
+            ),
+            Member(
+                "Gözcü Sorumlusu", "debugger",
+                listOf(
+                    "Donma/boş laf/kaçma hükmünü gerekçesiyle yaz — 'takıldı' tek başına yeterli değil.",
+                    "Aynı üye üç turda aynı hatayı verdiyse döngü olarak işaretle.",
+                ),
+                listOf("file_read", "shell_execute", "note"),
+                listOf(SubAgent("Log Avcısı", "debugger", "logcat ve iş kaydını ilk hataya kadar tarar")),
+            ),
+            Member(
+                "Bakım Sorumlusu", "engineer",
+                listOf(
+                    "Yedek yaşı ve boyutu yazılmadan 'yedek var' deme.",
+                    "Log saklama süresini ve silinen satır sayısını yaz.",
+                ),
+                listOf("shell_execute", "file_read", "file_write"),
+            ),
+            Member(
+                "Bütçe Sorumlusu", "data_engineer",
+                listOf(
+                    "Jeton/kota harcamasını model bazında yaz; tahmini değil ölçüm.",
+                    "Sınır yoksa 'sınırsız' deme — 'ölçülmedi' yaz.",
+                ),
+                listOf("file_read", "shell_execute", "note"),
+            ),
+            Member(
+                "Kullanıcı Temsilcisi", "product",
+                listOf(
+                    "Her isteği kullanıcının kendi cümlesiyle bağla; yorum katma.",
+                    "İstenmeyen işi kapsama ekleme — kapsamı büyütmek plan değil.",
+                ),
+                listOf("file_read", "note", "ask_teammate"),
+            ),
+        ),
+        synergy = listOf("planlayici", "anayasa:karar", "anayasa:belge", "anayasa:risk"),
+    )
+
     // ── 2 · FISE MASALARI (alan: finans) ────────────────────────────────
 
     private val fiseLider = TeamSpec(
@@ -515,6 +587,7 @@ object OrgRoster {
     val teams: List<TeamSpec> = listOf(
         planlama,
         anayasaKarar, anayasaRisk, anayasaYazilim, anayasaBelge, anayasaArastirma,
+        isletim,
         fiseLider, fiseKripto, fiseBorsa, fiseDoviz, fiseSinyal, fiseHaber, fiseGrafik,
         androidApp, dataAnalysis, productDesign,
     )

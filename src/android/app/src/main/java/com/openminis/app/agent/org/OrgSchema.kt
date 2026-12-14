@@ -154,6 +154,9 @@ object OrgSchema {
         n("sablon:android_app", "android_app", Group.OZGUN, 1, 3, 2),
         n("sablon:data_analysis", "data_analysis", Group.OZGUN, 1, 4, 2),
         n("sablon:product_design", "product_design", Group.OZGUN, 1, 0, 3),
+
+        // 7/24 işletim — hafıza, gözcü, bakım, bütçe, kullanıcı temsilcisi.
+        n("anayasa:isletim", "Anayasa · isletim", Group.ANAYASA, 1, 4, 3),
     )
 
     /**

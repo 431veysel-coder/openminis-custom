@@ -1,5 +1,6 @@
 package com.openminis.app.ui.team
 
+import com.openminis.app.ui.common.rememberIo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,7 +41,9 @@ fun RunningTeamsScreen(
     onOpenTeam: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
-    val ekipler = remember { runCatching { TeamStore.list(context) }.getOrDefault(emptyList()) }
+    // [2026-12-14] Disk okuması arka planda — composition içi okuma ANR üretir.
+    val ekiplerYuk = rememberIo { runCatching { TeamStore.list(context) }.getOrDefault(emptyList()) }
+    val ekipler = ekiplerYuk.valueOrNull().orEmpty()
 
     // Niyetler bu oturumda tutulur; disk'e yazmak ayrı bir sorumluluk.
     var niyetler by remember { mutableStateOf<Map<String, TeamOrder.Intent>>(emptyMap()) }
@@ -53,7 +56,8 @@ fun RunningTeamsScreen(
             pending = t.members.size,
         )
     }
-    val anlik = remember { DeviceResourceSnapshot.read(context) }
+    val anlikYuk = rememberIo { DeviceResourceSnapshot.read(context) }
+    val anlik = anlikYuk.valueOrNull()
     val limitler = remember {
         ResourceGovernor.decide(anlik, ResourceProfile.BALANCED)
     }

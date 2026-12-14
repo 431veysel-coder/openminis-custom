@@ -73,6 +73,7 @@
 | `PROJECT_DETAIL` | `project/{folderId}` | `ProjectDetailScreen` |
 | `PROVIDER_DETAIL` | `provider/{instanceId}` | `ProviderDetailScreen` |
 | `PROVIDER_LIST` | `providers` | `ProviderListScreen` |
+| `PROVIDER_SCAN` | `provider_scan` | `ProviderScanScreen` |
 | `REPLAY` | `ozel_replay` | `ReplayScreen` |
 | `RESOURCE_GOVERNOR` | `ozel_resource_governor` | `ResourceGovernorScreen` |
 | `RESTORE_BROWSE` | `restore_browse` | `RestoreBrowseScreen` |
@@ -116,7 +117,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 109 rota tanımlı, 106 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 110 rota tanımlı, 107 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

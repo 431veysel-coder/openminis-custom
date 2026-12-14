@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 215 dosya
+# Belgeler — 216 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -202,6 +202,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.216.md` | v1.15-ozel.216.md | alan. Sekiz modül belgedeki sırayla: sistem, AI, ekipler, dosyalar, terminal, |
 | `docs/ozel/yayin-notu/v1.15-ozel.218.md` | v1.15-ozel.218.md | Bugüne kadar ekipler düz bir liste hâlindeydi; aralarında hiyerarşi yoktu. |
 | `docs/ozel/yayin-notu/v1.15-ozel.219.md` | v1.15-ozel.219.md | konsey, görev salonu, pano, şema, panel, bellek, çalışanlar, hazır ekipler, |
+| `docs/ozel/yayin-notu/v1.15-ozel.220.md` | v1.15-ozel.220.md | Çökme değil **donma**ydı: logcat'te `FATAL` yok, çünkü çökme yok — ana |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

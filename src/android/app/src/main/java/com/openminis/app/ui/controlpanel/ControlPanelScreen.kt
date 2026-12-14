@@ -1,5 +1,6 @@
 package com.openminis.app.ui.controlpanel
 
+import com.openminis.app.ui.common.rememberIo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -54,21 +55,25 @@ fun ControlPanelScreen(
     var sekme by remember { mutableIntStateOf(0) }
     var seciliModul by remember { mutableIntStateOf(0) }
 
-    // Sabit sistem alanı — gerçek ölçüm.
-    val anlik = remember { DeviceResourceSnapshot.read(context) }
-    val limitler = remember { ResourceGovernor.decide(anlik, ResourceProfile.BALANCED) }
+    // [2026-12-14] Disk/batarya okuması ARKA PLANDA. Composition içinde
+    // okumak ANR üretiyordu ("bölüm açılınca uygulama kapanıyor") — logcat'te
+    // FATAL yoktu, çünkü çökme değil donmaydı.
+    val anlikYuk = rememberIo { DeviceResourceSnapshot.read(context) }
+    val anlik = anlikYuk.valueOrNull()
+    val limitler = anlik?.let { ResourceGovernor.decide(it, ResourceProfile.BALANCED) }
 
     // Modüller: seed + uygulama içinde gerçek durumlar.
     val moduller = remember {
         PanelModules.seedRoutes().forEach { PanelModules.Registry.register(it) }
         PanelModules.Registry.all()
     }
-    val isler = remember { com.openminis.app.agent.JobCloseObserver.read(context) }
-    val bitenBugun = remember {
+    val islerYuk = rememberIo { com.openminis.app.agent.JobCloseObserver.read(context) }
+    val isler = islerYuk.valueOrNull().orEmpty()
+    val bitenBugun = remember(isler) {
         val birGunOnce = System.currentTimeMillis() - 24 * 60 * 60 * 1000L
         isler.count { it.atMs >= birGunOnce }
     }
-    val karneler = remember { com.openminis.app.agent.team.MemberScore.byMember(isler) }
+    val karneler = remember(isler) { com.openminis.app.agent.team.MemberScore.byMember(isler) }
 
     SettingsScaffold(title = "Kontrol paneli", onBack = onBack) {
         // ── Sabit alan: sistem göstergeleri ────────────────────────────────
@@ -78,11 +83,17 @@ fun ControlPanelScreen(
                 "okuma gerektirir ve belgenin ölçüm sıklığı yasağına takılır — " +
                 "o yüzden 'ölçülmedi' yazıyor, uydurma yüzde basmıyoruz.",
         ) {
+            val durumSatiri = anlikYuk.statusLine()
             SettingsRow(
-                title = if (anlik.freeRamMb < 0) "RAM ölçülmedi" else "Boş RAM ${anlik.freeRamMb} MB",
-                subtitle = "pil %${anlik.batteryPercent.coerceAtLeast(0)}" +
-                    (if (anlik.charging) " · şarjda" else "") +
-                    " · eşzamanlı limit ${limitler.maxAgentCommands}",
+                title = when {
+                    durumSatiri != null -> "Sistem — $durumSatiri"
+                    anlik == null || anlik.freeRamMb < 0 -> "RAM ölçülmedi"
+                    else -> "Boş RAM ${anlik.freeRamMb} MB"
+                },
+                subtitle = if (anlik == null) "ölçüm arka planda" else
+                    "pil %${anlik.batteryPercent.coerceAtLeast(0)}" +
+                        (if (anlik.charging) " · şarjda" else "") +
+                        " · eşzamanlı limit ${limitler?.maxAgentCommands ?: "—"}",
                 showDivider = true,
             )
             // [2026-12-14] Bağlam göstergesi — her yüzeyde tek hesap.

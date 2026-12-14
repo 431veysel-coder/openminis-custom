@@ -1,5 +1,6 @@
 package com.openminis.app.ui.team
 
+import com.openminis.app.ui.common.rememberIo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,6 +88,10 @@ fun ReadyTeamsScreen(
     // ModelHealthProbe (mevcut yoklama); burada yalnız okunur, yeni ağ çağrısı
     // yok. Boş kayıt = "ölçülmedi" — sıfır değil.
     var health by remember { mutableStateOf(emptyMap<String, ModelHealthProbe.Record>()) }
+    // [2026-12-14] Tarama sonucu — sağlayıcı başına tek satır.
+    var taramaSonuc by remember {
+        mutableStateOf<List<com.openminis.app.provider.ModelScan.ProviderScan>>(emptyList())
+    }
     // Ekipler: karne bölümü üye adlarını buradan okur.
     var teamsSnapshot by remember { mutableStateOf<List<com.openminis.app.data.team.Team>>(emptyList()) }
     // [2026-12-13] Yoklama durumu: liste "kaç model var" der, yoklama "kaçı
@@ -184,8 +189,13 @@ fun ReadyTeamsScreen(
             // ölçülmemiş oluyordu. Artık satırlar `JobCloseObserver`'ın diskte
             // tuttuğu bitiş kayıtlarından geliyor (jsonl). Hiç iş yoksa ekran
             // bunu açıkça söyler.
-            val karneler = remember(teamsSnapshot, generation) {
-                val gecmis = com.openminis.app.agent.JobCloseObserver.read(context)
+            // [2026-12-14] jsonl okuması arka planda: iş sayısı arttıkça süre
+            // artıyor ve composition içinde okuma ANR üretiyordu.
+            val gecmisYuk = rememberIo(teamsSnapshot, generation) {
+                com.openminis.app.agent.JobCloseObserver.read(context)
+            }
+            val karneler = remember(gecmisYuk) {
+                val gecmis = gecmisYuk.valueOrNull().orEmpty()
                 MemberScore.byMember(gecmis)
             }
             SettingsSection(
@@ -284,45 +294,61 @@ fun ReadyTeamsScreen(
                         // Compose durumu arka plandan yazılmaz.
                         val cfgNow = providerConfig
                         if (cfgNow == null) { probing = false; return@SettingsRow }
-                        val isler0 = cfgNow.instances.filter { it.isEnabled }.mapNotNull { inst ->
-                            val list = cfgNow.modelEntries.filter { it.providerInstanceId == inst.id }
-                            if (list.isEmpty()) null else inst to list
-                        }
-                        probeTotal = isler0.sumOf { it.second.size }
-                        val sayac = java.util.concurrent.atomic.AtomicInteger(0)
+                        // [2026-12-14] Yeni akış: KATALOG ÖNCE.
+                        // Eski akış her model için ayrı `chat/completions`
+                        // atıyordu (40 model × 10 sn ÷ 3 = ~2 dk) ve katalog
+                        // alınamazsa hepsi 401 alıp "hiç bulunamadı" diyordu.
+                        // Şimdi sağlayıcı başına TEK `GET /models`.
+                        val insts = cfgNow.instances.filter { it.isEnabled }
+                        probeTotal = insts.size
                         scope.launch {
-                            // Ağ + disk IO kendi bağlamında; Compose durumu
-                            // (health/probeDone) ana iş parçacığında yazılır.
-                            val sonuc = withContext(Dispatchers.IO) {
-                                val isler = isler0
-                                var birikim = com.openminis.app.provider.ModelHealthProbe.load(context).toMutableMap()
-                                isler.forEach { (inst, list) ->
-                                    val listed = com.openminis.app.provider.ModelHealthProbe.listedModelIds(
+                            val taramalar = withContext(Dispatchers.IO) {
+                                val out = ArrayList<com.openminis.app.provider.ModelScan.ProviderScan>()
+                                insts.forEachIndexed { i, inst ->
+                                    val tanimli = cfgNow.modelEntries
+                                        .filter { it.providerInstanceId == inst.id }
+                                        .map { it.baseModel.id }
+                                    out += com.openminis.app.provider.ModelScan.scanProvider(
+                                        instanceId = inst.id,
+                                        providerName = inst.label,
                                         baseURL = inst.effectiveBaseURL,
                                         apiKey = apiKeyOf(inst.id),
+                                        definedModelIds = tanimli,
                                     )
-                                    val taze = com.openminis.app.provider.ModelHealthProbe.probeEntries(
-                                        ctx = context,
-                                        baseURL = inst.effectiveBaseURL,
-                                        apiKey = apiKeyOf(inst.id),
-                                        entries = list.map { it.id to it.baseModel.id },
-                                        catalogueIds = listed,
-                                        // Arka plandan Compose durumu yazılmaz:
-                                        // sayaç atomik tutulur, ana iş parçacığı okur.
-                                        onProgress = { d, _ -> sayac.set(d) },
-                                    )
-                                    taze.forEach { birikim[it.entryId] = it }
+                                    probeDone = i + 1
                                 }
-                                // `save` özel; `merge` hem birleştirir hem kaydeder.
-                                com.openminis.app.provider.ModelHealthProbe
-                                    .merge(context, birikim.values.toList())
+                                out
                             }
-                            probeDone = sayac.get()
-                            health = sonuc
+                            taramaSonuc = taramalar
                             probing = false
                         }
                     },
                 )
+                // [2026-12-14] Tarama sonucu — sağlayıcı başına tek satır.
+                // "Kaç model var" ile "kaçı gerçekten listeleniyor" ayrı sorular;
+                // ikisi de yazılır. Sessiz başarısızlık yok: taranamayan
+                // sağlayıcı sebebiyle görünür.
+                taramaSonuc.forEachIndexed { i, sc ->
+                    SettingsRow(
+                        title = if (sc.ok) "✓ ${sc.providerName}" else "✗ ${sc.providerName}",
+                        subtitle = sc.line(),
+                        titleColor = if (sc.ok) androidx.compose.material3.MaterialTheme
+                            .colorScheme.onSurface
+                        else androidx.compose.material3.MaterialTheme.colorScheme.error,
+                        showDivider = i < taramaSonuc.lastIndex,
+                    )
+                }
+                if (taramaSonuc.isNotEmpty()) {
+                    SettingsRow(
+                        title = "${com.openminis.app.provider.ModelScan.totalAvailable(taramaSonuc)} " +
+                            "model eklenebilir",
+                        subtitle = if (com.openminis.app.provider.ModelScan.failedCount(taramaSonuc) > 0)
+                            "${com.openminis.app.provider.ModelScan.failedCount(taramaSonuc)} " +
+                                "sağlayıcı taranamadı — sebebi yukarıda"
+                        else "tüm sağlayıcılar tarandı",
+                        showDivider = false,
+                    )
+                }
             }
 
             SettingsSection(

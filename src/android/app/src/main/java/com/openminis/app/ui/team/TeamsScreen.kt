@@ -1,5 +1,6 @@
 package com.openminis.app.ui.team
 
+import com.openminis.app.ui.common.rememberIo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,13 +68,14 @@ fun TeamsScreen(
     onOpenReady: () -> Unit = {},
     /** [2026-12-13] Çalışan ekipler: canlı yük + sıra + durdur/sürdür. */
     onOpenRunning: () -> Unit = {},
-    /** [2026-12-13] Bellek katmanları görünümü. */
-    /** [2026-12-14] Minix Control Panel. */
+    /** [2026-12-14] Minix Control Panel — sistem/modeller/hafıza/işlemler. */
     onOpenPanel: () -> Unit = {},
     /** [2026-12-14] Kurum şeması — diyagram. */
     onOpenSchema: () -> Unit = {},
     /** [2026-12-14] Kadro ve roller — alan/lider/üye/kural/araç/alt ajan. */
     onOpenRoster: () -> Unit = {},
+    /** [2026-12-14] Sağlayıcı tarama — ücretsiz katman, limit, model listesi. */
+    onOpenScan: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -93,11 +95,23 @@ fun TeamsScreen(
     // Liste önce diskten okunur (ilk kare boş görünmesin), tohumlama
     // `LaunchedEffect` içinde: composable gövdesinde disk yazmak, yeniden
     // çizimde tekrar çalışabilecek bir yan etkidir.
-    var teams by remember { mutableStateOf(TeamStore.list(context)) }
+    // [2026-12-14] Disk okuması arka planda — composition içinde okumak ANR.
+    val teamsYuk = rememberIo(generation) { TeamStore.list(context) }
+    var teams by remember { mutableStateOf(emptyList<com.openminis.app.data.team.Team>()) }
+    androidx.compose.runtime.LaunchedEffect(teamsYuk) {
+        teamsYuk.valueOrNull()?.let { teams = it }
+    }
     var seededNames by remember { mutableStateOf<List<String>>(emptyList()) }
     androidx.compose.runtime.LaunchedEffect(generation, providerConfig) {
         val (list, wrote) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            com.openminis.app.agent.team.TeamSeed.seedIfEmpty(context, providerConfig)
+            val (l, w) = com.openminis.app.agent.team.TeamSeed.seedIfEmpty(context, providerConfig)
+            // [2026-12-14] Planlayıcı **her zaman** kurulu: işi bölen katman.
+            // Yoksa kullanıcı elle bölmek zorunda kalıyor ve lider incelemesi
+            // (TeamRework) çağıransız kalıyordu.
+            val yeni = com.openminis.app.agent.team.TeamSeed.ensurePlanner(context, providerConfig)
+            if (yeni != null) {
+                (com.openminis.app.data.team.TeamStore.list(context)) to (w + yeni.name)
+            } else l to w
         }
         teams = list
         if (wrote.isNotEmpty()) seededNames = wrote
@@ -190,8 +204,17 @@ fun TeamsScreen(
                 SettingsRow(
                     title = "Hazır ekipler",
                     subtitle = "Kadrosu ve modeli hazır şablonlardan seç, tek dokunuşla kur",
-                    showDivider = false,
+                    showDivider = true,
                     onClick = onOpenReady,
+                )
+                // [2026-12-14] Tarama — "hangi model var, hangisi ücretsiz,
+                // limiti ne". Ayrı ekran: sonuç listesi uzun ve sayfa
+                // yığınını bozuyordu.
+                SettingsRow(
+                    title = "Sağlayıcı tarama",
+                    subtitle = "Hangi model var · hangisi ücretsiz · limit ne · kaynaklı",
+                    showDivider = false,
+                    onClick = onOpenScan,
                 )
             }
 

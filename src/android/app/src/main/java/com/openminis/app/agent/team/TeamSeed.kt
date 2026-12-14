@@ -67,6 +67,63 @@ object TeamSeed {
      * "hazır ekipler eklendi" demek için — sessizce kadro belirmesi, kullanıcıya
      * "bunu ben mi kurdum" sorusunu sordurur.
      */
+    /**
+     * [2026-12-14] **Planlayıcı her zaman kurulu olmalı.**
+     *
+     * ## Ölçülen arıza
+     *
+     * Kullanıcı: *"ekipler sayfasında planlayıcı ekibini göremiyorum."*
+     * Doğruydu: `seedIfEmpty` yalnız **liste boşsa** çalışıyor ve
+     * `TeamPresets.all` içinde Planlayıcı **yok**. Kullanıcının ekipleri
+     * kurulduğu için tohumlama hiç koşmadı ve Planlayıcı hiç oluşmadı.
+     *
+     * ## Neden bu bir hata sınıfı
+     *
+     * Planlayıcı **opsiyonel bir ekip değil**: işi bölen ve dağıtan katman.
+     * Yoksa kullanıcı işi elle bölmek zorunda kalır ve `TeamRework` (lider
+     * incelemesi), `OrgRoutes` (güzergâh) gibi çekirdeklerin **çağıranı olmaz**
+     * — "üreten var, kullanan yok" (`olu-cekirdek` kapısı).
+     *
+     * ## Neden isimle arıyoruz
+     *
+     * Kimlik her kurulumda farklı (`UUID`). Aynı adı taşıyan ekip varsa
+     * ikinci kez kurmuyoruz — kullanıcı kadrosunu düzenlediyse üzerine yazmak
+     * onun işini silmek olurdu.
+     */
+    fun ensurePlanner(context: Context, config: ProviderConfig?): Team? {
+        val mevcut = runCatching { TeamStore.list(context) }.getOrDefault(emptyList())
+        if (mevcut.any { it.name == PLANLAYICI_ADI }) return null
+
+        val cands = config?.let { candidates(it) }.orEmpty()
+        val built = PlanlayiciOrg.build(PLANLAYICI_ADI)
+        built.warnings.forEach { AppLogger.info(TAG, "[planlayici] $it") }
+
+        // Model ataması: kademe eşlemesi `TeamPresets`'te tek kaynak. Atanamayan
+        // üye oturumun modelini devralır — uydurma kimlik yazılmaz.
+        var atanan = 0
+        val uyeler = built.team.members.map { m ->
+            val kademe = TeamPresets.tierFor(m.role)
+            val secim = TeamPresets.pick(cands, kademe, emptySet())
+            if (secim != null) {
+                atanan++
+                m.copy(providerInstanceId = secim.providerInstanceId, modelId = secim.modelId)
+            } else m
+        }
+        val kayit = runCatching {
+            TeamStore.save(context, built.team.copy(members = uyeler))
+        }.getOrNull()
+        if (kayit != null) {
+            AppLogger.info(
+                TAG,
+                "[planlayici] kuruldu: ${uyeler.size} üye, $atanan model atandı",
+            )
+        }
+        return kayit
+    }
+
+    /** Planlayıcı ekibinin sabit adı — kimlik UUID, ad kararlı. */
+    const val PLANLAYICI_ADI: String = "Planlayıcı"
+
     fun seedIfEmpty(context: Context, config: ProviderConfig?): Pair<List<Team>, List<String>> {
         val existing = TeamStore.list(context)
         if (existing.isNotEmpty()) return existing to emptyList()

@@ -163,6 +163,7 @@
       "tur": "ekran",
       "ekranlar": [
         "team/OrgRosterScreen.kt",
+        "team/ProviderScanScreen.kt",
         "team/TeamEditorScreen.kt"
       ],
       "bilesenler": []

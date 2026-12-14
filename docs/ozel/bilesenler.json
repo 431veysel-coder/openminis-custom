@@ -68,9 +68,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/org/OrgRoster.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 576,
+   "satir": 649,
    "sorumluluk": "**Kadro — her alan için ekip, her ekibe lider, her üyeye alt ajan.** *\"her alan için üye her alan için ekip olmalı; her ekip kendi alanında üyeler",
-   "yorum": 98,
+   "yorum": 110,
    "yorum_taban": 91
   },
   "src/android/app/src/main/java/com/openminis/app/agent/plan/TaskPlan.kt": {
@@ -1412,9 +1412,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2255,
+   "satir": 2268,
    "sorumluluk": "",
-   "yorum": 490,
+   "yorum": 492,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {
@@ -1820,9 +1820,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 515,
+   "satir": 541,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 88,
+   "yorum": 95,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {
