@@ -2,7 +2,7 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 415 commit.
+Son **60 gün**, 416 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
@@ -11,7 +11,7 @@ Son **60 gün**, 415 commit.
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
-| `chore` — Bakım | 17 | %4 |
+| `chore` — Bakım | 18 | %4 |
 | `refactor` — Yeniden düzenleme | 5 | %1 |
 | `perf` — Performans | 3 | %1 |
 | diğer | 9 | %2 |
@@ -25,7 +25,7 @@ Son **60 gün**, 415 commit.
 | 2026-12-02 | 26 |
 | 2026-12-07 | 23 |
 | 2026-12-08 | 21 |
-| 2026-12-14 | 19 |
+| 2026-12-14 | 20 |
 | 2026-11-19 | 17 |
 | 2026-11-30 | 16 |
 
@@ -33,6 +33,7 @@ Son **60 gün**, 415 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `51c1605c` | 2026-12-14 | chore: 223 - lint kapisi dogrulamasi icin surum artisi |
 | `b3ad63f7` | 2026-12-14 | fix(org): planlayici uyeleri members listesinin DISINA eklenmisti |
 | `ac032e8f` | 2026-12-14 | feat(radar): model radari (hibrit) + planlayici genisledi (v222) |
 | `be0c3085` | 2026-12-14 | feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221) |
@@ -52,4 +53,3 @@ Son **60 gün**, 415 commit.
 | `8fa26e3c` | 2026-12-14 | fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi |
 | `5204e87f` | 2026-12-14 | feat(ekip): planlayici + genel yonetici + bekci (v214) |
 | `3984b256` | 2026-12-14 | fix(kapi): uye-denetim OLU KAPIYDI — enum uyelerini denetlemiyordu |
-| `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
