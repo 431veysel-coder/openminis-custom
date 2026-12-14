@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.222` → **1 commit** dalda.
-- 51c1605c chore: 223 - lint kapisi dogrulamasi icin surum artisi
+Son etiket `v1.15-ozel.223` → **1 commit** dalda.
+- b7f481d4 feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)

@@ -2,22 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.222` · çalışma ağacı: `1.15-ozel.223`
+Son etiket: `v1.15-ozel.223` · çalışma ağacı: `1.15-ozel.224`
 
 **1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `chore` | 1 |
+| `feat` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | docs/yasam/85-ISLER.md           /  3 ++- |
-| — | src/android/app/build.gradle.kts /  4 ++-- |
-| — | 12 files changed, 35 insertions(+), 18 deletions(-) |
+| — | .../com/openminis/app/service/ConcurrencyPrefs.kt  / 94 ++++++++++++++++++++++ |
+| — | .../openminis/app/ui/team/RunningTeamsScreen.kt    / 57 +++++++++++++ |
+| — | 20 files changed, 200 insertions(+), 46 deletions(-) |
 
 ## Başlıklar
 
-- chore: 223 - lint kapisi dogrulamasi icin surum artisi
+- feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
