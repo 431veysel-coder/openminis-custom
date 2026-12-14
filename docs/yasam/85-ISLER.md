@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.225` → **1 commit** dalda.
-- 77f0fcad fix(ekip): orkestrator yedek zinciri GERCEKTEN uygulandi (v226)
+Son etiket `v1.15-ozel.226` → **1 commit** dalda.
+- 0f60ffc3 fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227)

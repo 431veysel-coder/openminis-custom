@@ -2,7 +2,7 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.225` · çalışma ağacı: `1.15-ozel.226`
+Son etiket: `v1.15-ozel.226` · çalışma ağacı: `1.15-ozel.227`
 
 **1 commit** yayınlanmadı.
 
@@ -14,10 +14,10 @@ Son etiket: `v1.15-ozel.225` · çalışma ağacı: `1.15-ozel.226`
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | src/android/app/build.gradle.kts                   /   4 +- |
-| — | .../openminis/app/agent/team/AndroidTeamRuntime.kt / 108 +++++++++++--- |
-| — | 8 files changed, 258 insertions(+), 31 deletions(-) |
+| — | src/android/app/build.gradle.kts                                 / 4 ++-- |
+| — | .../src/main/java/com/openminis/app/agent/team/TeamPrompts.kt    / 9 +++++++++ |
+| — | 7 files changed, 17 insertions(+), 8 deletions(-) |
 
 ## Başlıklar
 
-- fix(ekip): orkestrator yedek zinciri GERCEKTEN uygulandi (v226)
+- fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227)

@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 420 commit.
+Son **60 gün**, 421 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 192 | %46 |
-| `fix` — Düzeltme | 164 | %39 |
+| `fix` — Düzeltme | 165 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 420 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `0f60ffc3` | 2026-12-15 | fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227) |
 | `77f0fcad` | 2026-12-15 | fix(ekip): orkestrator yedek zinciri GERCEKTEN uygulandi (v226) |
 | `4e66b340` | 2026-12-14 | feat(kadro): beceri-kadro acigi kapatildi - 2 uye (v225) |
 | `4a571c35` | 2026-12-14 | fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi |
@@ -52,4 +53,3 @@ Son **60 gün**, 420 commit.
 | `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
 | `bc3ec65a` | 2026-12-14 | feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216) |
 | `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |
-| `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
