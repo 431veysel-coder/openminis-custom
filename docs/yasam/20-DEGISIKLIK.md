@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 412 commit.
+Son **60 gün**, 413 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 188 | %46 |
+| `feat` — Yeni özellik | 189 | %46 |
 | `fix` — Düzeltme | 161 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -25,14 +25,15 @@ Son **60 gün**, 412 commit.
 | 2026-12-02 | 26 |
 | 2026-12-07 | 23 |
 | 2026-12-08 | 21 |
+| 2026-12-14 | 17 |
 | 2026-11-19 | 17 |
-| 2026-12-14 | 16 |
 | 2026-11-30 | 16 |
 
 ## Son 20 commit
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `be0c3085` | 2026-12-14 | feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221) |
 | `baddb76c` | 2026-12-14 | fix(ui): rememberIo coklu anahtar + nullable ResourceSnapshot |
 | `9476dbb2` | 2026-12-14 | fix(ui): valueOrNull/statusLine uzanti importlari eksikti |
 | `fb77b172` | 2026-12-14 | fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220) |
@@ -52,4 +53,3 @@ Son **60 gün**, 412 commit.
 | `2ba0c010` | 2026-12-13 | feat(uydurma): 'uydurma yok' artik kapi + model sinirlari modelden (v213) |
 | `74eba431` | 2026-12-13 | fix(baglanti): uretimde cagrilmayan cekirdekler gercek yola baglandi (v212) |
 | `8c540d89` | 2026-12-13 | feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211) |
-| `30725198` | 2026-12-13 | fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle |
