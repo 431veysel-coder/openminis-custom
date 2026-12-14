@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.217` → **3 commit** dalda.
+Son etiket `v1.15-ozel.217` → **4 commit** dalda.
+- 0dcea2de fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi
 - 5acdc8f1 feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219)
 - 2a590217 fix(kurum): iki derleme hatasi — string template ve @Composable eksik
 - 66321665 feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218)

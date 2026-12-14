@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 407 commit.
+Son **60 gün**, 408 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 188 | %46 |
-| `fix` — Düzeltme | 156 | %38 |
+| `fix` — Düzeltme | 157 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 407 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `0dcea2de` | 2026-12-14 | fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi |
 | `5acdc8f1` | 2026-12-14 | feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219) |
 | `2a590217` | 2026-12-14 | fix(kurum): iki derleme hatasi — string template ve @Composable eksik |
 | `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |
@@ -52,4 +53,3 @@ Son **60 gün**, 407 commit.
 | `6f8a236a` | 2026-12-13 | feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209 |
 | `c00676cd` | 2026-12-13 | fix(ekip): yoklama ModelEntry.modelId -> baseModel.id |
 | `8d87106e` | 2026-12-13 | feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208 |
-| `d883c56a` | 2026-12-13 | feat(ekip): model envanterinde 'yokla' dugmesi |
