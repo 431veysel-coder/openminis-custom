@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 406 commit.
+Son **60 gün**, 407 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 187 | %46 |
+| `feat` — Yeni özellik | 188 | %46 |
 | `fix` — Düzeltme | 156 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 406 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `5acdc8f1` | 2026-12-14 | feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219) |
 | `2a590217` | 2026-12-14 | fix(kurum): iki derleme hatasi — string template ve @Composable eksik |
 | `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |
 | `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
@@ -52,4 +53,3 @@ Son **60 gün**, 406 commit.
 | `c00676cd` | 2026-12-13 | fix(ekip): yoklama ModelEntry.modelId -> baseModel.id |
 | `8d87106e` | 2026-12-13 | feat(altt ajan): sure dolan isi kaldigi yerden uzat (+5 dk) + v1.15-ozel.208 |
 | `d883c56a` | 2026-12-13 | feat(ekip): model envanterinde 'yokla' dugmesi |
-| `76c6d370` | 2026-12-13 | feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207 |

@@ -24,6 +24,7 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `katalog` | zorunlu | `katalog-denetim.py` | var | katalog-denetim.py — cihaz kataloğu ile gerçek ekran ağacı aynı şeyi mi söylüyor |
 | `org-kapsam` | zorunlu | `org-kapsam.py` | var | [2026-12-14] **org-kapsam kapısı** — kurum şeması kaynakla uyuşuyor mu? |
 | `repo-sema` | zorunlu | `repo-sema.py` | var | [2026-12-14] **Repo şeması üreteci.** |
+| `org-sema` | zorunlu | `org-sema.py` | var | [2026-12-14] **Kurum şeması üreteci** — `OrgSchema.kt` + `OrgRoster.kt` → HTML. |
 | `rol-kapsam` | zorunlu | `rol-kapsam.py` | var | rol-kapsam.py — şablon yuvaları gerçek role ve gerçek kemere çıkıyor mu? |
 | `anayasa-kapsam` | zorunlu | `anayasa-kapsam.py` | var | anayasa-kapsam.py — anayasa kadrosu gerçekten çalıştırılabilir mi? |
 | `yetim-kapi` | uyarı | `yetim-kapi.py` | var | yetim-kapi.py — kayıtlı ama CI'da hiç koşmayan kapı var mı? |
@@ -96,4 +97,4 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `pano` | uyarı | `durum-panosu.py` | var | [2026-12-08 · g181/g182] **pano** — renk kodlu tek sayfa: sorunlar aramadan geli |
 | `istisna` | zorunlu | `istisna-denetim.py` | var | [2026-12-08 · g185] **istisna** — her yazılı istisna gerçek mi, test edilmiş mi? |
 
-> **89 kapı · 69 zorunlu · 20 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.
+> **90 kapı · 70 zorunlu · 20 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.

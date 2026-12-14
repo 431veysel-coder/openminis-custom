@@ -6,8 +6,8 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Markdown belgesi | 182 |
-| Kimse bağlantı vermiyor (yetim) | 117 |
+| Markdown belgesi | 183 |
+| Kimse bağlantı vermiyor (yetim) | 118 |
 | Arşiv belgesi (kasıtlı yetim) | 16 |
 | Kırık göreli bağlantı | 0 |
 | 90 gündür güncellenmeyen | 4 |
@@ -44,7 +44,7 @@ Kırık göreli bağlantı yok.
 - `docs/ozel/SURUM-NOTU-1.15-ozel.43.md`
 - `docs/ozel/SURUM-NOTU-1.15-ozel.44.md`
 - `docs/ozel/SURUM-NOTU-1.15-ozel.45.md`
-- … 92 tane daha
+- … 93 tane daha
 
 ### 90 gündür değişmemiş (ilk 25)
 

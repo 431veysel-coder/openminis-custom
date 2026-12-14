@@ -7,7 +7,7 @@ Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) ve **
 <!-- api:start -->
 | Sürüm | Durum | Tarih |
 |---|---|---|
-| `1.15-ozel.218` | çalışma ağacı (yayın listesi okunamadı) | — |
+| `1.15-ozel.219` | çalışma ağacı (yayın listesi okunamadı) | — |
 
 > **Ölçülmedi:** `gh` yanıt vermedi (kimlik/ağ yok). Bu sayfa CI'da `GITHUB_TOKEN` ile üretilir; yerelde kimlik yoksa yalnız etiketler görünür.
 <!-- api:end -->
@@ -33,6 +33,6 @@ Bu sayfa iki kaynaktan beslenir: **GitHub Releases** (yayınlanan APK'lar) ve **
 | `v1.15-ozel.193` | 2026-12-09 |
 | `v1.15-ozel.188` | 2026-12-09 |
 
-**Çalışma ağacı:** `1.15-ozel.218` / `versionCode 37298`.
+**Çalışma ağacı:** `1.15-ozel.219` / `versionCode 37299`.
 
 > Sürüm numarası tek kaynaktan gelir: `src/android/app/build.gradle.kts`. Belgede yazan sayı `surum-iddia` kapısıyla denetlenir.
