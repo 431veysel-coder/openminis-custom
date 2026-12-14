@@ -38,45 +38,57 @@ class OrgSchemaTest {
     }
 
     @Test
-    fun `anayasa departments add up to the measured 24`() {
-        // Ölçüldü: AnayasaOrg 24 post, 10 grup. Geniş mod katman 2 sayılmaz.
-        val toplam = OrgSchema.nodes
+    fun `anayasa groups carry exactly five measured groups`() {
+        // Ölçüldü: `AnayasaOrg.posts.group` = karar, risk, yazilim, belge, arastirma.
+        // İlk sürümde 10 departman sanmıştım; alan sırası yüzünden `field`
+        // değerleri `group` sayılmıştı. Bu test o hatanın geri gelmesini engeller.
+        val gruplar = OrgSchema.nodes
             .filter { it.group == OrgSchema.Group.ANAYASA }
-            .sumOf { it.memberCount ?: 0 }
-        assertEquals(24, toplam)
+            .map { it.id.removePrefix("anayasa:") }
+            .toSet()
+        assertEquals(OrgSchema.anayasaGroups, gruplar)
+        assertEquals(5, gruplar.size)
     }
 
     @Test
-    fun `fise desks add up to the measured 25`() {
-        val toplam = OrgSchema.all()
-            .filter { it.group == OrgSchema.Group.FISE }
-            .sumOf { it.memberCount ?: 0 }
-        assertEquals(25, toplam)
+    fun `schema seats match the roster exactly`() {
+        // Tek kaynak kuralı: üye sayısı OrgRoster'da tutulur, şema ondan okur.
+        assertTrue("şema ile kadro uyuşmuyor", OrgSchema.matchesRoster())
+        assertEquals(OrgRoster.totalMembers(), OrgSchema.totalSeats())
     }
 
     @Test
     fun `total seats exclude wide mode so members are not counted twice`() {
-        // 4 planlayıcı + 24 anayasa + 25 fise + 17 özgün = 70.
-        assertEquals(70, OrgSchema.totalSeats())
+        val katman1 = OrgSchema.all().filter { it.layer <= 1 }.sumOf { it.memberCount ?: 0 }
+        val hepsi = OrgSchema.all().sumOf { it.memberCount ?: 0 }
+        assertEquals(katman1, OrgSchema.totalSeats())
+        assertTrue("geniş mod çift sayılmamalı", hepsi > katman1)
     }
 
     @Test
-    fun `team count is twenty and grid visibility is fifteen - both honest`() {
-        assertEquals(20, OrgSchema.teamCount())
-        assertEquals(15, OrgSchema.gridVisibleCount())
-        // Fark uydurma değil: 5 ekip üst katta.
-        assertEquals(5, OrgSchema.teamCount() - OrgSchema.gridVisibleCount())
+    fun `every grid node has a roster entry - no orphan box`() {
+        // Izgarada kutu olup kadrosu olmayan ekip, tıklanınca boş açılır.
+        val eksik = OrgSchema.all()
+            .filter { it.layer <= 1 }
+            .map { it.id }
+            .filter { OrgRoster.byId(it) == null }
+        assertEquals("kadrosu olmayan düğüm", emptyList<String>(), eksik)
+    }
+
+    @Test
+    fun `every roster team has a box - no invisible team`() {
+        val kutu = OrgSchema.all().map { it.id }.toSet()
+        val gorunmez = OrgRoster.teams.map { it.id }.filter { it !in kutu }
+        assertEquals("şemada yeri olmayan ekip", emptyList<String>(), gorunmez)
     }
 
     @Test
     fun `wide mode nodes point at a department that exists`() {
-        val gruplar = OrgSchema.all()
-            .filter { it.group == OrgSchema.Group.ANAYASA && it.layer == 1 }
-            .map { it.title }.toSet()
         val genis = OrgSchema.all().filter { it.wideOf != null }
         assertTrue("geniş mod düğümü yok", genis.isNotEmpty())
         genis.forEach {
-            assertTrue("${it.id}: uydurma departman '${it.wideOf}'", gruplar.contains(it.wideOf))
+            assertTrue("${it.id}: uydurma grup '${it.wideOf}'",
+                OrgSchema.anayasaGroups.contains(it.wideOf))
         }
     }
 

@@ -8,13 +8,13 @@ Sürüm `1.15-ozel.17` / 37098 · commit ve sayılar aşağıdaki ölçüm bloğ
 <!-- OTO:BASLA -->
 | Ölçüm | Değer |
 |---|---|
-| Kotlin dosyası (main) | 1079 · 355 020 satır |
-| Ekran | 96 · UI paketi 21 |
+| Kotlin dosyası (main) | 1081 · 355 839 satır |
+| Ekran | 97 · UI paketi 21 |
 | Dilim | 13 (bağımlılığı olan: 1) |
 | Risk kuralı | 43 — DENY 5 · karta düşen 38 |
 | Özellik anahtarı | 25 — açık 21 · kapalı 4 |
 | İzin | 27 Android + 2 özel |
-| Test | 7 892 birim (900 dosya) + 124 cihaz |
+| Test | 7 908 birim (901 dosya) + 124 cihaz |
 | Çeviri | en 3443 · tr 3003 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |
 

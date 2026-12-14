@@ -119,6 +119,10 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "org-kapsam": ([sys.executable, "scripts/ozel/org-kapsam.py"], True),
     # [2026-12-14] Repo şeması üreteci + kırık kısa yol denetimi.
     "repo-sema": ([sys.executable, "scripts/ozel/repo-sema.py"], True),
+    # [2026-12-14] Kurum şeması ÜRETECİ: OrgSchema + OrgRoster → HTML.
+    # Elle yazılan diyagram iki commit sonra yalan söyler; bu yüzden HTML
+    # kaynaktan üretilir ve kapı "üreteç = disk" denetimi yapar.
+    "org-sema": ([sys.executable, "scripts/ozel/org-sema.py"], True),
     # [2026-12-12] Team 2.0 paketi 54 rol anahtarı getirdi; bu projede 49'u yoktu.
     # Bilinmeyen rol sessizce "genel" kemere düşer (izin genişler) ve arayüzde
     # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,

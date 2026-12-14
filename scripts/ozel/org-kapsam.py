@@ -56,6 +56,19 @@ def dugumler(schema: str) -> list[dict]:
     """
     schema = re.sub(r"\b(layer|seat|memberCount|wideOf)\s*=\s*", "", schema)
     out = []
+
+    # [2026-12-14] İkinci biçim: `n("id", "ad", Group.X, katman, kolon, satır)`.
+    # Üye sayısı artık OrgRoster'dan türetiliyor, literal yok — kapı yalnız
+    # yapıyı görür.
+    for m in re.finditer(
+        r'\bn\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*Group\.(\w+)\s*,\s*(\d+)\s*,'
+        r'\s*(\d+)\s*,\s*(\d+)\s*\)',
+        schema,
+    ):
+        out.append(
+            dict(id=m.group(1), ad=m.group(2), grup=m.group(3), katman=int(m.group(4)),
+                 kolon=int(m.group(5)), satir=int(m.group(6)), uye=None)
+        )
     # Node("id", "başlık", Group.X, <katman>, GridPos(c,r), <n> ...
     for m in re.finditer(
         r'Node\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*Group\.(\w+)\s*,\s*(?:layer\s*=\s*)?(\d+)\s*,'

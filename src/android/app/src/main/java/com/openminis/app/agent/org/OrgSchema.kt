@@ -86,6 +86,8 @@ object OrgSchema {
         REPORT("rapor"),
         REVIEW("inceleme"),
         FORBIDDEN("yasak"),
+        /** Çift yönlü ortak iş; **yetki vermez** (çağrı planlayıcı üzerinden). */
+        SYNERGY("sinerji"),
     }
 
     // ── Sabit ızgara ────────────────────────────────────────────────────
@@ -110,52 +112,62 @@ object OrgSchema {
      * departmanın büyük kadrosu ([Node.wideOf] ile departmana bağlanır, çizimde
      * aynı odanın ikinci katı olur).
      */
+    /**
+     * Düğüm kurucusu — üye sayısı **OrgRoster'dan** okunur.
+     *
+     * Neden sabit yazmıyoruz: aynı sayı iki yerde tutulursa biri çürür
+     * ("tek kaynak" kuralı). Kadro değişince şema kendiliğinden güncellenir.
+     * `null` = kadroda tanımlı değil; `0` yazmak "boş ekip" demek olurdu.
+     */
+    private fun n(id: String, title: String, group: Group, layer: Int, col: Int, row: Int): Node =
+        Node(id, title, group, layer, GridPos(col, row), OrgRoster.byId(id)?.size)
+
+    /**
+     * Ana ızgara — 16 ekip. Planlayıcı sol üstte: akış oradan başlar.
+     *
+     * Anayasa **5 grup** (ölçüldü: `AnayasaOrg.posts.group` = karar, risk,
+     * yazilim, belge, arastirma). İlk sürümde 10 departman sanmıştım — alan
+     * sırası `name · role · **field** · tools · rules · **group**` olduğu için
+     * `field` değerleri `group` sayılmıştı. Düzeltildi.
+     */
     val nodes: List<Node> = listOf(
-        // Katman 0 — orkestratör
-        Node("planlayici", "Planlayıcı", Group.PLAN, layer = 0,
-            seat = GridPos(0, 0), memberCount = 4),
+        n("planlayici", "Planlayıcı", Group.PLAN, 0, 0, 0),
 
-        // Katman 1 — Anayasa departmanları (10 grup, toplam 24 üye)
-        Node("anayasa:yazilim", "yazilim", Group.ANAYASA, 1, GridPos(1, 0), 4),
-        Node("anayasa:arastirma", "arastirma", Group.ANAYASA, 1, GridPos(2, 0), 4),
-        Node("anayasa:belge", "belge", Group.ANAYASA, 1, GridPos(3, 0), 3),
-        Node("anayasa:karar", "karar", Group.ANAYASA, 1, GridPos(4, 0), 2),
-        Node("anayasa:kalite", "kalite", Group.ANAYASA, 1, GridPos(0, 1), 2),
-        Node("anayasa:guvenlik", "guvenlik", Group.ANAYASA, 1, GridPos(1, 1), 2),
-        Node("anayasa:lisans", "lisans", Group.ANAYASA, 1, GridPos(2, 1), 2),
-        Node("anayasa:olcum", "olcum", Group.ANAYASA, 1, GridPos(3, 1), 2),
-        Node("anayasa:altyapi", "altyapi", Group.ANAYASA, 1, GridPos(4, 1), 2),
-        Node("anayasa:urun", "urun", Group.ANAYASA, 1, GridPos(0, 2), 1),
+        n("anayasa:karar", "Anayasa · karar", Group.ANAYASA, 1, 1, 0),
+        n("anayasa:risk", "Anayasa · risk", Group.ANAYASA, 1, 2, 0),
+        n("anayasa:yazilim", "Anayasa · yazilim", Group.ANAYASA, 1, 3, 0),
+        n("anayasa:belge", "Anayasa · belge", Group.ANAYASA, 1, 4, 0),
+        n("anayasa:arastirma", "Anayasa · arastirma", Group.ANAYASA, 1, 0, 1),
 
-        // Katman 1 — FISE masaları (6 masa + lider; burada 3 görünür masa,
-        // diğerleri aynı odanın katları — saat/haber/grafik sığmıyor, kat açılır)
-        Node("fise:kripto", "FISE · kripto", Group.FISE, 1, GridPos(1, 2), 4),
-        Node("fise:borsa", "FISE · borsa", Group.FISE, 1, GridPos(2, 2), 4),
-        Node("fise:doviz", "FISE · doviz", Group.FISE, 1, GridPos(3, 2), 4),
+        n("fise:lider", "FISE · lider", Group.FISE, 1, 1, 1),
+        n("fise:kripto", "FISE · kripto", Group.FISE, 1, 2, 1),
+        n("fise:borsa", "FISE · borsa", Group.FISE, 1, 3, 1),
+        n("fise:doviz", "FISE · doviz", Group.FISE, 1, 4, 1),
+        n("fise:sinyal", "FISE · sinyal", Group.FISE, 1, 0, 2),
+        n("fise:haber", "FISE · haber", Group.FISE, 1, 1, 2),
+        n("fise:grafik", "FISE · grafik", Group.FISE, 1, 2, 2),
 
-        // Katman 1 — özgün şablonlar (Anayasa'da karşılığı YOK)
-        Node("sablon:android_app", "android_app", Group.OZGUN, 1, GridPos(4, 2), 10),
+        n("sablon:android_app", "android_app", Group.OZGUN, 1, 3, 2),
+        n("sablon:data_analysis", "data_analysis", Group.OZGUN, 1, 4, 2),
+        n("sablon:product_design", "product_design", Group.OZGUN, 1, 0, 3),
     )
 
     /**
-     * Ölçülmüş ama ızgaraya sığmayan düğümler — **saklanmaz, sayılır**.
+     * Geniş mod — ayrı ekip **değil**, Anayasa grubunun büyük kadrosu.
      *
-     * FISE'nin `sinyal`, `haber`, `grafik` masaları ve lider; Anayasa dışı
-     * `data_analysis` şablonu. Katmanlı zoom'da "aynı odanın diğer katı"
-     * olarak açılırlar. Burada tutulmaları sayının dürüst kalması için:
-     * 15 düğüm görünür, ama kurumda **21 düğüm** var.
+     * `security_audit` → `risk` (güvenlik üyeleri o grupta),
+     * `general_council` → `arastirma`, `software_delivery` → `yazilim`.
+     * `product_design` burada **yok**: Anayasa'da ürün grubu bulunmuyor ve
+     * `ux_designer`/`accessibility` rolleri başka hiçbir yerde geçmiyor —
+     * bu yüzden kendi ekibi olarak kaldı (ana ızgarada).
      */
     val offGrid: List<Node> = listOf(
-        Node("fise:lider", "FISE · lider", Group.FISE, 1, GridPos(0, 3), 1),
-        Node("fise:sinyal", "FISE · sinyal", Group.FISE, 1, GridPos(1, 3), 4),
-        Node("fise:haber", "FISE · haber", Group.FISE, 1, GridPos(2, 3), 4),
-        Node("fise:grafik", "FISE · grafik", Group.FISE, 1, GridPos(3, 3), 4),
-        Node("sablon:data_analysis", "data_analysis", Group.OZGUN, 1, GridPos(4, 3), 7),
-        // Geniş mod düğümleri: ayrı ekip değil, departmanın üst katı.
-        Node("genis:security_audit", "Güvenlik Denetim (geniş)", Group.ANAYASA, 2,
-            GridPos(1, 4), 8, wideOf = "guvenlik"),
-        Node("genis:product_design", "Ürün+Tasarım (geniş)", Group.ANAYASA, 2,
-            GridPos(0, 4), 8, wideOf = "urun"),
+        n("genis:software_delivery", "Yazılım (geniş)", Group.ANAYASA, 2, 1, 3)
+            .copy(wideOf = "yazilim"),
+        n("genis:security_audit", "Güvenlik (geniş)", Group.ANAYASA, 2, 2, 3)
+            .copy(wideOf = "risk"),
+        n("genis:general_council", "Konsey (geniş)", Group.ANAYASA, 2, 3, 3)
+            .copy(wideOf = "arastirma"),
     )
 
     /** Tüm düğümler: ızgaradakiler + ızgara dışı. Sayı bundan okunur. */
@@ -169,6 +181,9 @@ object OrgSchema {
      * çıkardı — bu tam olarak "uydurma sayı" sınıfı.
      */
     fun totalSeats(): Int = all().filter { it.layer <= 1 }.mapNotNull { it.memberCount }.sum()
+
+    /** Kadro toplamı ile şema toplamı aynı mı — kapı bunu denetler. */
+    fun matchesRoster(): Boolean = totalSeats() == OrgRoster.totalMembers()
 
     /**
      * Bağlar — kullanıcının istediği "iletişimleri, bağları, bağlantıları sabitle".
@@ -190,7 +205,7 @@ object OrgSchema {
         }
         out += Edge("genel-yonetici", "lider", EdgeKind.REPORT, "sıra + çakışma")
         // Yasak bağ: temsili tek çizgi (tüm çiftleri çizmek ızgarayı boğar).
-        out += Edge("anayasa:yazilim", "anayasa:guvenlik", EdgeKind.FORBIDDEN,
+        out += Edge("anayasa:risk", "anayasa:yazilim", EdgeKind.FORBIDDEN,
             "ekip ↔ ekip doğrudan çağrı YOK — her şey Planlayıcı üzerinden")
         return out
     }

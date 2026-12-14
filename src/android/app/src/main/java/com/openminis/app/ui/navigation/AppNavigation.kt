@@ -250,6 +250,9 @@ object Routes {
 
     /** [2026-12-14] Kurum şeması — diyagram + güzergâhlar. */
     const val ORG_SCHEMA = "org_schema"
+
+    /** [2026-12-14] Kadro ve roller — alan, lider, üye, kural, araç, alt ajan. */
+    const val ORG_ROSTER = "org_roster"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -792,9 +795,9 @@ fun AppNavigation(
                 onOpenBoard = { navController.safeNavigate(Routes.TEAM_BOARD) },
                 onOpenReady = { navController.safeNavigate(Routes.TEAMS_READY) },
                 onOpenRunning = { navController.safeNavigate(Routes.TEAMS_RUNNING) },
-                onOpenMemory = { navController.safeNavigate(Routes.MEMORY_LAYERS) },
                 onOpenPanel = { navController.safeNavigate(Routes.CONTROL_PANEL) },
                 onOpenSchema = { navController.safeNavigate(Routes.ORG_SCHEMA) },
+                onOpenRoster = { navController.safeNavigate(Routes.ORG_ROSTER) },
             )
         }
 
@@ -805,6 +808,13 @@ fun AppNavigation(
         // [2026-12-13] Çalışan ekipler — kullanıcının "şu anda çalışanlar" isteği.
         // [2026-12-13] Bellek katmanları — kullanıcının "her profilin kendi
         // hafızası" isteği. Kimlikler oturumdan gelir; yoksa katman yok.
+        // [2026-12-14] Kadro ve roller — şemanın içeriği.
+        composable(Routes.ORG_ROSTER) {
+            com.openminis.app.ui.team.OrgRosterScreen(
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
         // [2026-12-14] Kurum şeması — kurumun görsel haritası.
         composable(Routes.ORG_SCHEMA) {
             com.openminis.app.ui.team.OrgSchemaScreen(

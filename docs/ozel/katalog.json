@@ -162,6 +162,7 @@
       "durum": "var",
       "tur": "ekran",
       "ekranlar": [
+        "team/OrgRosterScreen.kt",
         "team/TeamEditorScreen.kt"
       ],
       "bilesenler": []

@@ -1,401 +1,179 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
+<html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minis X — Kurum Şeması</title>
 <style>
-  :root{
-    --bg:#080c13; --panel:#111823; --panel2:#0d1420; --line:#25303f;
-    --txt:#e8eef8; --dim:#7f8fa6; --acc:#4dc3ff;
-    --plan:#b48cff; --dep:#4dc3ff; --fise:#33d69f; --oz:#ffb020;
-    --ok:#33d69f; --warn:#ffb020; --red:#ff5c5c;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:radial-gradient(circle at 50% 0%,#0e1622,#080c13 70%);
-       color:var(--txt);font:13px/1.5 -apple-system,Roboto,system-ui,sans-serif;
-       padding:12px 12px 28px}
-  h1{font-size:15px;margin:0 0 1px;letter-spacing:.2px}
-  .sub{color:var(--dim);font-size:10.5px;margin-bottom:10px}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-  .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;
-        padding:5px 11px;font-size:10.5px;color:var(--dim);cursor:pointer;
-        display:flex;align-items:center;gap:5px;transition:.15s}
-  .chip b{color:var(--txt);font-size:11.5px}
-  .chip.on{border-color:var(--acc);color:var(--acc);background:#0f1a26}
-  .chip:active{transform:scale(.97)}
-  svg{width:100%;height:auto;display:block;touch-action:manipulation}
-  .room{cursor:pointer}
-  .box{fill:var(--panel);stroke-width:1.3;transition:fill .18s,stroke-width .18s}
-  .room:hover .box{stroke-width:2.2}
-  .room.sel .box{stroke-width:2.4}
-  .t-name{fill:var(--txt);font-size:10px;font-weight:600;pointer-events:none}
-  .t-meta{fill:var(--dim);font-size:8px;pointer-events:none}
-  .t-ico{font-size:11px;pointer-events:none}
-  .badge{font-size:8.5px;font-weight:700;pointer-events:none}
-  .spine{stroke:var(--acc);fill:none;stroke-linecap:round}
-  .rail{stroke:var(--acc);fill:none;stroke-linecap:round;opacity:.34}
-  .down{stroke:var(--ok);fill:none;opacity:.22;stroke-linecap:round}
-  .forbid{stroke:var(--red);stroke-dasharray:5 5;fill:none;opacity:.5;stroke-width:1.4}
-  @keyframes flow{to{stroke-dashoffset:-16}}
-  .live{stroke-dasharray:5 4;animation:flow .9s linear infinite}
-  @keyframes pulse{0%,100%{opacity:1;r:4}50%{opacity:.35;r:6}}
-  .dot{animation:pulse 1.6s ease-in-out infinite}
-  .dot.w{fill:var(--ok)}
-  .dot.b{fill:var(--red);animation-duration:.8s}
-  .dot.i{fill:#3d4a5c;animation:none;r:3.5}
-  @keyframes travel{0%{offset-distance:0%}100%{offset-distance:100%}}
-  .walker{fill:var(--acc);r:4.5;filter:drop-shadow(0 0 4px var(--acc))}
-  .panel{position:fixed;left:0;right:0;bottom:0;background:var(--panel2);
-         border-top:1px solid var(--line);border-radius:16px 16px 0 0;
-         padding:14px 16px 22px;transform:translateY(102%);
-         transition:transform .28s cubic-bezier(.3,1.2,.5,1);max-height:66vh;
-         overflow-y:auto;z-index:20;box-shadow:0 -14px 40px #000a}
-  .panel.open{transform:translateY(0)}
-  .ph{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-  .ph .ic{font-size:19px}
-  .ph .ti{font-size:14px;font-weight:700;flex:1}
-  .x{background:#1a2433;border:none;color:var(--dim);width:29px;height:29px;
-     border-radius:9px;font-size:15px;cursor:pointer}
-  .rows{display:flex;flex-direction:column;gap:7px}
-  .row{display:flex;justify-content:space-between;gap:10px;font-size:11px;
-       padding:6px 0;border-bottom:1px solid #1b2532}
-  .row:last-child{border:none}
-  .row .k{color:var(--dim)}
-  .row .v{color:var(--txt);text-align:right;font-weight:500}
-  .stepper{display:flex;align-items:center;gap:11px;background:#0a121c;
-           border:1px solid var(--line);border-radius:11px;padding:6px 9px}
-  .stepper button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
-                  background:#16202e;color:var(--txt);font-size:17px;cursor:pointer;
-                  line-height:1;display:flex;align-items:center;justify-content:center}
-  .stepper button:active{background:#1f2c3d}
-  .stepper .n{min-width:30px;text-align:center;font-weight:700;font-size:15px}
-  .roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-  .role{background:#16202e;border:1px solid var(--line);border-radius:6px;
-        padding:3px 7px;font-size:9.5px;color:#b8c6d9}
-  .warnbox{background:#2a1f10;border:1px solid #4a3618;border-radius:9px;
-           padding:8px 10px;font-size:10.5px;color:#ffcf80;margin-top:9px}
-  .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;
-          font-size:10px;color:var(--dim)}
-  .legend i{display:inline-block;width:15px;height:0;vertical-align:middle;
-            margin-right:4px;border-top-width:2px;border-top-style:solid}
-  .hint{margin-top:11px;padding:9px 11px;background:#0d1420;border:1px solid var(--line);
-        border-radius:9px;font-size:10.5px;color:var(--dim)}
-  .hint b{color:var(--txt)}
-</style>
-</head>
-<body>
+:root{--bg:#080c13;--panel:#111823;--line:#25303f;--txt:#e8eef8;--dim:#7f8fa6;--acc:#4dc3ff;
+--plan:#b48cff;--dep:#4dc3ff;--fise:#33d69f;--oz:#ffb020;--red:#ff5c5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0e1622,#080c13 70%);color:var(--txt);
+font:13px/1.5 -apple-system,Roboto,system-ui,sans-serif;padding:12px 12px 30px}
+h1{font-size:15px;margin:0 0 2px}
+.sub{color:var(--dim);font-size:10.5px;margin-bottom:10px}
+.kpi{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.kpi div{background:#111823;border:1px solid var(--line);border-radius:9px;padding:6px 11px;
+font-size:10.5px;color:var(--dim)}
+.kpi b{display:block;font-size:15px;color:var(--acc);line-height:1.15}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+font-size:10.5px;color:var(--dim);cursor:pointer}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+.room{cursor:pointer}
+.box{fill:#111823;stroke-width:1.3}
+.t-name{fill:var(--txt);font-size:9.5px;font-weight:600;pointer-events:none}
+.t-meta{fill:var(--dim);font-size:8px;pointer-events:none}
+.spine{stroke:var(--acc);fill:none;opacity:.85;stroke-width:2}
+.rail{stroke:var(--acc);fill:none;opacity:.32;stroke-width:1.3}
+.syn{stroke:#b48cff;stroke-dasharray:4 4;fill:none;opacity:.4;stroke-width:1.2}
+.panel{position:fixed;left:0;right:0;bottom:0;background:#0d1420;border-top:1px solid var(--line);
+border-radius:16px 16px 0 0;padding:14px 16px 24px;transform:translateY(102%);
+transition:transform .26s cubic-bezier(.3,1.2,.5,1);max-height:70vh;overflow-y:auto;z-index:20}
+.panel.open{transform:translateY(0)}
+.ph{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.ph .ti{font-size:14px;font-weight:700;flex:1}
+.x{background:#1a2433;border:none;color:var(--dim);width:29px;height:29px;border-radius:9px;
+font-size:15px;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:6px 0;
+border-bottom:1px solid #1b2532}
+.row .k{color:var(--dim)} .row .v{text-align:right}
+.lead{background:#141d2b;border:1px solid #2b3d55;border-radius:9px;padding:8px 10px;margin:8px 0;
+font-size:11px}
+.mem{border-bottom:1px solid #1b2532;padding:7px 0;font-size:11px}
+.mem .n{font-weight:600}
+.mem .r{color:var(--dim);font-size:10px}
+.mem .ru{color:#9fb3c9;font-size:10px;margin-top:2px}
+.mem .sa{color:var(--acc);font-size:10px;margin-top:2px}
+.warn{background:#2a1f10;border:1px solid #4a3618;border-radius:9px;padding:8px 10px;
+font-size:10.5px;color:#ffcf80;margin-top:8px}
+.hint{margin-top:11px;padding:9px 11px;background:#0d1420;border:1px solid var(--line);
+border-radius:9px;font-size:10.5px;color:var(--dim)}
+</style></head><body>
 <h1>Minis X — Kurum Şeması</h1>
-<div class="sub">20 ekip · 70 masa · 4 katman · canlı takip</div>
-
+<div class="sub">19 ekip · 90 üye · alan · lider · kural · araç · alt ajan</div>
+<div class="kpi">
+<div><b>19</b>ekip</div><div><b>90</b>üye</div>
+<div><b>10</b>alan</div><div><b>20</b>sinerji</div><div><b>18</b>alt ajan</div>
+</div>
 <div class="bar" id="bar"></div>
-
-<svg id="svg" viewBox="0 0 960 620"></svg>
-
-<div class="legend">
-  <span><i style="border-color:#4dc3ff"></i>atama omurgası</span>
-  <span><i style="border-color:#33d69f"></i>rapor</span>
-  <span><i style="border-color:#ff5c5c;border-top-style:dashed"></i>yasak: ekip↔ekip</span>
-  <span><span style="color:#33d69f">●</span> çalışıyor</span>
-  <span><span style="color:#ff5c5c">●</span> takıldı</span>
-</div>
-
-<div class="hint" id="hint">
-  <b>Bir odaya dokun</b> — detay, roller ve masa sayısı açılır. Üstteki çipler
-  görünümü süzer.
-</div>
-
+<svg id="svg" viewBox="0 0 950 620"></svg>
+<div class="hint">Bir kutuya dokun — lider, üyeler, kurallar, araçlar, alt ajanlar açılır.
+Sinerji bağları kesikli mor: <b>yetki değil</b>, ortak iş (çağrı planlayıcı üzerinden).</div>
 <div class="panel" id="panel">
-  <div class="ph">
-    <span class="ic" id="pIco">🏢</span>
-    <span class="ti" id="pTitle">—</span>
-    <button class="x" id="pClose">✕</button>
-  </div>
-  <div class="rows" id="pRows"></div>
-  <div id="pRoles"></div>
-  <div id="pWarn"></div>
+  <div class="ph"><span class="ti" id="pTitle">—</span><button class="x" id="pClose">✕</button></div>
+  <div id="pBody"></div>
 </div>
-
 <script>
-const NS="http://www.w3.org/2000/svg";
-const W=158,H=76,GX=182,GY=118,OX=20,OY=74;
+const NODES=[{"id": "planlayici", "ad": "Planlayıcı", "grup": "PLAN", "katman": 0, "kolon": 0, "satir": 0, "genis": null}, {"id": "anayasa:karar", "ad": "Anayasa · karar", "grup": "ANAYASA", "katman": 1, "kolon": 1, "satir": 0, "genis": null}, {"id": "anayasa:risk", "ad": "Anayasa · risk", "grup": "ANAYASA", "katman": 1, "kolon": 2, "satir": 0, "genis": null}, {"id": "anayasa:yazilim", "ad": "Anayasa · yazilim", "grup": "ANAYASA", "katman": 1, "kolon": 3, "satir": 0, "genis": null}, {"id": "anayasa:belge", "ad": "Anayasa · belge", "grup": "ANAYASA", "katman": 1, "kolon": 4, "satir": 0, "genis": null}, {"id": "anayasa:arastirma", "ad": "Anayasa · arastirma", "grup": "ANAYASA", "katman": 1, "kolon": 0, "satir": 1, "genis": null}, {"id": "fise:lider", "ad": "FISE · lider", "grup": "FISE", "katman": 1, "kolon": 1, "satir": 1, "genis": null}, {"id": "fise:kripto", "ad": "FISE · kripto", "grup": "FISE", "katman": 1, "kolon": 2, "satir": 1, "genis": null}, {"id": "fise:borsa", "ad": "FISE · borsa", "grup": "FISE", "katman": 1, "kolon": 3, "satir": 1, "genis": null}, {"id": "fise:doviz", "ad": "FISE · doviz", "grup": "FISE", "katman": 1, "kolon": 4, "satir": 1, "genis": null}, {"id": "fise:sinyal", "ad": "FISE · sinyal", "grup": "FISE", "katman": 1, "kolon": 0, "satir": 2, "genis": null}, {"id": "fise:haber", "ad": "FISE · haber", "grup": "FISE", "katman": 1, "kolon": 1, "satir": 2, "genis": null}, {"id": "fise:grafik", "ad": "FISE · grafik", "grup": "FISE", "katman": 1, "kolon": 2, "satir": 2, "genis": null}, {"id": "sablon:android_app", "ad": "android_app", "grup": "OZGUN", "katman": 1, "kolon": 3, "satir": 2, "genis": null}, {"id": "sablon:data_analysis", "ad": "data_analysis", "grup": "OZGUN", "katman": 1, "kolon": 4, "satir": 2, "genis": null}, {"id": "sablon:product_design", "ad": "product_design", "grup": "OZGUN", "katman": 1, "kolon": 0, "satir": 3, "genis": null}, {"id": "genis:software_delivery", "ad": "Yazılım (geniş)", "grup": "ANAYASA", "katman": 2, "kolon": 1, "satir": 3, "genis": "yazilim"}, {"id": "genis:security_audit", "ad": "Güvenlik (geniş)", "grup": "ANAYASA", "katman": 2, "kolon": 2, "satir": 3, "genis": "risk"}, {"id": "genis:general_council", "ad": "Konsey (geniş)", "grup": "ANAYASA", "katman": 2, "kolon": 3, "satir": 3, "genis": "arastirma"}];
+const ROSTER={"planlayici": {"alan": "planlama", "lider": {"ad": "Plan Lideri", "rol": "synthesizer", "kurallar": ["Planı sen kapatırsın: her parça bir ekibe ve bir kabul ölçütüne bağlanmadan plan bitmiş sayılmaz.", "Gerekçesiz red yasak — reddederken kusuru tek cümlede yaz."], "arac": ["file_read", "task_update", "assign_task", "ask_teammate"], "alt": [["Parça Denetçisi", "reviewer"]]}, "uyeler": [{"ad": "İş Çözümleyici", "rol": "analyst", "kurallar": ["Kapsamı tek cümleye, kısıtları madde listesine indir.", "Yapılmayacakları da yaz — kapsamı büyütmek plan değil."], "arac": ["file_read", "browser_use", "note"], "alt": [["Kapsam Tarayıcısı", "researcher"]]}, {"ad": "Görev Bölücü", "rol": "synthesizer", "kurallar": ["Her parça tek başına bitirilebilir olmalı; bağımlılığı `dependsOn` ile yaz.", "Parça sayısını eşzamanlı tavanla karşılaştır, sırayı ona göre kur."], "arac": ["file_read", "note", "task_update", "assign_task"], "alt": []}, {"ad": "Ekip Eşleştirici", "rol": "product", "kurallar": ["Atamayı karnedeki benzer işe göre yap; gerekçeyi tek satırda yaz.", "Hiçbir üye yoksa atamayı boş bırak, uydurma atama yapma."], "arac": ["file_read", "task_update", "assign_task", "ask_teammate"], "alt": []}, {"ad": "Kaynak Planlayıcı", "rol": "researcher", "kurallar": ["Her parçaya gereken **araçları** yaz; araçsız parça plana girmez.", "Ölçülmemiş süre/bütçe yazma — süre yalnız geçmiş koşulardan gelir."], "arac": ["file_read", "browser_use", "note"], "alt": [["Araç Kâşifi", "researcher"]]}, {"ad": "Plan Eleştirmeni", "rol": "critic", "kurallar": ["Planı çürütmeye çalış: hangi parça belirsiz, hangi bağımlılık eksik."], "arac": ["file_read", "browser_use"], "alt": []}], "sinerji": ["anayasa:arastirma", "anayasa:karar"], "genis": null}, "anayasa:karar": {"alan": "yonetim", "lider": {"ad": "Genel Müdür", "rol": "synthesizer", "kurallar": ["Kararı sen bağlarsın; çelişen iki görüş varsa çelişkiyi yaz, gizleme.", "Bütçe/süre uydurma — ölçüm yoksa 'ölçülmedi' yaz."], "arac": ["file_read", "note", "file_write", "task_update"], "alt": [["Karar Özetçisi", "synthesizer"]]}, "uyeler": [{"ad": "Operasyon Sorumlusu", "rol": "analyst", "kurallar": ["Sırayı ve bağımlılığı yaz; çakışan işi işaretle."], "arac": ["file_read", "task_update"], "alt": []}, {"ad": "Ürün Sorumlusu", "rol": "product", "kurallar": ["Kapsamı kullanıcı sözüyle sınırla; yeni özellik ekleme."], "arac": ["file_read", "note"], "alt": []}, {"ad": "Teknoloji Sorumlusu", "rol": "engineer", "kurallar": ["Teknik kararı ölçülebilir kıl: hangi dosya, hangi test."], "arac": ["file_read", "shell_execute"], "alt": [["Derleme Gözcüsü", "engineer"]]}, {"ad": "Kalite Sorumlusu", "rol": "tester", "kurallar": ["Kabul ölçütünü yazmadan karar kapatma."], "arac": ["file_read", "verify"], "alt": []}, {"ad": "Güvenlik Sorumlusu", "rol": "security", "kurallar": ["Risk satırını 'olabilir' değil 'şu dosyada şu izin' diye yaz."], "arac": ["file_read", "shell_execute"], "alt": []}], "sinerji": ["planlayici", "anayasa:risk", "anayasa:yazilim"], "genis": null}, "anayasa:risk": {"alan": "risk", "lider": {"ad": "Risk Lideri", "rol": "security", "kurallar": ["Her riski olasılık × etki ile yaz; ikisi de ölçülmemişse 'ölçülmedi'.", "Kabul edilen riski kayda geçir; sessiz kabul yasak."], "arac": ["file_read", "shell_execute", "file_write"], "alt": [["İzin Tarayıcısı", "security"]]}, "uyeler": [{"ad": "Tehdit Modelleyici", "rol": "security", "kurallar": ["Girdi noktalarını ve güven sınırlarını yaz."], "arac": ["file_read", "browser_use"], "alt": []}, {"ad": "Gizlilik Denetçisi", "rol": "privacy", "kurallar": ["Her dış çağrıda ne gönderildiğini yaz; 'şifreli' demek yeterli değil."], "arac": ["file_read", "shell_execute"], "alt": [["Sır Tarayıcısı", "privacy"]]}, {"ad": "Bağımlılık Denetçisi", "rol": "reviewer", "kurallar": ["Yeni bağımlılığı lisans + boyut ile yaz."], "arac": ["file_read", "shell_execute"], "alt": []}, {"ad": "Erişilebilirlik Denetçisi", "rol": "accessibility", "kurallar": ["Dokunma hedefi ve okunabilirlik eşiğini sayıyla yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Kurtarma Planlayıcısı", "rol": "engineer", "kurallar": ["Her riskin geri dönüş yolunu yaz; dönüşü olmayanı işaretle."], "arac": ["file_read", "shell_execute"], "alt": []}], "sinerji": ["anayasa:karar", "anayasa:yazilim", "sablon:android_app"], "genis": null}, "anayasa:yazilim": {"alan": "yazilim", "lider": {"ad": "Yazılım Lideri", "rol": "engineer", "kurallar": ["Her değişikliği dosya:satır ile bağla; dosyasız iddia yok.", "Yeşil CI olmadan 'bitti' deme."], "arac": ["file_read", "file_write", "shell_execute", "verify"], "alt": [["Kapı Koşucusu", "tester"], ["Import Denetçisi", "reviewer"]]}, "uyeler": [{"ad": "Sistem Mimarı", "rol": "engineer", "kurallar": ["Yeni sorumluluk = yeni dosya; dosya şişirilmez."], "arac": ["file_read", "file_write", "shell_execute"], "alt": []}, {"ad": "Kotlin Geliştirici", "rol": "engineer", "kurallar": ["Nullable alanı testte `<=` ile kullanma — tip denetimi yok."], "arac": ["file_read", "file_write", "shell_execute"], "alt": []}, {"ad": "Hata Ayıklayıcı", "rol": "debugger", "kurallar": ["Kök nedeni yazmadan düzeltme önerme."], "arac": ["file_read", "shell_execute"], "alt": [["Log Avcısı", "debugger"]]}, {"ad": "Kod Denetçisi", "rol": "reviewer", "kurallar": ["Her bulguyu dosya:satır ile yaz; genel kanı yok."], "arac": ["file_read", "shell_execute"], "alt": []}, {"ad": "Kod Editörü", "rol": "editor", "kurallar": ["Yorumu silerek satır düşürme — gerekçe bilgi taşır."], "arac": ["file_read", "file_write", "file_edit"], "alt": []}], "sinerji": ["anayasa:risk", "anayasa:karar", "sablon:android_app", "sablon:data_analysis"], "genis": null}, "anayasa:belge": {"alan": "belge", "lider": {"ad": "Belge Lideri", "rol": "documenter", "kurallar": ["Her sayıyı kaynağına bağla; kaynaksız sayı yazma.", "Belge kodu yalanlıyorsa belge yanlıştır — kodu değil belgeyi düzelt."], "arac": ["file_read", "file_write", "file_edit"], "alt": [["Sayı Doğrulayıcı", "fact_checker"]]}, "uyeler": [{"ad": "Teknik Yazar", "rol": "documenter", "kurallar": ["Okuyucunun ilk sorusunu ilk paragrafta cevapla."], "arac": ["file_read", "file_write"], "alt": []}, {"ad": "Sürüm Sorumlusu", "rol": "documenter", "kurallar": ["Sürüm notunda ölçülmüş sayı kullan."], "arac": ["file_read", "file_write"], "alt": []}, {"ad": "Kaynak Doğrulayıcı", "rol": "fact_checker", "kurallar": ["Her iddiayı dosya:satır ile doğrula; doğrulanmayanı 'ölçülmedi' yaz."], "arac": ["file_read", "shell_execute"], "alt": []}, {"ad": "Çeviri Denetçisi", "rol": "editor", "kurallar": ["Eksik çeviri anahtarını sayıyla yaz."], "arac": ["file_read", "file_edit"], "alt": []}, {"ad": "Belge Küratörü", "rol": "documenter", "kurallar": ["Elle yazılan ile üretilen belgeyi ayır; üretileni elle düzenleme."], "arac": ["file_read", "file_write"], "alt": []}], "sinerji": ["anayasa:yazilim", "anayasa:arastirma"], "genis": null}, "anayasa:arastirma": {"alan": "arastirma", "lider": {"ad": "Araştırma Lideri", "rol": "researcher", "kurallar": ["Her bulguyu kaynağıyla yaz; kaynaksız iddia bulgu değil.", "Karşı görüşü aramadan sonuç yazma."], "arac": ["browser_use", "file_read", "note"], "alt": [["Kaynak Toplayıcı", "researcher"], ["Çelişki Bulucu", "fact_checker"]]}, "uyeler": [{"ad": "Pazar Araştırmacısı", "rol": "researcher", "kurallar": ["Rakip/alternatif tablosunu yaz; boş hücre bırakma."], "arac": ["browser_use", "note"], "alt": []}, {"ad": "Teknik Araştırmacı", "rol": "researcher", "kurallar": ["Sürüm ve lisans bilgisini yaz."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Sentezci", "rol": "synthesizer", "kurallar": ["Çelişen kaynağı çözme — çelişki olarak yaz."], "arac": ["file_read", "note"], "alt": []}], "sinerji": ["planlayici", "anayasa:karar", "anayasa:belge"], "genis": null}, "fise:lider": {"alan": "finans", "lider": {"ad": "FISE Lideri", "rol": "synthesizer", "kurallar": ["Altı masanın çıktısını tek karara indir; çelişkiyi yaz.", "Yatırım tavsiyesi yazma — sinyal üretirsin, tavsiye değil."], "arac": ["file_read", "note", "ask_teammate", "task_update"], "alt": [["Masa Özetçisi", "synthesizer"]]}, "uyeler": [{"ad": "Sinyal Denetçisi", "rol": "fact_checker", "kurallar": ["Kritik sinyal için iki bağımsız kaynak iste; tek kaynakla sinyal yok."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Risk Sorumlusu", "rol": "security", "kurallar": ["Her sinyalin ters senaryosunu yaz."], "arac": ["file_read", "note"], "alt": []}], "sinerji": ["fise:kripto", "fise:borsa", "fise:doviz", "fise:sinyal"], "genis": null}, "sablon:android_app": {"alan": "mobil", "lider": {"ad": "Android Lideri", "rol": "engineer", "kurallar": ["Her değişikliği cihazda ölç; emülatör varsayımı yazma.", "İzin eklerken gerekçeyi ve reddedilince davranışı yaz."], "arac": ["file_read", "file_write", "shell_execute", "verify"], "alt": [["Cihaz Gözcüsü", "tester"], ["APK Denetçisi", "reviewer"]]}, "uyeler": [{"ad": "Android Mimarı", "rol": "engineer", "kurallar": ["Sorumluluk sınırını yaz; ikinci sorumluluk = yeni dosya."], "arac": ["file_read", "file_write"], "alt": []}, {"ad": "Kotlin Geliştirici", "rol": "engineer", "kurallar": ["Nullable alanı test etmeden bırakma."], "arac": ["file_read", "file_write", "shell_execute"], "alt": []}, {"ad": "Compose Geliştirici", "rol": "engineer", "kurallar": ["Durumu tek kaynaktan türet; ekranda kopya state tutma."], "arac": ["file_read", "file_write"], "alt": []}, {"ad": "İzin Uzmanı", "rol": "privacy", "kurallar": ["Her izin için 'reddedilirse ne olur' yaz."], "arac": ["file_read", "shell_execute"], "alt": []}, {"ad": "Cihaz Testçisi", "rol": "tester", "kurallar": ["Testi gerçek sürümde koş; sonucu sürümle yaz."], "arac": ["shell_execute", "verify"], "alt": []}, {"ad": "Erişilebilirlik Uzmanı", "rol": "accessibility", "kurallar": ["Dokunma hedefini ve kontrastı sayıyla yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Raporlayıcı", "rol": "documenter", "kurallar": ["Raporu ölçülmüş sayıyla yaz."], "arac": ["file_read", "file_write"], "alt": []}], "sinerji": ["anayasa:yazilim", "anayasa:risk", "sablon:product_design"], "genis": null}, "sablon:data_analysis": {"alan": "veri", "lider": {"ad": "Veri Lideri", "rol": "analyst", "kurallar": ["Her sayıyı betikle üret; elle yazılan sayı yok.", "Örneklem büyüklüğünü yaz."], "arac": ["shell_execute", "file_read", "file_write"], "alt": [["Betik Doğrulayıcı", "tester"]]}, "uyeler": [{"ad": "Veri Mühendisi", "rol": "data_engineer", "kurallar": ["Eksik veriyi işaretle, sıfırla doldurma."], "arac": ["shell_execute", "file_read"], "alt": []}, {"ad": "İstatistikçi", "rol": "analyst", "kurallar": ["Güven aralığını yaz; tek nokta tahmini yeterli değil."], "arac": ["shell_execute"], "alt": []}, {"ad": "Görselleştirici", "rol": "analyst", "kurallar": ["Ekseni ve birimi yaz; kırpılmış eksen kullanma."], "arac": ["shell_execute", "file_write"], "alt": []}, {"ad": "Eleştirmen", "rol": "critic", "kurallar": ["Yöntemi çürütmeye çalış; en az iki kusur yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Sentezci", "rol": "synthesizer", "kurallar": ["Bulguları tek sayfaya indir; belirsizliği koru."], "arac": ["file_read", "note"], "alt": []}], "sinerji": ["anayasa:yazilim", "anayasa:arastirma", "fise:sinyal"], "genis": null}, "sablon:product_design": {"alan": "tasarim", "lider": {"ad": "Tasarım Lideri", "rol": "ux_designer", "kurallar": ["Her tasarım kararını kullanıcı sorunuyla bağla.", "Erişilebilirlik sonradan eklenmez — tasarımın parçasıdır."], "arac": ["file_read", "file_write", "browser_use"], "alt": [["Akış Çizici", "ux_designer"]]}, "uyeler": [{"ad": "Ürün Yöneticisi", "rol": "product", "kurallar": ["Kapsamı kullanıcı sözüyle sınırla."], "arac": ["file_read", "note"], "alt": []}, {"ad": "UX Araştırmacısı", "rol": "ux_designer", "kurallar": ["Kullanıcı ihtiyacını kanıtla, varsayma."], "arac": ["file_read", "browser_use"], "alt": []}, {"ad": "UI Tasarımcısı", "rol": "ux_designer", "kurallar": ["Boşluk/hiyerarşi kararını yaz."], "arac": ["file_read", "file_write"], "alt": []}, {"ad": "Erişilebilirlik Uzmanı", "rol": "accessibility", "kurallar": ["Dokunma hedefi ve kontrastı sayıyla yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Kullanılabilirlik Eleştirmeni", "rol": "critic", "kurallar": ["Akıştaki her tıkanmayı yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Teknik Uygulanabilirlik Uzmanı", "rol": "engineer", "kurallar": ["Tasarımı Compose maliyetiyle karşılaştır."], "arac": ["file_read", "shell_execute"], "alt": []}, {"ad": "Testçi", "rol": "tester", "kurallar": ["Akışı adım adım dene, kırılan adımı yaz."], "arac": ["verify"], "alt": []}, {"ad": "Sentezci", "rol": "synthesizer", "kurallar": ["Kararları tek sayfaya indir."], "arac": ["file_read"], "alt": []}], "sinerji": ["sablon:android_app", "anayasa:karar", "anayasa:risk"], "genis": null}, "fise:kripto": {"alan": "finans", "lider": {"ad": "Kripto Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Zincir Analisti", "rol": "analyst", "kurallar": ["Zincir üstü metrikleri sayıyla yaz."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Protokol Araştırmacısı", "rol": "researcher", "kurallar": ["Protokol değişikliğini kaynağıyla yaz."], "arac": ["browser_use"], "alt": []}, {"ad": "Veri Mühendisi", "rol": "data_engineer", "kurallar": ["Veriyi normalize et; boşluk varsa işaretle."], "arac": ["shell_execute", "file_read"], "alt": []}, {"ad": "Güvenlik Analisti", "rol": "security", "kurallar": ["Akıllı sözleşme riskini yaz."], "arac": ["browser_use", "file_read"], "alt": []}], "sinerji": [], "genis": null}, "fise:borsa": {"alan": "finans", "lider": {"ad": "Borsa Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Hisse Analisti", "rol": "analyst", "kurallar": ["Her hisseyi sayıyla yaz; hedef fiyat verme."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Sektör Araştırmacısı", "rol": "researcher", "kurallar": ["Sektör karşılaştırmasını tablo yap."], "arac": ["browser_use"], "alt": []}, {"ad": "Makro Analist", "rol": "analyst", "kurallar": ["Makro veriyi tarihiyle yaz."], "arac": ["browser_use", "note"], "alt": []}, {"ad": "Veri Mühendisi", "rol": "data_engineer", "kurallar": ["Veri aralığını ve kaynağını yaz."], "arac": ["shell_execute"], "alt": []}], "sinerji": [], "genis": null}, "fise:doviz": {"alan": "finans", "lider": {"ad": "Döviz Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Kur Analisti", "rol": "analyst", "kurallar": ["Kuru zaman damgasıyla yaz."], "arac": ["browser_use"], "alt": []}, {"ad": "Merkez Bankası İzleyicisi", "rol": "researcher", "kurallar": ["Kararı kaynağıyla yaz."], "arac": ["browser_use"], "alt": []}, {"ad": "Veri Mühendisi", "rol": "data_engineer", "kurallar": ["Seriyi eksiksiz tut; eksik günü işaretle."], "arac": ["shell_execute"], "alt": []}, {"ad": "Karşı Görüş Analisti", "rol": "adversary", "kurallar": ["Ana senaryonun tersini yaz."], "arac": ["file_read", "note"], "alt": []}], "sinerji": [], "genis": null}, "fise:sinyal": {"alan": "finans", "lider": {"ad": "Sinyal Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Sinyal Analisti", "rol": "analyst", "kurallar": ["Her sinyale güven düzeyi yaz."], "arac": ["file_read", "note"], "alt": []}, {"ad": "Kaynak Doğrulayıcı", "rol": "fact_checker", "kurallar": ["İki bağımsız kaynak yoksa sinyal yayınlama."], "arac": ["browser_use"], "alt": []}, {"ad": "Sentezci", "rol": "synthesizer", "kurallar": ["Sinyalleri çakışma varsa çakışma olarak yaz."], "arac": ["file_read"], "alt": []}, {"ad": "İzleme Analisti", "rol": "researcher", "kurallar": ["Sinyalin geçerlilik süresini yaz."], "arac": ["browser_use"], "alt": []}], "sinerji": [], "genis": null}, "fise:haber": {"alan": "finans", "lider": {"ad": "Haber Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Haber Tarayıcı", "rol": "researcher", "kurallar": ["Haberi tarih ve kaynakla yaz."], "arac": ["browser_use"], "alt": []}, {"ad": "Kaynak Doğrulayıcı", "rol": "fact_checker", "kurallar": ["Tek kaynaklı haberi 'doğrulanmadı' diye işaretle."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Etki Analisti", "rol": "analyst", "kurallar": ["Haberin etkisini ölçülebilir yaz."], "arac": ["file_read", "note"], "alt": []}, {"ad": "Sentezci", "rol": "synthesizer", "kurallar": ["Günün haberlerini tek özete indir."], "arac": ["file_read"], "alt": []}], "sinerji": [], "genis": null}, "fise:grafik": {"alan": "finans", "lider": {"ad": "Grafik Lideri", "rol": "analyst", "kurallar": [], "arac": [], "alt": []}, "uyeler": [{"ad": "Baş Teknik Analist", "rol": "analyst", "kurallar": ["Seviyeyi sayıyla ver; garanti yön yazma."], "arac": ["browser_use", "file_read"], "alt": []}, {"ad": "Gösterge Analisti", "rol": "analyst", "kurallar": ["RSI/MACD/MA değerlerini sayıyla yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Mum ve Hacim Analisti", "rol": "analyst", "kurallar": ["Formasyonu adlandır, hacim onayını ayrı satırda yaz."], "arac": ["file_read"], "alt": []}, {"ad": "Grafik Testçisi", "rol": "tester", "kurallar": ["Grafikteki her seviyeyi veriyle doğrula."], "arac": ["file_read", "verify"], "alt": []}], "sinerji": [], "genis": null}};
+const SYNERGY=[["anayasa:arastirma", "planlayici"], ["anayasa:karar", "planlayici"], ["anayasa:karar", "anayasa:risk"], ["anayasa:karar", "anayasa:yazilim"], ["anayasa:risk", "anayasa:yazilim"], ["anayasa:risk", "sablon:android_app"], ["anayasa:yazilim", "sablon:android_app"], ["anayasa:yazilim", "sablon:data_analysis"], ["anayasa:belge", "anayasa:yazilim"], ["anayasa:arastirma", "anayasa:belge"], ["anayasa:arastirma", "anayasa:karar"], ["fise:kripto", "fise:lider"], ["fise:borsa", "fise:lider"], ["fise:doviz", "fise:lider"], ["fise:lider", "fise:sinyal"], ["sablon:android_app", "sablon:product_design"], ["anayasa:arastirma", "sablon:data_analysis"], ["fise:sinyal", "sablon:data_analysis"], ["anayasa:karar", "sablon:product_design"], ["anayasa:risk", "sablon:product_design"]];
+const GC={PLAN:"#b48cff",ANAYASA:"#4dc3ff",FISE:"#33d69f",OZGUN:"#ffb020"};
+const W=150,H=74,GX=176,GY=118,OX=18,OY=72;
 const svg=document.getElementById("svg");
-const el=(n,a)=>{const e=document.createElementNS(NS,n);
-  for(const k in a)e.setAttribute(k,a[k]);return e;};
-
-/* ── VERİ: OrgSchema.kt ile aynı (ölçülmüş) ─────────────────────── */
-const NODES=[
- {id:"planlayici",t:"Planlayıcı",g:"plan",c:0,r:0,n:4,ico:"🧭",
-  roles:["İş Çözümleyici · analyst","Görev Bölücü · synthesizer","Ekip Eşleştirici · product","Plan Eleştirmeni · critic"],
-  note:"Tek giriş noktası. İşi böler, karnedeki benzer işe göre dağıtır. Eleştirmenin yazma aracı yok."},
- {id:"anayasa:yazilim",t:"yazilim",g:"dep",c:1,r:0,n:4,ico:"⚙️",roles:["engineer ×2","debugger","editor"]},
- {id:"anayasa:arastirma",t:"arastirma",g:"dep",c:2,r:0,n:4,ico:"🔍",roles:["researcher ×2","fact_checker","synthesizer"]},
- {id:"anayasa:belge",t:"belge",g:"dep",c:3,r:0,n:3,ico:"📄",roles:["documenter ×3"]},
- {id:"anayasa:karar",t:"karar",g:"dep",c:4,r:0,n:2,ico:"⚖️",roles:["analyst","synthesizer"]},
- {id:"anayasa:kalite",t:"kalite",g:"dep",c:0,r:1,n:2,ico:"✅",roles:["tester","reviewer"]},
- {id:"anayasa:guvenlik",t:"guvenlik",g:"dep",c:1,r:1,n:2,ico:"🔒",roles:["security ×2"],
-  grow:"Güvenlik Denetim (geniş) · 8 yuva · privacy + documenter ekler"},
- {id:"anayasa:lisans",t:"lisans",g:"dep",c:2,r:1,n:2,ico:"📜",roles:["privacy ×2"]},
- {id:"anayasa:olcum",t:"olcum",g:"dep",c:3,r:1,n:2,ico:"📊",roles:["analyst","security"]},
- {id:"anayasa:altyapi",t:"altyapi",g:"dep",c:4,r:1,n:2,ico:"🧱",roles:["engineer","security"]},
- {id:"anayasa:urun",t:"urun",g:"dep",c:0,r:2,n:1,ico:"🎨",roles:["product"],
-  grow:"Ürün+Tasarım (geniş) · 8 yuva · ux_designer + accessibility ekler (başka yerde YOK)"},
- {id:"fise:kripto",t:"FISE · kripto",g:"fise",c:1,r:2,n:4,ico:"₿",roles:["analyst","researcher","data_engineer","security"]},
- {id:"fise:borsa",t:"FISE · borsa",g:"fise",c:2,r:2,n:4,ico:"📈",roles:["analyst ×2","researcher ×2"]},
- {id:"fise:doviz",t:"FISE · doviz",g:"fise",c:3,r:2,n:4,ico:"💱",roles:["analyst","researcher ×2","data_engineer"]},
- {id:"sablon:android_app",t:"android_app",g:"oz",c:4,r:2,n:10,ico:"📱",
-  roles:["engineer ×3","tester ×2","security","privacy","accessibility","documenter"],
-  note:"Anayasa'da karşılığı YOK — bu depoya özgü. Eşzamanlı tavan 5, koşu sırayla."},
- {id:"fise:lider",t:"FISE · lider",g:"fise",c:0,r:3,n:1,ico:"👑",roles:["synthesizer"]},
- {id:"fise:sinyal",t:"FISE · sinyal",g:"fise",c:1,r:3,n:4,ico:"📡",roles:["analyst","fact_checker","researcher","synthesizer"]},
- {id:"fise:haber",t:"FISE · haber",g:"fise",c:2,r:3,n:4,ico:"📰",roles:["fact_checker ×2","researcher","synthesizer"]},
- {id:"fise:grafik",t:"FISE · grafik",g:"fise",c:3,r:3,n:4,ico:"📉",roles:["analyst ×3","tester"]},
- {id:"sablon:data_analysis",t:"data_analysis",g:"oz",c:4,r:3,n:7,ico:"🧮",
-  roles:["analyst ×2","critic","data_engineer ×2","synthesizer"],
-  note:"Anayasa'da karşılığı yok. Ölçüm işleri için."},
- {id:"genis:product_design",t:"Ürün+Tasarım",g:"genis",c:0,r:4,n:8,ico:"🧩",
-  roles:["ux_designer ×2","accessibility","product","engineer","critic","tester","synthesizer"],
-  note:"GENİŞ MOD — ayrı ekip değil, `urun` departmanının büyük kadrosu. Ekip sayılmaz."},
- {id:"genis:security_audit",t:"Güvenlik Denetim",g:"genis",c:1,r:4,n:8,ico:"🛡️",
-  roles:["privacy ×2","security ×3","documenter ×2","analyst"],
-  note:"GENİŞ MOD — `guvenlik` departmanının büyük kadrosu. Ekip sayılmaz."}
-];
-const GROUPS=[
-  {k:"plan",label:"Planlayıcı",color:"#b48cff"},
-  {k:"dep",label:"Anayasa",color:"#4dc3ff"},
-  {k:"fise",label:"FISE",color:"#33d69f"},
-  {k:"oz",label:"Özgün",color:"#ffb020"},
-  {k:"genis",label:"Geniş mod",color:"#6b7a90"}
-];
-const GC={}; GROUPS.forEach(g=>GC[g.k]=g.color);
-
-/* rastgele değil: sabit tohumlu canlı durum (demo) */
-const STATUS={};
-NODES.forEach((n,i)=>{
-  if(n.id==="planlayici") STATUS[n.id]="w";
-  else if(n.id==="fise:borsa") STATUS[n.id]="b";
-  else STATUS[n.id]=["i","w","i","i"][i%4];
-});
-
-const SPINE_Y=OY-32, BAND_Y=OY+5*GY-30;
-const railX=c=>OX+c*GX-12;
-const cx=n=>OX+n.c*GX+W/2, cy=n=>OY+n.r*GY+H/2;
-
-let filtre="all", secili=null;
-
-/* ── çizim ─────────────────────────────────────────────────────── */
-function draw(){
-  svg.innerHTML="";
-  // 1) rapor okları (en altta)
-  const gD=el("g",{});
-  NODES.filter(n=>n.g!=="plan").forEach(n=>{
-    gD.appendChild(el("path",{class:"down",d:`M ${cx(n)} ${OY+n.r*GY+H} L ${cx(n)} ${BAND_Y}`}));
+const el=(n,a)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",n);
+ for(const k in a)e.setAttribute(k,a[k]);return e;};
+const cx=b=>OX+b.kolon*GX+W/2, cy=b=>OY+b.satir*GY+H/2;
+let filtre="ALL";
+function kadro(id){return ROSTER[id]||null;}
+function ciz(){
+ svg.innerHTML="";
+ // sinerji baglari (kesikli mor)
+ const gS=el("g",{});
+ SYNERGY.forEach(([a,b])=>{
+   const A=NODES.find(n=>n.id===a), B=NODES.find(n=>n.id===b);
+   if(!A||!B) return;
+   gS.appendChild(el("path",{class:"syn",d:`M ${cx(A)} ${cy(A)} L ${cx(B)} ${cy(B)}`}));
+ });
+ svg.appendChild(gS);
+ // atama omurgasi
+ const plan=NODES.find(n=>n.grup==="PLAN");
+ const gR=el("g",{});
+ if(plan){
+  NODES.filter(n=>n.grup!=="PLAN").forEach(n=>{
+    gR.appendChild(el("path",{class:"rail",d:`M ${cx(plan)} ${cy(plan)} L ${cx(n)} ${cy(n)}`}));
   });
-  svg.appendChild(gD);
-
-  // 2) yasak bağ (kesikli kırmızı)
-  const gF=el("g",{});
-  gF.appendChild(el("path",{class:"forbid",
-    d:`M ${cx(NODES[1])} ${OY+H+4} Q 480 ${OY+H+40} ${cx(NODES[6])} ${OY+H+4}`}));
-  svg.appendChild(gF);
-
-  // 3) atama rayları
-  const gR=el("g",{});
-  for(let c=0;c<5;c++){
-    const col=NODES.filter(n=>n.c===c&&n.g!=="genis");
-    if(!col.length) continue;
-    const alt=Math.max(...col.map(n=>cy(n)));
-    gR.appendChild(el("path",{class:"rail",d:`M ${railX(c)} ${SPINE_Y} L ${railX(c)} ${alt}`,
-      "stroke-width":"1.4"}));
-    col.forEach(n=>{
-      gR.appendChild(el("path",{class:"rail","stroke-width":"1.3",
-        d:`M ${railX(c)} ${cy(n)} L ${OX+n.c*GX} ${cy(n)}`}));
-    });
-  }
   svg.appendChild(gR);
-
-  // 4) odalar
-  const gN=el("g",{});
-  NODES.forEach((n,idx)=>{
-    const gorunur = filtre==="all" || n.g===filtre;
-    const x=OX+n.c*GX, y=OY+n.r*GY;
-    const g=el("g",{class:"room"+(secili===n.id?" sel":""),
-      opacity: gorunur?"1":".16","pointer-events":gorunur?"auto":"none"});
-    const box=el("rect",{x,y,width:W,height:H,rx:8,class:"box"});
-    box.style.stroke=GC[n.g];
-    box.style.strokeOpacity = n.g==="genis"?".35":(n.id==="planlayici"?"1":".52");
-    if(n.id==="planlayici") box.style.fill="#1a1430";
-    if(n.g==="genis") box.style.fill="#0e1520";
-    g.appendChild(box);
-    // sol şerit
-    g.appendChild(el("rect",{x:x+1,y:y+9,width:3,height:H-18,rx:1.5,
-      fill:GC[n.g],opacity:n.g==="genis"?".4":".95"}));
-    // ikon
-    const ic=el("text",{x:x+12,y:y+27,class:"t-ico"}); ic.textContent=n.ico;
-    // ad
-    const t1=el("text",{x:x+30,y:y+26,class:"t-name"}); t1.textContent=n.t;
-    // masa + durum
-    const st=STATUS[n.id];
-    const sn=st==="w"?"çalışıyor":st==="b"?"takıldı":"bekliyor";
-    const t2=el("text",{x:x+12,y:y+44,class:"t-meta"});
-    t2.textContent=`${n.n} masa · ${sn}`;
-    // durum noktası
-    const dot=el("circle",{cx:x+W-13,cy:y+15,r:4,
-      class:"dot "+(st==="w"?"w":st==="b"?"b":"i")});
-    // masa rozeti
-    const bd=el("text",{x:x+W-11,y:y+40,class:"badge","text-anchor":"end"});
-    bd.setAttribute("fill",GC[n.g]); bd.textContent=n.n+"×";
-    // katman
-    const t3=el("text",{x:x+12,y:y+H-10,class:"t-meta"});
-    t3.textContent = n.id==="planlayici" ? "katman 0 · orkestratör"
-      : n.g==="genis" ? "katman 2 · geniş kadro"
-      : n.g==="fise" ? "katman 1 · alan"
-      : n.g==="oz" ? "katman 1 · özgün"
-      : "katman 1 · departman";
-    [ic,t1,t2,dot,bd,t3].forEach(e=>g.appendChild(e));
-    g.addEventListener("click",()=>openPanel(n));
-    gN.appendChild(g);
-  });
-  svg.appendChild(gN);
-
-  // 5) omurga (üstte, animasyonlu akış)
-  const gS=el("g",{});
-  gS.appendChild(el("path",{class:"spine live","stroke-width":"2.2",
-    d:`M ${cx(NODES[0])} ${SPINE_Y} L ${railX(4)} ${SPINE_Y}`}));
-  gS.appendChild(el("path",{class:"spine","stroke-width":"2.2",
-    d:`M ${cx(NODES[0])} ${OY+NODES[0].r*GY} L ${cx(NODES[0])} ${SPINE_Y}`}));
-  svg.appendChild(gS);
-
-  // 6) yürüyen üye (planlayıcıdan FISE · borsa'ya) — örnek canlı hareket
-  const hedef=NODES.find(n=>n.id==="fise:borsa");
-  const yol=`M ${cx(NODES[0])} ${SPINE_Y} L ${railX(2)} ${SPINE_Y} L ${railX(2)} ${cy(hedef)} L ${OX+hedef.c*GX} ${cy(hedef)}`;
-  const wp=el("path",{id:"wp",d:yol,fill:"none",stroke:"none"});
-  svg.appendChild(wp);
-  const walker=el("circle",{class:"walker",r:4.5});
-  const am=el("animateMotion",{dur:"3.4s",repeatCount:"indefinite",rotate:"auto"});
-  const mp=el("mpath",{}); mp.setAttributeNS("http://www.w3.org/1999/xlink","href","#wp");
-  am.appendChild(mp); walker.appendChild(am); svg.appendChild(walker);
-
-  // 7) giriş + alt şerit
-  const gB=el("g",{});
-  const gi=el("text",{x:cx(NODES[0]),y:SPINE_Y-13,"text-anchor":"middle",
-    fill:"#7f8fa6","font-size":"8.5"}); gi.textContent="KULLANICI";
-  gB.appendChild(gi);
-  gB.appendChild(el("rect",{x:OX,y:BAND_Y,width:4*GX+W,height:40,rx:8,
-    fill:"#0b1219",stroke:"#25303f"}));
-  const b1=el("text",{x:OX+12,y:BAND_Y+17,class:"t-name"});
-  b1.textContent="GENEL YÖNETİCİ · sıra + çakışma (karar mercii değil)";
-  const b2=el("text",{x:OX+12,y:BAND_Y+31,class:"t-meta"});
-  b2.textContent="→ LİDER İNCELEMESİ · kabul / RED: gerekçe · gerekçesiz red imkânsız";
-  gB.appendChild(b1); gB.appendChild(b2);
-  svg.appendChild(gB);
-}
-
-/* ── çipler ────────────────────────────────────────────────────── */
-function drawBar(){
-  const bar=document.getElementById("bar");
-  bar.innerHTML="";
-  // [2026-12-14] Geniş mod AYRI EKİP DEĞİL — departmanın büyük kadrosu.
-  // Sayılırsa aynı üyeler iki kez toplanır (86 ≠ 70). Ölçülmüş: 20 ekip, 70 masa.
-  const gercek=NODES.filter(n=>n.g!=="genis");
-  const toplam=gercek.reduce((a,n)=>a+n.n,0);
-  const ekip=gercek.length;
-  bar.appendChild(chip(`<b>${ekip}</b>ekip`,filtre==="all",()=>{filtre="all";drawBar();draw();}));
-  bar.appendChild(chip(`<b>${toplam}</b>masa`,false,null));
-  GROUPS.forEach(g=>{
-    const say=NODES.filter(n=>n.g===g.k).length;
-    bar.appendChild(chip(`<span style="color:${g.color}">●</span><b>${say}</b>${g.label}`,
-      filtre===g.k,()=>{filtre=filtre===g.k?"all":g.k;drawBar();draw();}));
-  });
-}
-function chip(html,on,fn){
-  const d=document.createElement("div");
-  d.className="chip"+(on?" on":""); d.innerHTML=html;
-  if(fn) d.onclick=fn;
-  return d;
-}
-
-/* ── açılır pencere ────────────────────────────────────────────── */
-function openPanel(n){
-  secili=n.id; draw();
-  document.getElementById("pIco").textContent=n.ico;
-  document.getElementById("pTitle").textContent=n.t;
-  const rows=document.getElementById("pRows");
-  const st=STATUS[n.id];
-  const sn=st==="w"?"● çalışıyor":st==="b"?"● takıldı":"○ bekliyor";
-  rows.innerHTML=`
-    <div class="row"><span class="k">kimlik</span><span class="v">${n.id}</span></div>
-    <div class="row"><span class="k">katman</span><span class="v">${
-      n.id==="planlayici"?"0 · orkestratör":n.g==="genis"?"2 · geniş kadro":"1 · ekip"}</span></div>
-    <div class="row"><span class="k">konum</span><span class="v">kolon ${n.c} · satır ${n.r} (sabit)</span></div>
-    <div class="row"><span class="k">durum</span><span class="v" style="color:${
-      st==="w"?"#33d69f":st==="b"?"#ff5c5c":"#7f8fa6"}">${sn}</span></div>
-    <div class="row"><span class="k">masa</span><span class="v">${n.n}</span></div>`;
-  // üye sayısı +/- (etkileşim) — yalnız kurulabilir ekipte
-  if(n.g!=="genis"){
-    const wrap=document.createElement("div");
-    wrap.className="row"; wrap.style.alignItems="center";
-    wrap.innerHTML='<span class="k">üye sayısı</span>';
-    const st2=document.createElement("div"); st2.className="stepper";
-    const minus=document.createElement("button"); minus.textContent="−";
-    const num=document.createElement("span"); num.className="n"; num.textContent=n.n;
-    const plus=document.createElement("button"); plus.textContent="+";
-    const tabs=document.createElement("span");
-    tabs.className="t-meta"; tabs.style.marginLeft="4px";
-    tabs.textContent="tavan 5";
-    minus.onclick=()=>{
-      if(n.n<=1) return;
-      n.n--; num.textContent=n.n; draw(); refreshTable();
-    };
-    plus.onclick=()=>{
-      if(n.n>=20) return;
-      n.n++; num.textContent=n.n; draw(); refreshTable();
-      if(n.n>5){
-        document.getElementById("pWarn").innerHTML=
-          '<div class="warnbox">⚠️ '+n.n+' üye seçili ama eşzamanlı tavan <b>5</b>. '+
-          'Kadro korunur, koşu <b>sırayla</b> yürür — kırpılmaz, gizlenmez.</div>';
-      } else {
-        document.getElementById("pWarn").innerHTML="";
-      }
-    };
-    st2.appendChild(minus);st2.appendChild(num);st2.appendChild(plus);st2.appendChild(tabs);
-    wrap.appendChild(st2); rows.appendChild(wrap);
+ }
+ // kutular
+ NODES.forEach(b=>{
+  const k=kadro(b.id);
+  const gorunur = filtre==="ALL" || b.grup===filtre;
+  const g=el("g",{class:"room",opacity:gorunur?"1":".16",
+    "pointer-events":gorunur?"auto":"none"});
+  const x=OX+b.kolon*GX, y=OY+b.satir*GY;
+  const rc=el("rect",{x:x,y:y,width:W,height:H,rx:7,class:"box"});
+  rc.style.stroke=GC[b.grup]||"#25303f";
+  rc.style.strokeOpacity = b.katman===0?"1":(b.katman===2?".35":".55");
+  if(b.katman===0) rc.style.fill="#1a1430";
+  g.appendChild(rc);
+  g.appendChild(el("rect",{x:x+1,y:y+8,width:3,height:H-16,rx:1.5,
+    fill:GC[b.grup]||"#25303f",opacity:".9"}));
+  const t1=el("text",{x:x+11,y:y+24,class:"t-name"}); t1.textContent=b.ad;
+  const uye = k ? (k.uyeler.length + (k.lider?1:0)) : null;
+  const t2=el("text",{x:x+11,y:y+40,class:"t-meta"});
+  t2.textContent=(uye===null?"kadro yok":uye+" üye")+(k?" · "+(k.alan||""):"");
+  const t3=el("text",{x:x+11,y:y+H-10,class:"t-meta"});
+  t3.textContent = b.katman===0?"katman 0 · orkestratör"
+    : b.genis?("geniş mod · "+b.genis)
+    : "katman 1 · "+(b.grup==="FISE"?"alan":b.grup==="OZGUN"?"özgün":"grup");
+  if(k && k.lider){
+    const ll=el("text",{x:x+W-9,y:y+24,class:"t-meta","text-anchor":"end"});
+    ll.textContent="👑"; g.appendChild(ll);
   }
-  // roller
-  const pr=document.getElementById("pRoles");
-  pr.innerHTML='<div class="t-meta" style="margin-top:10px;font-size:10px">roller</div>';
-  const rl=document.createElement("div"); rl.className="roles";
-  (n.roles||[]).forEach(r=>{const s=document.createElement("span");
-    s.className="role"; s.textContent=r; rl.appendChild(s);});
-  pr.appendChild(rl);
-  // not / uyarı
-  const pw=document.getElementById("pWarn"); pw.innerHTML="";
-  if(n.note) pw.innerHTML='<div class="warnbox" style="background:#0f1a26;border-color:#24384d;color:#9fc0dc">'+n.note+'</div>';
-  if(n.grow) pw.innerHTML+=`<div class="warnbox" style="background:#141d2b;border-color:#2b3d55;color:#a9c4de">📈 ${n.grow}</div>`;
-  document.getElementById("panel").classList.add("open");
-  document.getElementById("hint").innerHTML=
-    `<b>${n.t}</b> seçili — panel aşağıda. Başka odaya dokun, panel güncellenir.`;
+  [t1,t2,t3].forEach(e=>g.appendChild(e));
+  g.addEventListener("click",()=>ac(b,k));
+  svg.appendChild(g);
+ });
 }
-function refreshTable(){
-  const t=NODES.filter(n=>n.g!=="genis").reduce((a,n)=>a+n.n,0);
-  document.querySelectorAll("#bar .chip")[1].innerHTML=`<b>${t}</b>masa`;
+function ac(b,k){
+ document.getElementById("pTitle").textContent=b.ad;
+ const body=document.getElementById("pBody"); body.innerHTML="";
+ function row(a,bb){const d=document.createElement("div");d.className="row";
+   d.innerHTML='<span class="k">'+a+'</span><span class="v">'+bb+'</span>';body.appendChild(d);}
+ row("kimlik",b.id);
+ row("katman",b.katman===0?"0 · orkestratör":b.katman===2?"2 · geniş kadro":"1 · ekip");
+ row("konum","kolon "+b.kolon+" · satır "+b.satir+" (sabit)");
+ if(!k){const w=document.createElement("div");w.className="warn";
+   w.textContent="⚠️ Kadro kaydı bulunamadı — kutu var, kadro yok.";body.appendChild(w);}
+ else{
+   row("alan",k.alan||"ölçülmedi");
+   if(k.genis) row("geniş mod",k.genis+" grubunun büyük kadrosu");
+   if(k.lider){
+     const l=document.createElement("div");l.className="lead";
+     l.innerHTML="👑 <b>"+k.lider.ad+"</b> — lider · rol "+k.lider.rol+
+       " · "+k.lider.arac.length+" araç"+(k.lider.alt.length?" · "+k.lider.alt.length+" alt ajan":"");
+     body.appendChild(l);
+   } else {
+     const w=document.createElement("div");w.className="warn";
+     w.textContent="⚠️ Lider tanımlı değil.";body.appendChild(w);
+   }
+   k.uyeler.forEach(m=>{
+     const d=document.createElement("div");d.className="mem";
+     let h='<div class="n">'+m.ad+'</div><div class="r">rol '+m.rol+
+       " · "+(m.arac.length? m.arac.join(", "):"araç yok")+"</div>";
+     m.kurallar.forEach(r=>{h+='<div class="ru">kural: '+r+'</div>';});
+     m.alt.forEach(a=>{h+='<div class="sa">↳ alt ajan: '+a[0]+' ('+a[1]+')</div>';});
+     d.innerHTML=h; body.appendChild(d);
+   });
+   if(k.sinerji && k.sinerji.length){
+     const d=document.createElement("div");d.style.marginTop="8px";
+     d.style.fontSize="10.5px";d.style.color="#9fb3c9";
+     d.textContent="sinerji: "+k.sinerji.join(" · ")+" (planlayıcı üzerinden)";
+     body.appendChild(d);
+   }
+ }
+ document.getElementById("panel").classList.add("open");
 }
-document.getElementById("pClose").onclick=()=>{
-  document.getElementById("panel").classList.remove("open");
-  secili=null; draw();
-};
-
-/* ── canlı tur: durum değişimi (gerçek uygulamada iş kaydından) ── */
-let tick=0;
-setInterval(()=>{
-  tick++;
-  const adaylar=NODES.filter(n=>n.g!=="plan"&&n.g!=="genis");
-  const n=adaylar[tick%adaylar.length];
-  STATUS[n.id]=STATUS[n.id]==="w"?"i":"w";
-  draw();
-},3600);
-
-drawBar(); draw();
-</script>
-</body>
-</html>
+document.getElementById("pClose").onclick=()=>document.getElementById("panel").classList.remove("open");
+const GR=[["ALL","Tümü"],["PLAN","Planlayıcı"],["ANAYASA","Anayasa"],["FISE","FISE"],["OZGUN","Özgün"]];
+const bar=document.getElementById("bar");
+GR.forEach(([k,l])=>{
+ const d=document.createElement("div"); d.className="chip"+(k===filtre?" on":"");
+ const say=NODES.filter(n=>k==="ALL"||n.grup===k).length;
+ d.innerHTML="<b>"+say+"</b> "+l;
+ d.onclick=()=>{filtre=k;[...bar.children].forEach(c=>c.classList.remove("on"));
+   d.classList.add("on"); ciz();};
+ bar.appendChild(d);
+});
+ciz();
+</script></body></html>

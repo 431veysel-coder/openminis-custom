@@ -68,11 +68,12 @@ fun TeamsScreen(
     /** [2026-12-13] Çalışan ekipler: canlı yük + sıra + durdur/sürdür. */
     onOpenRunning: () -> Unit = {},
     /** [2026-12-13] Bellek katmanları görünümü. */
-    onOpenMemory: () -> Unit = {},
     /** [2026-12-14] Minix Control Panel. */
     onOpenPanel: () -> Unit = {},
     /** [2026-12-14] Kurum şeması — diyagram. */
     onOpenSchema: () -> Unit = {},
+    /** [2026-12-14] Kadro ve roller — alan/lider/üye/kural/araç/alt ajan. */
+    onOpenRoster: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -123,14 +124,34 @@ fun TeamsScreen(
         Column(
             modifier = Modifier.fillMaxWidth().padding(bottom = 96.dp),
         ) {
+            // ── 1 · GENEL ────────────────────────────────────────────────
+            // Kontrol paneli tek satır: uygulamanın bütün modülleri orada.
+            // Bellek katmanları da panelin içinde — burada tekrar etmiyoruz.
+            SettingsSection(header = "Genel") {
+                SettingsRow(
+                    title = "Kontrol paneli",
+                    subtitle = "Sistem · modeller · ekipler · hafıza · işlemler",
+                    showDivider = false,
+                    onClick = onOpenPanel,
+                )
+            }
+
+            // ── 2 · CANLI ────────────────────────────────────────────────
+            // "Şu an ne oluyor" — hangi ekip çalışıyor, kaç üye, ne kadar RAM.
             if (onOpenRuns != null) {
-                // [37064] Above the rosters on purpose: when a council is
-                // running, "what is it doing" outranks "which teams exist".
-                // Only shown when council mode is switched on — a row that leads
-                // to an always-empty list is worse than no row.
                 val live = com.openminis.app.agent.team.CouncilLiveRegistry
                     .runs.collectAsState().value
-                SettingsSection(header = stringResource(R.string.council_title)) {
+                SettingsSection(
+                    header = "Canlı",
+                    footer = "Çalışan ve sırada bekleyen ekipler. Eşzamanlı tavan " +
+                        "ölçülen boş RAM'den hesaplanır.",
+                ) {
+                    SettingsRow(
+                        title = "Çalışan ekipler",
+                        subtitle = "Kim çalışıyor, kaç üye, ne kadar RAM, sırada ne var",
+                        showDivider = true,
+                        onClick = onOpenRunning,
+                    )
                     SettingsRow(
                         title = stringResource(R.string.council_section_running),
                         subtitle = if (live.isEmpty()) {
@@ -145,18 +166,43 @@ fun TeamsScreen(
                 }
             }
 
-            // [37055] The task hall sits beside the council row: they are the
-            // two things a user comes to this screen for once runs exist.
-            SettingsSection(header = stringResource(R.string.task_hall_title)) {
+            // ── 3 · YAPI ─────────────────────────────────────────────────
+            // Kurumun kendisi: şema, kadro, hazır ekipler. Hepsi "neyimiz var".
+            SettingsSection(
+                header = "Yapı",
+                footer = "Kurum şeması bağları ve konumları gösterir; kadro " +
+                    "rolleri, kuralları, araçları ve alt ajanları.",
+            ) {
+                SettingsRow(
+                    title = "Kurum şeması",
+                    subtitle = com.openminis.app.agent.org.OrgSchema.summary() + " · güzergâhlar",
+                    showDivider = true,
+                    onClick = onOpenSchema,
+                )
+                SettingsRow(
+                    title = "Kadro ve roller",
+                    subtitle = com.openminis.app.agent.org.OrgRoster.teams.size.toString() +
+                        " ekip · " + com.openminis.app.agent.org.OrgRoster.totalMembers() +
+                        " üye · alan, lider, kural, araç, alt ajan",
+                    showDivider = true,
+                    onClick = onOpenRoster,
+                )
+                SettingsRow(
+                    title = "Hazır ekipler",
+                    subtitle = "Kadrosu ve modeli hazır şablonlardan seç, tek dokunuşla kur",
+                    showDivider = false,
+                    onClick = onOpenReady,
+                )
+            }
+
+            // ── 4 · İŞLER ────────────────────────────────────────────────
+            SettingsSection(header = "İşler") {
                 SettingsRow(
                     title = stringResource(R.string.task_hall_title),
                     subtitle = stringResource(R.string.task_hall_hint),
                     showDivider = true,
                     onClick = onOpenTasks,
                 )
-                // [g87/g88 · 2026-12-06] Pano: çekirdek yazıldı ama ekrana
-                // bağlanmadığı sürece R8 onu ölü koda düşürüyordu — "çekirdek
-                // var" ≠ "kullanıcı görüyor". Satır bu yüzden burada.
                 SettingsRow(
                     title = stringResource(R.string.team_board_title),
                     subtitle = stringResource(R.string.team_board_hint),
@@ -165,46 +211,11 @@ fun TeamsScreen(
                 )
             }
 
+            // ── 5 · EKİPLERİM ────────────────────────────────────────────
             SettingsSection(
                 header = stringResource(R.string.teams_section_rosters),
                 footer = stringResource(R.string.teams_footer),
             ) {
-                // Kurum şeması — iletişim/bağ/konum haritası.
-                SettingsRow(
-                    title = "Kurum şeması",
-                    subtitle = com.openminis.app.agent.org.OrgSchema.summary() + " · güzergâhlar",
-                    showDivider = true,
-                    onClick = onOpenSchema,
-                )
-                // Kontrol paneli — bütün modüller tek yerde.
-                SettingsRow(
-                    title = "Kontrol paneli",
-                    subtitle = "Sistem · modeller · ekipler · hafıza · işlemler",
-                    showDivider = true,
-                    onClick = onOpenPanel,
-                )
-                // Bellek katmanları — hangi katman var, yazma nereye gider.
-                SettingsRow(
-                    title = "Bellek katmanları",
-                    subtitle = "Profil · grup · proje · oturum — okuma yukarı, yazma aşağı",
-                    showDivider = true,
-                    onClick = onOpenMemory,
-                )
-                // Çalışan ekipler — canlı yük ve sıra.
-                SettingsRow(
-                    title = "Çalışan ekipler",
-                    subtitle = "Kim çalışıyor, kaç üye, ne kadar RAM, sırada ne var",
-                    showDivider = true,
-                    onClick = onOpenRunning,
-                )
-                // Hazır ekipler girişi — listenin ÜSTÜNDE, çünkü boş ekranda
-                // ilk yapılacak şey odur ve dolu ekranda da yeni ekip yolu budur.
-                SettingsRow(
-                    title = "Hazır ekipler",
-                    subtitle = "Kadrosu ve modeli hazır şablonlardan seç, tek dokunuşla kur",
-                    showDivider = true,
-                    onClick = onOpenReady,
-                )
                 if (teams.isEmpty()) {
                     SettingsRow(
                         title = stringResource(R.string.teams_empty_title),
