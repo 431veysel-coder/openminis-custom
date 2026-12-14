@@ -2,22 +2,23 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.220` · çalışma ağacı: `1.15-ozel.221`
+Son etiket: `v1.15-ozel.220` · çalışma ağacı: `1.15-ozel.222`
 
-**1 commit** yayınlanmadı.
+**2 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 1 |
+| `feat` | 2 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../java/com/openminis/app/data/team/TeamStore.kt  /    8 +- |
-| — | .../app/service/SessionConcurrencyManager.kt       /   32 + |
-| — | 29 files changed, 2612 insertions(+), 46 deletions(-) |
+| — | .../java/com/openminis/app/ui/team/TeamsScreen.kt  /    9 + |
+| — | .../com/openminis/app/agent/team/TeamRolesTest.kt  /   15 +- |
+| — | 44 files changed, 3250 insertions(+), 95 deletions(-) |
 
 ## Başlıklar
 
+- feat(radar): model radari (hibrit) + planlayici genisledi (v222)
 - feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221)

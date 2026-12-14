@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.220` → **1 commit** dalda.
+Son etiket `v1.15-ozel.220` → **2 commit** dalda.
+- ac032e8f feat(radar): model radari (hibrit) + planlayici genisledi (v222)
 - be0c3085 feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221)
