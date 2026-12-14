@@ -68,9 +68,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/org/OrgRoster.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 649,
+   "satir": 696,
    "sorumluluk": "**Kadro — her alan için ekip, her ekibe lider, her üyeye alt ajan.** *\"her alan için üye her alan için ekip olmalı; her ekip kendi alanında üyeler",
-   "yorum": 110,
+   "yorum": 137,
    "yorum_taban": 91
   },
   "src/android/app/src/main/java/com/openminis/app/agent/plan/TaskPlan.kt": {
@@ -132,9 +132,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamLoop.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 468,
+   "satir": 511,
    "sorumluluk": "A run event, in the order it happened. This is what the panel renders. */ sealed class TeamEvent {",
-   "yorum": 95,
+   "yorum": 115,
    "yorum_taban": 85
   },
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamRunStore.kt": {
@@ -484,9 +484,9 @@
   "src/android/app/src/main/java/com/openminis/app/data/team/TeamStore.kt": {
    "katman": "veri",
    "sahip": "",
-   "satir": 469,
+   "satir": 475,
    "sorumluluk": "A team of agents the orchestrator can delegate to.",
-   "yorum": 182,
+   "yorum": 188,
    "yorum_taban": 182
   },
   "src/android/app/src/main/java/com/openminis/app/debug/ChatMutationMethods.kt": {
@@ -1820,9 +1820,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 541,
+   "satir": 544,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 95,
+   "yorum": 97,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {

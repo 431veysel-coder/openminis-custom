@@ -37,6 +37,38 @@ object SessionConcurrencyManager {
      * clamped to 1..32. Raising it admits queued turns at once. Returns the
      * cap in effect.
      */
+    /**
+     * [2026-12-14] **Kullanıcının ayarlayabildiği eşzamanlılık tavanı.**
+     *
+     * Kullanıcı: *"sayıları arttırabileceğimiz, arttırdığımız zaman direkt
+     * faaliyete geçebilecek, düşürdüğümüz zaman direkt düşebilecek."*
+     *
+     * `debugSetMaxConcurrent` yalnız `DEV_TOOLS` derlemesinde çalışıyordu,
+     * yani kullanıcı için yol **yoktu**. Bu fonksiyon kalıcı ve herkese açık.
+     *
+     * Arttırınca: bekleyen turlar **hemen** kabul edilir (aşağıdaki döngü).
+     * Azaltınca: yeni tur kabul edilmez; **çalışanlar kesilmez** — bir turu
+     * ortasında öldürmek yarım iş bırakır. Sıradakiler bekler.
+     *
+     * @return yürürlükteki tavan
+     */
+    fun setMaxConcurrent(n: Int?): Int {
+        maxConcurrent = (n ?: MAX_CONCURRENT).coerceIn(1, HARD_CEILING)
+        // Artırım: boş yuvaya sıradakini al.
+        while (true) {
+            val next = synchronized(this) {
+                if (_runningSessions.value.size < maxConcurrent) waitQueue.pollFirst() else null
+            } ?: break
+            _suspendedSessions.value = _suspendedSessions.value - next.sessionId
+            _runningSessions.value = _runningSessions.value + next.sessionId
+            next.continuation.resume(Unit)
+        }
+        return maxConcurrent
+    }
+
+    /** Sert üst sınır — 32'den fazlası cihazı kilitler (ölçülemedi, ihtiyat). */
+    const val HARD_CEILING = 32
+
     fun debugSetMaxConcurrent(n: Int?): Int {
         if (!com.openminis.app.BuildConfig.DEV_TOOLS) return maxConcurrent
         maxConcurrent = (n ?: MAX_CONCURRENT).coerceIn(1, 32)

@@ -1,0 +1,1281 @@
+{
+  "dosya_sayisi": 1088,
+  "aileler": {
+    "ariza": {
+      "adet": 6,
+      "amac": "Bir şeyin **neden** bozulduğu: sınıf, sebep, geri dönüş yolu.",
+      "degil": "arızayı yutan değil, adıyla yazan sınıf",
+      "uyeler": [
+        "agent/team/MemberFailure.kt",
+        "agent/userask/UserAskRecovery.kt",
+        "config/ConfigError.kt",
+        "data/model/LLMError.kt",
+        "provider/TlsFailure.kt",
+        "ui/chat/EmptyTurnRecovery.kt"
+      ],
+      "akraba": [
+        [
+          "kapi",
+          "← kapı kırmızısı arıza sınıfıdır"
+        ],
+        [
+          "cozum",
+          "→ arıza onarımı tetikler"
+        ],
+        [
+          "log",
+          "→ arızayı günlüğe yazar"
+        ],
+        [
+          "zaman",
+          "← zaman aşımı arızadır"
+        ]
+      ]
+    },
+    "eksik": {
+      "adet": 0,
+      "amac": "Ölçülmüş **boşluk**: olmayan şey, sayısıyla.",
+      "degil": "'38 ekranın testi yok' gibi ölçüm",
+      "uyeler": [],
+      "akraba": [
+        [
+          "kapi",
+          "← kapı boşluğu sayar"
+        ]
+      ]
+    },
+    "kapi": {
+      "adet": 25,
+      "amac": "Ölçütü uygular: **geçti/kaldı** der, düzeltmez.",
+      "degil": "kapı onarmaz — onarım `cozum` ailesinde",
+      "uyeler": [
+        "agent/InterruptedTailDetector.kt",
+        "agent/ToolLoopDetector.kt",
+        "agent/evidence/EvidenceGate.kt",
+        "agent/lesson/LessonDetector.kt",
+        "agent/shell/BashismDetector.kt",
+        "auth/OAuthForegroundGate.kt",
+        "browser/BrowserActionGuard.kt",
+        "config/confirm/ConfigConfirmationGate.kt",
+        "crash/CrashFrequencyDetector.kt",
+        "data/ContextOverflowGuard.kt",
+        "data/UpdateSignatureGuard.kt",
+        "data/db/DatabaseVersionGuard.kt",
+        "diagnostics/HangDetector.kt",
+        "ozel/PolicyGate.kt",
+        "plan/PlanGate.kt",
+        "sandbox/offload/OffloadGate.kt",
+        "speech/VoiceActivityDetector.kt",
+        "ui/chat/EvictionGuard.kt",
+        "ui/chat/FallbackPulseGate.kt",
+        "ui/chat/LargeContentGuard.kt",
+        "ui/chat/OrphanedRunningToolGate.kt",
+        "ui/chat/SettleAfterInteractionGate.kt",
+        "ui/chat/StopLateGuard.kt",
+        "ui/chat/voice/VoiceSendGate.kt",
+        "ui/components/SheetScrollGuard.kt"
+      ],
+      "akraba": [
+        [
+          "olcum",
+          "← kapının girdisi sayıdır"
+        ],
+        [
+          "eksik",
+          "→ kapı boşluğu sayar"
+        ],
+        [
+          "ariza",
+          "→ kapı kırmızısı arıza sınıfıdır"
+        ],
+        [
+          "kural",
+          "← kural kapının ölçütüdür"
+        ],
+        [
+          "guvenlik",
+          "← güvenlik bir kapıdır"
+        ]
+      ]
+    },
+    "islem": {
+      "adet": 19,
+      "amac": "Bir işi **yapar**: yan etkisi olan tek adım.",
+      "degil": "dosya yaz, istek at, kaydı sil",
+      "uyeler": [
+        "agent/jobs/HelperRunner.kt",
+        "agent/team/AskTeammateTool.kt",
+        "agent/team/AssignTaskTool.kt",
+        "agent/team/FanoutRunner.kt",
+        "agent/team/TeamAdminTool.kt",
+        "agent/userask/UserAskToolRunner.kt",
+        "browser/BrowserAction.kt",
+        "debug/HeadlessChatRunner.kt",
+        "sandbox/ShellExecutor.kt",
+        "scheduled/ScheduledAgentRunner.kt",
+        "tools/FileEditTool.kt",
+        "tools/FileReadTool.kt",
+        "tools/FileWriteTool.kt",
+        "tools/JournalTool.kt",
+        "tools/NoteTool.kt",
+        "tools/PlanTool.kt",
+        "tools/ReadImageTool.kt",
+        "tools/ScreenTool.kt",
+        "tools/VerifyTool.kt"
+      ],
+      "akraba": [
+        [
+          "cozum",
+          "← onarım bir işlemdir"
+        ],
+        [
+          "yonetim",
+          "← yönetim adımı çalıştırır"
+        ],
+        [
+          "olay",
+          "← olay işleme dönüşür"
+        ]
+      ]
+    },
+    "yonetim": {
+      "adet": 47,
+      "amac": "İşi **yürütür**: hangi adım ne zaman, kim sorumlu.",
+      "degil": "işi kendisi yapmaz, adımları yürütür",
+      "uyeler": [
+        "agent/team/AndroidCouncilRuntime.kt",
+        "agent/team/AndroidTeamRuntime.kt",
+        "agent/team/StepController.kt",
+        "agent/userask/UserAskRecoveryCoordinator.kt",
+        "backup/BackupRunController.kt",
+        "crash/NativeCrashHandler.kt",
+        "debug/DebugRPCHandler.kt",
+        "debug/DevServerController.kt",
+        "deeplink/DeepLinkCoordinator.kt",
+        "deeplink/DeepLinkHandler.kt",
+        "mcp/oauth/MCPOAuthController.kt",
+        "network/NetworkRuntime.kt",
+        "sandbox/ExecutionCoordinator.kt",
+        "sandbox/MountedFolderCoordinator.kt",
+        "sandbox/offload/AccessibilityOffloadHandler.kt",
+        "sandbox/offload/AlarmOffloadHandler.kt",
+        "sandbox/offload/BrowserUseOffloadHandler.kt",
+        "sandbox/offload/CalendarOffloadHandler.kt",
+        "sandbox/offload/ClipboardOffloadHandler.kt",
+        "sandbox/offload/ConfigOffloadHandler.kt",
+        "sandbox/offload/ContactsOffloadHandler.kt",
+        "sandbox/offload/DebugOffloadHandler.kt",
+        "sandbox/offload/DeviceOffloadHandler.kt",
+        "sandbox/offload/LocationOffloadHandler.kt",
+        "sandbox/offload/ModelUseOffloadHandler.kt",
+        "sandbox/offload/NotificationOffloadHandler.kt",
+        "sandbox/offload/OpenOffloadHandler.kt",
+        "sandbox/offload/PhotosOffloadHandler.kt",
+        "sandbox/offload/PlayerOffloadHandler.kt",
+        "sandbox/offload/ScheduledTaskOffloadHandler.kt",
+        "sandbox/offload/SessionsOffloadHandler.kt",
+        "sandbox/offload/ShizukuOffloadHandler.kt",
+        "sandbox/offload/SpeakOffloadHandler.kt",
+        "sandbox/offload/SpeechCliEngine.kt",
+        "sandbox/offload/SpeechOffloadHandler.kt",
+        "sandbox/offload/WeatherOffloadHandler.kt",
+        "service/ToolOverlayController.kt",
+        "share/ShareCoordinator.kt",
+        "shared/JiebaEngine.kt",
+        "shared/SystemSegmentEngine.kt",
+        "speech/ProviderSpeechRecognitionEngine.kt",
+        "speech/SpeechRecognitionEngine.kt",
+        "speech/SystemSpeechRecognitionEngine.kt",
+        "speech/correction/VoiceCorrectionEngine.kt",
+        "ui/browser/BrowserExternalSchemeHandler.kt",
+        "ui/chat/search/ChatSearchController.kt",
+        "ui/chat/search/ChatSearchEngine.kt"
+      ],
+      "akraba": [
+        [
+          "plan",
+          "← plan yürütmeye devredilir"
+        ],
+        [
+          "islem",
+          "→ yönetim adımı çalıştırır"
+        ],
+        [
+          "durum",
+          "→ yönetim durumu günceller"
+        ],
+        [
+          "zaman",
+          "← zaman yönetimi tetikler"
+        ],
+        [
+          "ayar",
+          "← ayar yönetim davranışını değiştirir"
+        ],
+        [
+          "kopru",
+          "← köprü yönetimi başlatır"
+        ]
+      ]
+    },
+    "olay": {
+      "adet": 5,
+      "amac": "Dışarıdan gelen **olayı karşılar** (tık, bildirim, yayın).",
+      "degil": "olayı karşılamak ≠ işi yapmak; iş `islem`'e devredilir",
+      "uyeler": [
+        "agent/jobs/AgentCallback.kt",
+        "notification/UserAskNotificationReceiver.kt",
+        "offload/AlarmReceiver.kt",
+        "offload/ScheduledNotificationReceiver.kt",
+        "scheduled/ScheduledTaskAlarmReceiver.kt"
+      ],
+      "akraba": [
+        [
+          "islem",
+          "→ olay işleme dönüşür"
+        ]
+      ]
+    },
+    "olcum": {
+      "adet": 20,
+      "amac": "Sayı üretir; üretemezse **null** döner, 0 değil.",
+      "degil": "jpeg boyutu, boş RAM, model sayısı",
+      "uyeler": [
+        "agent/ContextBudget.kt",
+        "agent/ContextGauge.kt",
+        "agent/screen/ScreenSnapshot.kt",
+        "agent/team/MemberHealth.kt",
+        "agent/team/ModelInventory.kt",
+        "agent/team/RunSubAgentBudget.kt",
+        "agent/team/TeamContextBudget.kt",
+        "data/model/ModelAttributionSnapshot.kt",
+        "device/AndroidDeviceProbe.kt",
+        "diagnostics/LargeAllocProbe.kt",
+        "diagnostics/MemorySnapshot.kt",
+        "diagnostics/StreamJitterProbe.kt",
+        "ozel/health/ChatHealth.kt",
+        "power/DeviceResourceSnapshot.kt",
+        "power/LiveResourceMeter.kt",
+        "provider/ImageBudget.kt",
+        "provider/ModelHealth.kt",
+        "provider/ModelHealthProbe.kt",
+        "provider/ModelScan.kt",
+        "sandbox/ToolchainProbe.kt"
+      ],
+      "akraba": [
+        [
+          "rapor",
+          "→ ölçümü rapora çevirir"
+        ],
+        [
+          "kapi",
+          "→ kapının girdisi sayıdır"
+        ],
+        [
+          "kayit",
+          "← ölçüm kayıttan okur"
+        ],
+        [
+          "durum",
+          "← ölçüm durumu okur"
+        ]
+      ]
+    },
+    "durum": {
+      "adet": 24,
+      "amac": "Şu anki hâli tutar; geçmişi değil.",
+      "degil": "hangi oturum çalışıyor, hangi yuva dolu",
+      "uyeler": [
+        "accessibility/NodeRegistry.kt",
+        "agent/jobs/AgentJobRegistry.kt",
+        "agent/steering/SteeringQueue.kt",
+        "agent/team/CouncilLiveRegistry.kt",
+        "agent/team/CouncilRunRegistry.kt",
+        "agent/team/ShellPool.kt",
+        "agent/team/TaskQueue.kt",
+        "backup/remote/RcloneRpcTracker.kt",
+        "browser/BrowserTabPool.kt",
+        "browser/BrowserTabPoolRegistry.kt",
+        "browser/InterceptedDialogQueue.kt",
+        "config/ConfigRegistry.kt",
+        "debug/DebugMethodRegistry.kt",
+        "policy/ApprovalQueue.kt",
+        "provider/ProviderHealthRegistry.kt",
+        "provider/ProviderPool.kt",
+        "sandbox/TerminalSession.kt",
+        "sandbox/offload/OffloadCallerSession.kt",
+        "service/BackgroundInterruptionTracker.kt",
+        "service/SessionActivityTracker.kt",
+        "speech/VoiceOutputState.kt",
+        "ui/chat/KatexWebViewPool.kt",
+        "ui/chat/MessageBoundsRegistry.kt",
+        "ui/chat/state/ComposerState.kt"
+      ],
+      "akraba": [
+        [
+          "yonetim",
+          "← yönetim durumu günceller"
+        ],
+        [
+          "olcum",
+          "→ ölçüm durumu okur"
+        ]
+      ]
+    },
+    "rapor": {
+      "adet": 6,
+      "amac": "Ölçümleri **insan okuyacağı** biçime çevirir.",
+      "degil": "günlük özet, üye karnesi",
+      "uyeler": [
+        "agent/team/CouncilDigest.kt",
+        "agent/team/MemberScore.kt",
+        "agent/team/TeamReport.kt",
+        "crash/CrashDigest.kt",
+        "crash/TombstoneSummary.kt",
+        "usage/UsageReport.kt"
+      ],
+      "akraba": [
+        [
+          "olcum",
+          "← ölçümü rapora çevirir"
+        ],
+        [
+          "log",
+          "← geçmişi rapora verir"
+        ],
+        [
+          "eksen",
+          "← eksen raporu gruplar"
+        ]
+      ]
+    },
+    "kayit": {
+      "adet": 84,
+      "amac": "Kalıcı/yarı kalıcı **veriyi** tutar, iş yapmaz.",
+      "degil": "ekip tanımı, model kataloğu, kadro",
+      "uyeler": [
+        "agent/SoulStore.kt",
+        "agent/handoff/HandoffStore.kt",
+        "agent/org/OrgRoster.kt",
+        "agent/plan/PlanDocStore.kt",
+        "agent/plan/PlanStore.kt",
+        "agent/router/ToolCatalog.kt",
+        "agent/team/AnayasaOrg.kt",
+        "agent/team/FinansOrg.kt",
+        "agent/team/PipelineStore.kt",
+        "agent/team/PlanlayiciOrg.kt",
+        "agent/team/RoundLedger.kt",
+        "agent/team/RunLedger.kt",
+        "agent/team/TaskStore.kt",
+        "agent/team/TeamBoardStore.kt",
+        "agent/team/TeamLedger.kt",
+        "agent/team/TeamPresets.kt",
+        "agent/team/TeamRunStore.kt",
+        "agent/team/TeamTemplateCatalog.kt",
+        "agent/usage/UsageLedger.kt",
+        "backup/BackupBlobStore.kt",
+        "backup/remote/RcloneBackendCatalog.kt",
+        "backup/remote/RcloneRemoteStore.kt",
+        "budget/BudgetLedger.kt",
+        "config/ConfigCollection.kt",
+        "config/MinisConfigPermissionStore.kt",
+        "config/collections/EnvVarsCollection.kt",
+        "config/collections/GroupsCollection.kt",
+        "config/collections/ModelsCollection.kt",
+        "config/collections/ProvidersCollection.kt",
+        "config/collections/ProxiesCollection.kt",
+        "config/collections/SubAgentsCollection.kt",
+        "config/collections/ThinkingRulesCollection.kt",
+        "data/EnvVarPrivacyStore.kt",
+        "data/GoalStore.kt",
+        "data/MountedFoldersStore.kt",
+        "data/PendingUpdateStore.kt",
+        "data/UpdateStateStore.kt",
+        "data/db/AppDatabase.kt",
+        "data/db/ChatDao.kt",
+        "data/db/ChatSessionEntity.kt",
+        "data/db/CompactMarkerEntity.kt",
+        "data/db/FolderEntity.kt",
+        "data/db/MessageEntity.kt",
+        "data/db/ProviderAgentLoopIdEntity.kt",
+        "data/db/ProviderConfigDao.kt",
+        "data/db/ProviderConfigMetaEntity.kt",
+        "data/db/ProviderDatabase.kt",
+        "data/db/ProviderInstanceEntity.kt",
+        "data/db/ProviderModelEntryEntity.kt",
+        "data/db/ProviderModelGroupEntity.kt",
+        "data/db/ProviderThinkingRuleEntity.kt",
+        "data/db/WebAppShortcutDao.kt",
+        "data/db/WebAppShortcutEntity.kt",
+        "data/repository/AppIconRepository.kt",
+        "data/repository/BackgroundSettingsRepository.kt",
+        "data/repository/ChatRepository.kt",
+        "data/repository/EnvVarRepository.kt",
+        "data/repository/EnvVarStateStore.kt",
+        "data/repository/MCPRepository.kt",
+        "data/repository/MemoryRepository.kt",
+        "data/repository/NoteStore.kt",
+        "data/repository/ProviderRepository.kt",
+        "data/repository/SkillRepository.kt",
+        "data/repository/WebAppShortcutRepository.kt",
+        "data/storage/MediaStore.kt",
+        "data/team/TeamStore.kt",
+        "mcp/oauth/MCPOAuthStore.kt",
+        "offload/ScheduledNotificationStore.kt",
+        "ozel/BudgetStore.kt",
+        "ozel/ReplayStore.kt",
+        "policy/GrantCatalog.kt",
+        "power/ResourceProfileStore.kt",
+        "provider/FreeModelCatalog.kt",
+        "provider/ProviderModelsCache.kt",
+        "provider/ThinkingLevelCatalog.kt",
+        "provider/anthropic/AnthropicModelsCache.kt",
+        "quota/QuotaStore.kt",
+        "sandbox/ShellDeathTailStore.kt",
+        "scheduled/ScheduledTaskStore.kt",
+        "service/SessionBadgeStore.kt",
+        "service/SessionUnreadStore.kt",
+        "share/SharedShareStore.kt",
+        "speech/SystemTtsVoiceCatalog.kt",
+        "ui/chat/ChatViewModelStore.kt"
+      ],
+      "akraba": [
+        [
+          "sema",
+          "← veri şemasını kayıt kullanır"
+        ],
+        [
+          "olcum",
+          "→ ölçüm kayıttan okur"
+        ],
+        [
+          "ayar",
+          "← ayar diske kaydedilir"
+        ],
+        [
+          "aktarim",
+          "← aktarım kaydı taşır"
+        ],
+        [
+          "kopru",
+          "← köprü kaydı okur"
+        ]
+      ]
+    },
+    "log": {
+      "adet": 16,
+      "amac": "Zaman sırasıyla **olan biteni** yazar; karar vermez.",
+      "degil": "iş bitiş kaydı, hata günlüğü",
+      "uyeler": [
+        "agent/TaskTimeline.kt",
+        "agent/jobs/WorkNoteLog.kt",
+        "agent/team/CouncilTimeline.kt",
+        "agent/team/MemberTrace.kt",
+        "agent/team/RunJournal.kt",
+        "agent/undo/UndoJournal.kt",
+        "backup/BackupHistory.kt",
+        "browser/BrowserHistory.kt",
+        "config/audit/ConfigAuditLog.kt",
+        "data/journal/ActionJournal.kt",
+        "debug/LLMRequestLog.kt",
+        "logging/AppLogger.kt",
+        "ozel/EvidenceRecorder.kt",
+        "ozel/LessonRecorder.kt",
+        "speech/VoicePipelineLog.kt",
+        "speech/correction/VoiceCorrectionRecorder.kt"
+      ],
+      "akraba": [
+        [
+          "rapor",
+          "→ geçmişi rapora verir"
+        ],
+        [
+          "ariza",
+          "← arızayı günlüğe yazar"
+        ],
+        [
+          "guvenlik",
+          "← güvenlik olayı günlüğe yazar"
+        ],
+        [
+          "metin",
+          "← metin günlüğe yazılır"
+        ]
+      ]
+    },
+    "cozum": {
+      "adet": 12,
+      "amac": "Arızayı **onarır**; arızayı sınıflandırmak başka iş.",
+      "degil": "bozuk kaydı at, planı yeniden yaz",
+      "uyeler": [
+        "agent/jobs/ModelTierResolver.kt",
+        "agent/team/TeamRework.kt",
+        "data/memory/MemoryScopeResolver.kt",
+        "provider/ToolJsonRepair.kt",
+        "provider/gemini/GeminiThinkingRetry.kt",
+        "provider/thinking/ThinkingRuleResolver.kt",
+        "speech/TtsLocaleResolver.kt",
+        "speech/VoiceAsrRetry.kt",
+        "tools/VisionGroupResolver.kt",
+        "ui/chat/ChatLinkResolver.kt",
+        "ui/util/ModelBrandResolver.kt",
+        "webapp/WebAppPathResolver.kt"
+      ],
+      "akraba": [
+        [
+          "ariza",
+          "← arıza onarımı tetikler"
+        ],
+        [
+          "islem",
+          "→ onarım bir işlemdir"
+        ]
+      ]
+    },
+    "kural": {
+      "adet": 27,
+      "amac": "İzin/sınır tanımı — yaptırım değil, **ölçüt**.",
+      "degil": "hangi rol hangi aracı kullanır, üst sınır kaç",
+      "uyeler": [
+        "agent/AgentLoopLimits.kt",
+        "agent/ModelLimits.kt",
+        "agent/context/ContextPolicy.kt",
+        "agent/provider/ProviderLimits.kt",
+        "agent/team/CouncilPolicy.kt",
+        "agent/team/MemberToolBelt.kt",
+        "agent/team/TeamRoles.kt",
+        "backup/AutoBackupPolicy.kt",
+        "backup/BackupLogRules.kt",
+        "data/ContextPolicy.kt",
+        "data/UpdatePolicy.kt",
+        "policy/ApprovalPolicy.kt",
+        "policy/RiskRules.kt",
+        "provider/FreeTierLimits.kt",
+        "provider/thinking/ThinkingRule.kt",
+        "quota/QuotaRules.kt",
+        "remote/RemotePolicy.kt",
+        "sandbox/SeccompFallbackPolicy.kt",
+        "sandbox/ShellTimeoutPolicy.kt",
+        "sandbox/offload/SessionsUpdateRules.kt",
+        "share/ShareHandoffPolicy.kt",
+        "ui/DisplayBitmapLimits.kt",
+        "ui/chat/SessionTitleRules.kt",
+        "ui/chat/StopConfirmPolicy.kt",
+        "ui/projects/ProjectRules.kt",
+        "ui/sandbox/FileBrowserDeletePolicy.kt",
+        "ui/team/RoomContract.kt"
+      ],
+      "akraba": [
+        [
+          "kapi",
+          "→ kural kapının ölçütüdür"
+        ],
+        [
+          "plan",
+          "→ kural planı sınırlar"
+        ]
+      ]
+    },
+    "plan": {
+      "adet": 12,
+      "amac": "Sırayı ve atamayı kurar; **yürütmez**.",
+      "degil": "işi böl, kime gideceğini söyle",
+      "uyeler": [
+        "agent/handoff/HandoffPlan.kt",
+        "agent/org/OrgRoutes.kt",
+        "agent/plan/TaskPlan.kt",
+        "agent/team/PlanAssignee.kt",
+        "agent/team/SwarmPlanner.kt",
+        "agent/team/TeamOrder.kt",
+        "agent/userask/UserAskNotificationPlan.kt",
+        "tools/BatchToolOrder.kt",
+        "ui/chat/ContextTrimPlanner.kt",
+        "ui/chat/SelectionDocumentOrder.kt",
+        "ui/chat/TableColumnPlanner.kt",
+        "ui/chat/ToolFoldPlanner.kt"
+      ],
+      "akraba": [
+        [
+          "yonetim",
+          "→ plan yürütmeye devredilir"
+        ],
+        [
+          "kural",
+          "← kural planı sınırlar"
+        ]
+      ]
+    },
+    "sema": {
+      "adet": 35,
+      "amac": "Verinin **şekli**; davranış taşımaz.",
+      "degil": "şema düğümü, JSON ayrıştırıcı",
+      "uyeler": [
+        "agent/org/OrgSchema.kt",
+        "agent/team/ClaimMatrixCodec.kt",
+        "agent/team/ClaimMatrixParser.kt",
+        "agent/team/CouncilModels.kt",
+        "agent/team/CouncilTimelineCodec.kt",
+        "agent/team/MemberSpec.kt",
+        "agent/team/PositionParser.kt",
+        "agent/team/WorkerSpec.kt",
+        "backup/BackupFormat.kt",
+        "config/ConfigSchema.kt",
+        "data/model/LLMModel.kt",
+        "policy/RiskModel.kt",
+        "provider/openai/ThinkPrefixStreamParser.kt",
+        "provider/thinking/ThinkingWireFormat.kt",
+        "provider/voice/VoiceModels.kt",
+        "quota/QuotaModels.kt",
+        "sandbox/offload/SpeechCliModel.kt",
+        "scheduled/AutomationSpec.kt",
+        "scheduled/ScheduledTaskDetailModel.kt",
+        "ui/chat/ChatModels.kt",
+        "ui/chat/ChatViewModel.kt",
+        "ui/chat/FolderOfferFormat.kt",
+        "ui/chat/ScheduledPillModel.kt",
+        "ui/chat/share/ChatShareModel.kt",
+        "ui/markdown/MarkdownParser.kt",
+        "ui/sandbox/FileBrowserViewModel.kt",
+        "ui/sandbox/RootfsManagementViewModel.kt",
+        "ui/scheduled/ScheduledTasksViewModel.kt",
+        "ui/sessions/SessionListViewModel.kt",
+        "ui/settings/DurumModel.kt",
+        "ui/settings/StorageUsageViewModel.kt",
+        "ui/settings/backup/BackupViewModel.kt",
+        "ui/settings/backup/RcloneDestinationsViewModel.kt",
+        "ui/terminal/AnsiParser.kt",
+        "ui/terminal/emulator/AnsiParser.kt"
+      ],
+      "akraba": [
+        [
+          "kayit",
+          "→ veri şemasını kayıt kullanır"
+        ],
+        [
+          "ag",
+          "→ ağ yanıtı şemaya çevirir"
+        ],
+        [
+          "aktarim",
+          "← aktarım şemayı okur"
+        ],
+        [
+          "metin",
+          "← metin ayrıştırılıp şemaya çevrilir"
+        ]
+      ]
+    },
+    "kopru": {
+      "adet": 20,
+      "amac": "İki katmanı **bağlar**; iki tarafın da dilini bilir.",
+      "degil": "bağlanmamış çekirdek = `cakisma` kapısının konusu",
+      "uyeler": [
+        "agent/context/ProgressiveTrimBridge.kt",
+        "agent/team/TeamAgentBridge.kt",
+        "backup/BackupRecordMapper.kt",
+        "backup/remote/RcloneBridge.kt",
+        "config/ConfigBridge.kt",
+        "debug/BackupDebugMethods.kt",
+        "debug/BrowserDebugMethods.kt",
+        "debug/ChatDebugMethods.kt",
+        "debug/ChatMutationMethods.kt",
+        "debug/DebugInspectorMethods.kt",
+        "debug/LoadTestDebugMethods.kt",
+        "debug/NetDebugMethods.kt",
+        "debug/ProviderDebugMethods.kt",
+        "debug/ProviderMutationMethods.kt",
+        "debug/UsageHintDebugMethods.kt",
+        "ozel/TurnSummaryBridge.kt",
+        "sandbox/PtyBridge.kt",
+        "sandbox/offload/SpeechProviderBridge.kt",
+        "ui/chat/ChatStoreReleaseBinding.kt",
+        "ui/terminal/canvas/TerminalKeyMapper.kt"
+      ],
+      "akraba": [
+        [
+          "yonetim",
+          "→ köprü yönetimi başlatır"
+        ],
+        [
+          "kayit",
+          "→ köprü kaydı okur"
+        ]
+      ]
+    },
+    "ayar": {
+      "adet": 16,
+      "amac": "Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir.",
+      "degil": "ayar bir değerdir, ayar okumak `kayit`'tır",
+      "uyeler": [
+        "agent/jobs/AgentSettings.kt",
+        "agent/team/MemberConfig.kt",
+        "agent/userask/UserAskSettings.kt",
+        "data/AutoCompactPrefs.kt",
+        "data/ContextSettings.kt",
+        "data/EnhancedCachePrefs.kt",
+        "data/FastModePrefs.kt",
+        "data/MemoryGlobalPrefs.kt",
+        "data/PostRunCompactPrefs.kt",
+        "data/TranslationPrefs.kt",
+        "data/model/ProviderConfig.kt",
+        "mcp/oauth/MCPOAuthConfig.kt",
+        "network/NetworkSettings.kt",
+        "ozel/ApprovalSettings.kt",
+        "speech/correction/VoiceCorrectionConfig.kt",
+        "ui/chat/ComposerInputModePrefs.kt"
+      ],
+      "akraba": [
+        [
+          "yonetim",
+          "→ ayar yönetim davranışını değiştirir"
+        ],
+        [
+          "kayit",
+          "→ ayar diske kaydedilir"
+        ]
+      ]
+    },
+    "ag": {
+      "adet": 17,
+      "amac": "Ağ üzerinden **konuşur**; yanıtı şemaya çevirir.",
+      "degil": "istek atar, yanıtı ayrıştırır (`sema` ile ortak)",
+      "uyeler": [
+        "agent/router/ToolRouter.kt",
+        "browser/GoogleAuthRouter.kt",
+        "network/NetworkHttp.kt",
+        "network/NetworkUrlRequest.kt",
+        "policy/ApprovalRequest.kt",
+        "provider/ModelsDevApi.kt",
+        "provider/StreamingClient.kt",
+        "provider/anthropic/AnthropicModelsApi.kt",
+        "provider/antigravity/AntigravityModelsApi.kt",
+        "provider/gemini/GeminiModelsApi.kt",
+        "provider/openai/CodexModelsApi.kt",
+        "provider/openai/OpenAIModelsApi.kt",
+        "provider/openrouter/OpenRouterModelsApi.kt",
+        "provider/xai/XAIModelsApi.kt",
+        "screen/ScreenRequest.kt",
+        "ui/MinisImageFetcher.kt",
+        "ui/settings/SkillSourceUrl.kt"
+      ],
+      "akraba": [
+        [
+          "sema",
+          "← ağ yanıtı şemaya çevirir"
+        ],
+        [
+          "kimlik",
+          "← ağ kimlikle yetkilenir"
+        ]
+      ]
+    },
+    "eksen": {
+      "adet": 4,
+      "amac": "Sınıflandırmanın **ekseni**: hangi katman, hangi alan.",
+      "degil": "eksen bir ölçüdür, sınıflandırma değil",
+      "uyeler": [
+        "data/scope/AgentScope.kt",
+        "policy/ApprovalScope.kt",
+        "sandbox/TermuxLayer.kt",
+        "ui/chat/StopScope.kt"
+      ],
+      "akraba": [
+        [
+          "rapor",
+          "→ eksen raporu gruplar"
+        ]
+      ]
+    },
+    "aktarim": {
+      "adet": 8,
+      "amac": "Veriyi bir yerden alıp **başka biçimde** yazar.",
+      "degil": "kopyalar, kırpar, sürüm yükseltir",
+      "uyeler": [
+        "backup/BackupCredentialRestore.kt",
+        "backup/BackupExporter.kt",
+        "backup/BackupFileTreeExporter.kt",
+        "backup/BackupImporter.kt",
+        "data/memory/MemoryLegacyProjectMigration.kt",
+        "data/memory/MemoryMigration.kt",
+        "share/ChatExporter.kt",
+        "share/SessionExporter.kt"
+      ],
+      "akraba": [
+        [
+          "kayit",
+          "→ aktarım kaydı taşır"
+        ],
+        [
+          "sema",
+          "→ aktarım şemayı okur"
+        ]
+      ]
+    },
+    "kimlik": {
+      "adet": 1,
+      "amac": "Kim olduğunu ve **yetkisini** bilir.",
+      "degil": "anahtar saklar — değer sızdırmaz",
+      "uyeler": [
+        "data/DeviceIdentity.kt"
+      ],
+      "akraba": [
+        [
+          "ag",
+          "→ ağ kimlikle yetkilenir"
+        ],
+        [
+          "guvenlik",
+          "→ kimlik güvenlik sınırında denetlenir"
+        ]
+      ]
+    },
+    "zaman": {
+      "adet": 2,
+      "amac": "Zamana bağlı **karar**: ne zaman başlar, ne zaman pes eder.",
+      "degil": "süre ölçer — süre tahmin etmez",
+      "uyeler": [
+        "agent/AgentWatchdog.kt",
+        "scheduled/ScheduledInAppTimer.kt"
+      ],
+      "akraba": [
+        [
+          "yonetim",
+          "→ zaman yönetimi tetikler"
+        ],
+        [
+          "ariza",
+          "→ zaman aşımı arızadır"
+        ]
+      ]
+    },
+    "metin": {
+      "adet": 15,
+      "amac": "İnsan/makine **metnini** üretir veya temizler.",
+      "degil": "uygulama dili, i18n anahtarı",
+      "uyeler": [
+        "agent/jobs/JobModelLabel.kt",
+        "agent/plan/PlanPrompt.kt",
+        "agent/team/TeamPrompt.kt",
+        "backup/BackupJsonlWriter.kt",
+        "data/model/LLMMessage.kt",
+        "data/model/VoiceProviderTemplate.kt",
+        "ozel/TermuxPrompt.kt",
+        "sandbox/TerminalSanitizer.kt",
+        "screen/VirtualScreenPrompt.kt",
+        "speech/VoiceTextSanitizer.kt",
+        "ui/chat/StreamingMarkdownText.kt",
+        "ui/chat/ThinkingTranslator.kt",
+        "ui/chat/share/ChatSharePngWriter.kt",
+        "ui/markdown/MarkdownText.kt",
+        "ui/team/ReportText.kt"
+      ],
+      "akraba": [
+        [
+          "sema",
+          "→ metin ayrıştırılıp şemaya çevrilir"
+        ],
+        [
+          "log",
+          "→ metin günlüğe yazılır"
+        ]
+      ]
+    },
+    "guvenlik": {
+      "adet": 1,
+      "amac": "Sınırı **korur**: ne sızar, ne yasak.",
+      "degil": "parola saklamaz, sızdırmaz",
+      "uyeler": [
+        "data/EnvVarRedactor.kt"
+      ],
+      "akraba": [
+        [
+          "kimlik",
+          "← kimlik güvenlik sınırında denetlenir"
+        ],
+        [
+          "kapi",
+          "→ güvenlik bir kapıdır"
+        ],
+        [
+          "log",
+          "→ güvenlik olayı günlüğe yazar"
+        ]
+      ]
+    }
+  },
+  "bos_aileler": [],
+  "bos_gerekceli": {
+    "eksik": "boşluk ölçümü `nerede-yasar.py` + `cakisma.py` + `katalog-denetim.py` kapılarında yaşıyor — Kotlin'de ikinci liste iki kaynak olurdu."
+  },
+  "kirik_akraba": [],
+  "siniflandirilmamis_sayisi": 356,
+  "siniflandirilmamis": [
+    "AppBuildInfo.kt",
+    "MainActivity.kt",
+    "MinisApp.kt",
+    "accessibility/AccessibilityRecoveryManager.kt",
+    "accessibility/MinisAccessibilityService.kt",
+    "accessibility/RestrictedSettingsManager.kt",
+    "agent/AgentKind.kt",
+    "agent/JobCloseObserver.kt",
+    "agent/PartialDropResume.kt",
+    "agent/SoulIcon.kt",
+    "agent/context/ProgressiveTrim.kt",
+    "agent/context/SharedDirs.kt",
+    "agent/goal/Goal.kt",
+    "agent/jobs/JobExtend.kt",
+    "agent/jobs/JobReaper.kt",
+    "agent/jobs/SubAgentTermination.kt",
+    "agent/plan/PlanDoc.kt",
+    "agent/plan/PlanPacker.kt",
+    "agent/plan/PlanSync.kt",
+    "agent/shell/BashismReminder.kt",
+    "agent/shell/OnDemandBash.kt",
+    "agent/team/AskTeammateQuota.kt",
+    "agent/team/AttendanceLine.kt",
+    "agent/team/ChairDossier.kt",
+    "agent/team/CitationAudit.kt",
+    "agent/team/CoLeaders.kt",
+    "agent/team/CouncilLoop.kt",
+    "agent/team/CouncilPreflight.kt",
+    "agent/team/CouncilPrompts.kt",
+    "agent/team/CouncilRoom.kt",
+    "agent/team/CouncilScaling.kt",
+    "agent/team/GenelYonetici.kt",
+    "agent/team/MemberScorecard.kt",
+    "agent/team/Pipeline.kt",
+    "agent/team/ProviderConcurrency.kt",
+    "agent/team/RecordedMatrix.kt",
+    "agent/team/ResponseCompare.kt",
+    "agent/team/Rivalry.kt",
+    "agent/team/RosterAudit.kt",
+    "agent/team/RoundReason.kt",
+    "agent/team/Router.kt",
+    "agent/team/RunningTeams.kt",
+    "agent/team/StanceMath.kt",
+    "agent/team/TaskBoard.kt",
+    "agent/team/TaskLinks.kt",
+    "agent/team/TaskTools.kt",
+    "agent/team/TeamBuild.kt",
+    "agent/team/TeamChat.kt",
+    "agent/team/TeamLeader.kt",
+    "agent/team/TeamLoop.kt",
+    "agent/team/TeamPrompts.kt",
+    "agent/team/TeamResultComparison.kt",
+    "agent/team/TeamRoleAlias.kt",
+    "agent/team/TeamSeed.kt",
+    "agent/team/TerminalTakeover.kt",
+    "agent/team/UserSteer.kt",
+    "agent/usage/UsageAttribution.kt",
+    "agent/userask/UserAskCenter.kt",
+    "agent/userask/UserAskCore.kt",
+    "auth/AntigravityOAuthManager.kt",
+    "auth/ClaudeCliMimicryHeaders.kt",
+    "auth/ClaudeOAuthManager.kt",
+    "auth/CopilotDeviceFlow.kt",
+    "auth/CopilotOAuthManager.kt",
+    "auth/GeminiOAuthManager.kt",
+    "auth/KimiDeviceFlow.kt",
+    "auth/KimiOAuthManager.kt",
+    "auth/OAuthCallbackServer.kt",
+    "auth/OAuthLogRedaction.kt",
+    "auth/OAuthManager.kt",
+    "auth/OAuthRedirectActivity.kt",
+    "auth/OAuthTabLauncher.kt",
+    "auth/OpenAIOAuthManager.kt",
+    "auth/OpenRouterOAuthManager.kt",
+    "auth/XAIOAuthManager.kt",
+    "backup/BackupCrypto.kt",
+    "backup/BackupPackageName.kt",
+    "backup/BackupPackageReader.kt",
+    "backup/BackupProviderMerge.kt",
+    "backup/BackupProviderWire.kt",
+    "backup/BackupRestoreFiles.kt",
+    "backup/BackupSubAgents.kt",
+    "backup/BackupZip.kt",
+    "backup/remote/LocalFolderDelivery.kt",
+    "backup/remote/RcloneBrowser.kt",
+    "backup/remote/RcloneChunkedUpload.kt",
+    "browser/BrowserActionInput.kt",
+    "browser/BrowserActionResult.kt",
+    "browser/BrowserUseJS.kt",
+    "browser/BrowserUseManager.kt",
+    "browser/HeadlessRenderHost.kt",
+    "browser/SiteCookieCleaner.kt",
+    "config/ConfigBuiltins.kt",
+    "config/ConfigField.kt",
+    "config/ConfigValue.kt",
+    "config/ConfigWriteWarnings.kt",
+    "config/audit/ConfigAuditEntry.kt",
+    "config/confirm/PendingConfigChange.kt",
+    "config/fields/ClosureField.kt",
+    "config/fields/ContainerDnsFields.kt",
+    "config/fields/NetworkConfigFields.kt",
+    "config/fields/PrefsFields.kt",
+    "config/readable/ConfigReadable.kt",
+    "config/readable/ConfigReadableRenderer.kt",
+    "config/readable/ConfigReadableStrings.kt",
+    "crash/CrashFileReporter.kt",
+    "crash/ExitInfoCollector.kt",
+    "data/BPETokenizer.kt",
+    "data/ContextOffload.kt",
+    "data/ContextThresholds.kt",
+    "data/FileMentionIndex.kt",
+    "data/LifecycleHooks.kt",
+    "data/OfflineGlossary.kt",
+    "data/OzelFeatures.kt",
+    "data/PayloadSizeAudit.kt",
+    "data/PostRunCompact.kt",
+    "data/ProviderKeyMirror.kt",
+    "data/SessionForkManager.kt",
+    "data/ToolResultOffload.kt",
+    "data/TranslationChain.kt",
+    "data/TranslationPacks.kt",
+    "data/UpdateAutoChecker.kt",
+    "data/UpdateChecker.kt",
+    "data/db/ProviderConfigMapping.kt",
+    "data/db/UsageRecord.kt",
+    "data/db/UsageRowRecord.kt",
+    "data/journal/FileLock.kt",
+    "data/journal/WriteIntent.kt",
+    "data/memory/MemoryLayers.kt",
+    "data/model/AgentContentPart.kt",
+    "data/model/AgentToolDefinition.kt",
+    "data/model/AgentTypes.kt",
+    "data/model/ChatProviderPreset.kt",
+    "data/model/ContentPart.kt",
+    "data/model/LLMStreamChunk.kt",
+    "data/model/LLMUsage.kt",
+    "data/model/ModelContextProfile.kt",
+    "data/model/ModelContextWindowHeuristic.kt",
+    "data/model/ModelFamily.kt",
+    "data/model/SubAgentDefinition.kt",
+    "data/model/SystemVoiceEntries.kt",
+    "data/model/VoiceModality.kt",
+    "data/repository/InternalTags.kt",
+    "data/repository/ModelEntryRanking.kt",
+    "data/repository/ModelReconciler.kt",
+    "data/repository/SessionSearch.kt",
+    "data/repository/SkillDiskSignature.kt",
+    "data/repository/VaultCrypto.kt",
+    "data/session/OrphanChildSweeper.kt",
+    "data/session/OrphanedSessionFiles.kt",
+    "data/session/SessionDeleter.kt",
+    "data/session/SessionReleaseHub.kt",
+    "data/session/SessionStorage.kt",
+    "data/session/SessionTree.kt",
+    "data/team/SessionCouncil.kt",
+    "data/verify/TaskChecks.kt",
+    "debug/DebugScreenshotRing.kt",
+    "debug/DebugServer.kt",
+    "device/DeviceProfile.kt",
+    "device/GpuQuery.kt",
+    "diagnostics/BackgroundGates.kt",
+    "diagnostics/ContentDiag.kt",
+    "diagnostics/EnvironmentBanner.kt",
+    "diagnostics/JankDiag.kt",
+    "diagnostics/JankDiagStats.kt",
+    "diagnostics/LaunchCycleBeacon.kt",
+    "diagnostics/PerfLongCtx.kt",
+    "diagnostics/ResourceWatermark.kt",
+    "diagnostics/StreamPerfMonitor.kt",
+    "i18n/LocaleAwareCase.kt",
+    "i18n/LocaleWrap.kt",
+    "logging/LogcatTailer.kt",
+    "mcp/oauth/MCPOAuthDiscovery.kt",
+    "mcp/oauth/MCPOAuthSignInLogic.kt",
+    "mcp/oauth/MCPOAuthStorage.kt",
+    "mcp/oauth/McpPkce.kt",
+    "network/NetworkAlertCenter.kt",
+    "network/NetworkDiagnostics.kt",
+    "network/NetworkHub.kt",
+    "network/NetworkMonitor.kt",
+    "network/NetworkShellEnvironment.kt",
+    "network/NetworkStatusMonitor.kt",
+    "network/ShellTransparentNet.kt",
+    "network/TailscaleLoginFlow.kt",
+    "network/TailscaleNode.kt",
+    "network/TailscalePathMonitor.kt",
+    "network/WebViewNetworkProxy.kt",
+    "notification/BackgroundTaskNotifier.kt",
+    "notification/BackgroundTurnOutcome.kt",
+    "notification/ConfigConfirmNotifier.kt",
+    "notification/ScheduledRunNotification.kt",
+    "notification/UserAskNotifier.kt",
+    "offload/AlarmOffloadManager.kt",
+    "offload/CalendarManager.kt",
+    "offload/HealthManager.kt",
+    "offload/MediaPlayerManager.kt",
+    "offload/MinisNotificationListenerService.kt",
+    "offload/ModelUseManager.kt",
+    "offload/OffloadPermissionManager.kt",
+    "offload/ShizukuBackend.kt",
+    "offload/ShizukuManager.kt",
+    "offload/WeatherManager.kt",
+    "ozel/ApprovalInbox.kt",
+    "ozel/ApprovalVoice.kt",
+    "ozel/ApprovalVoiceCore.kt",
+    "ozel/AutoBackupTrigger.kt",
+    "ozel/ChatHealthWiring.kt",
+    "ozel/GrantStorage.kt",
+    "ozel/PermanentGrants.kt",
+    "policy/ApprovalMode.kt",
+    "policy/GateDecision.kt",
+    "policy/RiskClassifier.kt",
+    "power/PowerOptimizationManager.kt",
+    "power/ResourceGovernor.kt",
+    "provider/AccountIdDiscovery.kt",
+    "provider/DsmlLeak.kt",
+    "provider/FreeModelScanner.kt",
+    "provider/JsonExt.kt",
+    "provider/LLMProvider.kt",
+    "provider/ModelReleaseIndex.kt",
+    "provider/OpenCodeSessionHeader.kt",
+    "provider/ProviderConnectionTest.kt",
+    "provider/ProviderFactory.kt",
+    "provider/ResponseIdleTimeoutSetting.kt",
+    "provider/StopReasons.kt",
+    "provider/ToolPairing.kt",
+    "provider/UserAgentOverride.kt",
+    "provider/anthropic/AnthropicProvider.kt",
+    "provider/gemini/GeminiProvider.kt",
+    "provider/openai/ChatCompletionsToolPairing.kt",
+    "provider/openai/OpenAIProvider.kt",
+    "provider/openai/ReasoningDetails.kt",
+    "provider/openai/ResponsesToolPairing.kt",
+    "provider/thinking/ThinkingRuleCoding.kt",
+    "provider/voice/CloudAsrProtocols.kt",
+    "provider/voice/VoiceProvider.kt",
+    "provider/voice/VoiceProviderFactory.kt",
+    "provider/voice/VoiceProviderVendors.kt",
+    "providers/MinisDocumentsProvider.kt",
+    "quota/QuotaAdapters.kt",
+    "quota/QuotaHints.kt",
+    "quota/QuotaPersistence.kt",
+    "remote/GitHubRuns.kt",
+    "replay/Replayer.kt",
+    "sandbox/ContainerDns.kt",
+    "sandbox/DnsBootstrap.kt",
+    "sandbox/ForegroundCommandGroup.kt",
+    "sandbox/FreshProcessShell.kt",
+    "sandbox/FsSpace.kt",
+    "sandbox/GlobalShellThrottle.kt",
+    "sandbox/GuestDistro.kt",
+    "sandbox/GuestRoots.kt",
+    "sandbox/HandlerStub.kt",
+    "sandbox/LayerAudit.kt",
+    "sandbox/NativeOffload.kt",
+    "sandbox/OffloadInFlight.kt",
+    "sandbox/PRootArgv.kt",
+    "sandbox/PRootKernel.kt",
+    "sandbox/PersistentShell.kt",
+    "sandbox/RootfsManager.kt",
+    "sandbox/SessionMounts.kt",
+    "sandbox/ShellDeathTail.kt",
+    "sandbox/ShellExecutionStrategy.kt",
+    "sandbox/ShellExitCode.kt",
+    "sandbox/SpawnSignalMask.kt",
+    "sandbox/StaleTempSweeper.kt",
+    "sandbox/StderrDrain.kt",
+    "sandbox/TempSweep.kt",
+    "sandbox/TermuxDoctor.kt",
+    "sandbox/TermuxInstaller.kt",
+    "sandbox/TermuxKeepAlive.kt",
+    "sandbox/ToolchainManager.kt",
+    "sandbox/UbuntuImage.kt",
+    "sandbox/UbuntuSetup.kt",
+    "sandbox/Utf8StreamDecoder.kt",
+    "sandbox/offload/BrowserCliPools.kt",
+    "sandbox/offload/OffloadArgs.kt",
+    "sandbox/offload/OffloadOutput.kt",
+    "sandbox/offload/OsCompat.kt",
+    "sandbox/offload/SpeechSystem.kt",
+    "scheduled/PrefilledToolCall.kt",
+    "scheduled/ReadyAutomations.kt",
+    "scheduled/ScheduledCompletionTriggers.kt",
+    "scheduled/ScheduledModelSource.kt",
+    "scheduled/ScheduledRunNow.kt",
+    "scheduled/ScheduledSessionHold.kt",
+    "scheduled/ScheduledTargetDelivery.kt",
+    "scheduled/ScheduledTask.kt",
+    "scheduled/ScheduledTaskManager.kt",
+    "scheduled/ScheduledTaskMarker.kt",
+    "scheduled/ScheduledWait.kt",
+    "screen/CanvasFrameRenderer.kt",
+    "screen/VirtualCanvas.kt",
+    "screen/VirtualScreen.kt",
+    "screen/VirtualScreenHost.kt",
+    "service/AgentForegroundService.kt",
+    "service/AgentNotificationContent.kt",
+    "service/BackupForegroundService.kt",
+    "service/DynamicIslandSupport.kt",
+    "service/MinisTileService.kt",
+    "service/OAuthWaitKeepAlive.kt",
+    "service/OAuthWaitService.kt",
+    "service/OverlayPosition.kt",
+    "service/SessionConcurrencyManager.kt",
+    "service/ToolOutcome.kt",
+    "share/PendingShare.kt",
+    "share/ShareReceiverActivity.kt",
+    "shared/SentenceSplitter.kt",
+    "shared/TextSegmenter.kt",
+    "speech/MicInUse.kt",
+    "speech/ReadAloudAudioFocus.kt",
+    "speech/ReadAloudBoost.kt",
+    "speech/ReadAloudPlayer.kt",
+    "speech/RecognizerErrorCodes.kt",
+    "speech/RecognizerFallback.kt",
+    "speech/RecognizerLocales.kt",
+    "speech/ReentrantSafeRelease.kt",
+    "speech/SkippableAsrAttempts.kt",
+    "speech/SpeechRecognitionManager.kt",
+    "speech/SpeechSentenceSplitter.kt",
+    "speech/TextToSpeechManager.kt",
+    "speech/ToolSpeech.kt",
+    "speech/VadCaptureWindow.kt",
+    "speech/VadManualStopOutcome.kt",
+    "speech/WavSegmentMerger.kt",
+    "speech/correction/CorrectionAdmission.kt",
+    "speech/correction/CorrectionContextBuilder.kt",
+    "speech/correction/CorrectionFallback.kt",
+    "speech/correction/CorrectionSignalSource.kt",
+    "speech/correction/CorrectionStrategy.kt",
+    "speech/correction/PhoneticNormalizer.kt",
+    "speech/correction/ScreenContextBuilder.kt",
+    "speech/correction/TypedVocabularyBuilder.kt",
+    "speech/correction/VocabularyFilter.kt",
+    "speech/correction/VoiceCorrection.kt",
+    "speech/correction/VoiceCorrectionConsent.kt",
+    "speech/correction/VoiceCorrectionDb.kt",
+    "speech/correction/VoiceCorrectionDiff.kt",
+    "terminal/MinisOpenUrlBroker.kt",
+    "terminal/MinisUrlMarker.kt",
+    "tools/AgentToolSwitch.kt",
+    "tools/AgentTools.kt",
+    "tools/FileToolIO.kt",
+    "tools/MemoryTools.kt",
+    "tools/ToolExecutionResult.kt",
+    "usage/ModelKey.kt",
+    "usage/ProviderUsage.kt",
+    "usage/StoredUsage.kt",
+    "usage/UsageDisplay.kt",
+    "usage/UsageReportLoader.kt",
+    "util/CopilotFeatureFlag.kt",
+    "util/EncryptedPrefsFactory.kt",
+    "webapp/AddToHomeSheet.kt",
+    "webapp/ShortcutPinner.kt",
+    "webapp/WebAppActivity.kt",
+    "webapp/WebAppIconExtractor.kt"
+  ],
+  "bilesenler": {
+    "agent": 146,
+    "backup": 27,
+    "data": 108,
+    "network": 15,
+    "power": 5,
+    "provider": 52,
+    "service": 15,
+    "ui": 365
+  },
+  "akraba_sayisi": 33
+}

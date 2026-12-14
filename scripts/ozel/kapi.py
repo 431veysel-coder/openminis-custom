@@ -123,6 +123,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # Elle yazılan diyagram iki commit sonra yalan söyler; bu yüzden HTML
     # kaynaktan üretilir ve kapı "üreteç = disk" denetimi yapar.
     "org-sema": ([sys.executable, "scripts/ozel/org-sema.py"], True),
+    # [2026-12-14] Çakışma: aynı kavramı iki dosya mı tutuyor?
+    "cakisma": ([sys.executable, "scripts/ozel/cakisma.py"], True),
+    # [2026-12-14] KAYNAK aileleri: dosya adı sonekinden okunan aile
+    # (ariza/kapi/olcum/kayit…). `aile-denetim` ile KARIŞTIRILMAZ: o KAPI
+    # ailelerini denetler (log/kırılganlık/bağımlılık…). İki ayrı eksen.
+    "kaynak-aile": ([sys.executable, "scripts/ozel/aile.py"], True),
     # [2026-12-12] Team 2.0 paketi 54 rol anahtarı getirdi; bu projede 49'u yoktu.
     # Bilinmeyen rol sessizce "genel" kemere düşer (izin genişler) ve arayüzde
     # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,

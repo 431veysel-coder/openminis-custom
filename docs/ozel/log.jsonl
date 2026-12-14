@@ -428,3 +428,6 @@
 {"i": 428, "at": "2026-12-14T03:04:44Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "c655cb956e557fad", "hash": "b3c00a59d97ad661"}
 {"i": 429, "at": "2026-12-14T03:05:31Z", "kanal": "denetim", "seviye": "HATA", "ozet": "36/37 kapi gecti, 1 kirmizi", "detay": {"toplam": 37, "kirmizi": 1, "uyari": 0, "sure_sn": 144.2}, "once": "b3c00a59d97ad661", "hash": "4b07c7784ce1c963"}
 {"i": 430, "at": "2026-12-14T03:05:31Z", "kanal": "pano", "seviye": "HATA", "ozet": "🔴 1 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 40 temiz", "once": "4b07c7784ce1c963", "hash": "ce5b37b3037e1834"}
+{"i": 431, "at": "2026-12-14T12:47:41Z", "kanal": "denetim", "seviye": "HATA", "ozet": "3/4 kapi gecti, 1 kirmizi", "detay": {"toplam": 4, "kirmizi": 1, "uyari": 0, "sure_sn": 20.9}, "once": "ce5b37b3037e1834", "hash": "522d4e9631a827e4"}
+{"i": 432, "at": "2026-12-14T12:48:50Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 0.1}, "once": "522d4e9631a827e4", "hash": "265ec68ffffc88c7"}
+{"i": 433, "at": "2026-12-14T12:49:34Z", "kanal": "denetim", "seviye": "HATA", "ozet": "0/1 kapi gecti, 1 kirmizi", "detay": {"toplam": 1, "kirmizi": 1, "uyari": 0, "sure_sn": 0.1}, "once": "265ec68ffffc88c7", "hash": "ce6698087fc33c7b"}

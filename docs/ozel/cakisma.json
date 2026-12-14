@@ -1,0 +1,177 @@
+{
+  "uretildi": "2026-12-14",
+  "kavram_sayisi": 5,
+  "bagsiz_sayisi": 0,
+  "kavramlar": [
+    {
+      "kavram": "kadro-tanimi",
+      "sahip": "agent/org/OrgRoster.kt",
+      "dosyalar": [
+        {
+          "yol": "agent/org/OrgRoster.kt",
+          "var": true,
+          "sembol": "OrgRoster",
+          "kullanan_dosya": 3,
+          "rol": "sahip",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/AnayasaOrg.kt",
+          "var": true,
+          "sembol": "AnayasaOrg",
+          "kullanan_dosya": 6,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/PlanlayiciOrg.kt",
+          "var": true,
+          "sembol": "PlanlayiciOrg",
+          "kullanan_dosya": 4,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/FinansOrg.kt",
+          "var": true,
+          "sembol": "FinansOrg",
+          "kullanan_dosya": 3,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/TeamPresets.kt",
+          "var": true,
+          "sembol": "TeamPresets",
+          "kullanan_dosya": 4,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/TeamTemplateCatalog.kt",
+          "var": true,
+          "sembol": "TeamTemplateCatalog",
+          "kullanan_dosya": 5,
+          "rol": "tureten",
+          "gerekce": null
+        }
+      ]
+    },
+    {
+      "kavram": "eszamanli-tavan",
+      "sahip": "service/SessionConcurrencyManager.kt",
+      "dosyalar": [
+        {
+          "yol": "service/SessionConcurrencyManager.kt",
+          "var": true,
+          "sembol": "SessionConcurrencyManager",
+          "kullanan_dosya": 17,
+          "rol": "sahip",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/TeamRoles.kt",
+          "var": true,
+          "sembol": "TeamRoles",
+          "kullanan_dosya": 11,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/TeamStore.kt",
+          "var": false,
+          "sembol": "",
+          "kullanan_dosya": 0,
+          "rol": "tureten",
+          "gerekce": null
+        }
+      ]
+    },
+    {
+      "kavram": "model-listesi",
+      "sahip": "provider/ModelScan.kt",
+      "dosyalar": [
+        {
+          "yol": "provider/ModelScan.kt",
+          "var": true,
+          "sembol": "ModelScan",
+          "kullanan_dosya": 2,
+          "rol": "sahip",
+          "gerekce": null
+        },
+        {
+          "yol": "provider/ModelHealthProbe.kt",
+          "var": true,
+          "sembol": "ModelHealthProbe",
+          "kullanan_dosya": 5,
+          "rol": "tureten",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/ModelInventory.kt",
+          "var": true,
+          "sembol": "ModelInventory",
+          "kullanan_dosya": 1,
+          "rol": "tureten",
+          "gerekce": null
+        }
+      ]
+    },
+    {
+      "kavram": "limit-bilgisi",
+      "sahip": "agent/provider/ProviderLimits.kt",
+      "dosyalar": [
+        {
+          "yol": "agent/provider/ProviderLimits.kt",
+          "var": true,
+          "sembol": "ProviderLimits",
+          "kullanan_dosya": 1,
+          "rol": "sahip",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/team/ProviderConcurrency.kt",
+          "var": true,
+          "sembol": "ProviderConcurrency",
+          "kullanan_dosya": 3,
+          "rol": "tureten",
+          "gerekce": "sağlayıcı başına eşzamanlılık; limit kataloğunu tüketir"
+        },
+        {
+          "yol": "power/ResourceGovernor.kt",
+          "var": true,
+          "sembol": "ResourceGovernor",
+          "kullanan_dosya": 7,
+          "rol": "tureten",
+          "gerekce": null
+        }
+      ]
+    },
+    {
+      "kavram": "sema-yapisi",
+      "sahip": "agent/org/OrgSchema.kt",
+      "dosyalar": [
+        {
+          "yol": "agent/org/OrgSchema.kt",
+          "var": true,
+          "sembol": "OrgSchema",
+          "kullanan_dosya": 4,
+          "rol": "sahip",
+          "gerekce": null
+        },
+        {
+          "yol": "agent/org/OrgRoutes.kt",
+          "var": true,
+          "sembol": "OrgRoutes",
+          "kullanan_dosya": 2,
+          "rol": "tureten",
+          "gerekce": "güzergâh tablosu ayrı sorumluluk; şemayı tüketir"
+        }
+      ]
+    }
+  ],
+  "bagsiz": [],
+  "eksik": [
+    "agent/team/TeamStore.kt (eszamanli-tavan)"
+  ]
+}

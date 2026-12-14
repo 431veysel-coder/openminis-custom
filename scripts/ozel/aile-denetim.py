@@ -62,7 +62,7 @@ AILELER = {
     # diye yazmak yanlıştı (kapı kendi kendini yakaladı).
     "kırılganlık": ("eksen", ["eksen", "yol", "uzanti"],
                     "riskli, kırılgan, uyumsuz"),
-    "bağımlılık": ("depo", ["depo", "mimari", "proot-argv"], "grafik, döngü, sürüm"),
+    "bağımlılık": ("depo", ["depo", "sorumluluk", "proot-argv"], "grafik, döngü, sürüm"),
     "ayıklama": ("olu-cekirdek", ["olu-cekirdek", "olu-kod", "olu-kod-sina", "cift-tanim"],
                  "ölü çekirdek, ölü kod, yinelenen ad"),
     "kural": ("kural", ["kural"], "kural→kapı eşlemesi"),

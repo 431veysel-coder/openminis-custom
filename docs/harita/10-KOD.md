@@ -1,18 +1,18 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Kod ağacı — 1085 dosya, 356850 satır
+# Kod ağacı — 1085 dosya, 356992 satır
 
 | Paket | Dosya | Satır |
 |---|---|---|
 | `accessibility/` | 4 | 897 |
-| `agent/` | 146 | 31468 |
+| `agent/` | 146 | 31572 |
 | `auth/` | 17 | 4731 |
 | `backup/` | 27 | 8567 |
 | `browser/` | 13 | 6164 |
 | `budget/` | 1 | 183 |
 | `config/` | 28 | 8707 |
 | `crash/` | 6 | 1713 |
-| `data/` | 108 | 26374 |
+| `data/` | 108 | 26380 |
 | `debug/` | 17 | 7679 |
 | `deeplink/` | 2 | 327 |
 | `device/` | 3 | 430 |
@@ -35,7 +35,7 @@
 | `sandbox/` | 74 | 26454 |
 | `scheduled/` | 17 | 3836 |
 | `screen/` | 6 | 1063 |
-| `service/` | 15 | 6752 |
+| `service/` | 15 | 6784 |
 | `share/` | 7 | 1593 |
 | `shared/` | 4 | 376 |
 | `speech/` | 42 | 11106 |

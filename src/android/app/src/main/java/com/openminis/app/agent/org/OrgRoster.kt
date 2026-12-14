@@ -646,4 +646,51 @@ object OrgRoster {
     /** Kırık sinerji kimlikleri — kapı bunu kırmızı yakar. */
     fun brokenSynergy(): List<String> =
         teams.flatMap { t -> t.synergy.filter { byId(it) == null }.map { "${t.id} → $it" } }
+
+    /**
+     * [2026-12-14] **Kadro → gerçek ekip köprüsü.**
+     *
+     * ## Ölçülen çakışma
+     *
+     * `OrgRoster` yalnız **ekran** katmanında kullanılıyordu (3 dosya). Gerçek
+     * ekip kurulumu hâlâ `AnayasaOrg` / `PlanlayiciOrg` / `FinansOrg` /
+     * `TeamPresets` / `TeamTemplateCatalog` üzerinden gidiyordu.
+     *
+     * Yani kullanıcının gördüğü kadro ile **çalışan** kadro iki ayrı şeydi.
+     * Bu tam olarak *"bazıları sadece bilgi, bağlantısı yok"* şikâyeti.
+     * `cakisma.py` bunu ölçtü: `OrgRoster` kullanan 3 dosya, kurulum yapan
+     * 6 dosya — kesişim yok.
+     *
+     * ## Köprü
+     *
+     * Bu fonksiyon `TeamSpec`'i uygulamanın gerçek `Team` nesnesine çevirir.
+     * Böylece **tek kadro kaynağı** olur: ekran ondan okur, kurulum ondan üretir.
+     *
+     * Model ataması burada **yapılmaz**: kadro kim bilir, model kim bilir ayrı
+     * soru. Atama `TeamSeed`/`ReadyTeams` katmanında, o anki model havuzundan
+     * yapılır (uydurma model kimliği yazılmaz).
+     *
+     * @param teamId kalıcı kimlik (UUID); çağıran üretir
+     */
+    fun toTeam(teamId: String, spec: TeamSpec): com.openminis.app.data.team.Team =
+        com.openminis.app.data.team.Team(
+            id = teamId,
+            name = spec.id,
+            // Geniş mod ekipleri ayrı ekip değil; waveSize sert tavana oturur.
+            waveSize = spec.size.coerceAtMost(
+                com.openminis.app.agent.team.TeamRoles.HARD_MAX_PARALLEL,
+            ),
+            members = spec.roster.map { m ->
+                com.openminis.app.data.team.TeamMember(
+                    name = m.name,
+                    role = m.role,
+                    tools = m.tools,
+                )
+            },
+        )
+
+    /** Adı verilen ekipleri `Team` listesine çevir — kurulum katmanı bunu çağırır. */
+    fun toTeams(ids: List<String>, idOf: (String) -> String): List<com.openminis.app.data.team.Team> =
+        ids.mapNotNull { id -> byId(id)?.let { toTeam(idOf(id), it) } }
+
 }

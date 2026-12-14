@@ -155,6 +155,19 @@ object TeamRoles {
      */
     const val HARD_MAX_PARALLEL = 5
 
+    /**
+     * [2026-12-14] **Yürürlükteki dalga tavanı — sabit değil, ayardan türer.**
+     *
+     * Kullanıcı eşzamanlılığı artırdığında dalga tavanı da artmalı; yoksa
+     * "12 yuvaya çıkardım ama ekip hâlâ 5'te kalıyor" olur ve ayar yalan söyler.
+     *
+     * Kural: bir yuva **uygulamanın kendisi** için ayrılır (kullanıcının açık
+     * sohbeti kilitlenmesin) → tavan = yuva − 1.
+     */
+    fun effectiveMaxParallel(): Int =
+        (com.openminis.app.service.SessionConcurrencyManager.maxConcurrent - 1)
+            .coerceIn(MIN_PARALLEL, com.openminis.app.service.SessionConcurrencyManager.HARD_CEILING)
+
     /** Kullanıcının seçebileceği en küçük dalga. */
     const val MIN_PARALLEL = 1
 
@@ -167,10 +180,11 @@ object TeamRoles {
      */
     fun clampWave(requested: Int?): Pair<Int?, String> {
         if (requested == null) return null to ""
-        val c = requested.coerceIn(MIN_PARALLEL, HARD_MAX_PARALLEL)
+        val tavan = effectiveMaxParallel()
+        val c = requested.coerceIn(MIN_PARALLEL, tavan)
         val why = if (c != requested) {
-            "İstenen $requested eşzamanlı üye, sert tavan $HARD_MAX_PARALLEL'ye çekildi " +
-                "(akış yuvası sayısı)."
+            "İstenen $requested eşzamanlı üye, yürürlükteki tavan $tavan'ye çekildi " +
+                "(akış yuvası ${com.openminis.app.service.SessionConcurrencyManager.maxConcurrent} − 1)."
         } else {
             ""
         }

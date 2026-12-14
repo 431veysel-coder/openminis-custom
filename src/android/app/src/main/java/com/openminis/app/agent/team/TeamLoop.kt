@@ -126,7 +126,11 @@ class TeamLoop(
         val names = members.map { it.name }
 
         // ── Outer loop: the task ledger ───────────────────────────────────
-        var ledger = planTask(teamName, members, task) ?: TaskLedger()
+        // [2026-12-14] Sebep taşınır: NO_PLAN tek başına teşhis değil.
+        var planReason = ""
+        val ilkDeneme = planTask(teamName, members, task)
+        if (ilkDeneme.reason.isNotBlank()) planReason = ilkDeneme.reason
+        var ledger = ilkDeneme.ledger ?: TaskLedger()
         // [p21] İkinci ortak planı denetler: gerekçeli veto yeniden planlatır,
         // gerekçesiz veto GEÇERSİZ sayılır (CoLeaders.Review.valid), tavan
         // aşılırsa plan yürür ama anlaşmazlık günlüğe düşer. Sonsuz tur yok.
@@ -149,7 +153,9 @@ class TeamLoop(
                     }
                     CoLeaders.Action.REPLAN -> {
                         emit(TeamEvent.CoLeadReviewed(review.reason, valid = true))
-                        val yeniden = planTask(teamName, members, task) ?: break
+                        val deneme = planTask(teamName, members, task)
+                        val yeniden = deneme.ledger ?: break
+                        if (deneme.reason.isNotBlank()) planReason = deneme.reason
                         if (yeniden.plan.isNotEmpty()) ledger = yeniden
                         reviewRound++
                     }
@@ -160,7 +166,10 @@ class TeamLoop(
         if (ledger.plan.isEmpty()) {
             // A plan is not optional: without one the inner loop has nothing to
             // execute and every turn would be a fresh guess.
-            val answer = "The orchestrator produced no plan for this task."
+            // [2026-12-14] Sebep YAZILIR — "NO_PLAN" tek başına teşhis değil.
+            val answer = "Plan üretilemedi: ${planReason.ifBlank { "sebep yazılmadı" }}.\n" +
+                "Ekip kurulunda orkestratör modeli atanmış mı, sağlayıcı silinmiş mi " +
+                "kontrol edin (Ekipler → ekip → Orkestratör)."
             emit(TeamEvent.Finished(answer, rejected = true))
             return TeamOutcome(answer, false, false, 0, 0, 0, events, TeamOutcome.StopReason.NO_PLAN)
         }
@@ -362,14 +371,48 @@ class TeamLoop(
     private fun uyeAdaylari(members: List<TeamMember>): List<PlanAssignee.Candidate> =
         members.map { PlanAssignee.Candidate(name = it.name, role = it.role) }
 
-    private suspend fun planTask(teamName: String, members: List<TeamMember>, task: String): TaskLedger? {
+    /**
+     * [2026-12-14] **Plan girişimi — sebebiyle.**
+     *
+     * ## Ölçülen arıza
+     *
+     * `runCatching { orchestrator.ask(...) }.getOrNull()` istisnayı **yutuyordu**.
+     * Orkestratör modeli atanmamışsa, sağlayıcı silinmişse ya da anahtar
+     * yoksa kullanıcı yalnız `NO_PLAN` görüyordu — hangi eksiklik olduğu
+     * yazmıyordu. Kullanıcının şikâyeti tam bu: *"bazıları belli bir
+     * eksiklikten dolayı hata görüyor"* — **hangi** eksiklik, görünmüyordu.
+     *
+     * Artık üç ayrı sebep ayrı yazılır:
+     *   · model çağrısı patladı → istisna metni (`no usable model for…`)
+     *   · model cevap verdi ama plan ayrıştırılamadı → ham cevabın ilk satırı
+     *   · plan ayrıştı ama **boş** → "plan boş"
+     */
+    data class PlanAttempt(val ledger: TaskLedger?, val reason: String)
+
+    private suspend fun planTask(teamName: String, members: List<TeamMember>, task: String): PlanAttempt {
         val prompt = TeamPrompts.taskLedger(teamName, members, task)
+        var son = "plan üretilemedi"
         repeat(2) {
-            val raw = runCatching { orchestrator.ask(prompt, json = true) }.getOrNull()
+            val sonuc = runCatching { orchestrator.ask(prompt, json = true) }
+            val raw = sonuc.getOrNull()
+            if (raw == null) {
+                // İstisna sebebi KORUNUR: "no usable model for the orchestrator",
+                // "no credential for …" gibi metinler kullanıcıya lazım.
+                son = "model çağrısı başarısız: " +
+                    (sonuc.exceptionOrNull()?.message ?: "bilinmeyen hata")
+                return@repeat
+            }
             val parsed = TaskLedgerParser.parse(raw, members.map { it.name }, uyeAdaylari(members))
-            if (parsed != null) return parsed
+            if (parsed != null) {
+                if (parsed.plan.isEmpty()) {
+                    son = "model cevap verdi ama plan boş (0 adım)"
+                }
+                return PlanAttempt(parsed, if (parsed.plan.isEmpty()) son else "")
+            }
+            son = "plan ayrıştırılamadı — ham cevap: " +
+                raw.trim().take(120).replace('\n', ' ')
         }
-        return null
+        return PlanAttempt(null, son)
     }
 
     private suspend fun replan(

@@ -220,7 +220,13 @@ data class Team(
          * [com.openminis.app.agent.team.TeamRoles.HARD_MAX_PARALLEL].
          * Burada ikinci bir sabit yazmak, iki cevap üretir.
          */
-        const val MAX_WAVE_SIZE = com.openminis.app.agent.team.TeamRoles.HARD_MAX_PARALLEL
+        /**
+         * [2026-12-14] `const` DEĞİL: dalga tavanı kullanıcının eşzamanlılık
+         * ayarından türer ([TeamRoles.effectiveMaxParallel]). Sabit kalsaydı
+         * ayar ekranda değişir, burada değişmezdi — "12 yuvaya çıkardım ama
+         * ekip hâlâ 5'te" çelişkisi.
+         */
+        val MAX_WAVE_SIZE: Int get() = com.openminis.app.agent.team.TeamRoles.effectiveMaxParallel()
         const val MAX_ROUNDS = 20
     }
 }

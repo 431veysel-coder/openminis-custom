@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 216 dosya
+# Belgeler — 217 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -69,6 +69,7 @@
 | `docs/ozel/YAPILACAKLAR.md` | YAPILACAKLAR — geniş kapsamlı, kategori kategori | hâlâ üye başına tek satır**. Sağlayıcı hatası, JSON bozukluğu, kota, model yok |
 | `docs/ozel/YOL-HARITASI.md` | YOL HARİTASI — Minis X | 1. `.59` numarası F3'e ayrılmıştı ama model-sağlığı işine gitti → **faz numarası ile sürüm numarası ayrıştı.** |
 | `docs/ozel/YONLENDIRME-VE-PAKETLEME.md` | Yönlendirme ve Paketleme Kuralı — ayrıntılı | Ortak kök: **iki kaynak.** Defter bir sayı, plan başka sayı söylüyor. Çözüm tek |
+| `docs/ozel/aileler.md` | Aileler — her kavramın bir evi, ailelerin akrabaları | Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad |
 | `docs/ozel/arsiv/ANA-BAGLAM.md` | Minis Özel — ANA BAĞLAM | Bu dosya cihazda yaşar. Her oturumun başında okunur. Yeni özellik eklerken buradaki |
 | `docs/ozel/arsiv/DENETIM-HATTI.md` | DENETİM HATTI — nasıl çalışır, neden böyle | Aynı hata ailesi dört kez CI'da patladı, her biri 4–5 dakikalık tur: |
 | `docs/ozel/arsiv/DURUM-11.1.md` | 11.1 DURUM — ne hazır, ne değil | Son commit: `c151536` · Sürüm `1.15-ozel.11.1` (37028) · **CI yeşil** |
