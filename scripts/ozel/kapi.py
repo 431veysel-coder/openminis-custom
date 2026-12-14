@@ -125,6 +125,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "org-sema": ([sys.executable, "scripts/ozel/org-sema.py"], True),
     # [2026-12-14] Çakışma: aynı kavramı iki dosya mı tutuyor?
     "cakisma": ([sys.executable, "scripts/ozel/cakisma.py"], True),
+    # [2026-12-15] Kadro detay dokümanı — OrgRoster'dan ÜRETİLİR.
+    "kadro-detay": ([sys.executable, "scripts/ozel/kadro-detay.py"], True),
     # [2026-12-14] KAYNAK aileleri: dosya adı sonekinden okunan aile
     # (ariza/kapi/olcum/kayit…). `aile-denetim` ile KARIŞTIRILMAZ: o KAPI
     # ailelerini denetler (log/kırılganlık/bağımlılık…). İki ayrı eksen.
