@@ -279,6 +279,11 @@ class MinisApp : Application(), ImageLoaderFactory {
         super.onCreate()
         // [2026-12-12] Ölü iş temizleyici: sessiz kalmış RUNNING işi kapatır.
         com.openminis.app.agent.jobs.JobReaper.start(this)
+        // [2026-12-14] Kullanıcının eşzamanlılık ayarını yürürlüğe koy.
+        // `setMaxConcurrent` yalnız bellekte tutuyordu; uygulama kapanınca
+        // ayar sıfırlanıyor ve kullanıcı "ayar çalışmıyor" diyordu. Kayıt
+        // yoksa dokunmaz — varsayılan kalır.
+        com.openminis.app.service.ConcurrencyPrefs.apply(this)
         // [T-oauth-wait-fgs] Before anything can start an OAuth callback server:
         // gives it a context to keep the process out of the freezer with.
         com.openminis.app.service.OAuthWaitKeepAlive.install(this)

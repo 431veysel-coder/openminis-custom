@@ -12,9 +12,9 @@
   "src/android/app/src/main/java/com/openminis/app/MinisApp.kt": {
    "katman": "MinisApp.kt",
    "sahip": "",
-   "satir": 1439,
+   "satir": 1444,
    "sorumluluk": "T-android-safemode-lateinit-crash: true once the heavy subsystem block in [onCreate] has fully run (DB + every repository assigned).",
-   "yorum": 682,
+   "yorum": 686,
    "yorum_taban": 679
   },
   "src/android/app/src/main/java/com/openminis/app/agent/SoulIcon.kt": {
@@ -68,7 +68,7 @@
   "src/android/app/src/main/java/com/openminis/app/agent/org/OrgRoster.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 736,
+   "satir": 739,
    "sorumluluk": "**Kadro — her alan için ekip, her ekibe lider, her üyeye alt ajan.** *\"her alan için üye her alan için ekip olmalı; her ekip kendi alanında üyeler",
    "yorum": 146,
    "yorum_taban": 91

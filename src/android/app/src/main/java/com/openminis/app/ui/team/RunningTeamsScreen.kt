@@ -1,5 +1,8 @@
 package com.openminis.app.ui.team
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.Slider
 import com.openminis.app.ui.common.valueOrNull
 import com.openminis.app.ui.common.rememberIo
 import androidx.compose.foundation.layout.Column
@@ -49,6 +52,15 @@ fun RunningTeamsScreen(
     // Niyetler bu oturumda tutulur; disk'e yazmak ayrı bir sorumluluk.
     var niyetler by remember { mutableStateOf<Map<String, TeamOrder.Intent>>(emptyMap()) }
 
+    // [2026-12-14] Eşzamanlılık ayarı — kullanıcı artırıp azaltabilsin.
+    // Kayıtlı ayar yoksa yürürlükteki varsayılan gösterilir.
+    var tavan by remember {
+        mutableStateOf(com.openminis.app.service.SessionConcurrencyManager.maxConcurrent)
+    }
+    var etki by remember { mutableStateOf<String?>(null) }
+    val bekleyen = com.openminis.app.service.SessionConcurrencyManager.suspendedSessions
+        .collectAsState().value.size
+
     val slotlar = ekipler.map { t ->
         TeamOrder.Slot(
             teamId = t.id,
@@ -83,6 +95,51 @@ fun RunningTeamsScreen(
     } else null
 
     SettingsScaffold(title = "Çalışan ekipler", onBack = onBack) {
+        // ── Eşzamanlılık ayarı ─────────────────────────────────────────
+        //
+        // Kullanıcı: *"sayıları arttırabileceğimiz, arttırdığımız zaman
+        // direkt faaliyete geçebilecek, düşürdüğümüz zaman direkt düşebilecek."*
+        //
+        // Sıra: önce yürürlüğe, sonra diske. Kaydedip uygulamamak
+        // "kaydettim ama değişmedi" derdi.
+        SettingsSection(
+            header = "Eşzamanlılık",
+            footer = "Artırınca bekleyen turlar HEMEN başlar. Azaltınca çalışanlar " +
+                "kesilmez (yarım iş bırakmamak için) — yalnız yeni tur kabul edilmez. " +
+                "Bir yuva uygulamanın kendisi için ayrılır: dalga tavanı = yuva − 1.",
+        ) {
+            androidx.compose.material3.Slider(
+                value = tavan.toFloat(),
+                onValueChange = { tavan = it.toInt() },
+                onValueChangeFinished = {
+                    val onceki = com.openminis.app.service.SessionConcurrencyManager.maxConcurrent
+                    val yeni = com.openminis.app.service.ConcurrencyPrefs.set(context, tavan)
+                    tavan = yeni
+                    etki = com.openminis.app.service.ConcurrencyPrefs.effect(onceki, yeni, bekleyen)
+                },
+                valueRange = 1f..com.openminis.app.service.ConcurrencyPrefs.CEILING.toFloat(),
+                steps = com.openminis.app.service.ConcurrencyPrefs.CEILING - 2,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SettingsRow(
+                title = "Eşzamanlı tur: $tavan",
+                subtitle = etki ?: ("dalga tavanı ${tavan - 1} · " +
+                    "sırada $bekleyen tur · varsayılan 6"),
+                showDivider = true,
+            )
+            SettingsRow(
+                title = "Varsayılana dön",
+                subtitle = "tavan 6 · kayıt silinir",
+                showDivider = false,
+                onClick = {
+                    val onceki = com.openminis.app.service.SessionConcurrencyManager.maxConcurrent
+                    val yeni = com.openminis.app.service.ConcurrencyPrefs.reset(context)
+                    tavan = yeni
+                    etki = com.openminis.app.service.ConcurrencyPrefs.effect(onceki, yeni, bekleyen)
+                },
+            )
+        }
+
         SettingsSection(
             header = "Cihaz",
             footer = "Boş RAM ve eşzamanlı limit gerçek ölçümden gelir. " +

@@ -65,7 +65,7 @@
           "yol": "service/SessionConcurrencyManager.kt",
           "var": true,
           "sembol": "SessionConcurrencyManager",
-          "kullanan_dosya": 17,
+          "kullanan_dosya": 19,
           "rol": "sahip",
           "gerekce": null
         },
@@ -73,7 +73,7 @@
           "yol": "agent/team/TeamRoles.kt",
           "var": true,
           "sembol": "TeamRoles",
-          "kullanan_dosya": 11,
+          "kullanan_dosya": 12,
           "rol": "tureten",
           "gerekce": null
         },

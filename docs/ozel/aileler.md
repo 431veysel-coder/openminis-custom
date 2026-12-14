@@ -1,7 +1,7 @@
 # Aileler — her kavramın bir evi, ailelerin akrabaları
 
 > Üretilir: `scripts/ozel/aile.py`. Elle düzenlenmez.
-> 1090 dosya · 24 aile · 33 akrabalık bağı
+> 1091 dosya · 24 aile · 33 akrabalık bağı
 
 Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad
 `sınıflandırılmamış` listesine düşer — tahmin edilmez.
@@ -26,7 +26,7 @@ Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad
 | **plan**  | 12 | Sırayı ve atamayı kurar; **yürütmez**. | işi böl, kime gideceğini söyle |
 | **sema**  | 35 | Verinin **şekli**; davranış taşımaz. | şema düğümü, JSON ayrıştırıcı |
 | **kopru**  | 20 | İki katmanı **bağlar**; iki tarafın da dilini bilir. | bağlanmamış çekirdek = `cakisma` kapısının konusu |
-| **ayar**  | 16 | Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir. | ayar bir değerdir, ayar okumak `kayit`'tır |
+| **ayar**  | 17 | Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir. | ayar bir değerdir, ayar okumak `kayit`'tır |
 | **ag**  | 17 | Ağ üzerinden **konuşur**; yanıtı şemaya çevirir. | istek atar, yanıtı ayrıştırır (`sema` ile ortak) |
 | **eksen**  | 4 | Sınıflandırmanın **ekseni**: hangi katman, hangi alan. | eksen bir ölçüdür, sınıflandırma değil |
 | **aktarim**  | 8 | Veriyi bir yerden alıp **başka biçimde** yazar. | kopyalar, kırpar, sürüm yükseltir |
@@ -82,7 +82,7 @@ Yok: her bağın iki ucunda da dosya var.
 | `agent` | 147 | ajan çekirdeği |
 | `provider` | 52 | sağlayıcı katmanı |
 | `data` | 108 | veri katmanı |
-| `service` | 15 | servis katmanı |
+| `service` | 16 | servis katmanı |
 | `power` | 5 | güç/kaynak |
 | `network` | 15 | ağ |
 | `backup` | 27 | yedek |
