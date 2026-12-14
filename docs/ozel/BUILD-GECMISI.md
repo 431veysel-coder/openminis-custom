@@ -169,3 +169,60 @@ Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilat
 at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
 ```
 
+
+## 2026-12-14 20:58 — son 30 koşu
+### ❌ Ozel Guard · failure · 2026-12-14 20:19 · `feat/team20-katalog`
+
+fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Docs live · failure · 2026-12-14 20:19 · `feat/team20-katalog`
+
+fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi
+
+```
+^[[36;1m  echo "::error::üretim deterministik değil — ikinci geçişte dosya değişti"^[[0m
+##[error]üretim deterministik değil — ikinci geçişte dosya değişti
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Build APK · failure · 2026-12-14 19:49 · `feat/team20-katalog`
+
+Build APK
+
+```
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/main/java/com/openminis/app/ui/team/RunningTeamsScreen.kt:122:37 Unresolved reference 'fillMaxWidth'.
+> Task :app:compileGithubDebugKotlin FAILED
+BUILD FAILED in 3m 33s
+##[error]Process completed with exit code 1.
+^[[36;1m  echo "::error::lint raporu üretilmedi ($R)"^[[0m
+^[[36;1m  echo "::error::${ERRS} lint hatası — yukarıdaki satırlar"^[[0m
+##[error]lint raporu üretilmedi (src/android/app/build/reports/lint-results-githubDebug.xml)
+##[error]Process completed with exit code 1.
+e: file:///home/runner/work/openminis-custom/openminis-custom/src/android/app/src/main/java/com/openminis/app/ui/team/RunningTeamsScreen.kt:122:37 Unresolved reference 'fillMaxWidth'.
+> Task :app:compileGithubDebugKotlin FAILED
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileGithubDebugKotlin'.
+```
+
+### ❌ Ozel Guard · failure · 2026-12-14 19:49 · `feat/team20-katalog`
+
+feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
+
+```
+##[error]Process completed with exit code 1.
+```
+
+### ❌ Docs live · failure · 2026-12-14 19:49 · `feat/team20-katalog`
+
+feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
+
+```
+^[[36;1m  echo "::error::üretim deterministik değil — ikinci geçişte dosya değişti"^[[0m
+##[error]üretim deterministik değil — ikinci geçişte dosya değişti
+##[error]Process completed with exit code 1.
+```
+
