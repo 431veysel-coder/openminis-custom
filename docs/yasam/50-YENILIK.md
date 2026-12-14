@@ -2,25 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.223` · çalışma ağacı: `1.15-ozel.225`
+Son etiket: `v1.15-ozel.225` · çalışma ağacı: `1.15-ozel.226`
 
-**3 commit** yayınlanmadı.
+**1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 2 |
 | `fix` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../com/openminis/app/service/ConcurrencyPrefs.kt  / 94 ++++++++++++++++++++++ |
-| — | .../openminis/app/ui/team/RunningTeamsScreen.kt    / 58 +++++++++++++ |
-| — | 25 files changed, 259 insertions(+), 61 deletions(-) |
+| — | src/android/app/build.gradle.kts                   /   4 +- |
+| — | .../openminis/app/agent/team/AndroidTeamRuntime.kt / 108 +++++++++++--- |
+| — | 8 files changed, 258 insertions(+), 31 deletions(-) |
 
 ## Başlıklar
 
-- feat(kadro): beceri-kadro acigi kapatildi - 2 uye (v225)
-- fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi
-- feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
+- fix(ekip): orkestrator yedek zinciri GERCEKTEN uygulandi (v226)
