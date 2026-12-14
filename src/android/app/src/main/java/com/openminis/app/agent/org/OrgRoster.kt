@@ -281,6 +281,16 @@ object OrgRoster {
             Member("Erişilebilirlik Denetçisi", "accessibility",
                 listOf("Dokunma hedefi ve okunabilirlik eşiğini sayıyla yaz."),
                 listOf("file_read")),
+            // [2026-12-14] ÖLÇÜLEN BOŞLUK: `securing-github-actions-workflows`
+            // becerisinin kadroda karşılığı yoktu. Bağımlılık Denetçisi
+            // kütüphaneye bakıyor; **iş akışına** bakan yok. CI'daki bir
+            // `pull_request_target` hatası depoyu ele geçirmeye yeter.
+            Member("Tedarik Zinciri Denetçisi", "security",
+                listOf(
+                    "Her workflow'da tetikleyiciyi ve izni yaz; `*` izin kırmızıdır.",
+                    "Action sürümlerini commit SHA'sıyla doğrula; etiket yeterli değil.",
+                ),
+                listOf("file_read", "shell_execute")),
             Member("Kurtarma Planlayıcısı", "engineer",
                 listOf("Her riskin geri dönüş yolunu yaz; dönüşü olmayanı işaretle."),
                 listOf("file_read", "shell_execute")),
@@ -319,6 +329,22 @@ object OrgRoster {
             Member("Kod Editörü", "editor",
                 listOf("Yorumu silerek satır düşürme — gerekçe bilgi taşır."),
                 listOf("file_read", "file_write", "file_edit")),
+            // [2026-12-14] ÖLÇÜLEN BOŞLUK: 70 becerinin 3'ü (anr-audit-and-fix,
+            // jetpack-compose-performance, r8-analyzer) kadroda hiçbir üyeye
+            // karşılık gelmiyordu. Üstelik kullanıcının İLK şikâyeti buydu:
+            // "bölüm açılınca uygulama kapanıyor" — ANR. Hata Ayıklayıcı bunu
+            // ancak kaza eseri bulur; performans ayrı bir iştir: ölçüm,
+            // eşik, regresyon.
+            Member("Performans Analisti", "debugger",
+                listOf(
+                    "Ana thread'de ne var, ölç: disk okuma, ağ, kilit. Tahmin yok.",
+                    "Her bulguyu süreyle yaz (ms); süre ölçülmediyse 'ölçülmedi'.",
+                ),
+                listOf("file_read", "shell_execute", "note"),
+                listOf(
+                    SubAgent("ANR İzleyici", "debugger", "trace/logcat'ten ana thread blokajını çıkarır"),
+                    SubAgent("R8 Denetçisi", "reviewer", "release'te silinen/bozulan kodu işaretler"),
+                )),
         ),
         synergy = listOf("anayasa:risk", "anayasa:karar", "sablon:android_app", "sablon:data_analysis"),
     )

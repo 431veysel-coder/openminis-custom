@@ -68,9 +68,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/org/OrgRoster.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 739,
+   "satir": 765,
    "sorumluluk": "**Kadro — her alan için ekip, her ekibe lider, her üyeye alt ajan.** *\"her alan için üye her alan için ekip olmalı; her ekip kendi alanında üyeler",
-   "yorum": 146,
+   "yorum": 156,
    "yorum_taban": 91
   },
   "src/android/app/src/main/java/com/openminis/app/agent/plan/TaskPlan.kt": {
