@@ -4,7 +4,7 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Çalışma ağacı sürümü | `1.15-ozel.224` / `versionCode 37304` |
+| Çalışma ağacı sürümü | `1.15-ozel.225` / `versionCode 37305` |
 | Son yayın | `v1.15-ozel.223` |
 | Kapı sayısı | 93 |
 | Ekran (`*Screen.kt`) | 98 |

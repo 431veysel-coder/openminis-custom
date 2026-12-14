@@ -28,6 +28,7 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.223` → **2 commit** dalda.
+Son etiket `v1.15-ozel.223` → **3 commit** dalda.
+- 4e66b340 feat(kadro): beceri-kadro acigi kapatildi - 2 uye (v225)
 - 4a571c35 fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi
 - b7f481d4 feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
