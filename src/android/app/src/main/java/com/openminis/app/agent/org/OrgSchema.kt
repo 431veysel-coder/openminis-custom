@@ -120,7 +120,11 @@ object OrgSchema {
      * `null` = kadroda tanımlı değil; `0` yazmak "boş ekip" demek olurdu.
      */
     private fun n(id: String, title: String, group: Group, layer: Int, col: Int, row: Int): Node =
-        Node(id, title, group, layer, GridPos(col, row), OrgRoster.byId(id)?.size)
+        Node(
+            id, title, group, layer, GridPos(col, row),
+            // Geniş mod: kadro şablondan türetilir; diğerleri OrgRoster'dan.
+            OrgRoster.byId(id)?.size ?: OrgRoster.wideMemberCount(id),
+        )
 
     /**
      * Ana ızgara — 16 ekip. Planlayıcı sol üstte: akış oradan başlar.

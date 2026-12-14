@@ -552,6 +552,24 @@ object OrgRoster {
         return out
     }
 
+    /**
+     * Geniş mod kadrosu — şablondan **türetilir**, elle yazılmaz.
+     *
+     * `genis:security_audit` gibi düğümler ayrı ekip değil; kadrosu
+     * `TeamTemplateCatalog`'daki ilgili şablondur. Elle ikinci bir kadro
+     * yazmak "tek kaynak" kuralını bozar ve iki liste çürür.
+     */
+    fun wideMemberCount(nodeId: String): Int? {
+        val sablon = when (nodeId.removePrefix("genis:")) {
+            "software_delivery" -> "software_delivery"
+            "security_audit" -> "security_audit"
+            "general_council" -> "general_council"
+            else -> return null
+        }
+        return com.openminis.app.agent.team.TeamTemplateCatalog.templates
+            .firstOrNull { it.id == sablon }?.slots?.size
+    }
+
     /** Kırık sinerji kimlikleri — kapı bunu kırmızı yakar. */
     fun brokenSynergy(): List<String> =
         teams.flatMap { t -> t.synergy.filter { byId(it) == null }.map { "${t.id} → $it" } }

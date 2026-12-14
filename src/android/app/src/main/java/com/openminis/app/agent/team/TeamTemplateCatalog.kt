@@ -115,7 +115,6 @@ object TeamTemplateCatalog {
             description = "Ürün kapsamı, UX, UI ve kullanılabilirlik.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
-            wideOf = "urun",
             slots = listOf(
                 MemberSlot("product", "Ürün Yöneticisi", "product", "urun"),
                 MemberSlot("ux", "UX Araştırmacısı", "ux_designer", "tasarim"),
@@ -133,7 +132,7 @@ object TeamTemplateCatalog {
             description = "Tehdit modeli, izin, gizlilik ve bağımlılık denetimi.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
-            wideOf = "guvenlik",
+            wideOf = "risk",
             slots = listOf(
                 MemberSlot("lead", "Güvenlik Lideri", "security", "guvenlik"),
                 MemberSlot("threat", "Tehdit Modelleyici", "security", "guvenlik"),
@@ -167,7 +166,7 @@ object TeamTemplateCatalog {
             description = "Genel araştırma, eleştiri, risk ve ortak karar.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
-            wideOf = "karar",
+            wideOf = "arastirma",
             slots = listOf(
                 MemberSlot("research", "Araştırmacı", "researcher", "arastirma"),
                 MemberSlot("expert", "Alan Uzmanı", "researcher", "arastirma"),
