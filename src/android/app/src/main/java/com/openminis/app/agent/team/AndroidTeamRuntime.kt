@@ -101,39 +101,101 @@ class AndroidTeamRuntime(
         }
     }
 
+    /**
+     * [2026-12-14] **Orkestratör yedek zinciri.**
+     *
+     * ## Ölçülen arıza
+     *
+     * `team_run` dört kez denendi, dördü de durdu:
+     * `Plan üretilemedi: model çağrısı başarısız: Rate limited`
+     *
+     * Orkestratöre **tek** model atanıyordu. O model kotaya takılınca,
+     * kullanıcının onlarca modeli dururken ekip hiç plan kuramıyordu.
+     *
+     * ## Zincir kuralı
+     *
+     * 1. Ekibe **pinlenmiş** model (kullanıcının seçimi, en önce)
+     * 2. Aynı model başka sağlayıcıda
+     * 3. Görünür diğer modeller
+     *
+     * Her aday **bir kez** denenir. Biri başarırsa log'a "N model düştü,
+     * X ile devam edildi" yazılır. Hepsi düşerse **son hata** fırlatılır —
+     * "plan üretilemedi" tek başına teşhis değil.
+     */
+    private fun resolveOrchestratorCandidates(): List<ModelEntry> {
+        val repository = app?.providerRepositoryOrNull ?: return emptyList()
+        val gorulen = HashSet<String>()
+        val out = ArrayList<ModelEntry>()
+        fun ekle(e: ModelEntry) {
+            if (gorulen.add("${e.providerInstanceId}#${e.baseModel.id}")) out += e
+        }
+        val instId = team.orchestratorProviderInstanceId
+        val modelId = team.orchestratorModelId
+        if (!instId.isNullOrBlank() && !modelId.isNullOrBlank()) {
+            repository.entriesFor(instId)
+                .firstOrNull { it.baseModel.id == modelId }
+                ?.let(::ekle)
+        }
+        repository.allVisibleEntries().forEach(::ekle)
+        return out
+    }
+
     fun orchestrator(): TeamOrchestrator = object : TeamOrchestrator {
         override suspend fun ask(prompt: String, json: Boolean): String = withContext(Dispatchers.IO) {
             val repository = app?.providerRepositoryOrNull
                 ?: throw IllegalStateException("provider repository unavailable")
-            val entry = resolveOrchestratorEntry()
-                ?: throw IllegalStateException("no usable model for the orchestrator")
-            val instance = repository.instance(entry.providerInstanceId)
-                ?: throw IllegalStateException("orchestrator provider instance missing")
-            val apiKey = repository.requestCredential(instance)
-                ?: throw IllegalStateException("no credential for ${instance.label}")
-            val provider = ProviderFactory.create(
-                instance, apiKey, entry.model, context,
-                sessionId = ProviderFactory.oneOffSessionId(), overrides = entry.overrides,
-            )
+            val adaylar = resolveOrchestratorCandidates()
+            if (adaylar.isEmpty()) {
+                throw IllegalStateException("no usable model for the orchestrator")
+            }
             // No tools, no history, low temperature: a ledger is a structured
             // answer, not a creative one, and a "helpful" orchestrator that
             // starts narrating is exactly what the parser has to reject.
-            val response = provider.sendMessage(
-                messages = listOf(LLMMessage(role = LLMMessage.Role.USER, content = prompt)),
-                systemPrompt = if (json) {
-                    "You are a precise planning component. You answer with a single JSON object " +
-                        "and nothing else. No markdown fences, no explanations."
-                } else {
-                    null
-                },
-                maxTokens = ORCHESTRATOR_MAX_TOKENS,
-                temperature = 0.0,
-                thinkingLevel = ThinkingLevel.OFF,
+            val systemPrompt = if (json) {
+                "You are a precise planning component. You answer with a single JSON object " +
+                    "and nothing else. No markdown fences, no explanations."
+            } else {
+                ""
+            }
+            // Son hata korunur: hangi modelin neden düştüğü kullanıcıya lazım.
+            var sonHata: Throwable? = null
+            val denenen = ArrayList<String>()
+            for (entry in adaylar) {
+                try {
+                    val instance = repository.instance(entry.providerInstanceId) ?: continue
+                    val apiKey = repository.requestCredential(instance) ?: continue
+                    val provider = ProviderFactory.create(
+                        instance, apiKey, entry.model, context,
+                        sessionId = ProviderFactory.oneOffSessionId(),
+                        overrides = entry.overrides,
+                    )
+                    val response = provider.sendMessage(
+                        messages = listOf(LLMMessage(role = LLMMessage.Role.USER, content = prompt)),
+                        systemPrompt = systemPrompt,
+                        maxTokens = ORCHESTRATOR_MAX_TOKENS,
+                        temperature = 0.0,
+                        thinkingLevel = ThinkingLevel.OFF,
+                    )
+                    if (denenen.isNotEmpty()) {
+                        AppLogger.info(
+                            TAG,
+                            "[orkestratör] ${denenen.size} model düştü, " +
+                                "'${entry.baseModel.id}' ile devam edildi",
+                        )
+                    }
+                    return@withContext response.text
+                } catch (t: Throwable) {
+                    denenen += entry.baseModel.id
+                    sonHata = t
+                }
+            }
+            throw IllegalStateException(
+                "tüm orkestratör modelleri düştü (${denenen.size}): " +
+                    (sonHata?.message ?: "bilinmeyen hata"),
+                sonHata,
             )
-            response.text
         }
     }
-
     // ── Members ────────────────────────────────────────────────────────────
 
     fun worker(): TeamWorkerRunner = object : TeamWorkerRunner {
