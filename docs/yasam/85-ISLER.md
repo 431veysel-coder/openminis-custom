@@ -28,6 +28,7 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.220` → **2 commit** dalda.
+Son etiket `v1.15-ozel.220` → **3 commit** dalda.
+- b3ad63f7 fix(org): planlayici uyeleri members listesinin DISINA eklenmisti
 - ac032e8f feat(radar): model radari (hibrit) + planlayici genisledi (v222)
 - be0c3085 feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221)
