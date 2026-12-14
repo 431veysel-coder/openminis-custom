@@ -2,22 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.216` · çalışma ağacı: `1.15-ozel.217`
+Son etiket: `v1.15-ozel.217` · çalışma ağacı: `1.15-ozel.218`
 
 **1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `fix` | 1 |
+| `feat` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../java/com/openminis/app/agent/team/TeamLoop.kt  /  26 +++++- |
-| — | .../openminis/app/agent/team/PlanAssigneeTest.kt   / 102 +++++++++++++++++++++ |
-| — | 23 files changed, 318 insertions(+), 88 deletions(-) |
+| — | .../com/openminis/app/agent/org/OrgSchemaTest.kt   / 136 +++++++ |
+| — | .../app/agent/team/TeamTemplateCatalogTest.kt      /  36 +- |
+| — | 34 files changed, 2619 insertions(+), 65 deletions(-) |
 
 ## Başlıklar
 
-- fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043)
+- feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218)

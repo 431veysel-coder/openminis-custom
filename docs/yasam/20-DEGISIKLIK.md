@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 404 commit.
+Son **60 gün**, 405 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 186 | %46 |
+| `feat` — Yeni özellik | 187 | %46 |
 | `fix` — Düzeltme | 155 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 404 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |
 | `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
 | `bc3ec65a` | 2026-12-14 | feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216) |
 | `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |
@@ -52,4 +53,3 @@ Son **60 gün**, 404 commit.
 | `d883c56a` | 2026-12-13 | feat(ekip): model envanterinde 'yokla' dugmesi |
 | `76c6d370` | 2026-12-13 | feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207 |
 | `44b83928` | 2026-12-13 | feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama |
-| `750c53cb` | 2026-12-13 | fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu) |

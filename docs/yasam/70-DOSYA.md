@@ -81,6 +81,7 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/model-secimi.md` | Model seçimi — ölçülmüş döküm (2026-12-13) |
 | `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil |
+| `docs/ozel/sanal-ofis-plani.md` | Sanal Ofis ve Ekip Şeması — Uygulama Planı |
 | `docs/ozel/uygulama-anayasasi.md` | Uygulama Anayasası (ekip anayasası) |
 | `docs/specs/debug-server-api.md` | Debug Server API |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary |

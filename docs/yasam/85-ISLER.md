@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.216` → **1 commit** dalda.
-- 389f25a4 fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043)
+Son etiket `v1.15-ozel.217` → **1 commit** dalda.
+- 66321665 feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218)
