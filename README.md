@@ -13,7 +13,7 @@
 > | | |
 > |---|---|
 > | Paket | `com.minis.x` — resmî uygulamayla yan yana kurulur |
-> | Sürüm | `1.15-ozel.215` (37295) |
+> | Sürüm | `1.15-ozel.216` (37296) |
 > | Durum | upstream v1.15 tabanı + özel geliştirme (sürüm geçmişi: [FORK.md](FORK.md)) |
 >
 > **Neden var, ne eklendi, nasıl güncellenir → [FORK.md](FORK.md)**

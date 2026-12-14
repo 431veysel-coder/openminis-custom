@@ -418,3 +418,7 @@
 {"i": 418, "at": "2026-12-13T23:42:37Z", "kanal": "pano", "seviye": "OK", "ozet": "🔴 0 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 37 temiz", "once": "907e4e6a972bebae", "hash": "7d2cf0e4931dbace"}
 {"i": 419, "at": "2026-12-13T23:42:54Z", "kanal": "denetim", "seviye": "HATA", "ozet": "1/2 kapi gecti, 1 kirmizi", "detay": {"toplam": 2, "kirmizi": 1, "uyari": 0, "sure_sn": 0.6}, "once": "7d2cf0e4931dbace", "hash": "55a984e0c31cd236"}
 {"i": 420, "at": "2026-12-13T23:43:03Z", "kanal": "denetim", "seviye": "HATA", "ozet": "1/2 kapi gecti, 1 kirmizi", "detay": {"toplam": 2, "kirmizi": 1, "uyari": 0, "sure_sn": 0.6}, "once": "55a984e0c31cd236", "hash": "fbc3945cbe7a93f7"}
+{"i": 421, "at": "2026-12-14T00:50:00Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "fbc3945cbe7a93f7", "hash": "c221269395bee0bf"}
+{"i": 422, "at": "2026-12-14T00:50:33Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "c221269395bee0bf", "hash": "03cf2b82f1efee1f"}
+{"i": 423, "at": "2026-12-14T00:51:10Z", "kanal": "denetim", "seviye": "HATA", "ozet": "35/37 kapi gecti, 1 kirmizi", "detay": {"toplam": 37, "kirmizi": 1, "uyari": 1, "sure_sn": 130.0}, "once": "03cf2b82f1efee1f", "hash": "c5d213908e668779"}
+{"i": 424, "at": "2026-12-14T00:51:10Z", "kanal": "pano", "seviye": "HATA", "ozet": "🔴 1 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 35 temiz", "once": "c5d213908e668779", "hash": "cee7e90323035cad"}

@@ -69,6 +69,8 @@ fun TeamsScreen(
     onOpenRunning: () -> Unit = {},
     /** [2026-12-13] Bellek katmanları görünümü. */
     onOpenMemory: () -> Unit = {},
+    /** [2026-12-14] Minix Control Panel. */
+    onOpenPanel: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -165,6 +167,13 @@ fun TeamsScreen(
                 header = stringResource(R.string.teams_section_rosters),
                 footer = stringResource(R.string.teams_footer),
             ) {
+                // Kontrol paneli — bütün modüller tek yerde.
+                SettingsRow(
+                    title = "Kontrol paneli",
+                    subtitle = "Sistem · modeller · ekipler · hafıza · işlemler",
+                    showDivider = true,
+                    onClick = onOpenPanel,
+                )
                 // Bellek katmanları — hangi katman var, yazma nereye gider.
                 SettingsRow(
                     title = "Bellek katmanları",

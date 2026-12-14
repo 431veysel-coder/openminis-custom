@@ -32,6 +32,7 @@
 | `CONFIG_AUDIT_DETAIL` | `config_audit_detail/{auditId}` | `ConfigAuditDetailScreen` |
 | `CONTAINER_DNS` | `container_dns` | `ContainerDnsScreen` |
 | `CONTEXT_THRESHOLDS` | `context_thresholds` | `ContextThresholdsScreen` |
+| `CONTROL_PANEL` | `control_panel` | `ControlPanelScreen` |
 | `DURUM` | `durum` | `DurumScreen` |
 | `ENV_VARS` | `env_vars` | `EnvironmentVariablesScreen` |
 | `FILE_BROWSER` | `file_browser` | `FileBrowserScreen` |
@@ -113,7 +114,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 106 rota tanımlı, 103 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 107 rota tanımlı, 104 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

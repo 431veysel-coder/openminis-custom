@@ -86,6 +86,20 @@ fun RunningTeamsScreen(
             )
         }
 
+        // [2026-12-14] Lider incelemesi özeti — bu turda karar verilmediyse
+        // "inceleme yok" der; sahte kabul satırı basmaz.
+        SettingsSection(
+            header = "Lider incelemesi",
+            footer = "Biten iş liderin önüne düşer; gerekçesiz 'tekrar yap' imkânsız " +
+                "(üyeyi aynı sonuca götürür). Tur tavanı ${com.openminis.app.agent.team.TeamRework.MAX_REWORK_ROUNDS}.",
+        ) {
+            SettingsRow(
+                title = "Bu turda inceleme yok",
+                subtitle = "iş bitince lidere düşer",
+                showDivider = false,
+            )
+        }
+
         SettingsSection(header = "Ekipler", footer = TeamOrder.summary(slotlar)) {
             val sirali = RunningTeams.sorted(rapor.teams)
             if (sirali.isEmpty()) {
