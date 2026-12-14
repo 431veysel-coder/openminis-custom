@@ -340,7 +340,12 @@ jobs:
     # yakaladığı hiçbir hata Compile'ın kaçırdığı bir hata değildi.
     if: ${{ (inputs.gate || 'fast') == 'full' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # [2026-12-14] ÖLÇÜLDÜ: 25 dk yetmiyor. Koşu 49317950282'de lint adımı
+    # 15:10:48 → 15:35:50 koştu (tam 25 dk) ve **iptal** edildi; APK yayınlandı
+    # ama lint sonucu hiç üretilmedi ("Lint kapısı: skipped"). Yani "yeşil"
+    # görünen koşuda lint HİÇ KOŞMAMIŞTI — sessiz boşluk.
+    # 40 dk: ölçülen 25 dk + %60 pay. Daha da uzarsa lint bölünmeli.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -363,9 +368,18 @@ jobs:
         working-directory: src/android
         # `--continue`: bir varyantın analizi çökse de diğerleri koşsun.
         # Gradle tarafında `abortOnError=false` — karar aşağıdaki adımda.
+        # [2026-12-14] `continue-on-error` DEĞİL: lint gerçekten koşmalı.
+        # Ama iptal edilirse adım "cancelled" olur ve karar adımı hiç çalışmaz.
+        # Bu yüzden karar adımı `if: always()` ile korunur (aşağıda).
         run: ./gradlew :app:lintGithubDebug --console=plain --continue -Dorg.gradle.jvmargs=-Xmx3g
 
       - name: Lint kapısı
+        # [2026-12-14] `if: always()` — ÖLÇÜLEN boşluk: koşu 49317950282'de
+        # lint adımı 25 dk'da iptal edildi ve bu karar adımı **skipped** oldu.
+        # Sonuç: yayın "yeşil" göründü ama lint hiç değerlendirilmedi. Bir
+        # kapının sessizce atlanması, kırmızı yanmasından daha kötü: kimse
+        # bakmıyor sanır. Artık rapor yoksa bu adım KIRMIZI yanar.
+        if: always()
         # [P1-1] KARAR BURADA. Ölçülen gerçek (3 koşu):
         #  · AGP 8.7 `disable += "…"` listesini çökme yolunda okumuyor
         #  · `textReport = true` etkisiz — yalnız .html ve .xml yazılıyor
