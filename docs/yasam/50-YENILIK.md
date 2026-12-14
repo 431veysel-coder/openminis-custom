@@ -4,10 +4,11 @@
 
 Son etiket: `v1.15-ozel.217` · çalışma ağacı: `1.15-ozel.218`
 
-**1 commit** yayınlanmadı.
+**2 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
+| `fix` | 1 |
 | `feat` | 1 |
 
 ## Dosya alanına göre
@@ -16,8 +17,9 @@ Son etiket: `v1.15-ozel.217` · çalışma ağacı: `1.15-ozel.218`
 |---|---|
 | — | .../com/openminis/app/agent/org/OrgSchemaTest.kt   / 136 +++++++ |
 | — | .../app/agent/team/TeamTemplateCatalogTest.kt      /  36 +- |
-| — | 34 files changed, 2619 insertions(+), 65 deletions(-) |
+| — | 45 files changed, 2654 insertions(+), 96 deletions(-) |
 
 ## Başlıklar
 
+- fix(kurum): iki derleme hatasi — string template ve @Composable eksik
 - feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218)
