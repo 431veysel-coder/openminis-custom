@@ -247,4 +247,24 @@ object OrgSchema {
     /** Aynı hücreye iki düğüm düşerse çizim bozulur; bu sorgu onu yakalar. */
     fun collidingSeats(): List<GridPos> =
         all().groupBy { it.seat }.filterValues { it.size > 1 }.keys.toList()
+
+    /**
+     * Anayasa'da **gerçekten var olan** grup adları — geniş mod hedefi.
+     *
+     * Ölçüldü: `AnayasaOrg.posts.group` = karar, risk, yazilim, belge, arastirma.
+     * `guvenlik` ve `urun` **grup değil** (o üyeler `risk` ve `karar` içinde).
+     * Geniş mod hedefi bu kümenin dışına çıkarsa uydurma olur.
+     */
+    val anayasaGroups: Set<String> = setOf("karar", "risk", "yazilim", "belge", "arastirma")
+
+    /**
+     * Sinerji bağları — `OrgRoster`'daki çiftler.
+     *
+     * **Yetki vermez**: ekip ekipi doğrudan çağıramaz, çağrı planlayıcı
+     * üzerinden yürür. Diyagramda kesikli çizgi olarak durur.
+     */
+    fun synergyEdges(): List<Edge> =
+        OrgRoster.synergyPairs().map { (a, b) ->
+            Edge(a, b, EdgeKind.SYNERGY, "ortak iş — doğrudan çağrı yok")
+        }
 }
