@@ -27,15 +27,15 @@
 | `patch_voice.py` | 1 | 37 | kök dosyası |
 | `patch_wire38.py` | 1 | 41 | kök dosyası |
 | `scripts` | 165 | — | Geliştirme ve kapı betikleri |
-| `src` | 3992 | — | Uygulama kaynakları (ios + android + shared) |
+| `src` | 3999 | — | Uygulama kaynakları (ios + android + shared) |
 | `tools_patch_strings.py` | 1 | 78 | kök dosyası |
 
 ## Uygulama şeması — katmanlar
 
 | Paket | Dosya | Satır | Ortalama |
 |---|---|---|---|
-| `ui` | 359 | 161565 | 450 |
-| `agent` | 139 | 29716 | 213 |
+| `ui` | 361 | 161919 | 448 |
+| `agent` | 141 | 29976 | 212 |
 | `sandbox` | 74 | 26454 | 357 |
 | `data` | 108 | 26374 | 244 |
 | `provider` | 51 | 17271 | 338 |

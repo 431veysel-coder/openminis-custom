@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 402 commit.
+Son **60 gün**, 403 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 185 | %46 |
+| `feat` — Yeni özellik | 186 | %46 |
 | `fix` — Düzeltme | 154 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 402 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `bc3ec65a` | 2026-12-14 | feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216) |
 | `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |
 | `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
 | `5b51f289` | 2026-12-14 | fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi) |
@@ -52,4 +53,3 @@ Son **60 gün**, 402 commit.
 | `44b83928` | 2026-12-13 | feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama |
 | `750c53cb` | 2026-12-13 | fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu) |
 | `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |
-| `118abc4a` | 2026-12-12 | feat(anayasa): sirket anayasasi -> uygulama anayasasi, 180 -> 24 post |
