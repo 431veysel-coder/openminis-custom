@@ -28,5 +28,4 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.226` → **1 commit** dalda.
-- 0f60ffc3 fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227)
+Son etiket `v1.15-ozel.228` → **0 commit** dalda.

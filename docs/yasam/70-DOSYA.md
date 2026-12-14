@@ -78,6 +78,7 @@ Kök ve `docs/` altındaki belgeler: yol → ilk satırdan çıkarılan konu.
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi |
 | `docs/ozel/fise-gorevleri.md` | FISE görevleri — 25 post, ayrı bölüm (2026-12-13) |
+| `docs/ozel/kadro-detay.md` | Kadro detayı — her ekip, her üye, her araç |
 | `docs/ozel/katalog-tarama.md` | Sağlayıcı katalog taraması |
 | `docs/ozel/model-secimi.md` | Model seçimi — ölçülmüş döküm (2026-12-13) |
 | `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları |

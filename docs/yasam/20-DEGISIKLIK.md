@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 421 commit.
+Son **60 gün**, 422 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 192 | %46 |
-| `fix` — Düzeltme | 165 | %39 |
+| `feat` — Yeni özellik | 192 | %45 |
+| `fix` — Düzeltme | 166 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 421 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `e3c11252` | 2026-12-15 | fix(ci): lint JVM bellegi 3g -> 6g (OutOfMemoryError ile coktu) |
 | `0f60ffc3` | 2026-12-15 | fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227) |
 | `77f0fcad` | 2026-12-15 | fix(ekip): orkestrator yedek zinciri GERCEKTEN uygulandi (v226) |
 | `4e66b340` | 2026-12-14 | feat(kadro): beceri-kadro acigi kapatildi - 2 uye (v225) |
@@ -52,4 +53,3 @@ Son **60 gün**, 421 commit.
 | `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |
 | `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
 | `bc3ec65a` | 2026-12-14 | feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216) |
-| `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |

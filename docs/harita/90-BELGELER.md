@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 217 dosya
+# Belgeler — 218 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -147,6 +147,7 @@
 | `docs/ozel/ekip-konsey-inceleme.md` | Ekip ve Konsey — ölçülmüş inceleme (2026-12-10) | Bu belge **tahmin değil**; her sayı ya `wc -l` ya kod okumasıdır. Amaç: bu |
 | `docs/ozel/ekip-ve-projeler.md` | Ekip + Projeler — tasarım belgesi | Durum: tasarım (kod yok). Hedef sürüm hattı: 37031+. |
 | `docs/ozel/fise-gorevleri.md` | FISE görevleri — 25 post, ayrı bölüm (2026-12-13) | Her bölüm o postun **kendi araç setiyle** yapılabilir ve **denetlenebilir** bir |
+| `docs/ozel/kadro-detay.md` | Kadro detayı — her ekip, her üye, her araç | Sinerji: planlayici · anayasa:karar · anayasa:belge (çağrı planlayıcı üzerinden, doğrudan yetki değil) |
 | `docs/ozel/katalog/katalog-cihaz-v1.md` | 📱 CİHAZ TARAFI BÖLÜM KATALOĞU — TEK DOSYA SÜRÜMÜ | Her bölüm; **otomatik sağlık kontrolünden geçer, otomatik takip edilir, otomatik doğrulanır ve otomatik tanıla |
 | `docs/ozel/katalog/katalog-repo-v1.md` | 📁 REPO YAPISI VE KURAL KATALOĞU — TEK DOSYA SÜRÜMÜ | Her dosya; **otomatik güncellenir, otomatik takip edilir, otomatik kontrol edilir ve otomatik test edilir.** |
 | `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
