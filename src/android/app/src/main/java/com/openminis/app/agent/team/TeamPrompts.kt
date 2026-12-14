@@ -134,6 +134,15 @@ object TeamPrompts {
         appendLine("- Use your tools (shell, browser, files) instead of guessing when the answer is checkable.")
         appendLine("- If the instruction cannot be completed, say what blocked it and what you tried. Never report success you did not verify.")
         appendLine("- Reply with a short report: what you did, the result, and any artifact (path, URL, value).")
+        // [2026-12-14] ÖLÇÜLEN ARIZA: üye `shell_execute` çalıştırıyor, çıktıyı
+        // ALIYOR, sonra raporunda özetliyor ya da uyduruyor. Ölçüldü:
+        // "Command 2: 9" (doğrusu 101) ve "pipeline is ready for release" —
+        // hiçbir şey ölçmeden. "Kanıtla" demek yetmiyor; KURAL gerekiyor.
+        appendLine("- When you run a command, copy its output VERBATIM into your report. Do not summarise")
+        appendLine("  it, do not reformat it, do not retype the numbers from memory.")
+        appendLine("- A number without the raw output line it came from is not a result — it is a guess.")
+        appendLine("  Either paste the line, or write 'ölçülmedi'.")
+        appendLine("- Never end with a verdict you did not measure (e.g. 'ready for release').")
         if (!scopeNote.isNullOrBlank()) {
             appendLine()
             appendLine("Limits on this run: $scopeNote")
