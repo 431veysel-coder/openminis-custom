@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.219` → **1 commit** dalda.
+Son etiket `v1.15-ozel.219` → **2 commit** dalda.
+- 9476dbb2 fix(ui): valueOrNull/statusLine uzanti importlari eksikti
 - fb77b172 fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220)

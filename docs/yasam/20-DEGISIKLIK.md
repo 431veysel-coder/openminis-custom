@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 410 commit.
+Son **60 gün**, 411 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 188 | %46 |
-| `fix` — Düzeltme | 159 | %39 |
+| `fix` — Düzeltme | 160 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -27,12 +27,13 @@ Son **60 gün**, 410 commit.
 | 2026-12-08 | 21 |
 | 2026-11-19 | 17 |
 | 2026-11-30 | 16 |
-| 2026-11-16 | 15 |
+| 2026-12-14 | 15 |
 
 ## Son 20 commit
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `9476dbb2` | 2026-12-14 | fix(ui): valueOrNull/statusLine uzanti importlari eksikti |
 | `fb77b172` | 2026-12-14 | fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220) |
 | `afef67ca` | 2026-12-14 | fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi |
 | `0dcea2de` | 2026-12-14 | fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi |
@@ -52,4 +53,3 @@ Son **60 gün**, 410 commit.
 | `8c540d89` | 2026-12-13 | feat(genel): sure cizelgesi + bitis tetiklemesi + lider geri gonderme + FISE (v211) |
 | `30725198` | 2026-12-13 | fix: List.entries (Map ozelligi) + EnvVarRepository.delete + ci-izle |
 | `7551527a` | 2026-12-13 | feat(model): saglayici anahtari env'e aynalanir + gercek katalog taramasi (v210) |
-| `6f8a236a` | 2026-12-13 | feat(harita): 'nerede yasar' — her yetenegin kod/ekran/test/kapi/belge katmani + v1.15-ozel.209 |
