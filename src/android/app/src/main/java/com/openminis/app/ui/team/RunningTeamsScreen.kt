@@ -1,5 +1,6 @@
 package com.openminis.app.ui.team
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.Slider

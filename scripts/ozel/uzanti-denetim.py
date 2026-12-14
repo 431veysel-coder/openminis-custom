@@ -64,6 +64,20 @@ KURALLAR = [
     (r"\bMutableStateFlow\s*\(", "kotlinx.coroutines.flow.MutableStateFlow", "MutableStateFlow"),
     (r"\bRememberSaveable\s*|rememberSaveable\s*\(", "androidx.compose.runtime.saveable.rememberSaveable",
      "rememberSaveable"),
+    # [2026-12-14] ÖLÇÜLEN boşluk: `Modifier.fillMaxWidth()` bir UZANTI
+    # fonksiyonudur ve kendi paketinden import ister. CI'da "Unresolved
+    # reference 'fillMaxWidth'" olarak çıktı; bu kapı o sınıfı görmüyordu.
+    # Yaygın Modifier uzantıları eklendi — bunlar her ekranda geçiyor.
+    (r"\bModifier\s*\.\s*fillMaxWidth\s*\(", "androidx.compose.foundation.layout.fillMaxWidth",
+     "fillMaxWidth"),
+    (r"\bModifier\s*\.\s*fillMaxHeight\s*\(", "androidx.compose.foundation.layout.fillMaxHeight",
+     "fillMaxHeight"),
+    (r"\bModifier\s*\.\s*padding\s*\(", "androidx.compose.foundation.layout.padding", "padding"),
+    (r"\bModifier\s*\.\s*width\s*\(", "androidx.compose.foundation.layout.width", "width"),
+    (r"\bModifier\s*\.\s*height\s*\(", "androidx.compose.foundation.layout.height", "height"),
+    (r"\bModifier\s*\.\s*size\s*\(", "androidx.compose.foundation.layout.size", "size"),
+    (r"\bModifier\s*\.\s*clickable\s*\(", "androidx.compose.foundation.clickable", "clickable"),
+    (r"\bModifier\s*\.\s*background\s*\(", "androidx.compose.foundation.background", "background"),
 ]
 
 
