@@ -174,13 +174,12 @@ object OrgRoster {
                 // Eleştirmenin YAZMA aracı yok — itiraz eden sonucu yazarsa
                 // çekişme kaybolur (Team 2.0 dersi, PlanlayiciOrg'da da yazılı).
             ),
-        ),
 
             // ── [2026-12-14] Planlayıcı genişletildi ──────────────────────
             //
             // Kullanıcı: *"planlayıcı ekibi için üyeleri biraz daha genişletelim,
-            // detaylandıralım."* Dört aşama korunuyor; üstüne ölçülmüş üç boşluk
-            // kapatılıyor:
+            // detaylandıralım."* Dört aşama korunuyor; üstüne üç **ölçülmüş**
+            // boşluk kapatılıyor:
             //
             // 1. **Bütçe** — plan "ne kadar sürer" sorusunu hiç sormuyordu.
             // 2. **Risk** — bir parça patlarsa plan ne olacak, yazılmıyordu.
@@ -194,7 +193,10 @@ object OrgRoster {
                 ),
                 tools = listOf("file_read", "shell_execute", "note"),
                 subagents = listOf(
-                    SubAgent("Geçmiş Koşu Okuyucu", "data_engineer", "benzer işlerin gerçek süresini iş kaydından çıkarır"),
+                    SubAgent(
+                        "Geçmiş Koşu Okuyucu", "data_engineer",
+                        "benzer işlerin gerçek süresini iş kaydından çıkarır",
+                    ),
                 ),
             ),
             Member(
@@ -215,6 +217,7 @@ object OrgRoster {
                 ),
                 tools = listOf("file_read", "verify", "note"),
             ),
+        ),
         synergy = listOf("anayasa:arastirma", "anayasa:karar", "anayasa:isletim", "anayasa:belge"),
     )
 
