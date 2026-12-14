@@ -192,7 +192,9 @@ fun ReadyTeamsScreen(
             // bunu açıkça söyler.
             // [2026-12-14] jsonl okuması arka planda: iş sayısı arttıkça süre
             // artıyor ve composition içinde okuma ANR üretiyordu.
-            val gecmisYuk = rememberIo(teamsSnapshot, generation) {
+            // [2026-12-14] `rememberIo` tek anahtar alır: ikisini liste yap.
+            // (İki konumsal argüman `load` lambda'sıyla çakışıyordu.)
+            val gecmisYuk = rememberIo(listOf(teamsSnapshot, generation)) {
                 com.openminis.app.agent.JobCloseObserver.read(context)
             }
             val karneler = remember(gecmisYuk) {

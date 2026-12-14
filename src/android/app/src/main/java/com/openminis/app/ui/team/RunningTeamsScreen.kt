@@ -59,8 +59,10 @@ fun RunningTeamsScreen(
     }
     val anlikYuk = rememberIo { DeviceResourceSnapshot.read(context) }
     val anlik = anlikYuk.valueOrNull()
-    val limitler = remember {
-        ResourceGovernor.decide(anlik, ResourceProfile.BALANCED)
+    // [2026-12-14] `anlik` artık nullable (okuma arka planda). Ölçüm yoksa
+    // karar da yok: `remember` bloğu nullable sonucu taşır.
+    val limitler = remember(anlik) {
+        anlik?.let { ResourceGovernor.decide(it, ResourceProfile.BALANCED) }
     }
     // Üye başına çalışan sayısı: kayıtlı kadro kadar (gerçek alt ajan sayısı
     // registry'den gelmeli; burada ekip "çalışıyor" ise kadrosu kadar sayılır).
@@ -68,13 +70,17 @@ fun RunningTeamsScreen(
         .associate { it.teamId to ekipler.first { t -> t.id == it.teamId }.members.size }
     val kadro = ekipler.associate { it.id to it.members.size }
 
-    val rapor = RunningTeams.report(
-        device = anlik,
-        limits = limitler,
-        teams = slotlar,
-        runningMembers = calisanUye,
-        membersTotal = kadro,
-    )
+    // [2026-12-14] Ölçüm gelmeden rapor üretilmez: `report` cihaz ölçümü
+    // ister. Uydurma sıfırla rapor basmak yerine "ölçülüyor" deriz.
+    val rapor = if (anlik != null && limitler != null) {
+        RunningTeams.report(
+            device = anlik,
+            limits = limitler,
+            teams = slotlar,
+            runningMembers = calisanUye,
+            membersTotal = kadro,
+        )
+    } else null
 
     SettingsScaffold(title = "Çalışan ekipler", onBack = onBack) {
         SettingsSection(
@@ -84,9 +90,11 @@ fun RunningTeamsScreen(
                 "TAHMİNDİR ve öyle etiketlenir.",
         ) {
             SettingsRow(
-                title = rapor.headline(),
-                subtitle = "${rapor.ramLabel()} · limit ${rapor.capacity.maxTeams} ekip " +
-                    "(${rapor.capacity.reason})",
+                title = rapor?.headline() ?: "Cihaz ölçümü yükleniyor…",
+                subtitle = rapor?.let {
+                    "${it.ramLabel()} · limit ${it.capacity.maxTeams} ekip " +
+                        "(${it.capacity.reason})"
+                } ?: "RAM ve pil arka planda okunuyor; gelmeden sayı yazılmaz",
                 showDivider = false,
             )
         }
@@ -106,7 +114,7 @@ fun RunningTeamsScreen(
         }
 
         SettingsSection(header = "Ekipler", footer = TeamOrder.summary(slotlar)) {
-            val sirali = RunningTeams.sorted(rapor.teams)
+            val sirali = RunningTeams.sorted(rapor?.teams.orEmpty())
             if (sirali.isEmpty()) {
                 SettingsRow(
                     title = "Ekip yok",
@@ -141,14 +149,14 @@ fun RunningTeamsScreen(
             }
         }
 
-        if (rapor.teams.any { it.intent == TeamOrder.Intent.QUEUED }) {
-            val kabul = TeamOrder.admit(slotlar, rapor.capacity.maxTeams)
+        if (rapor?.teams?.any { it.intent == TeamOrder.Intent.QUEUED } == true) {
+            val kabul = TeamOrder.admit(slotlar, rapor?.capacity?.maxTeams ?: 1)
             SettingsSection(
                 header = "Sıra",
                 footer = if (kabul.isEmpty()) {
                     "Limit dolu — sıradakiler bir ekip bitince başlar."
                 } else {
-                    "${kabul.size} ekip başlayabilir (limit ${rapor.capacity.maxTeams})"
+                    "${kabul.size} ekip başlayabilir (limit ${rapor?.capacity?.maxTeams ?: "ölçülmedi"})"
                 },
             ) {
                 SettingsRow(
