@@ -371,7 +371,14 @@ jobs:
         # [2026-12-14] `continue-on-error` DEĞİL: lint gerçekten koşmalı.
         # Ama iptal edilirse adım "cancelled" olur ve karar adımı hiç çalışmaz.
         # Bu yüzden karar adımı `if: always()` ile korunur (aşağıda).
-        run: ./gradlew :app:lintGithubDebug --console=plain --continue -Dorg.gradle.jvmargs=-Xmx3g
+        # [2026-12-14] ÖLÇÜLDÜ: `-Xmx3g` YETMİYOR. Koşu 49408012201'de lint
+        # 1662 sn koştu ve çöktü:
+        #   BackendException: Exception during IR lowering
+        #   Caused by: java.lang.OutOfMemoryError: Java heap space
+        # Bu bir KOD hatası değil (Compile ve APK o koşuda yeşildi): araca
+        # verilen bellek yetmiyor. GitHub ubuntu runner'da ~7 GB RAM var.
+        # 6 GB: ölçülen çökmeden sonra pay bırakılmış değer.
+        run: ./gradlew :app:lintGithubDebug --console=plain --continue -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
 
       - name: Lint kapısı
         # [2026-12-14] `if: always()` — ÖLÇÜLEN boşluk: koşu 49317950282'de
