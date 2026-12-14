@@ -71,6 +71,8 @@ fun TeamsScreen(
     onOpenMemory: () -> Unit = {},
     /** [2026-12-14] Minix Control Panel. */
     onOpenPanel: () -> Unit = {},
+    /** [2026-12-14] Kurum şeması — diyagram. */
+    onOpenSchema: () -> Unit = {},
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -167,6 +169,13 @@ fun TeamsScreen(
                 header = stringResource(R.string.teams_section_rosters),
                 footer = stringResource(R.string.teams_footer),
             ) {
+                // Kurum şeması — iletişim/bağ/konum haritası.
+                SettingsRow(
+                    title = "Kurum şeması",
+                    subtitle = com.openminis.app.agent.org.OrgSchema.summary() + " · güzergâhlar",
+                    showDivider = true,
+                    onClick = onOpenSchema,
+                )
                 // Kontrol paneli — bütün modüller tek yerde.
                 SettingsRow(
                     title = "Kontrol paneli",

@@ -64,6 +64,7 @@
 | `NOTES_PAGE` | `notes_page` | `NotesScreen` |
 | `OFFICE` | `office/{runId}` | `OfficeScreen` |
 | `ONBOARDING_MODELS` | `onboarding_models` | `OnboardingModelSelectionScreen` |
+| `ORG_SCHEMA` | `org_schema` | `OrgSchemaScreen` |
 | `OZEL_FEATURES` | `ozel_features` | `OzelFeaturesScreen` |
 | `PERMISSIONS` | `permissions` | `OffloadPermissionScreen` |
 | `PERMISSION_GRANTS` | `permission_grants` | `PermissionGrantsScreen` |
@@ -114,7 +115,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 107 rota tanımlı, 104 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 108 rota tanımlı, 105 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

@@ -113,6 +113,12 @@ GATES: dict[str, tuple[list[str], bool]] = {
     # olarak değil ENVANTER olarak kaynak olabilir. Kapı iki yönü de tutar:
     # kayıt dışı ekran (kod→katalog) ve hayalet bölüm (katalog→kod).
     "katalog": ([sys.executable, "scripts/ozel/katalog-denetim.py"], True),
+    # [2026-12-14] Kurum şeması kaynakla uyuşuyor mu: çift tanım, konum
+    # çakışması, bağ bütünlüğü, rol kaybı. Kapı körse (az düğüm) kırmızı yanar —
+    # "hiçbir şey görmedim" ile "her şey yolunda" aynı renk olmamalı.
+    "org-kapsam": ([sys.executable, "scripts/ozel/org-kapsam.py"], True),
+    # [2026-12-14] Repo şeması üreteci + kırık kısa yol denetimi.
+    "repo-sema": ([sys.executable, "scripts/ozel/repo-sema.py"], True),
     # [2026-12-12] Team 2.0 paketi 54 rol anahtarı getirdi; bu projede 49'u yoktu.
     # Bilinmeyen rol sessizce "genel" kemere düşer (izin genişler) ve arayüzde
     # ham anahtar görünür. Sınıf yerel derlemede görünmüyor: tip denetimi yok,

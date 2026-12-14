@@ -146,6 +146,7 @@
         "controlpanel/ControlPanelScreen.kt",
         "settings/SubAgentsScreen.kt",
         "team/MemoryLayersScreen.kt",
+        "team/OrgSchemaScreen.kt",
         "team/ReadyTeamsScreen.kt",
         "team/RunningTeamsScreen.kt",
         "team/TaskHallScreen.kt",

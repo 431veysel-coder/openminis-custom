@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minis X — Ekip Şeması</title>
+<style>
+  :root{
+    --bg:#0b0f16; --panel:#151b26; --line:#2a3444; --txt:#e6edf7;
+    --dim:#8b9bb4; --acc:#4dc3ff; --ok:#39d98a; --warn:#ffb020;
+    --red:#ff5c5c; --purple:#a97bff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:13px/1.5 -apple-system,Roboto,system-ui,sans-serif;padding:14px}
+  h1{font-size:16px;margin:0 0 2px}
+  .sub{color:var(--dim);font-size:11px;margin-bottom:12px}
+  .wrap{margin:0 auto;max-width:980px}
+  svg{width:100%;height:auto;display:block}
+  .room{cursor:pointer}
+  .room:hover .box{stroke-width:2.4}
+  .box{fill:var(--panel);stroke:var(--line);stroke-width:1.4}
+  .t-name{fill:var(--txt);font-size:10.5px;font-weight:600}
+  .t-meta{fill:var(--dim);font-size:8.5px}
+  .t-badge{font-size:9px;font-weight:700}
+  .spine{stroke:var(--acc);stroke-width:2;fill:none;opacity:.85}
+  .rail{stroke:var(--acc);stroke-width:1.4;fill:none;opacity:.45}
+  .stub{stroke:var(--acc);stroke-width:1.4;fill:none;opacity:.45}
+  .down{stroke:var(--ok);stroke-width:1.2;fill:none;opacity:.4}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;
+          font-size:10.5px;color:var(--dim)}
+  .legend i{display:inline-block;width:16px;height:0;vertical-align:middle;
+            margin-right:5px;border-top-width:2px;border-top-style:solid}
+  .note{margin-top:12px;padding:10px 12px;background:#121822;border:1px solid var(--line);
+        border-radius:8px;font-size:11px;color:var(--dim);min-height:44px}
+  .note b{color:var(--txt)}
+  .kpi{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .kpi div{background:#121822;border:1px solid var(--line);border-radius:8px;
+           padding:6px 10px;font-size:10.5px;color:var(--dim)}
+  .kpi b{display:block;font-size:15px;color:var(--acc);line-height:1.2}
+</style>
+</head>
+<body>
+<h1>Minis X — Ekip Şeması</h1>
+<div class="sub">15 ekip · 70 masa · Planlayıcı en üstte · konumlar sabit</div>
+
+<div class="kpi">
+  <div><b>15</b>ekip</div>
+  <div><b>70</b>masa</div>
+  <div><b>4</b>planlayıcı aşaması</div>
+  <div><b>5</b>eşzamanlı tavan</div>
+</div>
+
+<div class="wrap"><svg id="svg" viewBox="0 0 950 520"></svg></div>
+
+<div class="legend">
+  <span><i style="border-color:#4dc3ff"></i>atama rayı (Planlayıcı → ekip)</span>
+  <span><i style="border-color:#39d98a"></i>rapor (ekip → yönetici)</span>
+  <span><i style="border-color:#ff5c5c;border-top-style:dashed"></i>yasak: ekip ↔ ekip</span>
+</div>
+
+<div class="note" id="note">
+  Bir odaya dokun — o ekibin <b>rolleri</b> görünür.
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const W=160,H=80,GX=186,GY=126,OX=22,OY=76;
+const svg=document.getElementById("svg");
+function el(n,a){const e=document.createElementNS(NS,n);
+  for(const k in a)e.setAttribute(k,a[k]);return e;}
+
+// id, ad, masa, grup, col, row
+const TEAMS=[
+  ["planlayici","Planlayıcı",4,"plan",0,0],
+  ["yazilim","yazilim",3,"dep",1,0],
+  ["arastirma","arastirma",4,"dep",2,0],
+  ["belge","belge",3,"dep",3,0],
+  ["karar","karar",2,"dep",4,0],
+  ["kalite","kalite",2,"dep",0,1],
+  ["guvenlik","guvenlik",1,"dep",1,1],
+  ["lisans","lisans",1,"dep",2,1],
+  ["olcum","olcum",2,"dep",3,1],
+  ["altyapi","altyapi",2,"dep",4,1],
+  ["urun","urun",1,"dep",0,2],
+  ["fise-kripto","FISE · kripto",4,"fise",1,2],
+  ["fise-borsa","FISE · borsa",4,"fise",2,2],
+  ["fise-doviz","FISE · doviz",4,"fise",3,2],
+  ["android_app","android_app",10,"oz",4,2]
+];
+const ROLES={
+  "planlayici":"İş Çözümleyici (analyst) · Görev Bölücü (synthesizer) · Ekip Eşleştirici (product) · Plan Eleştirmeni (critic)",
+  "yazilim":"engineer · debugger · editor",
+  "arastirma":"researcher · fact_checker · critic · synthesizer",
+  "belge":"documenter ×3",
+  "karar":"analyst · synthesizer",
+  "kalite":"tester · reviewer",
+  "guvenlik":"security",
+  "lisans":"privacy",
+  "olcum":"analyst · security",
+  "altyapi":"engineer · security",
+  "urun":"product",
+  "fise-kripto":"analyst · researcher · data_engineer · security",
+  "fise-borsa":"analyst · researcher · analyst · researcher",
+  "fise-doviz":"analyst · researcher · data_engineer · researcher",
+  "android_app":"engineer ×3 · tester ×2 · security · privacy · accessibility · documenter"
+};
+const GRP={plan:"#a97bff",dep:"#4dc3ff",fise:"#39d98a",oz:"#ffb020"};
+const C=id=>{const t=TEAMS.find(x=>x[0]===id);const c=t[4],r=t[5];
+  return {cx:OX+c*GX+W/2, cy:OY+r*GY+H/2,
+          left:OX+c*GX, right:OX+c*GX+W,
+          top:OY+r*GY, bot:OY+r*GY+H};};
+
+const SPINE_Y=OY-34;
+const railX=c=>OX+c*GX-13;
+const BAND_Y=OY+3*GY-26;
+const pC=C("planlayici");
+
+// ── 1) RAPOR okları (en altta) ───────────────────────────────────
+const gDown=el("g",{});
+TEAMS.filter(t=>t[0]!=="planlayici").forEach(t=>{
+  const p=C(t[0]);
+  gDown.appendChild(el("path",{class:"down",d:`M ${p.cx} ${p.bot} L ${p.cx} ${BAND_Y}`}));
+});
+svg.appendChild(gDown);
+
+// ── 2) ATAMA RAYLARI (odaların altında kalır, ince) ──────────────
+const gRail=el("g",{});
+for(let c=0;c<5;c++){
+  const rx=railX(c);
+  const colRooms=TEAMS.filter(t=>t[4]===c);
+  const enAlt=Math.max.apply(null,colRooms.map(t=>C(t[0]).cy));
+  gRail.appendChild(el("path",{class:"rail",d:`M ${rx} ${SPINE_Y} L ${rx} ${enAlt}`}));
+  colRooms.forEach(t=>{const p=C(t[0]);
+    gRail.appendChild(el("path",{class:"stub",d:`M ${rx} ${p.cy} L ${p.left} ${p.cy}`}));});
+}
+svg.appendChild(gRail);
+
+// ── 3) ODALAR ────────────────────────────────────────────────────
+const gR=el("g",{});
+TEAMS.forEach(function(t){
+  const id=t[0],name=t[1],cnt=t[2],grp=t[3],c=t[4],r=t[5];
+  const x=OX+c*GX, y=OY+r*GY;
+  const g=el("g",{class:"room"});
+  const box=el("rect",{x:x,y:y,width:W,height:H,class:"box",rx:7});
+  box.style.stroke=GRP[grp];
+  box.style.strokeOpacity = id==="planlayici" ? "1" : ".5";
+  if(id==="planlayici") box.style.fill="#1d1630";
+  g.appendChild(box);
+  g.appendChild(el("rect",{x:x+1,y:y+8,width:3.5,height:H-16,rx:2,
+    fill:GRP[grp],opacity:".95"}));
+  const t1=el("text",{x:x+13,y:y+25,class:"t-name"}); t1.textContent=name;
+  const t2=el("text",{x:x+13,y:y+41,class:"t-meta"}); t2.textContent=cnt+" masa";
+  const bd=el("text",{x:x+W-10,y:y+25,class:"t-badge","text-anchor":"end"});
+  bd.setAttribute("fill",GRP[grp]); bd.textContent=cnt+"×";
+  const t3=el("text",{x:x+13,y:y+H-11,class:"t-meta"});
+  t3.textContent = id==="planlayici" ? "katman 0 · orkestratör"
+                 : grp==="fise" ? "katman 1 · alan"
+                 : grp==="oz"  ? "katman 1 · özgün"
+                 : "katman 1 · departman";
+  [t1,t2,bd,t3].forEach(function(e){g.appendChild(e);});
+  g.addEventListener("click",function(){
+    document.getElementById("note").innerHTML =
+      "<b>"+name+"</b> — "+cnt+" masa · rol: "+(ROLES[id]||"—");
+  });
+  gR.appendChild(g);
+});
+svg.appendChild(gR);
+
+// ── 4) OMURGA (en üstte, odaların üstünden geçer) ────────────────
+const gTop=el("g",{});
+gTop.appendChild(el("path",{class:"spine",
+  d:`M ${pC.cx} ${SPINE_Y} L ${railX(4)} ${SPINE_Y}`}));
+gTop.appendChild(el("path",{class:"spine",
+  d:`M ${pC.cx} ${pC.top} L ${pC.cx} ${SPINE_Y}`}));
+svg.appendChild(gTop);
+
+// ── 5) GİRİŞ ETİKETİ + ALT SERİT ─────────────────────────────────
+const gB=el("g",{});
+const gt=el("text",{x:pC.cx,y:SPINE_Y-13,"text-anchor":"middle",
+  fill:"#8b9bb4","font-size":"9"}); gt.textContent="KULLANICI İSTEĞİ";
+gB.appendChild(gt);
+gB.appendChild(el("rect",{x:OX,y:BAND_Y,width:4*GX+W,height:42,rx:7,
+  fill:"#121822",stroke:"#2a3444"}));
+const b1=el("text",{x:OX+13,y:BAND_Y+18,class:"t-name"});
+b1.textContent="GENEL YÖNETİCİ · sıra + çakışma (karar mercii değil)";
+const b2=el("text",{x:OX+13,y:BAND_Y+32,class:"t-meta"});
+b2.textContent="→ LİDER İNCELEMESİ: kabul / RED: gerekçe  (gerekçesiz red imkânsız)";
+gB.appendChild(b1); gB.appendChild(b2);
+svg.appendChild(gB);
+</script>
+</body>
+</html>

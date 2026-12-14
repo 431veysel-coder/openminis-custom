@@ -1,6 +1,17 @@
 {
- "measured_at": "2026-12-14T01:34:23Z",
+ "measured_at": "2026-12-14T03:08:28Z",
  "releases": [
+  {
+   "tag": "v1.15-ozel.217",
+   "body_len": 332,
+   "code": 217,
+   "target_commitish": "ef2294c616abc86ffe632e75f9ca58bfa7254c72",
+   "published_at": "2026-12-14T02:12:00Z",
+   "prerelease": false,
+   "assets": [
+    "MinisApp-1.15-ozel.217-build37297-arm64-v8a.apk"
+   ]
+  },
   {
    "tag": "v1.15-ozel.216",
    "body_len": 2721,

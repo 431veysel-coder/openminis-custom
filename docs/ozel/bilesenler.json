@@ -1404,9 +1404,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2234,
+   "satir": 2245,
    "sorumluluk": "",
-   "yorum": 486,
+   "yorum": 488,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {

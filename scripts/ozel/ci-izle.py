@@ -95,7 +95,10 @@ def main(argv: list[str]) -> int:
             if gorulen.get(ad) != jc:
                 gorulen[ad] = jc
                 sn = int(time.time() - bas)
-                if jc not in ("-", "success", "skipped"):
+                # [2026-12-14] `cancelled` bir HATA değil: elle/otomatik iptal.
+                # Ölçüldü: kendi koşum iptal edilince izleyici "KIRMIZI" dedi,
+                # oysa işler `success` idi. Yanlış pozitif üreten araç susturulur.
+                if jc not in ("-", "success", "skipped", "cancelled", "neutral"):
                     print("  [%3ds] ✗ %-34s %s" % (sn, ad, jc))
                     kirmizi_iskont(run_id, ad)
                     print("\nci-izle: KIRMIZI — %.1f dk. Kalan işler zaten koşmaz."

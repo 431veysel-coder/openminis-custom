@@ -247,6 +247,9 @@ object Routes {
 
     /** [2026-12-14] Minix Control Panel — merkezi yönetim katmanı. */
     const val CONTROL_PANEL = "control_panel"
+
+    /** [2026-12-14] Kurum şeması — diyagram + güzergâhlar. */
+    const val ORG_SCHEMA = "org_schema"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -791,6 +794,7 @@ fun AppNavigation(
                 onOpenRunning = { navController.safeNavigate(Routes.TEAMS_RUNNING) },
                 onOpenMemory = { navController.safeNavigate(Routes.MEMORY_LAYERS) },
                 onOpenPanel = { navController.safeNavigate(Routes.CONTROL_PANEL) },
+                onOpenSchema = { navController.safeNavigate(Routes.ORG_SCHEMA) },
             )
         }
 
@@ -801,6 +805,13 @@ fun AppNavigation(
         // [2026-12-13] Çalışan ekipler — kullanıcının "şu anda çalışanlar" isteği.
         // [2026-12-13] Bellek katmanları — kullanıcının "her profilin kendi
         // hafızası" isteği. Kimlikler oturumdan gelir; yoksa katman yok.
+        // [2026-12-14] Kurum şeması — kurumun görsel haritası.
+        composable(Routes.ORG_SCHEMA) {
+            com.openminis.app.ui.team.OrgSchemaScreen(
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
         // [2026-12-14] Kontrol paneli — modüllere bağımlı olmayan merkezi katman.
         composable(Routes.CONTROL_PANEL) {
             com.openminis.app.ui.controlpanel.ControlPanelScreen(

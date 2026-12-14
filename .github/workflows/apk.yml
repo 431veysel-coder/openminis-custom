@@ -220,7 +220,13 @@ jobs:
           # "ölçülmedi" demektir. Yavaş olanlar (tip 99 s, pano 36 s,
           # derleme-sure 27 s) BİLEREK dışarıda: preflight "saniyeler" sözü
           # verir, onlar ayrı bir iş kolu.
+          # [2026-12-14] org-kapsam: kurum şeması kaynakla uyuşuyor mu (çift
+          # tanım, konum çakışması, bağ bütünlüğü, rol kaybı). repo-sema:
+          # repo şeması üreteci + kırık kısa yol. İkisi de yeni eklendi ve
+          # `yetim-kapi` onları yakaladı — kapıyı yazıp CI'ya bağlamamak,
+          # kapıyı hiç yazmamakla aynı şey.
           sorumluluk karar katalog rol-kapsam anayasa-kapsam surum-iddia
+          org-kapsam repo-sema
           harf-cakismasi build-iddia bagimlilik-kaymasi import is-akisi
           dokunulmaz aile algoritma apk-arsiv ayristirma ayristirma-sina bag
           baglam baglam-sina baglanti bakim bolge ceviri-kapsam cokme-veri

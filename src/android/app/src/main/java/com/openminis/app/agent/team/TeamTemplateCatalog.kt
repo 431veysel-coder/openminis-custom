@@ -49,6 +49,18 @@ object TeamTemplateCatalog {
         /** Koşuda aynı anda konuşacak üye sayısı; sert tavan [TeamRoles.HARD_MAX_PARALLEL]. */
         val waveSize: Int,
         val slots: List<MemberSlot>,
+        /**
+         * [2026-12-14] **Geniş mod**: hangi Anayasa departmanının büyük kadrosu.
+         *
+         * Ölçüm (rol anahtarı örtüşmesi): `security_audit` Anayasa `guvenlik`'in
+         * üst kümesi (%100 ama tek rol), `product_design` `urun`'ün üst kümesi.
+         * Bunları ayrı ekip saymak **çift tanım** demekti. `null` = gerçekten
+         * bağımsız ekip.
+         *
+         * `research_validation` ve `business_finance` **silindi**: örtüşme %75 ve
+         * %71 — bunlar Anayasa `arastirma` ve FISE'nin kopyasıydı.
+         */
+        val wideOf: String? = null,
     )
 
     /** Kadro eşzamanlı tavana sığmıyorsa söylenir; kırpma koşuda değil, sırada. */
@@ -64,6 +76,7 @@ object TeamTemplateCatalog {
             description = "Mimari, geliştirme, test, güvenlik ve dokümantasyon.",
             defaultMode = TeamMode.HANDOFF,
             waveSize = 3,
+            wideOf = "yazilim",
             slots = listOf(
                 MemberSlot("architect", "Sistem Mimarı", "engineer", "kod"),
                 MemberSlot("android", "Android/Kotlin Geliştiricisi", "engineer", "kod"),
@@ -97,28 +110,12 @@ object TeamTemplateCatalog {
             ),
         ),
         Template(
-            id = "research_validation",
-            name = "Araştırma ve Doğrulama Ekibi",
-            description = "Bağımsız araştırma, kaynak kontrolü ve sentez.",
-            defaultMode = TeamMode.COUNCIL,
-            waveSize = 3,
-            slots = listOf(
-                MemberSlot("lead", "Ana Araştırmacı", "researcher", "arastirma"),
-                MemberSlot("independent", "Bağımsız Araştırmacı", "researcher", "arastirma"),
-                MemberSlot("source", "Kaynak Doğrulayıcı", "fact_checker", "arastirma"),
-                MemberSlot("evidence", "Kanıt Değerlendirici", "fact_checker", "veri"),
-                MemberSlot("counter", "Karşı Görüş Araştırmacısı", "researcher", "arastirma"),
-                MemberSlot("stats", "İstatistikçi", "analyst", "veri"),
-                MemberSlot("synthesis", "Sentezci", "synthesizer", "arastirma"),
-                MemberSlot("chair", "Konsey Başkanı", "synthesizer", "karar"),
-            ),
-        ),
-        Template(
             id = "product_design",
             name = "Ürün ve Tasarım Ekibi",
             description = "Ürün kapsamı, UX, UI ve kullanılabilirlik.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
+            wideOf = "urun",
             slots = listOf(
                 MemberSlot("product", "Ürün Yöneticisi", "product", "urun"),
                 MemberSlot("ux", "UX Araştırmacısı", "ux_designer", "tasarim"),
@@ -136,6 +133,7 @@ object TeamTemplateCatalog {
             description = "Tehdit modeli, izin, gizlilik ve bağımlılık denetimi.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
+            wideOf = "guvenlik",
             slots = listOf(
                 MemberSlot("lead", "Güvenlik Lideri", "security", "guvenlik"),
                 MemberSlot("threat", "Tehdit Modelleyici", "security", "guvenlik"),
@@ -164,28 +162,12 @@ object TeamTemplateCatalog {
             ),
         ),
         Template(
-            id = "business_finance",
-            name = "İş ve Finans Araştırma Ekibi",
-            description = "Pazar, finans, risk ve iş modeli analizi.",
-            defaultMode = TeamMode.COUNCIL,
-            waveSize = 3,
-            slots = listOf(
-                MemberSlot("market", "Pazar Araştırmacısı", "researcher", "arastirma"),
-                MemberSlot("finance", "Finansal Analist", "analyst", "finans"),
-                MemberSlot("risk", "Risk Analisti", "security", "finans"),
-                MemberSlot("model", "İş Modeli Analisti", "product", "urun"),
-                MemberSlot("competition", "Rekabet Araştırmacısı", "researcher", "arastirma"),
-                MemberSlot("data", "Veri Doğrulayıcı", "fact_checker", "veri"),
-                MemberSlot("counter", "Karşı Görüş Uzmanı", "adversary", "urun"),
-                MemberSlot("synthesis", "Sentezci", "synthesizer", "arastirma"),
-            ),
-        ),
-        Template(
             id = "general_council",
             name = "Genel Amaçlı Konsey",
             description = "Genel araştırma, eleştiri, risk ve ortak karar.",
             defaultMode = TeamMode.COUNCIL,
             waveSize = 3,
+            wideOf = "karar",
             slots = listOf(
                 MemberSlot("research", "Araştırmacı", "researcher", "arastirma"),
                 MemberSlot("expert", "Alan Uzmanı", "researcher", "arastirma"),

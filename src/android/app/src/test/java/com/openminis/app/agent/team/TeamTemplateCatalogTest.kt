@@ -1,6 +1,7 @@
 package com.openminis.app.agent.team
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -18,7 +19,10 @@ class TeamTemplateCatalogTest {
 
     @Test
     fun `every template has slots and all are selected by default`() {
-        assertTrue(TeamTemplateCatalog.templates.size >= 8)
+        // [2026-12-14] 8 -> 6: `research_validation` ve `business_finance`
+        // silindi. Ölçülen rol örtüşmesi %75 ve %71 — ikisi de Anayasa
+        // `arastirma` ve FISE'nin kopyasıydı. 6 şablon + 4'ü "geniş mod".
+        assertTrue(TeamTemplateCatalog.templates.size >= 6)
         TeamTemplateCatalog.templates.forEach { t ->
             assertTrue("${t.id} boş", t.slots.isNotEmpty())
             assertTrue("${t.id} varsayılan seçim yok", t.slots.all { it.selectedByDefault })
@@ -88,5 +92,35 @@ class TeamTemplateCatalogTest {
     @Test
     fun `unknown template returns null`() {
         assertNull(TeamTemplateCatalog.createTeam("yok"))
+    }
+
+    @Test
+    fun `wide-mode templates point at a real anayasa department`() {
+        // [2026-12-14] "Geniş mod": ayrı ekip değil, Anayasa departmanının büyük
+        // kadrosu. Hedef gerçek bir grup olmalı; uydurma grup adı yasak.
+        val gruplar = AnayasaOrg.posts.map { it.group }.toSet()
+        val genis = TeamTemplateCatalog.templates.filter { it.wideOf != null }
+        assertTrue("geniş mod şablon yok", genis.isNotEmpty())
+        genis.forEach { t ->
+            assertTrue("${t.id}: uydurma grup '${t.wideOf}'", gruplar.contains(t.wideOf))
+        }
+    }
+
+    @Test
+    fun `the two duplicate templates are gone`() {
+        // Ölçüldü: %75 ve %71 örtüşme. Geri gelirlerse bu test kırmızı yanar.
+        val kimlikler = TeamTemplateCatalog.templates.map { it.id }
+        assertFalse("research_validation kopya tanımdı", kimlikler.contains("research_validation"))
+        assertFalse("business_finance kopya tanımdı", kimlikler.contains("business_finance"))
+    }
+
+    @Test
+    fun `no role was lost by the cleanup`() {
+        // Silme kararının tek güvencesi: hiçbir rol anahtarı tamamen kaybolmasın.
+        // `ux_designer` ve `accessibility` yalnız `product_design`'da yaşıyor.
+        val anahtarlar = TeamTemplateCatalog.roleKeys()
+        listOf("ux_designer", "accessibility", "privacy", "documenter").forEach { r ->
+            assertTrue("$r rolü kayboldu", anahtarlar.contains(r))
+        }
     }
 }

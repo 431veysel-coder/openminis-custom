@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minis X — Kurum Şeması</title>
+<style>
+  :root{
+    --bg:#080c13; --panel:#111823; --panel2:#0d1420; --line:#25303f;
+    --txt:#e8eef8; --dim:#7f8fa6; --acc:#4dc3ff;
+    --plan:#b48cff; --dep:#4dc3ff; --fise:#33d69f; --oz:#ffb020;
+    --ok:#33d69f; --warn:#ffb020; --red:#ff5c5c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(circle at 50% 0%,#0e1622,#080c13 70%);
+       color:var(--txt);font:13px/1.5 -apple-system,Roboto,system-ui,sans-serif;
+       padding:12px 12px 28px}
+  h1{font-size:15px;margin:0 0 1px;letter-spacing:.2px}
+  .sub{color:var(--dim);font-size:10.5px;margin-bottom:10px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+        padding:5px 11px;font-size:10.5px;color:var(--dim);cursor:pointer;
+        display:flex;align-items:center;gap:5px;transition:.15s}
+  .chip b{color:var(--txt);font-size:11.5px}
+  .chip.on{border-color:var(--acc);color:var(--acc);background:#0f1a26}
+  .chip:active{transform:scale(.97)}
+  svg{width:100%;height:auto;display:block;touch-action:manipulation}
+  .room{cursor:pointer}
+  .box{fill:var(--panel);stroke-width:1.3;transition:fill .18s,stroke-width .18s}
+  .room:hover .box{stroke-width:2.2}
+  .room.sel .box{stroke-width:2.4}
+  .t-name{fill:var(--txt);font-size:10px;font-weight:600;pointer-events:none}
+  .t-meta{fill:var(--dim);font-size:8px;pointer-events:none}
+  .t-ico{font-size:11px;pointer-events:none}
+  .badge{font-size:8.5px;font-weight:700;pointer-events:none}
+  .spine{stroke:var(--acc);fill:none;stroke-linecap:round}
+  .rail{stroke:var(--acc);fill:none;stroke-linecap:round;opacity:.34}
+  .down{stroke:var(--ok);fill:none;opacity:.22;stroke-linecap:round}
+  .forbid{stroke:var(--red);stroke-dasharray:5 5;fill:none;opacity:.5;stroke-width:1.4}
+  @keyframes flow{to{stroke-dashoffset:-16}}
+  .live{stroke-dasharray:5 4;animation:flow .9s linear infinite}
+  @keyframes pulse{0%,100%{opacity:1;r:4}50%{opacity:.35;r:6}}
+  .dot{animation:pulse 1.6s ease-in-out infinite}
+  .dot.w{fill:var(--ok)}
+  .dot.b{fill:var(--red);animation-duration:.8s}
+  .dot.i{fill:#3d4a5c;animation:none;r:3.5}
+  @keyframes travel{0%{offset-distance:0%}100%{offset-distance:100%}}
+  .walker{fill:var(--acc);r:4.5;filter:drop-shadow(0 0 4px var(--acc))}
+  .panel{position:fixed;left:0;right:0;bottom:0;background:var(--panel2);
+         border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+         padding:14px 16px 22px;transform:translateY(102%);
+         transition:transform .28s cubic-bezier(.3,1.2,.5,1);max-height:66vh;
+         overflow-y:auto;z-index:20;box-shadow:0 -14px 40px #000a}
+  .panel.open{transform:translateY(0)}
+  .ph{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .ph .ic{font-size:19px}
+  .ph .ti{font-size:14px;font-weight:700;flex:1}
+  .x{background:#1a2433;border:none;color:var(--dim);width:29px;height:29px;
+     border-radius:9px;font-size:15px;cursor:pointer}
+  .rows{display:flex;flex-direction:column;gap:7px}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:11px;
+       padding:6px 0;border-bottom:1px solid #1b2532}
+  .row:last-child{border:none}
+  .row .k{color:var(--dim)}
+  .row .v{color:var(--txt);text-align:right;font-weight:500}
+  .stepper{display:flex;align-items:center;gap:11px;background:#0a121c;
+           border:1px solid var(--line);border-radius:11px;padding:6px 9px}
+  .stepper button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
+                  background:#16202e;color:var(--txt);font-size:17px;cursor:pointer;
+                  line-height:1;display:flex;align-items:center;justify-content:center}
+  .stepper button:active{background:#1f2c3d}
+  .stepper .n{min-width:30px;text-align:center;font-weight:700;font-size:15px}
+  .roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .role{background:#16202e;border:1px solid var(--line);border-radius:6px;
+        padding:3px 7px;font-size:9.5px;color:#b8c6d9}
+  .warnbox{background:#2a1f10;border:1px solid #4a3618;border-radius:9px;
+           padding:8px 10px;font-size:10.5px;color:#ffcf80;margin-top:9px}
+  .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;
+          font-size:10px;color:var(--dim)}
+  .legend i{display:inline-block;width:15px;height:0;vertical-align:middle;
+            margin-right:4px;border-top-width:2px;border-top-style:solid}
+  .hint{margin-top:11px;padding:9px 11px;background:#0d1420;border:1px solid var(--line);
+        border-radius:9px;font-size:10.5px;color:var(--dim)}
+  .hint b{color:var(--txt)}
+</style>
+</head>
+<body>
+<h1>Minis X — Kurum Şeması</h1>
+<div class="sub">20 ekip · 70 masa · 4 katman · canlı takip</div>
+
+<div class="bar" id="bar"></div>
+
+<svg id="svg" viewBox="0 0 960 620"></svg>
+
+<div class="legend">
+  <span><i style="border-color:#4dc3ff"></i>atama omurgası</span>
+  <span><i style="border-color:#33d69f"></i>rapor</span>
+  <span><i style="border-color:#ff5c5c;border-top-style:dashed"></i>yasak: ekip↔ekip</span>
+  <span><span style="color:#33d69f">●</span> çalışıyor</span>
+  <span><span style="color:#ff5c5c">●</span> takıldı</span>
+</div>
+
+<div class="hint" id="hint">
+  <b>Bir odaya dokun</b> — detay, roller ve masa sayısı açılır. Üstteki çipler
+  görünümü süzer.
+</div>
+
+<div class="panel" id="panel">
+  <div class="ph">
+    <span class="ic" id="pIco">🏢</span>
+    <span class="ti" id="pTitle">—</span>
+    <button class="x" id="pClose">✕</button>
+  </div>
+  <div class="rows" id="pRows"></div>
+  <div id="pRoles"></div>
+  <div id="pWarn"></div>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const W=158,H=76,GX=182,GY=118,OX=20,OY=74;
+const svg=document.getElementById("svg");
+const el=(n,a)=>{const e=document.createElementNS(NS,n);
+  for(const k in a)e.setAttribute(k,a[k]);return e;};
+
+/* ── VERİ: OrgSchema.kt ile aynı (ölçülmüş) ─────────────────────── */
+const NODES=[
+ {id:"planlayici",t:"Planlayıcı",g:"plan",c:0,r:0,n:4,ico:"🧭",
+  roles:["İş Çözümleyici · analyst","Görev Bölücü · synthesizer","Ekip Eşleştirici · product","Plan Eleştirmeni · critic"],
+  note:"Tek giriş noktası. İşi böler, karnedeki benzer işe göre dağıtır. Eleştirmenin yazma aracı yok."},
+ {id:"anayasa:yazilim",t:"yazilim",g:"dep",c:1,r:0,n:4,ico:"⚙️",roles:["engineer ×2","debugger","editor"]},
+ {id:"anayasa:arastirma",t:"arastirma",g:"dep",c:2,r:0,n:4,ico:"🔍",roles:["researcher ×2","fact_checker","synthesizer"]},
+ {id:"anayasa:belge",t:"belge",g:"dep",c:3,r:0,n:3,ico:"📄",roles:["documenter ×3"]},
+ {id:"anayasa:karar",t:"karar",g:"dep",c:4,r:0,n:2,ico:"⚖️",roles:["analyst","synthesizer"]},
+ {id:"anayasa:kalite",t:"kalite",g:"dep",c:0,r:1,n:2,ico:"✅",roles:["tester","reviewer"]},
+ {id:"anayasa:guvenlik",t:"guvenlik",g:"dep",c:1,r:1,n:2,ico:"🔒",roles:["security ×2"],
+  grow:"Güvenlik Denetim (geniş) · 8 yuva · privacy + documenter ekler"},
+ {id:"anayasa:lisans",t:"lisans",g:"dep",c:2,r:1,n:2,ico:"📜",roles:["privacy ×2"]},
+ {id:"anayasa:olcum",t:"olcum",g:"dep",c:3,r:1,n:2,ico:"📊",roles:["analyst","security"]},
+ {id:"anayasa:altyapi",t:"altyapi",g:"dep",c:4,r:1,n:2,ico:"🧱",roles:["engineer","security"]},
+ {id:"anayasa:urun",t:"urun",g:"dep",c:0,r:2,n:1,ico:"🎨",roles:["product"],
+  grow:"Ürün+Tasarım (geniş) · 8 yuva · ux_designer + accessibility ekler (başka yerde YOK)"},
+ {id:"fise:kripto",t:"FISE · kripto",g:"fise",c:1,r:2,n:4,ico:"₿",roles:["analyst","researcher","data_engineer","security"]},
+ {id:"fise:borsa",t:"FISE · borsa",g:"fise",c:2,r:2,n:4,ico:"📈",roles:["analyst ×2","researcher ×2"]},
+ {id:"fise:doviz",t:"FISE · doviz",g:"fise",c:3,r:2,n:4,ico:"💱",roles:["analyst","researcher ×2","data_engineer"]},
+ {id:"sablon:android_app",t:"android_app",g:"oz",c:4,r:2,n:10,ico:"📱",
+  roles:["engineer ×3","tester ×2","security","privacy","accessibility","documenter"],
+  note:"Anayasa'da karşılığı YOK — bu depoya özgü. Eşzamanlı tavan 5, koşu sırayla."},
+ {id:"fise:lider",t:"FISE · lider",g:"fise",c:0,r:3,n:1,ico:"👑",roles:["synthesizer"]},
+ {id:"fise:sinyal",t:"FISE · sinyal",g:"fise",c:1,r:3,n:4,ico:"📡",roles:["analyst","fact_checker","researcher","synthesizer"]},
+ {id:"fise:haber",t:"FISE · haber",g:"fise",c:2,r:3,n:4,ico:"📰",roles:["fact_checker ×2","researcher","synthesizer"]},
+ {id:"fise:grafik",t:"FISE · grafik",g:"fise",c:3,r:3,n:4,ico:"📉",roles:["analyst ×3","tester"]},
+ {id:"sablon:data_analysis",t:"data_analysis",g:"oz",c:4,r:3,n:7,ico:"🧮",
+  roles:["analyst ×2","critic","data_engineer ×2","synthesizer"],
+  note:"Anayasa'da karşılığı yok. Ölçüm işleri için."},
+ {id:"genis:product_design",t:"Ürün+Tasarım",g:"genis",c:0,r:4,n:8,ico:"🧩",
+  roles:["ux_designer ×2","accessibility","product","engineer","critic","tester","synthesizer"],
+  note:"GENİŞ MOD — ayrı ekip değil, `urun` departmanının büyük kadrosu. Ekip sayılmaz."},
+ {id:"genis:security_audit",t:"Güvenlik Denetim",g:"genis",c:1,r:4,n:8,ico:"🛡️",
+  roles:["privacy ×2","security ×3","documenter ×2","analyst"],
+  note:"GENİŞ MOD — `guvenlik` departmanının büyük kadrosu. Ekip sayılmaz."}
+];
+const GROUPS=[
+  {k:"plan",label:"Planlayıcı",color:"#b48cff"},
+  {k:"dep",label:"Anayasa",color:"#4dc3ff"},
+  {k:"fise",label:"FISE",color:"#33d69f"},
+  {k:"oz",label:"Özgün",color:"#ffb020"},
+  {k:"genis",label:"Geniş mod",color:"#6b7a90"}
+];
+const GC={}; GROUPS.forEach(g=>GC[g.k]=g.color);
+
+/* rastgele değil: sabit tohumlu canlı durum (demo) */
+const STATUS={};
+NODES.forEach((n,i)=>{
+  if(n.id==="planlayici") STATUS[n.id]="w";
+  else if(n.id==="fise:borsa") STATUS[n.id]="b";
+  else STATUS[n.id]=["i","w","i","i"][i%4];
+});
+
+const SPINE_Y=OY-32, BAND_Y=OY+5*GY-30;
+const railX=c=>OX+c*GX-12;
+const cx=n=>OX+n.c*GX+W/2, cy=n=>OY+n.r*GY+H/2;
+
+let filtre="all", secili=null;
+
+/* ── çizim ─────────────────────────────────────────────────────── */
+function draw(){
+  svg.innerHTML="";
+  // 1) rapor okları (en altta)
+  const gD=el("g",{});
+  NODES.filter(n=>n.g!=="plan").forEach(n=>{
+    gD.appendChild(el("path",{class:"down",d:`M ${cx(n)} ${OY+n.r*GY+H} L ${cx(n)} ${BAND_Y}`}));
+  });
+  svg.appendChild(gD);
+
+  // 2) yasak bağ (kesikli kırmızı)
+  const gF=el("g",{});
+  gF.appendChild(el("path",{class:"forbid",
+    d:`M ${cx(NODES[1])} ${OY+H+4} Q 480 ${OY+H+40} ${cx(NODES[6])} ${OY+H+4}`}));
+  svg.appendChild(gF);
+
+  // 3) atama rayları
+  const gR=el("g",{});
+  for(let c=0;c<5;c++){
+    const col=NODES.filter(n=>n.c===c&&n.g!=="genis");
+    if(!col.length) continue;
+    const alt=Math.max(...col.map(n=>cy(n)));
+    gR.appendChild(el("path",{class:"rail",d:`M ${railX(c)} ${SPINE_Y} L ${railX(c)} ${alt}`,
+      "stroke-width":"1.4"}));
+    col.forEach(n=>{
+      gR.appendChild(el("path",{class:"rail","stroke-width":"1.3",
+        d:`M ${railX(c)} ${cy(n)} L ${OX+n.c*GX} ${cy(n)}`}));
+    });
+  }
+  svg.appendChild(gR);
+
+  // 4) odalar
+  const gN=el("g",{});
+  NODES.forEach((n,idx)=>{
+    const gorunur = filtre==="all" || n.g===filtre;
+    const x=OX+n.c*GX, y=OY+n.r*GY;
+    const g=el("g",{class:"room"+(secili===n.id?" sel":""),
+      opacity: gorunur?"1":".16","pointer-events":gorunur?"auto":"none"});
+    const box=el("rect",{x,y,width:W,height:H,rx:8,class:"box"});
+    box.style.stroke=GC[n.g];
+    box.style.strokeOpacity = n.g==="genis"?".35":(n.id==="planlayici"?"1":".52");
+    if(n.id==="planlayici") box.style.fill="#1a1430";
+    if(n.g==="genis") box.style.fill="#0e1520";
+    g.appendChild(box);
+    // sol şerit
+    g.appendChild(el("rect",{x:x+1,y:y+9,width:3,height:H-18,rx:1.5,
+      fill:GC[n.g],opacity:n.g==="genis"?".4":".95"}));
+    // ikon
+    const ic=el("text",{x:x+12,y:y+27,class:"t-ico"}); ic.textContent=n.ico;
+    // ad
+    const t1=el("text",{x:x+30,y:y+26,class:"t-name"}); t1.textContent=n.t;
+    // masa + durum
+    const st=STATUS[n.id];
+    const sn=st==="w"?"çalışıyor":st==="b"?"takıldı":"bekliyor";
+    const t2=el("text",{x:x+12,y:y+44,class:"t-meta"});
+    t2.textContent=`${n.n} masa · ${sn}`;
+    // durum noktası
+    const dot=el("circle",{cx:x+W-13,cy:y+15,r:4,
+      class:"dot "+(st==="w"?"w":st==="b"?"b":"i")});
+    // masa rozeti
+    const bd=el("text",{x:x+W-11,y:y+40,class:"badge","text-anchor":"end"});
+    bd.setAttribute("fill",GC[n.g]); bd.textContent=n.n+"×";
+    // katman
+    const t3=el("text",{x:x+12,y:y+H-10,class:"t-meta"});
+    t3.textContent = n.id==="planlayici" ? "katman 0 · orkestratör"
+      : n.g==="genis" ? "katman 2 · geniş kadro"
+      : n.g==="fise" ? "katman 1 · alan"
+      : n.g==="oz" ? "katman 1 · özgün"
+      : "katman 1 · departman";
+    [ic,t1,t2,dot,bd,t3].forEach(e=>g.appendChild(e));
+    g.addEventListener("click",()=>openPanel(n));
+    gN.appendChild(g);
+  });
+  svg.appendChild(gN);
+
+  // 5) omurga (üstte, animasyonlu akış)
+  const gS=el("g",{});
+  gS.appendChild(el("path",{class:"spine live","stroke-width":"2.2",
+    d:`M ${cx(NODES[0])} ${SPINE_Y} L ${railX(4)} ${SPINE_Y}`}));
+  gS.appendChild(el("path",{class:"spine","stroke-width":"2.2",
+    d:`M ${cx(NODES[0])} ${OY+NODES[0].r*GY} L ${cx(NODES[0])} ${SPINE_Y}`}));
+  svg.appendChild(gS);
+
+  // 6) yürüyen üye (planlayıcıdan FISE · borsa'ya) — örnek canlı hareket
+  const hedef=NODES.find(n=>n.id==="fise:borsa");
+  const yol=`M ${cx(NODES[0])} ${SPINE_Y} L ${railX(2)} ${SPINE_Y} L ${railX(2)} ${cy(hedef)} L ${OX+hedef.c*GX} ${cy(hedef)}`;
+  const wp=el("path",{id:"wp",d:yol,fill:"none",stroke:"none"});
+  svg.appendChild(wp);
+  const walker=el("circle",{class:"walker",r:4.5});
+  const am=el("animateMotion",{dur:"3.4s",repeatCount:"indefinite",rotate:"auto"});
+  const mp=el("mpath",{}); mp.setAttributeNS("http://www.w3.org/1999/xlink","href","#wp");
+  am.appendChild(mp); walker.appendChild(am); svg.appendChild(walker);
+
+  // 7) giriş + alt şerit
+  const gB=el("g",{});
+  const gi=el("text",{x:cx(NODES[0]),y:SPINE_Y-13,"text-anchor":"middle",
+    fill:"#7f8fa6","font-size":"8.5"}); gi.textContent="KULLANICI";
+  gB.appendChild(gi);
+  gB.appendChild(el("rect",{x:OX,y:BAND_Y,width:4*GX+W,height:40,rx:8,
+    fill:"#0b1219",stroke:"#25303f"}));
+  const b1=el("text",{x:OX+12,y:BAND_Y+17,class:"t-name"});
+  b1.textContent="GENEL YÖNETİCİ · sıra + çakışma (karar mercii değil)";
+  const b2=el("text",{x:OX+12,y:BAND_Y+31,class:"t-meta"});
+  b2.textContent="→ LİDER İNCELEMESİ · kabul / RED: gerekçe · gerekçesiz red imkânsız";
+  gB.appendChild(b1); gB.appendChild(b2);
+  svg.appendChild(gB);
+}
+
+/* ── çipler ────────────────────────────────────────────────────── */
+function drawBar(){
+  const bar=document.getElementById("bar");
+  bar.innerHTML="";
+  // [2026-12-14] Geniş mod AYRI EKİP DEĞİL — departmanın büyük kadrosu.
+  // Sayılırsa aynı üyeler iki kez toplanır (86 ≠ 70). Ölçülmüş: 20 ekip, 70 masa.
+  const gercek=NODES.filter(n=>n.g!=="genis");
+  const toplam=gercek.reduce((a,n)=>a+n.n,0);
+  const ekip=gercek.length;
+  bar.appendChild(chip(`<b>${ekip}</b>ekip`,filtre==="all",()=>{filtre="all";drawBar();draw();}));
+  bar.appendChild(chip(`<b>${toplam}</b>masa`,false,null));
+  GROUPS.forEach(g=>{
+    const say=NODES.filter(n=>n.g===g.k).length;
+    bar.appendChild(chip(`<span style="color:${g.color}">●</span><b>${say}</b>${g.label}`,
+      filtre===g.k,()=>{filtre=filtre===g.k?"all":g.k;drawBar();draw();}));
+  });
+}
+function chip(html,on,fn){
+  const d=document.createElement("div");
+  d.className="chip"+(on?" on":""); d.innerHTML=html;
+  if(fn) d.onclick=fn;
+  return d;
+}
+
+/* ── açılır pencere ────────────────────────────────────────────── */
+function openPanel(n){
+  secili=n.id; draw();
+  document.getElementById("pIco").textContent=n.ico;
+  document.getElementById("pTitle").textContent=n.t;
+  const rows=document.getElementById("pRows");
+  const st=STATUS[n.id];
+  const sn=st==="w"?"● çalışıyor":st==="b"?"● takıldı":"○ bekliyor";
+  rows.innerHTML=`
+    <div class="row"><span class="k">kimlik</span><span class="v">${n.id}</span></div>
+    <div class="row"><span class="k">katman</span><span class="v">${
+      n.id==="planlayici"?"0 · orkestratör":n.g==="genis"?"2 · geniş kadro":"1 · ekip"}</span></div>
+    <div class="row"><span class="k">konum</span><span class="v">kolon ${n.c} · satır ${n.r} (sabit)</span></div>
+    <div class="row"><span class="k">durum</span><span class="v" style="color:${
+      st==="w"?"#33d69f":st==="b"?"#ff5c5c":"#7f8fa6"}">${sn}</span></div>
+    <div class="row"><span class="k">masa</span><span class="v">${n.n}</span></div>`;
+  // üye sayısı +/- (etkileşim) — yalnız kurulabilir ekipte
+  if(n.g!=="genis"){
+    const wrap=document.createElement("div");
+    wrap.className="row"; wrap.style.alignItems="center";
+    wrap.innerHTML='<span class="k">üye sayısı</span>';
+    const st2=document.createElement("div"); st2.className="stepper";
+    const minus=document.createElement("button"); minus.textContent="−";
+    const num=document.createElement("span"); num.className="n"; num.textContent=n.n;
+    const plus=document.createElement("button"); plus.textContent="+";
+    const tabs=document.createElement("span");
+    tabs.className="t-meta"; tabs.style.marginLeft="4px";
+    tabs.textContent="tavan 5";
+    minus.onclick=()=>{
+      if(n.n<=1) return;
+      n.n--; num.textContent=n.n; draw(); refreshTable();
+    };
+    plus.onclick=()=>{
+      if(n.n>=20) return;
+      n.n++; num.textContent=n.n; draw(); refreshTable();
+      if(n.n>5){
+        document.getElementById("pWarn").innerHTML=
+          '<div class="warnbox">⚠️ '+n.n+' üye seçili ama eşzamanlı tavan <b>5</b>. '+
+          'Kadro korunur, koşu <b>sırayla</b> yürür — kırpılmaz, gizlenmez.</div>';
+      } else {
+        document.getElementById("pWarn").innerHTML="";
+      }
+    };
+    st2.appendChild(minus);st2.appendChild(num);st2.appendChild(plus);st2.appendChild(tabs);
+    wrap.appendChild(st2); rows.appendChild(wrap);
+  }
+  // roller
+  const pr=document.getElementById("pRoles");
+  pr.innerHTML='<div class="t-meta" style="margin-top:10px;font-size:10px">roller</div>';
+  const rl=document.createElement("div"); rl.className="roles";
+  (n.roles||[]).forEach(r=>{const s=document.createElement("span");
+    s.className="role"; s.textContent=r; rl.appendChild(s);});
+  pr.appendChild(rl);
+  // not / uyarı
+  const pw=document.getElementById("pWarn"); pw.innerHTML="";
+  if(n.note) pw.innerHTML='<div class="warnbox" style="background:#0f1a26;border-color:#24384d;color:#9fc0dc">'+n.note+'</div>';
+  if(n.grow) pw.innerHTML+=`<div class="warnbox" style="background:#141d2b;border-color:#2b3d55;color:#a9c4de">📈 ${n.grow}</div>`;
+  document.getElementById("panel").classList.add("open");
+  document.getElementById("hint").innerHTML=
+    `<b>${n.t}</b> seçili — panel aşağıda. Başka odaya dokun, panel güncellenir.`;
+}
+function refreshTable(){
+  const t=NODES.filter(n=>n.g!=="genis").reduce((a,n)=>a+n.n,0);
+  document.querySelectorAll("#bar .chip")[1].innerHTML=`<b>${t}</b>masa`;
+}
+document.getElementById("pClose").onclick=()=>{
+  document.getElementById("panel").classList.remove("open");
+  secili=null; draw();
+};
+
+/* ── canlı tur: durum değişimi (gerçek uygulamada iş kaydından) ── */
+let tick=0;
+setInterval(()=>{
+  tick++;
+  const adaylar=NODES.filter(n=>n.g!=="plan"&&n.g!=="genis");
+  const n=adaylar[tick%adaylar.length];
+  STATUS[n.id]=STATUS[n.id]==="w"?"i":"w";
+  draw();
+},3600);
+
+drawBar(); draw();
+</script>
+</body>
+</html>
