@@ -221,7 +221,7 @@ object OrgSchema {
      * tek kaynak kuralı). Ekranlar bu fonksiyonu çağırır.
      */
     fun summary(): String =
-        "$teamCount() ekip · $totalSeats() masa · ${edges().size} bağ"
+        "${teamCount()} ekip · ${totalSeats()} masa · ${edges().size} bağ"
 
     /** Izgara kolon sayısı — çizim katmanı bunu okur. */
     fun columns(): Int = COLS

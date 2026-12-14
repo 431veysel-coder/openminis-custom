@@ -260,7 +260,8 @@ fun OrgSchemaScreen(onBack: () -> Unit) {
     }
 }
 
-/** Kısa yardımcı: satır üçlüsünü tek yerde kurar. */
+/** Kısa yardımcı: satır üçlüsünü tek yerde kurar. SettingsRow @Composable. */
+@Composable
 private fun DegerSatiri(baslik: String, deger: String, showDivider: Boolean) {
     SettingsRow(
         title = baslik,
