@@ -124,9 +124,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamLoop.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 452,
+   "satir": 468,
    "sorumluluk": "A run event, in the order it happened. This is what the panel renders. */ sealed class TeamEvent {",
-   "yorum": 85,
+   "yorum": 95,
    "yorum_taban": 85
   },
   "src/android/app/src/main/java/com/openminis/app/agent/team/TeamRunStore.kt": {

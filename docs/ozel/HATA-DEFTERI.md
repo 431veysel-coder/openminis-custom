@@ -971,3 +971,33 @@ kendi kapsamını açar). `PrefsFields.kt` temizlendi.
 - **Kapı:** `scripts/ozel/build-iddia.py` (`scripts/ozel/kapi.py` build-iddia).
 - **Kural:** donmuş sayı yazan belge, o sayıyı **okuyan** bir adım getirir. Gecikme ölçümü yetmez;
   gecikme "eskimiş olabilir" der, iddia kapısı "çelişiyor" der.
+
+## H-043 · Ekip `NO_PLAN` ile hiç başlamıyordu: model rol yazıyordu, parser ada bakıyordu
+
+- **Sürüm / tarih:** 1.15-ozel.216 (2026-12-14)
+- **Belirti:** Kullanıcı "ekiplere görev ver" dedi; ekip hiç başlamadan
+  *"The orchestrator produced no plan for this task."* ile kapandı.
+- **Kök neden:** Orkestratör JSON'u **doğru** üretiyordu (üç modelle doğrulandı:
+  `deepseek` ×2, `nemotron-ultra` — üçü de geçerli JSON döndü). Ama `assignee`
+  alanına **rol anahtarı** (`engineer`, `researcher`) ya da sıra harfi (`A`, `B`)
+  yazıyordu. `TaskLedgerParser` yalnız **üye adına** tam eşleşme arıyordu;
+  hiçbir satır eşleşmeyince `plan` boş kaldı ve `TeamLoop` boş planı
+  `NO_PLAN` saydı.
+- **Kanıt:** `TeamLoop.kt:433` eski hâli `participants.firstOrNull { it == assignee }`.
+  Model çıktısı: `{"plan":[{"step":"...","assignee":"engineer"}]}`.
+- **Neden hiçbir kapı görmedi:** hata **çalışma zamanında** ve **model çıktısına
+  bağlı**; derleme kapıları ve tip denetimi model çıktısını görmez. Testler de
+  elle yazılmış `assignee` değerleri kullanıyordu (hep tam ad).
+- **Düzeltme:** `PlanAssignee` (yeni, saf): dört kademeli eşleştirme —
+  tam ad → ad içinde (≥3 krkt) → **rol** → tek üye. Rol eşleşmesi kilit:
+  modelin "engineer" yazması doğru bir cevaptır, onu reddetmek kusurlu tasarımdı.
+- **Yan bulgu:** "ad içinde geçme" kademesi **tek harfle** çalışınca yanlış
+  atama yapıyordu: `"A"`, "Yazılım Mimarı" içinde `a` geçtiği için eşleşiyordu.
+  En az 3 karakter koşulu eklendi. Yanlış atama, eşleşmemekten kötüdür.
+- **Kapı:** `src/android/app/src/test/java/com/openminis/app/agent/team/PlanAssigneeTest.kt`
+  (10 test) + `src/android/app/src/main/java/com/openminis/app/agent/team/PlanAssignee.kt`.
+  Kalıcı kural: **modelin ürettiği
+  serbest metin, koda bağlanmadan önce normalize edilmeli** — "ad yazar"
+  varsayımı bir varsayımdır, ölçülmedikçe kural değildir.
+- **Kural:** eşleşmeyen satır **sıradaki üyeye atanmaz**; rastgele atama
+  uydurmadır (kullanıcının açık yasağı).

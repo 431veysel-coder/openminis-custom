@@ -358,11 +358,15 @@ class TeamLoop(
         }
     }
 
+    /** [2026-12-14] Plan eşleştirmesi için üye adı + rol anahtarı. */
+    private fun uyeAdaylari(members: List<TeamMember>): List<PlanAssignee.Candidate> =
+        members.map { PlanAssignee.Candidate(name = it.name, role = it.role) }
+
     private suspend fun planTask(teamName: String, members: List<TeamMember>, task: String): TaskLedger? {
         val prompt = TeamPrompts.taskLedger(teamName, members, task)
         repeat(2) {
             val raw = runCatching { orchestrator.ask(prompt, json = true) }.getOrNull()
-            val parsed = TaskLedgerParser.parse(raw, members.map { it.name })
+            val parsed = TaskLedgerParser.parse(raw, members.map { it.name }, uyeAdaylari(members))
             if (parsed != null) return parsed
         }
         return null
@@ -388,7 +392,7 @@ class TeamLoop(
         }
         repeat(2) {
             val raw = runCatching { orchestrator.ask(prompt, json = true) }.getOrNull()
-            val parsed = TaskLedgerParser.parse(raw, members.map { it.name })
+            val parsed = TaskLedgerParser.parse(raw, members.map { it.name }, uyeAdaylari(members))
             if (parsed != null) return parsed
         }
         return null
@@ -421,7 +425,16 @@ class TeamLoop(
  */
 object TaskLedgerParser {
 
-    fun parse(raw: String?, participants: List<String>): TaskLedger? {
+    /**
+     * @param participants üye ADLARI (geriye uyum)
+     * @param members tam üye listesi — [PlanAssignee] rol eşleştirmesi için.
+     *   Verilmezse yalnız ada göre eşleşir (eski davranış).
+     */
+    fun parse(
+        raw: String?,
+        participants: List<String>,
+        members: List<PlanAssignee.Candidate> = participants.map { PlanAssignee.Candidate(it) },
+    ): TaskLedger? {
         val jsonText = ProgressLedgerParser.extractJsonObject(raw) ?: return null
         val obj = runCatching { JSONObject(jsonText) }.getOrNull() ?: return null
         val plan = obj.optJSONArray("plan")?.let { arr ->
@@ -430,8 +443,11 @@ object TaskLedgerParser {
                 val text = step.optString("step").trim()
                 if (text.isEmpty()) return@mapNotNull null
                 val assignee = step.optString("assignee").trim()
-                val member = participants.firstOrNull { it.equals(assignee, ignoreCase = true) }
-                    ?: participants.firstOrNull { assignee.isNotEmpty() && assignee.contains(it, true) }
+                // [2026-12-14] Dört kademeli eşleştirme: ad → ad-içinde → rol →
+                // tek-üye. Ölçülen arıza: model "engineer"/"A" yazınca eski
+                // tek-kademeli eşleştirme hiçbir satırı bağlamıyordu ve plan
+                // boş kalıp ekip NO_PLAN ile hiç başlamıyordu.
+                val member = PlanAssignee.resolve(assignee, members)?.name
                     ?: return@mapNotNull null
                 TaskLedger.PlanStep(step = text, assignee = member)
             }
