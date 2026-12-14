@@ -28,6 +28,7 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.219` → **2 commit** dalda.
+Son etiket `v1.15-ozel.219` → **3 commit** dalda.
+- baddb76c fix(ui): rememberIo coklu anahtar + nullable ResourceSnapshot
 - 9476dbb2 fix(ui): valueOrNull/statusLine uzanti importlari eksikti
 - fb77b172 fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220)
