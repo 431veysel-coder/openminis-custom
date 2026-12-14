@@ -4,11 +4,11 @@
 
 Son etiket: `v1.15-ozel.217` · çalışma ağacı: `1.15-ozel.219`
 
-**4 commit** yayınlanmadı.
+**5 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `fix` | 2 |
+| `fix` | 3 |
 | `feat` | 2 |
 
 ## Dosya alanına göre
@@ -17,10 +17,11 @@ Son etiket: `v1.15-ozel.217` · çalışma ağacı: `1.15-ozel.219`
 |---|---|
 | — | .../com/openminis/app/agent/org/OrgSchemaTest.kt   / 148 ++++++ |
 | — | .../app/agent/team/TeamTemplateCatalogTest.kt      /  36 +- |
-| — | 50 files changed, 4010 insertions(+), 144 deletions(-) |
+| — | 50 files changed, 4035 insertions(+), 146 deletions(-) |
 
 ## Başlıklar
 
+- fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi
 - fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi
 - feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219)
 - fix(kurum): iki derleme hatasi — string template ve @Composable eksik

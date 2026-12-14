@@ -28,7 +28,8 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.217` → **4 commit** dalda.
+Son etiket `v1.15-ozel.217` → **5 commit** dalda.
+- afef67ca fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi
 - 0dcea2de fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi
 - 5acdc8f1 feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219)
 - 2a590217 fix(kurum): iki derleme hatasi — string template ve @Composable eksik
