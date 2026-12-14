@@ -45,5 +45,6 @@ Tek doğruluk kaynağı: `docs/ozel/HATA-DEFTERI.md`. Kural: **her kaydın bir k
 | `H-040` | "Tek doğruluk kaynağı" ilan edilen belge, koda karşı hiç ölçülmemişti | `scripts/ozel/katalog-denetim.py` (`scripts/ozel/kapi.py` katalog), `--kendini-sina` 5/5. |
 | `H-041` | Aynı yolun iki harf biçimi: bir belge "PR kabul etmiyoruz" diyordu | `scripts/ozel/harf-cakismasi.py`; harf duyarlı ortamda senaryo kurulamazsa "atlandı" der, |
 | `H-042` | Elle yazılan belgenin sayıları doğruydu ama **doğrulanmıyordu** | `scripts/ozel/build-iddia.py` (`scripts/ozel/kapi.py` build-iddia). |
+| `H-043` | Ekip `NO_PLAN` ile hiç başlamıyordu: model rol yazıyordu, parser ada bakıyordu | `src/android/app/src/test/java/com/openminis/app/agent/team/PlanAssigneeTest.kt` |
 
-> **39 kayıt · 3 kapsız.** Kapsız sayısı düşmedikçe yeni kayıt eklemek defteri büyütür, güvenliği değil.
+> **40 kayıt · 3 kapsız.** Kapsız sayısı düşmedikçe yeni kayıt eklemek defteri büyütür, güvenliği değil.

@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 403 commit.
+Son **60 gün**, 404 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 186 | %46 |
-| `fix` — Düzeltme | 154 | %38 |
+| `fix` — Düzeltme | 155 | %38 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 403 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
 | `bc3ec65a` | 2026-12-14 | feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216) |
 | `8822343e` | 2026-12-14 | fix(nav): MEMORY_LAYERS rotasinda 'viewModel' yok — CI yakaladi |
 | `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
@@ -52,4 +53,3 @@ Son **60 gün**, 403 commit.
 | `76c6d370` | 2026-12-13 | feat: 52 yetim kapi CI'ya baglandi + uye=alt ajan koprusu + v1.15-ozel.207 |
 | `44b83928` | 2026-12-13 | feat(ekip): uye karnesi — +1/-1 puan ve basariya gore gorev atama |
 | `750c53cb` | 2026-12-13 | fix(test): AgentJobStaleTest yeni yapiya uyarlandi (isStale -> JobReaper, label zorunlu) |
-| `961bc665` | 2026-12-13 | feat(mimari): dosya buyumesi yerine SORUMLULUK olculuyor + hazir ekip ekrani |

@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.215` → **1 commit** dalda.
-- bc3ec65a feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216)
+Son etiket `v1.15-ozel.216` → **1 commit** dalda.
+- 389f25a4 fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043)

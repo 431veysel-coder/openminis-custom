@@ -2,22 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.215` · çalışma ağacı: `1.15-ozel.216`
+Son etiket: `v1.15-ozel.216` · çalışma ağacı: `1.15-ozel.217`
 
 **1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 1 |
+| `fix` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../com/openminis/app/agent/team/TeamReworkTest.kt / 101 +++++++++++ |
-| — | .../app/ui/controlpanel/PanelModulesTest.kt        / 104 +++++++++++ |
-| — | 30 files changed, 1060 insertions(+), 88 deletions(-) |
+| — | .../java/com/openminis/app/agent/team/TeamLoop.kt  /  26 +++++- |
+| — | .../openminis/app/agent/team/PlanAssigneeTest.kt   / 102 +++++++++++++++++++++ |
+| — | 23 files changed, 318 insertions(+), 88 deletions(-) |
 
 ## Başlıklar
 
-- feat: kontrol paneli + lider incelemesi + baglam gostergesi (v216)
+- fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043)
