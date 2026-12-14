@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 417 commit.
+Son **60 gün**, 418 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 191 | %46 |
-| `fix` — Düzeltme | 162 | %39 |
+| `fix` — Düzeltme | 163 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -24,7 +24,7 @@ Son **60 gün**, 417 commit.
 | 2026-12-05 | 31 |
 | 2026-12-02 | 26 |
 | 2026-12-07 | 23 |
-| 2026-12-14 | 21 |
+| 2026-12-14 | 22 |
 | 2026-12-08 | 21 |
 | 2026-11-19 | 17 |
 | 2026-11-30 | 16 |
@@ -33,6 +33,7 @@ Son **60 gün**, 417 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `4a571c35` | 2026-12-14 | fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi |
 | `b7f481d4` | 2026-12-14 | feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224) |
 | `51c1605c` | 2026-12-14 | chore: 223 - lint kapisi dogrulamasi icin surum artisi |
 | `b3ad63f7` | 2026-12-14 | fix(org): planlayici uyeleri members listesinin DISINA eklenmisti |
@@ -52,4 +53,3 @@ Son **60 gün**, 417 commit.
 | `ee63d529` | 2026-12-14 | feat: kalan 7 gorevin dosyalari (B3/B8/B9/B10/B12/B13/B14) + v215 |
 | `5b51f289` | 2026-12-14 | fix(test): TeamPresetsTest olcume gore guncellendi (eski varsayim kaldirildi) |
 | `8fa26e3c` | 2026-12-14 | fix(test): Team.waveSize NULLABLE — nullable karsilastirma derleyici hatasi |
-| `5204e87f` | 2026-12-14 | feat(ekip): planlayici + genel yonetici + bekci (v214) |

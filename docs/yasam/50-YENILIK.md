@@ -4,10 +4,11 @@
 
 Son etiket: `v1.15-ozel.223` · çalışma ağacı: `1.15-ozel.224`
 
-**1 commit** yayınlanmadı.
+**2 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
+| `fix` | 1 |
 | `feat` | 1 |
 
 ## Dosya alanına göre
@@ -15,9 +16,10 @@ Son etiket: `v1.15-ozel.223` · çalışma ağacı: `1.15-ozel.224`
 | Alan | Dosya değişikliği |
 |---|---|
 | — | .../com/openminis/app/service/ConcurrencyPrefs.kt  / 94 ++++++++++++++++++++++ |
-| — | .../openminis/app/ui/team/RunningTeamsScreen.kt    / 57 +++++++++++++ |
-| — | 20 files changed, 200 insertions(+), 46 deletions(-) |
+| — | .../openminis/app/ui/team/RunningTeamsScreen.kt    / 58 +++++++++++++ |
+| — | 23 files changed, 223 insertions(+), 54 deletions(-) |
 
 ## Başlıklar
 
+- fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi
 - feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224)
