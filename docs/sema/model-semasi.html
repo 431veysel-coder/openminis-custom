@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Kullanım Şeması</title><style>
+:root{--bg:#080c13;--panel:#111823;--line:#25303f;--txt:#e8eef8;--dim:#7f8fa6;--acc:#4dc3ff;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0e1622,#080c13 70%);
+color:var(--txt);font:13px/1.5 system-ui,sans-serif;padding:12px}
+h1{font-size:15px;margin:0 0 3px}.sub{color:var(--dim);font-size:10.5px;margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:10px}
+.card h2{font-size:12px;margin:0 0 7px;color:var(--acc);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:10.5px}
+th{text-align:left;color:var(--dim);font-weight:500;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:4px 6px;border-bottom:1px solid #1b2532}
+.lead{color:var(--warn)}
+.flow{display:flex;flex-direction:column;gap:6px;font-size:11px}
+.step{background:#0d1420;border-left:3px solid var(--acc);border-radius:6px;padding:6px 9px}
+.step b{color:var(--acc)}
+.warn{background:#2a1f10;border:1px solid #4a3618;border-radius:8px;padding:8px 10px;
+font-size:10.5px;color:#ffcf80;margin-top:8px}
+</style></head><body>
+<h1>Model Kullanım Şeması</h1>
+<div class="sub">17 ekip · 101 üye · hesap ayrımı ve öncelik sırası</div>
+
+<div class="card"><h2>Dağıtım akışı</h2><div class="flow">
+<div class="step"><b>1. Koltuk</b> = hesap + model. Aynı model iki hesapta <b>iki koltuk</b>:
+kota ayrı, limit ayrı.</div>
+<div class="step"><b>2. Sıra</b>: öncelik → bağlam (1M / 200K / 100K) → ücretsiz → az kullanılmış.</div>
+<div class="step"><b>3. Meşgul atla</b>: bir model sohbette/ekipte çalışıyorsa sıradaki alınır.
+Hepsi meşgulse en az kullanılmış seçilir.</div>
+<div class="step"><b>4. Paylaştır</b>: her üye farklı model; havuz bitince baştan (3 model, 8 üye → 3+3+2).</div>
+<div class="step"><b>5. Uydurma yok</b>: model yoksa atama yapılmaz, üye oturumun modelini devralır.</div>
+</div></div>
+
+<div class="card"><h2>Ölçülen envanter sayıları</h2>
+<table><thead><tr><th>Soru</th><th>Kaynak</th></tr></thead><tbody>
+<tr><td>Kaç <b>benzersiz model</b> var</td><td><code>ModelDispatch.inventory().modelCount</code></td></tr>
+<tr><td>Kaç <b>model×hesap</b> (gerçek kota sayısı)</td><td><code>accountModelPairs</code></td></tr>
+<tr><td>Kaç <b>hesap</b> (anahtar)</td><td><code>accounts</code></td></tr>
+<tr><td>Kaç <b>ücretsiz</b></td><td><code>freeCount</code> — katalog fiyatından</td></tr>
+</tbody></table>
+<div class="warn">Aynı URL'ye iki anahtar = <b>1 model, 2 kota</b>. Bu iki sayıyı tek sayıya
+indirmek kullanıcıyı yanıltır; şema ikisini ayrı gösterir.</div></div>
+
+<div class="card"><h2>Rol dağılımı (kadro)</h2>
+<table><thead><tr><th>Rol</th><th>Üye</th></tr></thead><tbody>
+<tr><td><code>analyst</code></td><td>21</td></tr>
+<tr><td><code>engineer</code></td><td>11</td></tr>
+<tr><td><code>synthesizer</code></td><td>10</td></tr>
+<tr><td><code>researcher</code></td><td>9</td></tr>
+<tr><td><code>security</code></td><td>7</td></tr>
+<tr><td><code>data_engineer</code></td><td>6</td></tr>
+<tr><td><code>documenter</code></td><td>5</td></tr>
+<tr><td><code>tester</code></td><td>5</td></tr>
+<tr><td><code>fact_checker</code></td><td>4</td></tr>
+<tr><td><code>product</code></td><td>4</td></tr>
+<tr><td><code>debugger</code></td><td>3</td></tr>
+<tr><td><code>accessibility</code></td><td>3</td></tr>
+<tr><td><code>critic</code></td><td>3</td></tr>
+<tr><td><code>ux_designer</code></td><td>3</td></tr>
+<tr><td><code>editor</code></td><td>2</td></tr>
+<tr><td><code>privacy</code></td><td>2</td></tr>
+<tr><td><code>reviewer</code></td><td>2</td></tr>
+<tr><td><code>adversary</code></td><td>1</td></tr>
+</tbody></table></div>
+
+<div class="card"><h2>Üye → ekip (model ataması çalışma anında)</h2>
+<table><thead><tr><th>Ekip</th><th>Üye</th><th>Rol</th></tr></thead><tbody>
+<tr><td>anayasa:arastirma</td><td class=lead>👑 Araştırma Lideri</td><td>researcher</td></tr>
+<tr><td>anayasa:arastirma</td><td>Pazar Araştırmacısı</td><td>researcher</td></tr>
+<tr><td>anayasa:arastirma</td><td>Teknik Araştırmacı</td><td>researcher</td></tr>
+<tr><td>anayasa:arastirma</td><td>Sentezci</td><td>synthesizer</td></tr>
+<tr><td>anayasa:belge</td><td class=lead>👑 Belge Lideri</td><td>documenter</td></tr>
+<tr><td>anayasa:belge</td><td>Teknik Yazar</td><td>documenter</td></tr>
+<tr><td>anayasa:belge</td><td>Sürüm Sorumlusu</td><td>documenter</td></tr>
+<tr><td>anayasa:belge</td><td>Kaynak Doğrulayıcı</td><td>fact_checker</td></tr>
+<tr><td>anayasa:belge</td><td>Çeviri Denetçisi</td><td>editor</td></tr>
+<tr><td>anayasa:belge</td><td>Belge Küratörü</td><td>documenter</td></tr>
+<tr><td>anayasa:isletim</td><td class=lead>👑 İşletim Lideri</td><td>synthesizer</td></tr>
+<tr><td>anayasa:isletim</td><td>Hafıza Bekçisi</td><td>analyst</td></tr>
+<tr><td>anayasa:isletim</td><td>Gözcü Sorumlusu</td><td>debugger</td></tr>
+<tr><td>anayasa:isletim</td><td>Bakım Sorumlusu</td><td>engineer</td></tr>
+<tr><td>anayasa:isletim</td><td>Bütçe Sorumlusu</td><td>data_engineer</td></tr>
+<tr><td>anayasa:isletim</td><td>Kullanıcı Temsilcisi</td><td>product</td></tr>
+<tr><td>anayasa:karar</td><td class=lead>👑 Genel Müdür</td><td>synthesizer</td></tr>
+<tr><td>anayasa:karar</td><td>Operasyon Sorumlusu</td><td>analyst</td></tr>
+<tr><td>anayasa:karar</td><td>Ürün Sorumlusu</td><td>product</td></tr>
+<tr><td>anayasa:karar</td><td>Teknoloji Sorumlusu</td><td>engineer</td></tr>
+<tr><td>anayasa:karar</td><td>Kalite Sorumlusu</td><td>tester</td></tr>
+<tr><td>anayasa:karar</td><td>Güvenlik Sorumlusu</td><td>security</td></tr>
+<tr><td>anayasa:risk</td><td class=lead>👑 Risk Lideri</td><td>security</td></tr>
+<tr><td>anayasa:risk</td><td>Tehdit Modelleyici</td><td>security</td></tr>
+<tr><td>anayasa:risk</td><td>Gizlilik Denetçisi</td><td>privacy</td></tr>
+<tr><td>anayasa:risk</td><td>Bağımlılık Denetçisi</td><td>reviewer</td></tr>
+<tr><td>anayasa:risk</td><td>Erişilebilirlik Denetçisi</td><td>accessibility</td></tr>
+<tr><td>anayasa:risk</td><td>Tedarik Zinciri Denetçisi</td><td>security</td></tr>
+<tr><td>anayasa:risk</td><td>Kurtarma Planlayıcısı</td><td>engineer</td></tr>
+<tr><td>anayasa:yazilim</td><td class=lead>👑 Yazılım Lideri</td><td>engineer</td></tr>
+<tr><td>anayasa:yazilim</td><td>Sistem Mimarı</td><td>engineer</td></tr>
+<tr><td>anayasa:yazilim</td><td>Kotlin Geliştirici</td><td>engineer</td></tr>
+<tr><td>anayasa:yazilim</td><td>Hata Ayıklayıcı</td><td>debugger</td></tr>
+<tr><td>anayasa:yazilim</td><td>Kod Denetçisi</td><td>reviewer</td></tr>
+<tr><td>anayasa:yazilim</td><td>Kod Editörü</td><td>editor</td></tr>
+<tr><td>anayasa:yazilim</td><td>Performans Analisti</td><td>debugger</td></tr>
+<tr><td>fise:borsa</td><td class=lead>👑 Borsa Lideri</td><td>analyst</td></tr>
+<tr><td>fise:borsa</td><td>Hisse Analisti</td><td>analyst</td></tr>
+<tr><td>fise:borsa</td><td>Sektör Araştırmacısı</td><td>researcher</td></tr>
+<tr><td>fise:borsa</td><td>Makro Analist</td><td>analyst</td></tr>
+<tr><td>fise:borsa</td><td>Veri Mühendisi</td><td>data_engineer</td></tr>
+<tr><td>fise:doviz</td><td class=lead>👑 Döviz Lideri</td><td>analyst</td></tr>
+<tr><td>fise:doviz</td><td>Kur Analisti</td><td>analyst</td></tr>
+<tr><td>fise:doviz</td><td>Merkez Bankası İzleyicisi</td><td>researcher</td></tr>
+<tr><td>fise:doviz</td><td>Veri Mühendisi</td><td>data_engineer</td></tr>
+<tr><td>fise:doviz</td><td>Karşı Görüş Analisti</td><td>adversary</td></tr>
+<tr><td>fise:grafik</td><td class=lead>👑 Grafik Lideri</td><td>analyst</td></tr>
+<tr><td>fise:grafik</td><td>Baş Teknik Analist</td><td>analyst</td></tr>
+<tr><td>fise:grafik</td><td>Gösterge Analisti</td><td>analyst</td></tr>
+<tr><td>fise:grafik</td><td>Mum ve Hacim Analisti</td><td>analyst</td></tr>
+<tr><td>fise:grafik</td><td>Grafik Testçisi</td><td>tester</td></tr>
+<tr><td>fise:haber</td><td class=lead>👑 Haber Lideri</td><td>analyst</td></tr>
+<tr><td>fise:haber</td><td>Haber Tarayıcı</td><td>researcher</td></tr>
+<tr><td>fise:haber</td><td>Kaynak Doğrulayıcı</td><td>fact_checker</td></tr>
+<tr><td>fise:haber</td><td>Etki Analisti</td><td>analyst</td></tr>
+<tr><td>fise:haber</td><td>Sentezci</td><td>synthesizer</td></tr>
+<tr><td>fise:kripto</td><td class=lead>👑 Kripto Lideri</td><td>analyst</td></tr>
+<tr><td>fise:kripto</td><td>Zincir Analisti</td><td>analyst</td></tr>
+<tr><td>fise:kripto</td><td>Protokol Araştırmacısı</td><td>researcher</td></tr>
+<tr><td>fise:kripto</td><td>Veri Mühendisi</td><td>data_engineer</td></tr>
+<tr><td>fise:kripto</td><td>Güvenlik Analisti</td><td>security</td></tr>
+<tr><td>fise:lider</td><td class=lead>👑 FISE Lideri</td><td>synthesizer</td></tr>
+<tr><td>fise:lider</td><td>Sinyal Denetçisi</td><td>fact_checker</td></tr>
+<tr><td>fise:lider</td><td>Risk Sorumlusu</td><td>security</td></tr>
+<tr><td>fise:sinyal</td><td class=lead>👑 Sinyal Lideri</td><td>analyst</td></tr>
+<tr><td>fise:sinyal</td><td>Sinyal Analisti</td><td>analyst</td></tr>
+<tr><td>fise:sinyal</td><td>Kaynak Doğrulayıcı</td><td>fact_checker</td></tr>
+<tr><td>fise:sinyal</td><td>Sentezci</td><td>synthesizer</td></tr>
+<tr><td>fise:sinyal</td><td>İzleme Analisti</td><td>researcher</td></tr>
+<tr><td>planlayici</td><td class=lead>👑 Plan Lideri</td><td>synthesizer</td></tr>
+<tr><td>planlayici</td><td>İş Çözümleyici</td><td>analyst</td></tr>
+<tr><td>planlayici</td><td>Görev Bölücü</td><td>synthesizer</td></tr>
+<tr><td>planlayici</td><td>Ekip Eşleştirici</td><td>product</td></tr>
+<tr><td>planlayici</td><td>Kaynak Planlayıcı</td><td>researcher</td></tr>
+<tr><td>planlayici</td><td>Plan Eleştirmeni</td><td>critic</td></tr>
+<tr><td>planlayici</td><td>Bütçe Planlayıcı</td><td>data_engineer</td></tr>
+<tr><td>planlayici</td><td>Risk Planlayıcı</td><td>security</td></tr>
+<tr><td>planlayici</td><td>Kabul Ölçütü Yazarı</td><td>tester</td></tr>
+<tr><td>sablon:android_app</td><td class=lead>👑 Android Lideri</td><td>engineer</td></tr>
+<tr><td>sablon:android_app</td><td>Android Mimarı</td><td>engineer</td></tr>
+<tr><td>sablon:android_app</td><td>Kotlin Geliştirici</td><td>engineer</td></tr>
+<tr><td>sablon:android_app</td><td>Compose Geliştirici</td><td>engineer</td></tr>
+<tr><td>sablon:android_app</td><td>İzin Uzmanı</td><td>privacy</td></tr>
+<tr><td>sablon:android_app</td><td>Cihaz Testçisi</td><td>tester</td></tr>
+<tr><td>sablon:android_app</td><td>Erişilebilirlik Uzmanı</td><td>accessibility</td></tr>
+<tr><td>sablon:android_app</td><td>Raporlayıcı</td><td>documenter</td></tr>
+<tr><td>sablon:data_analysis</td><td class=lead>👑 Veri Lideri</td><td>analyst</td></tr>
+<tr><td>sablon:data_analysis</td><td>Veri Mühendisi</td><td>data_engineer</td></tr>
+<tr><td>sablon:data_analysis</td><td>İstatistikçi</td><td>analyst</td></tr>
+<tr><td>sablon:data_analysis</td><td>Görselleştirici</td><td>analyst</td></tr>
+<tr><td>sablon:data_analysis</td><td>Eleştirmen</td><td>critic</td></tr>
+<tr><td>sablon:data_analysis</td><td>Sentezci</td><td>synthesizer</td></tr>
+<tr><td>sablon:product_design</td><td class=lead>👑 Tasarım Lideri</td><td>ux_designer</td></tr>
+<tr><td>sablon:product_design</td><td>Ürün Yöneticisi</td><td>product</td></tr>
+<tr><td>sablon:product_design</td><td>UX Araştırmacısı</td><td>ux_designer</td></tr>
+<tr><td>sablon:product_design</td><td>UI Tasarımcısı</td><td>ux_designer</td></tr>
+<tr><td>sablon:product_design</td><td>Erişilebilirlik Uzmanı</td><td>accessibility</td></tr>
+<tr><td>sablon:product_design</td><td>Kullanılabilirlik Eleştirmeni</td><td>critic</td></tr>
+<tr><td>sablon:product_design</td><td>Teknik Uygulanabilirlik Uzmanı</td><td>engineer</td></tr>
+<tr><td>sablon:product_design</td><td>Testçi</td><td>tester</td></tr>
+<tr><td>sablon:product_design</td><td>Sentezci</td><td>synthesizer</td></tr>
+</tbody></table>
+<div class="warn">Bu tabloda <b>model kimliği yok</b>: atama cihazda, TeamStore
+dosyalarında yaşıyor ve PRoot oraya erişemiyor. Buraya "ölçülmedi" yazmak,
+uydurma kimlik yazmaktan dürüsttür.</div></div>
+</body></html>

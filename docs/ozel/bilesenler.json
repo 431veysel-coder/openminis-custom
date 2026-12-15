@@ -92,9 +92,9 @@
   "src/android/app/src/main/java/com/openminis/app/agent/team/AndroidTeamRuntime.kt": {
    "katman": "davranış",
    "sahip": "",
-   "satir": 419,
+   "satir": 481,
    "sorumluluk": "The Android side of the two seams [TeamLoop] declares.",
-   "yorum": 86,
+   "yorum": 108,
    "yorum_taban": 86
   },
   "src/android/app/src/main/java/com/openminis/app/agent/team/CouncilLiveRegistry.kt": {
@@ -1820,9 +1820,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/team/ReadyTeamsScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 544,
+   "satir": 556,
    "sorumluluk": "**Hazır ekipler — seç, kur, kullan.** *\"Ekipler sayfasını incelediğim zaman hazır ekibimiz yok… kullanıcı benim",
-   "yorum": 97,
+   "yorum": 98,
    "yorum_taban": 62
   },
   "src/android/app/src/main/java/com/openminis/app/ui/team/TaskHallScreen.kt": {

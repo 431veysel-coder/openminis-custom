@@ -226,7 +226,7 @@ jobs:
           # `yetim-kapi` onları yakaladı — kapıyı yazıp CI'ya bağlamamak,
           # kapıyı hiç yazmamakla aynı şey.
           sorumluluk karar katalog rol-kapsam anayasa-kapsam surum-iddia
-          org-kapsam repo-sema org-sema cakisma kaynak-aile kadro-detay
+          org-kapsam repo-sema org-sema cakisma kaynak-aile kadro-detay model-semasi
           harf-cakismasi build-iddia bagimlilik-kaymasi import is-akisi
           dokunulmaz aile algoritma apk-arsiv ayristirma ayristirma-sina bag
           baglam baglam-sina baglanti bakim bolge ceviri-kapsam cokme-veri

@@ -1,5 +1,5 @@
 {
-  "dosya_sayisi": 1091,
+  "dosya_sayisi": 1092,
   "aileler": {
     "ariza": {
       "adet": 6,
@@ -909,7 +909,7 @@
     "eksik": "boşluk ölçümü `nerede-yasar.py` + `cakisma.py` + `katalog-denetim.py` kapılarında yaşıyor — Kotlin'de ikinci liste iki kaynak olurdu."
   },
   "kirik_akraba": [],
-  "siniflandirilmamis_sayisi": 357,
+  "siniflandirilmamis_sayisi": 358,
   "siniflandirilmamis": [
     "AppBuildInfo.kt",
     "MainActivity.kt",
@@ -945,6 +945,7 @@
     "agent/team/CouncilScaling.kt",
     "agent/team/GenelYonetici.kt",
     "agent/team/MemberScorecard.kt",
+    "agent/team/ModelDispatch.kt",
     "agent/team/Pipeline.kt",
     "agent/team/ProviderConcurrency.kt",
     "agent/team/RecordedMatrix.kt",
@@ -1270,7 +1271,7 @@
     "webapp/WebAppIconExtractor.kt"
   ],
   "bilesenler": {
-    "agent": 147,
+    "agent": 148,
     "backup": 27,
     "data": 108,
     "network": 15,

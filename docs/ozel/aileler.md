@@ -1,7 +1,7 @@
 # Aileler — her kavramın bir evi, ailelerin akrabaları
 
 > Üretilir: `scripts/ozel/aile.py`. Elle düzenlenmez.
-> 1091 dosya · 24 aile · 33 akrabalık bağı
+> 1092 dosya · 24 aile · 33 akrabalık bağı
 
 Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad
 `sınıflandırılmamış` listesine düşer — tahmin edilmez.
@@ -79,7 +79,7 @@ Yok: her bağın iki ucunda da dosya var.
 | Bileşen | Dosya | Ne |
 |---|---|---|
 | `ui` | 366 | ekran/bileşen |
-| `agent` | 147 | ajan çekirdeği |
+| `agent` | 148 | ajan çekirdeği |
 | `provider` | 52 | sağlayıcı katmanı |
 | `data` | 108 | veri katmanı |
 | `service` | 16 | servis katmanı |
@@ -88,7 +88,7 @@ Yok: her bağın iki ucunda da dosya var.
 | `backup` | 27 | yedek |
 | `security` | 0 | güvenlik |
 
-## Sınıflandırılmamış (357)
+## Sınıflandırılmamış (358)
 
 Adı hiçbir aileye uymayan dosyalar (`ui/` hariç — o ayrı eksen):
 
@@ -126,10 +126,10 @@ Adı hiçbir aileye uymayan dosyalar (`ui/` hariç — o ayrı eksen):
 - `agent/team/CouncilScaling.kt`
 - `agent/team/GenelYonetici.kt`
 - `agent/team/MemberScorecard.kt`
+- `agent/team/ModelDispatch.kt`
 - `agent/team/Pipeline.kt`
 - `agent/team/ProviderConcurrency.kt`
 - `agent/team/RecordedMatrix.kt`
 - `agent/team/ResponseCompare.kt`
 - `agent/team/Rivalry.kt`
-- `agent/team/RosterAudit.kt`
-- … ve 317 tane daha
+- … ve 318 tane daha

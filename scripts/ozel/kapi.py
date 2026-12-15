@@ -127,6 +127,8 @@ GATES: dict[str, tuple[list[str], bool]] = {
     "cakisma": ([sys.executable, "scripts/ozel/cakisma.py"], True),
     # [2026-12-15] Kadro detay dokümanı — OrgRoster'dan ÜRETİLİR.
     "kadro-detay": ([sys.executable, "scripts/ozel/kadro-detay.py"], True),
+    # [2026-12-15] Model dağıtım şeması — koltuk/sıra/paylaştırma tabloları.
+    "model-semasi": ([sys.executable, "scripts/ozel/model-semasi.py"], True),
     # [2026-12-14] KAYNAK aileleri: dosya adı sonekinden okunan aile
     # (ariza/kapi/olcum/kayit…). `aile-denetim` ile KARIŞTIRILMAZ: o KAPI
     # ailelerini denetler (log/kırılganlık/bağımlılık…). İki ayrı eksen.

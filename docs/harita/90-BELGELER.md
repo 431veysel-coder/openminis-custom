@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 218 dosya
+# Belgeler — 219 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -153,6 +153,7 @@
 | `docs/ozel/katalog/katalog-triyaj-duzeltme.md` | Triyaj düzeltmesi — 3 iddia çürüdü, 2 kural reddedildi | Alt ajanın `katalog-triyaj.md` dosyasındaki "En ucuz 10 gerçek iş" listesi |
 | `docs/ozel/katalog/katalog-triyaj.md` | Katalog Kural Triyajı — 85 kural × Android kod | Kural kimliği toplamı: 75 (KURAL x.y.z) + 10 (C.1–C.10) = 85 ✓ |
 | `docs/ozel/katalog-tarama.md` | Sağlayıcı katalog taraması | - `deepseek-ai/deepseek-v4.1-flash` |
+| `docs/ozel/model-dagitim.md` | Model dağıtımı ve kullanım şeması | kota ayrı, limit ayrı. `modelCount` ile `accountModelPairs` bu yüzden |
 | `docs/ozel/model-secimi.md` | Model seçimi — ölçülmüş döküm (2026-12-13) | çalışıyor** — aynı model, iki sağlayıcı. Yedekliliğin değeri burada görünüyor. |
 | `docs/ozel/nerede-yasar.md` | Nerede yaşar — yetenek katmanları | Kullanıcının sözü: *"her şey kodda olmaz; bazı şeylerin ekrana ihtiyacı vardır."* |
 | `docs/ozel/performans-native-karari.md` | Performans: nereye native, nereye değil | `Bench.kt` (bu depoda `shared/workspace/`): Termux JDK 21, arm64, JIT ısınması |

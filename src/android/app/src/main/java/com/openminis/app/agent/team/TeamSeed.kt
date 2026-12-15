@@ -100,10 +100,26 @@ object TeamSeed {
 
         // Model ataması: kademe eşlemesi `TeamPresets`'te tek kaynak. Atanamayan
         // üye oturumun modelini devralır — uydurma kimlik yazılmaz.
+        // [2026-12-15] ÖLÇÜLEN KUSUR: `pick(cands, kademe, emptySet())` —
+        // exclude hep boştu, yani her üye **aynı** modeli alıyordu. 8 üyeli
+        // takımda 8 eş model = tek modelin kotası kadar kota.
+        // Artık `ModelDispatch.distribute` paylaştırır: her üye farklı model,
+        // havuz bitince baştan (3 model, 8 üye → 3+3+2).
         var atanan = 0
-        val uyeler = built.team.members.map { m ->
-            val kademe = TeamPresets.tierFor(m.role)
-            val secim = TeamPresets.pick(cands, kademe, emptySet())
+        val koltuklar = cands.map {
+            com.openminis.app.agent.team.ModelDispatch.Seat(
+                providerInstanceId = it.providerInstanceId,
+                accountKey = it.providerInstanceId,
+                modelId = it.modelId,
+            )
+        }
+        val dagitim = com.openminis.app.agent.team.ModelDispatch.distribute(
+            koltuklar,
+            built.team.members.size,
+            inUse = com.openminis.app.agent.team.ModelDispatch.Ledger.inUse(),
+        )
+        val uyeler = built.team.members.mapIndexed { i, m ->
+            val secim = dagitim[i]
             if (secim != null) {
                 atanan++
                 m.copy(providerInstanceId = secim.providerInstanceId, modelId = secim.modelId)

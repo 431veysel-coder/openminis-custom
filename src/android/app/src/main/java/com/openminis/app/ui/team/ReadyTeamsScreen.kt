@@ -515,9 +515,21 @@ private fun install(
     // Model ataması: kademe eşlemesi TeamPresets'te tek kaynak. Atanamayan üye
     // oturumun modelini devralır; uydurma kimlik yazılmaz.
     var atanan = 0
-    val uyeler = built.team.members.map { m ->
-        val kademe = com.openminis.app.agent.team.TeamPresets.tierFor(m.role)
-        val secim = com.openminis.app.agent.team.TeamPresets.pick(cands, kademe, emptySet())
+    // [2026-12-15] Paylaştırma: her üye farklı model (exclude hep boştu).
+    val koltuklar = cands.map {
+        com.openminis.app.agent.team.ModelDispatch.Seat(
+            providerInstanceId = it.providerInstanceId,
+            accountKey = it.providerInstanceId,
+            modelId = it.modelId,
+        )
+    }
+    val dagitim = com.openminis.app.agent.team.ModelDispatch.distribute(
+        koltuklar,
+        built.team.members.size,
+        inUse = com.openminis.app.agent.team.ModelDispatch.Ledger.inUse(),
+    )
+    val uyeler = built.team.members.mapIndexed { i, m ->
+        val secim = dagitim[i]
         if (secim != null) {
             atanan++
             m.copy(providerInstanceId = secim.providerInstanceId, modelId = secim.modelId)
