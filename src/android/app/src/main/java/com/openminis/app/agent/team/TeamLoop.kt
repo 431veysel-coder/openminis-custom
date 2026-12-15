@@ -254,7 +254,14 @@ class TeamLoop(
                 val member = members.firstOrNull { it.name.equals(next, ignoreCase = true) }
                     ?: members.first()
                 val result = runner.run(member, lastInstruction.orEmpty(), round)
-                lastResult = result.summary.ifBlank { "(no output)" }
+                // [2026-12-15] SERT SAVUNMA: sayı iddiası olup ham kanıtı
+                // olmayan sonuç "kanıtsız" damgalanır. Ölçülen arıza:
+                // gerçek 101 iken üye "Command 2: 9" yazdı ve
+                // "pipeline is ready for release" dedi. Prompt kuralı
+                // yumuşak savunmaydı; bu kapı sert.
+                lastResult = MemberEvidence.stamp(
+                    result.summary.ifBlank { "(no output)" }, round,
+                )
                 emit(TeamEvent.Answered(member.name, lastResult, round))
                 continue
             }
@@ -298,7 +305,10 @@ class TeamLoop(
             emit(TeamEvent.Asked(member.name, effective, round))
             val result = runner.run(member, effective, round)
             lastInstruction = effective
-            lastResult = result.summary.ifBlank { "(no output)" }
+            // [2026-12-15] Aynı denetim ana yürütme yolunda da geçerli.
+            lastResult = MemberEvidence.stamp(
+                result.summary.ifBlank { "(no output)" }, round,
+            )
             emit(TeamEvent.Answered(member.name, lastResult, round))
             // [g101] Gerçek kontrol noktası: bir üye turu çalıştı ve çıktı verdi.
             if (pipe.step(Pipeline.Stage.RESEARCH).status == Pipeline.Status.PENDING) {
