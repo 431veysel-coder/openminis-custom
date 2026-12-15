@@ -84,7 +84,11 @@ object ModelDispatch {
      */
     fun order(seats: List<Seat>, inUse: Set<String> = emptySet()): List<Seat> =
         seats.sortedWith(
-            compareByDescending<Seat> { it.key in inUse }   // meşgul olan sona
+            // [2026-12-15] Meşgul olan SONA: `inUse` true olanın sıralama
+            // anahtarı 1 olur; ARTAN sıralamada 1 sonra gelir. (İlk sürümde
+            // `compareByDescending` yazmıştım — meşgulü ÖNE alıyordu; test
+            // yakaladı.)
+            compareBy<Seat> { if (it.key in inUse) 1 else 0 }
                 .thenByDescending { rank(it) }
                 .thenBy { it.used }
                 .thenBy { it.key },
