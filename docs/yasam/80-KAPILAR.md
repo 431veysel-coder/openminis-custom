@@ -27,6 +27,7 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `org-sema` | zorunlu | `org-sema.py` | var | [2026-12-14] **Kurum şeması üreteci** — `OrgSchema.kt` + `OrgRoster.kt` → HTML. |
 | `cakisma` | zorunlu | `cakisma.py` | var | [2026-12-14] **Çakışma ve bağsızlık denetimi** — "aynı şeyi iki dosya mı yapıyor |
 | `kadro-detay` | zorunlu | `kadro-detay.py` | var | [2026-12-15] **Kadro detay raporu** — her ekip, her üye, her araç, her ilişki. |
+| `model-semasi` | zorunlu | `model-semasi.py` | var | [2026-12-15] **Model kullanım şeması** — hangi model, hangi hesapta, hangi üyede |
 | `kaynak-aile` | zorunlu | `aile.py` | var | [2026-12-14] **Aile mimarisi — her kavramın bir evi, ailelerin akrabaları var.** |
 | `rol-kapsam` | zorunlu | `rol-kapsam.py` | var | rol-kapsam.py — şablon yuvaları gerçek role ve gerçek kemere çıkıyor mu? |
 | `anayasa-kapsam` | zorunlu | `anayasa-kapsam.py` | var | anayasa-kapsam.py — anayasa kadrosu gerçekten çalıştırılabilir mi? |
@@ -100,4 +101,4 @@ Tek kayıt noktası: `scripts/ozel/kapi.py` (`GATES`). Her satır bir kapı: bet
 | `pano` | uyarı | `durum-panosu.py` | var | [2026-12-08 · g181/g182] **pano** — renk kodlu tek sayfa: sorunlar aramadan geli |
 | `istisna` | zorunlu | `istisna-denetim.py` | var | [2026-12-08 · g185] **istisna** — her yazılı istisna gerçek mi, test edilmiş mi? |
 
-> **93 kapı · 73 zorunlu · 20 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.
+> **94 kapı · 74 zorunlu · 20 uyarı seviyesi.** Uyarı kapısı kırmızı yansa da push'u durdurmaz; yeni ihlali bildirir.

@@ -4,11 +4,11 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Çalışma ağacı sürümü | `1.15-ozel.228` / `versionCode 37308` |
+| Çalışma ağacı sürümü | `1.15-ozel.229` / `versionCode 37309` |
 | Son yayın | `v1.15-ozel.228` |
-| Kapı sayısı | 94 |
+| Kapı sayısı | 95 |
 | Ekran (`*Screen.kt`) | 98 |
-| Birim test sınıfı | 889 |
+| Birim test sınıfı | 890 |
 
 > **Not:** GitHub Releases okunamadı (`gh` yanıt vermedi (kimlik/ağ yok)); yayın satırı git etiketinden.
 

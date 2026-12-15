@@ -28,4 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.228` → **0 commit** dalda.
+Son etiket `v1.15-ozel.228` → **1 commit** dalda.
+- 99f900f8 feat(model): dagitim motoru + kullanim semasi + inceleme paketi (v229)

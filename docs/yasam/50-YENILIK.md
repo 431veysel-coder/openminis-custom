@@ -2,8 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.228` · çalışma ağacı: `1.15-ozel.228`
+Son etiket: `v1.15-ozel.228` · çalışma ağacı: `1.15-ozel.229`
 
-**0 commit** yayınlanmadı.
+**1 commit** yayınlanmadı.
 
-Çalışma ağacı son yayınla aynı — yeni bir şey yok.
+| Tür | Adet |
+|---|---|
+| `feat` | 1 |
+
+## Dosya alanına göre
+
+| Alan | Dosya değişikliği |
+|---|---|
+| — | .../com/openminis/app/ui/team/ReadyTeamsScreen.kt  /  18 +- |
+| — | .../openminis/app/agent/team/ModelDispatchTest.kt  / 124 ++++ |
+| — | 34 files changed, 1730 insertions(+), 72 deletions(-) |
+
+## Başlıklar
+
+- feat(model): dagitim motoru + kullanim semasi + inceleme paketi (v229)
