@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 423 commit.
+Son **60 gün**, 424 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 193 | %46 |
-| `fix` — Düzeltme | 166 | %39 |
+| `fix` — Düzeltme | 167 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 423 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `52ee1b21` | 2026-12-15 | fix(model): mesgul model sona dusmuyordu - compareByDescending ters calisiyordu |
 | `99f900f8` | 2026-12-15 | feat(model): dagitim motoru + kullanim semasi + inceleme paketi (v229) |
 | `e3c11252` | 2026-12-15 | fix(ci): lint JVM bellegi 3g -> 6g (OutOfMemoryError ile coktu) |
 | `0f60ffc3` | 2026-12-15 | fix(ekip): uyeler ham ciktiyi aktarmiyor, uyduruyordu (v227) |
@@ -52,4 +53,3 @@ Son **60 gün**, 423 commit.
 | `5acdc8f1` | 2026-12-14 | feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219) |
 | `2a590217` | 2026-12-14 | fix(kurum): iki derleme hatasi — string template ve @Composable eksik |
 | `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |
-| `389f25a4` | 2026-12-14 | fix(ekip): ekip NO_PLAN ile hic baslamiyordu — plan adi eslestirme (H-043) |
