@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 427 commit.
+Son **60 gün**, 428 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 196 | %46 |
-| `fix` — Düzeltme | 167 | %39 |
+| `fix` — Düzeltme | 168 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 427 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `6b3c96a1` | 2026-12-16 | fix(city): CityStore MemoryEntry Instant serializer — CI Compile hatasi (v232) |
 | `8a366490` | 2026-12-16 | feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232) |
 | `624926db` | 2026-12-16 | feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı |
 | `da54cb72` | 2026-12-15 | feat(ekip): uye sonucuna KANIT KAPISI baglandi (v231) |
@@ -52,4 +53,3 @@ Son **60 gün**, 427 commit.
 | `9476dbb2` | 2026-12-14 | fix(ui): valueOrNull/statusLine uzanti importlari eksikti |
 | `fb77b172` | 2026-12-14 | fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220) |
 | `afef67ca` | 2026-12-14 | fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi |
-| `0dcea2de` | 2026-12-14 | fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi |
