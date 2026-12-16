@@ -1235,7 +1235,7 @@ private fun CityExpertiseTab(state: CityAppState, view: CityView) {
             }
         }
         visibleDomains.forEach { d ->
-            val hits = remember(d, board.models) { ExpertiseBook.modelsIn(d, board.models, minStrength = 50) }
+            val hits = ExpertiseBook.modelsIn(d, board.models, minStrength = 50)
             item {
                 SectionHeader("${d.icon} ${d.label} · ${hits.size}", modifier = Modifier.padding(top = 10.dp))
                 SectionCard {
@@ -1243,7 +1243,7 @@ private fun CityExpertiseTab(state: CityAppState, view: CityView) {
                         CityRow { CityHint(stringResource(R.string.city_expertise_none)) }
                     }
                     hits.take(8).forEachIndexed { i, (m, s) ->
-                        val ex = remember(m.id) { ExpertiseBook.of(m.id.value, m.name, m.capabilities) }
+                        val ex = ExpertiseBook.of(m.id.value, m.name, m.capabilities)
                         val hit = ex.hits.firstOrNull { it.domain == d }
                         CityRow(verticalPadding = 8.dp) {
                             Column(modifier = Modifier.weight(1f)) {
