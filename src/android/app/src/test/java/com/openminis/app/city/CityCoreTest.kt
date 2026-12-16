@@ -262,29 +262,29 @@ class CityRoomsTest {
     @Test
     fun `konsey akisi - yetersayisiz ilerlemez, kararsiz kapanmaz`() {
         var r = (RoomProtocol.council("c1", "K", "konu", listOf(RoomSeat("A"), RoomSeat("B")), RoomSeat("Başkan"), T0) as Outcome.Ok).value
-        r = (RoomProtocol.open(r, T0) as Outcome.Ok).value
+        r = (RoomProtocol.open(r, now = T0) as Outcome.Ok).value
         r = (RoomProtocol.speak(r, "Başkan", "açılış", now = T0) as Outcome.Ok).value
         r = (RoomProtocol.advance(r, now = T0) as Outcome.Ok).value
         assertTrue(RoomProtocol.advance(r, now = T0) is Outcome.Err)
-        assertTrue(RoomProtocol.close(r, T0) is Outcome.Err)
+        assertTrue(RoomProtocol.close(r, now = T0) is Outcome.Err)
         assertTrue(RoomProtocol.speak(r, "Yabancı", "x", now = T0) is Outcome.Err)
     }
 
     @Test
     fun `cift beyin tur tavani dolunca karar zorunlu`() {
         var r = (RoomProtocol.dualBrain("d1", "T", "konu", RoomSeat(""), RoomSeat(""), maxRounds = 1, now = T0) as Outcome.Ok).value
-        r = (RoomProtocol.open(r, T0) as Outcome.Ok).value
+        r = (RoomProtocol.open(r, now = T0) as Outcome.Ok).value
         r = (RoomProtocol.speak(r, "Öneren", "açılış", now = T0) as Outcome.Ok).value
-        r = (RoomProtocol.advance(r, T0) as Outcome.Ok).value
+        r = (RoomProtocol.advance(r, now = T0) as Outcome.Ok).value
         r = (RoomProtocol.speak(r, "Öneren", "öneri", now = T0) as Outcome.Ok).value
-        r = (RoomProtocol.advance(r, T0) as Outcome.Ok).value
+        r = (RoomProtocol.advance(r, now = T0) as Outcome.Ok).value
         r = (RoomProtocol.speak(r, "Eleştiren", "eleştiri", now = T0) as Outcome.Ok).value
-        r = (RoomProtocol.advance(r, T0) as Outcome.Ok).value
+        r = (RoomProtocol.advance(r, now = T0) as Outcome.Ok).value
         r = (RoomProtocol.speak(r, "Öneren", "revize", now = T0) as Outcome.Ok).value
-        assertTrue(RoomProtocol.advance(r, T0) is Outcome.Err)
-        r = (RoomProtocol.decide(r, "karar", T0) as Outcome.Ok).value
+        assertTrue(RoomProtocol.advance(r, now = T0) is Outcome.Err)
+        r = (RoomProtocol.decide(r, "karar", now = T0) as Outcome.Ok).value
         assertEquals(RoomPhase.DECISION, r.phase)
-        assertEquals(RoomPhase.CLOSED, (RoomProtocol.close(r, T0) as Outcome.Ok).value.phase)
+        assertEquals(RoomPhase.CLOSED, (RoomProtocol.close(r, now = T0) as Outcome.Ok).value.phase)
     }
 }
 
