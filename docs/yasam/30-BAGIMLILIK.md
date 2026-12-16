@@ -66,7 +66,7 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 | `agent` | 164 |
 | `provider` | 81 |
 | `sandbox` | 69 |
-| `ui` | 45 |
+| `ui` | 51 |
 | `tools` | 43 |
 | `policy` | 42 |
 | `network` | 41 |

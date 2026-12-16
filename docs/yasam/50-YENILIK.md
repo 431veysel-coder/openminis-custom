@@ -2,25 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.231` · çalışma ağacı: `1.15-ozel.232`
+Son etiket: `v1.15-ozel.232` · çalışma ağacı: `1.15-ozel.233`
 
-**3 commit** yayınlanmadı.
+**1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
-| `feat` | 2 |
-| `fix` | 1 |
+| `feat` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | src/android/app/src/main/res/values/strings.xml    /  64 ++ |
-| — | .../java/com/openminis/app/city/CityCoreTest.kt    / 424 ++++++++++++ |
-| — | 71 files changed, 10032 insertions(+), 212 deletions(-) |
+| — | src/android/app/src/main/res/values/strings.xml    /   21 + |
+| — | .../java/com/openminis/app/city/CityCoreTest.kt    /   55 +- |
+| — | 24 files changed, 1399 insertions(+), 399 deletions(-) |
 
 ## Başlıklar
 
-- fix(city): CityStore MemoryEntry Instant serializer — CI Compile hatasi (v232)
-- feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232)
-- feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı
+- feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233)

@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 428 commit.
+Son **60 gün**, 430 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 196 | %46 |
-| `fix` — Düzeltme | 168 | %39 |
+| `feat` — Yeni özellik | 197 | %46 |
+| `fix` — Düzeltme | 169 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,8 @@ Son **60 gün**, 428 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `258698e3` | 2026-12-16 | feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233) |
+| `6ae74042` | 2026-12-16 | fix(city test): RoomProtocol cagrilarinda named arg now=T0 — CI Unit tests hatasi |
 | `6b3c96a1` | 2026-12-16 | fix(city): CityStore MemoryEntry Instant serializer — CI Compile hatasi (v232) |
 | `8a366490` | 2026-12-16 | feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232) |
 | `624926db` | 2026-12-16 | feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı |
@@ -51,5 +53,3 @@ Son **60 gün**, 428 commit.
 | `be0c3085` | 2026-12-14 | feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221) |
 | `baddb76c` | 2026-12-14 | fix(ui): rememberIo coklu anahtar + nullable ResourceSnapshot |
 | `9476dbb2` | 2026-12-14 | fix(ui): valueOrNull/statusLine uzanti importlari eksikti |
-| `fb77b172` | 2026-12-14 | fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220) |
-| `afef67ca` | 2026-12-14 | fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi |

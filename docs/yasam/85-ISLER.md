@@ -28,7 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.231` → **3 commit** dalda.
-- 6b3c96a1 fix(city): CityStore MemoryEntry Instant serializer — CI Compile hatasi (v232)
-- 8a366490 feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232)
-- 624926db feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı
+Son etiket `v1.15-ozel.232` → **1 commit** dalda.
+- 258698e3 feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233)
