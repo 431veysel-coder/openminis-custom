@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 426 commit.
+Son **60 gün**, 427 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 195 | %46 |
+| `feat` — Yeni özellik | 196 | %46 |
 | `fix` — Düzeltme | 167 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 426 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `8a366490` | 2026-12-16 | feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232) |
 | `624926db` | 2026-12-16 | feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı |
 | `da54cb72` | 2026-12-15 | feat(ekip): uye sonucuna KANIT KAPISI baglandi (v231) |
 | `52ee1b21` | 2026-12-15 | fix(model): mesgul model sona dusmuyordu - compareByDescending ters calisiyordu |
@@ -52,4 +53,3 @@ Son **60 gün**, 426 commit.
 | `fb77b172` | 2026-12-14 | fix: kapanma (ANR) + model tarama + planlayici + isletim ekibi (v220) |
 | `afef67ca` | 2026-12-14 | fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi |
 | `0dcea2de` | 2026-12-14 | fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi |
-| `5acdc8f1` | 2026-12-14 | feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219) |

@@ -63,11 +63,11 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 |---|---|
 | `data` | 788 |
 | `logging` | 202 |
-| `agent` | 163 |
+| `agent` | 164 |
 | `provider` | 81 |
 | `sandbox` | 69 |
+| `ui` | 45 |
 | `tools` | 43 |
-| `ui` | 42 |
 | `policy` | 42 |
 | `network` | 41 |
 | `offload` | 39 |

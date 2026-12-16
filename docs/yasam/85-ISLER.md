@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.231` → **1 commit** dalda.
+Son etiket `v1.15-ozel.231` → **2 commit** dalda.
+- 8a366490 feat(ekip): Ekip giris yeni Sehir ekrani oldu — eski liste ayarla geri gelir (v232)
 - 624926db feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı
