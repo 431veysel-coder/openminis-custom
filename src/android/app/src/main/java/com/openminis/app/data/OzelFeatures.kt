@@ -156,6 +156,16 @@ object OzelFeatures {
          */
         COUNCIL("council", true),
 
+        /**
+         * [2026-12-16] Ekip girişi: yeni Şehir ekranı mı, klasik ekip listesi mi?
+         *
+         * ON by default: the Ekip entry (home toolbar and the chat composer)
+         * opens the new City screen — citizens, complaints, assignment, rooms.
+         * Turning it off brings the classic team list back (the old screen);
+         * nothing is deleted either way — the same TeamStore feeds both.
+         */
+        CITY_TEAMS("city_teams", true),
+
         // ── [37080–37090] Özellik paketi ─────────────────────────────────
         // Her anahtar kapalıyken o dilimin **davranışı** kalkar; veri silinmez
         // (ANA-BAĞLAM kural 2). Varsayılanlar tek tek gerekçeli: güvenliği

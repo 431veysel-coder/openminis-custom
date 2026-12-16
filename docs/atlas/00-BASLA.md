@@ -33,8 +33,8 @@ Bu klasör **kaynaktan üretilir**; elle düzenlenmez. Bayatlarsa
 | Test sınıfı (`*Test.kt`) | 892 |
 | Ajan aracı tanımı | 14 |
 | Hazır ekip şablonu | 6 |
-| Özellik anahtarı | 25 |
-| Navigasyon rotası | 112 |
+| Özellik anahtarı | 26 |
+| Navigasyon rotası | 113 |
 
 ## Bir şey eklerken
 

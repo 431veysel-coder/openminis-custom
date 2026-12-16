@@ -232,6 +232,12 @@ fun OzelFeaturesScreen(
             footer = stringResource(R.string.mx_teams_footer),
         ) {
             SettingsSwitchRow(
+                title = stringResource(R.string.mx_feature_city_teams),
+                subtitle = stringResource(R.string.mx_feature_city_teams_subtitle),
+                checked = values[Feature.CITY_TEAMS] == true,
+                onCheckedChange = { set(Feature.CITY_TEAMS, it) },
+            )
+            SettingsSwitchRow(
                 title = stringResource(R.string.mx_feature_council),
                 subtitle = stringResource(R.string.mx_feature_council_subtitle),
                 checked = values[Feature.COUNCIL] == true,

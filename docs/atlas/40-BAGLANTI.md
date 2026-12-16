@@ -100,7 +100,8 @@
 | `SUB_AGENT_DETAIL` | `sub_agent/{agentId}` | `SubAgentDetailScreen` |
 | `SYSTEM_PERMISSIONS` | `system_permissions` | `SystemPermissionsScreen` |
 | `TASK_HALL` | `task_hall` | `TaskHallScreen` |
-| `TEAMS` | `teams` | `TeamsScreen` |
+| `TEAMS` | `teams` | `CityScreen` |
+| `TEAMS_CLASSIC` | `teams_classic` | `TeamsClassicRoute` |
 | `TEAMS_READY` | `teams_ready` | `ReadyTeamsScreen` |
 | `TEAMS_RUNNING` | `teams_running` | `RunningTeamsScreen` |
 | `TEAM_BOARD` | `team_board` | `TeamBoardScreen` |
@@ -119,7 +120,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 112 rota tanımlı, 109 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 113 rota tanımlı, 110 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 
@@ -138,6 +139,7 @@
 | `journal` | açık | 5 | bağlı |
 | `acceptance_criteria` | açık | 2 | bağlı |
 | `council` | açık | 4 | bağlı |
+| `city_teams` | açık | 2 | bağlı |
 | `approval_gate` | açık | 3 | bağlı |
 | `budget_cap` | açık | 2 | bağlı |
 | `auto_backup` | açık | 2 | bağlı |

@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| `values/` anahtar | 3504 |
-| `values-tr/` anahtar | 3064 |
+| `values/` anahtar | 3507 |
+| `values-tr/` anahtar | 3067 |
 | Eksik | 440 |
 | Bunlardan **yeni** (taban dışı) | 0 |
 | Taban (upstream devralınmış, bilerek çevrilmemiş) | 441 |

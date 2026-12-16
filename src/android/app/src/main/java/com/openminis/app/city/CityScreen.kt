@@ -51,6 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import com.openminis.app.R
+import com.openminis.app.ui.common.rememberIo
+import com.openminis.app.ui.common.statusLine
+import com.openminis.app.ui.common.valueOrNull
 import com.openminis.app.ui.settings.SettingsScaffold
 
 private const val TAB_COUNT = 11
@@ -90,11 +93,29 @@ private fun CityRingBox(avatar: Avatar, size: Int = 36) {
 }
 
 @Composable
-fun CityScreen(onBack: () -> Unit) {
+fun CityScreen(onBack: () -> Unit, onOpenClassic: (() -> Unit)? = null) {
     val context = LocalContext.current
-    val state = remember { CityApp.build(context) }
+    // [2026-12-16] Şehir ekranı Ekip girişi oldu: CityApp.build diskten okur
+    // (TeamStore, TaskStore, v5.json). Composition gövdesinde çağırmak ana
+    // thread'i bloklar — repo kuralı `rememberIo` (Loading → Ready/Failed).
+    val yuk = rememberIo { CityApp.build(context) }
+    val state = yuk.valueOrNull()
+    if (state == null) {
+        SettingsScaffold(title = stringResource(R.string.city_title), onBack = onBack, scrollable = false) {
+            Text(
+                yuk.statusLine() ?: "",
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
+        return
+    }
     DisposableEffect(state) { onDispose { state.shutdown() } }
+    CityContent(state, onBack, onOpenClassic)
+}
 
+@Composable
+private fun CityContent(state: CityAppState, onBack: () -> Unit, onOpenClassic: (() -> Unit)?) {
     val v5 = state.v5
     var tab by remember { mutableStateOf(0) }
     val view by state.controller.view.collectAsState()
@@ -108,6 +129,10 @@ fun CityScreen(onBack: () -> Unit) {
         )
         LazyRow(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
             items(TAB_COUNT) { i -> CityChip(tabLabel(i), selected = tab == i, onClick = { tab = i }) }
+            // Klasik ekip ekranına köprü (eski ekran rafa kaldırıldı, silinmedi).
+            if (onOpenClassic != null) item {
+                CityChip(stringResource(R.string.city_open_classic), onClick = onOpenClassic)
+            }
         }
         Box(modifier = Modifier.fillMaxSize()) {
             when (tab) {

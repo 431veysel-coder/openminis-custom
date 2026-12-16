@@ -82,7 +82,12 @@ jobs:
           fi
           git config user.name  "docs-live[bot]"
           git config user.email "docs-live@users.noreply.github.com"
-          git add docs/harita docs/atlas docs/yasam docs/ozel/sozlesmeler
+          # [2026-12-16] harita.py also rewrites docs/ozel/HARITA.md (the
+          # measurement block). It was missing from this list, so the file
+          # stayed dirty after the bot's commit and the next step failed with
+          # "üretim deterministik değil" on every regeneration that changed a
+          # line count. Add it with the other generated outputs.
+          git add docs/harita docs/atlas docs/yasam docs/ozel/sozlesmeler docs/ozel/HARITA.md
           # Üretim sırasında başka bir şey değiştiyse onu dışarıda bırak.
           # Tek satır: çok satırlı mesaj YAML blok girintisini bozuyordu (ölçüldü).
           git commit -m "docs: üretilen haritalar tazelendi (harita · atlas · yasam · sözleşmeler)"

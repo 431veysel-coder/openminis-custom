@@ -266,6 +266,13 @@ object Routes {
      * Mevcut koşu motoruna dokunmaz; TeamsScreen'den ayrı push edilir.
      */
     const val TEAM_CITY = "team_city"
+
+    /**
+     * [2026-12-16] Klasik ekip ekranı — ayar (OzelFeatures.CITY_TEAMS) kapalıyken
+     * Ekip girişi buraya düşer; Şehir ekranındaki "Klasik ekran" düğmesi de buraya
+     * gider. Eski ekran silinmedi, rafa kaldırıldı: bir ayarla geri gelir.
+     */
+    const val TEAMS_CLASSIC = "teams_classic"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -787,34 +794,30 @@ fun AppNavigation(
             )
         }
 
-        // [MINIS-OZEL 11.4] Home toolbar › Ekip. A roster list that survives a
-        // restart; the members and the run loop land on top of TeamStore.
+        // [MINIS-OZEL 11.4] Home toolbar › Ekip.
+        // [2026-12-16] Ekip girişi artık YENİ Şehir ekranı: kullanıcı eski
+        // ekibi "rafa kaldırdı", yeni dünya Şehir. Ayar (OzelFeatures.
+        // CITY_TEAMS) kapalıysa klasik ekip listesi açılır — eski ekran
+        // silinmedi, bir ayarla geri gelir.
         composable(Routes.TEAMS) {
-            // [37064] The council runs row appears only when the feature is on:
-            // a row that leads to a list which can never fill is worse than none.
-            val councilCtx = androidx.compose.ui.platform.LocalContext.current
-            val councilOn = com.openminis.app.data.OzelFeatures.isEnabled(
-                councilCtx, com.openminis.app.data.OzelFeatures.Feature.COUNCIL,
+            val teamsCtx = androidx.compose.ui.platform.LocalContext.current
+            val cityOn = com.openminis.app.data.OzelFeatures.isEnabled(
+                teamsCtx, com.openminis.app.data.OzelFeatures.Feature.CITY_TEAMS,
             )
-            com.openminis.app.ui.team.TeamsScreen(
-                onBack = { navController.safePopBackStack() },
-                onOpenTeam = { teamId -> navController.safeNavigate(Routes.teamEditor(teamId)) },
-                onOpenCity = { navController.safeNavigate(Routes.TEAM_CITY) },
-                onOpenRuns = if (councilOn) {
-                    { navController.safeNavigate(Routes.TEAM_RUNS) }
-                } else {
-                    null
-                },
-                onOpenTasks = { navController.safeNavigate(Routes.TASK_HALL) },
-                onOpenBoard = { navController.safeNavigate(Routes.TEAM_BOARD) },
-                onOpenReady = { navController.safeNavigate(Routes.TEAMS_READY) },
-                onOpenRunning = { navController.safeNavigate(Routes.TEAMS_RUNNING) },
-                onOpenPanel = { navController.safeNavigate(Routes.CONTROL_PANEL) },
-                onOpenSchema = { navController.safeNavigate(Routes.ORG_SCHEMA) },
-                onOpenRoster = { navController.safeNavigate(Routes.ORG_ROSTER) },
-                onOpenScan = { navController.safeNavigate(Routes.PROVIDER_SCAN) },
-                onOpenRadar = { navController.safeNavigate(Routes.MODEL_RADAR) },
-            )
+            if (cityOn) {
+                com.openminis.app.city.CityScreen(
+                    onBack = { navController.safePopBackStack() },
+                    onOpenClassic = { navController.safeNavigate(Routes.TEAMS_CLASSIC) },
+                )
+            } else {
+                TeamsClassicRoute(navController)
+            }
+        }
+
+        // Klasik ekip ekranı: ayar kapalıyken Ekip girişi, açıkken Şehir'in
+        // "Klasik ekran" düğmesi buraya gelir. Rota her zaman açık.
+        composable(Routes.TEAMS_CLASSIC) {
+            TeamsClassicRoute(navController)
         }
 
         // [2026-12-12] **Hazır ekipler.** Üç katalog (anayasa 5 grup, 8 şablon,
@@ -2292,4 +2295,38 @@ fun AppNavigation(
             )
         }
     }
+}
+
+
+/**
+ * [2026-12-16] Klasik ekip listesi — TEAMS ve TEAMS_CLASSIC rotalarının ortak
+ * gövdesi. Ayrı bir fonksiyon: iki rota aynı ekranı iki kez yazmasın.
+ */
+@Composable
+private fun TeamsClassicRoute(navController: NavHostController) {
+    // [37064] The council runs row appears only when the feature is on:
+    // a row that leads to a list which can never fill is worse than none.
+    val councilCtx = androidx.compose.ui.platform.LocalContext.current
+    val councilOn = com.openminis.app.data.OzelFeatures.isEnabled(
+        councilCtx, com.openminis.app.data.OzelFeatures.Feature.COUNCIL,
+    )
+    com.openminis.app.ui.team.TeamsScreen(
+        onBack = { navController.safePopBackStack() },
+        onOpenTeam = { teamId -> navController.safeNavigate(Routes.teamEditor(teamId)) },
+        onOpenCity = { navController.safeNavigate(Routes.TEAM_CITY) },
+        onOpenRuns = if (councilOn) {
+            { navController.safeNavigate(Routes.TEAM_RUNS) }
+        } else {
+            null
+        },
+        onOpenTasks = { navController.safeNavigate(Routes.TASK_HALL) },
+        onOpenBoard = { navController.safeNavigate(Routes.TEAM_BOARD) },
+        onOpenReady = { navController.safeNavigate(Routes.TEAMS_READY) },
+        onOpenRunning = { navController.safeNavigate(Routes.TEAMS_RUNNING) },
+        onOpenPanel = { navController.safeNavigate(Routes.CONTROL_PANEL) },
+        onOpenSchema = { navController.safeNavigate(Routes.ORG_SCHEMA) },
+        onOpenRoster = { navController.safeNavigate(Routes.ORG_ROSTER) },
+        onOpenScan = { navController.safeNavigate(Routes.PROVIDER_SCAN) },
+        onOpenRadar = { navController.safeNavigate(Routes.MODEL_RADAR) },
+    )
 }

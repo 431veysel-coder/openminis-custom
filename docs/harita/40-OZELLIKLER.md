@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Özellik anahtarları — 25
+# Özellik anahtarları — 26
 
 | Anahtar | Ayar adı | Varsayılan |
 |---|---|---|
@@ -17,6 +17,7 @@
 | `JOURNAL` | `journal` | açık |
 | `ACCEPTANCE_CRITERIA` | `acceptance_criteria` | açık |
 | `COUNCIL` | `council` | açık |
+| `CITY_TEAMS` | `city_teams` | açık |
 | `APPROVAL_GATE` | `approval_gate` | açık |
 | `BUDGET_CAP` | `budget_cap` | açık |
 | `AUTO_BACKUP` | `auto_backup` | açık |

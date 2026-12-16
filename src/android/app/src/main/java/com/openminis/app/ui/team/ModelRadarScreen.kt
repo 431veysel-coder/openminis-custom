@@ -1,3 +1,4 @@
+@file:OptIn(kotlin.ExperimentalStdlibApi::class)
 package com.openminis.app.ui.team
 
 import androidx.compose.foundation.layout.Column

@@ -2172,6 +2172,8 @@
     <!-- [37080-37090] Özellik paketi -->
     <string name="mx_section_teams">Ekip</string>
     <string name="mx_teams_footer">Ekip, tek bir görevi devredebileceğiniz bir model listesidir. Konsey modunda sırayla çalışmak yerine tek bir cevap için tartışırlar.</string>
+    <string name="mx_feature_city_teams">Yeni ekip ekranı (Şehir)</string>
+    <string name="mx_feature_city_teams_subtitle">Ekip girişi yeni Şehir ekranını açar: vatandaşlar, şikayet, dağıtım, odalar. Kapatırsan klasik ekip listesi geri gelir. İki durumda da veri silinmez.</string>
     <string name="mx_feature_council">Konsey modu</string>
     <string name="mx_feature_council_subtitle">Üyeler bağımsız cevap verir, sonra iddia listesi oturana kadar tartışır. Kapalıyken yeni konsey koşusu reddedilir; kayıtlı ekipler, koşular ve raporlar diskte kalır.</string>
     <string name="mx_section_safety">Güvenlik ve maliyet</string>
@@ -3082,6 +3084,7 @@
     <string name="city_tab_audit">Analiz</string>
     <string name="city_tab_settings">Ayarlar</string>
     <string name="city_tab_guide">Kılavuz</string>
+    <string name="city_open_classic">Klasik liste</string>
     <string name="city_leave">Ayrıl</string>
     <string name="city_open">Aç</string>
     <string name="city_people_here">burada %1$d kişi</string>

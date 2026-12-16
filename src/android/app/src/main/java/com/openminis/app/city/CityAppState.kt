@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.openminis.app.MinisApp
 import com.openminis.app.agent.team.TaskStore
+import com.openminis.app.agent.team.TeamSeed
 import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.data.team.TeamStore
 import kotlinx.coroutines.CoroutineScope
@@ -70,6 +71,15 @@ object CityApp {
     fun build(context: Context): CityAppState {
         val app = context.applicationContext
         val base = BuiltinCatalog.builtin()
+        // [2026-12-16] Ekip girişi artık Şehir: eski TeamsScreen'in tohumlaması
+        // (hazır ekipler + Planlayıcı) burada da çalışır. Çalışmazsa boş
+        // kurulumda şehir vatandaşsız açılır — ekran "0 üye" der, sebebi olmaz.
+        val seedCfg = (app as? MinisApp)?.providerRepositoryOrNull
+            ?.let { runCatching { it.config.value }.getOrNull() }
+        runCatching {
+            TeamSeed.seedIfEmpty(app, seedCfg)
+            TeamSeed.ensurePlanner(app, seedCfg)
+        }
         val appTeams = TeamStore.list(app)
         val catalog = AppTeamSource.catalog(base, appTeams)
         val boards = TaskStore.loadAll(app)
