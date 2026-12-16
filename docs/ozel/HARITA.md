@@ -8,14 +8,14 @@ Sürüm `1.15-ozel.17` / 37098 · commit ve sayılar aşağıdaki ölçüm bloğ
 <!-- OTO:BASLA -->
 | Ölçüm | Değer |
 |---|---|
-| Kotlin dosyası (main) | 1090 · 358 158 satır |
-| Ekran | 99 · UI paketi 22 |
+| Kotlin dosyası (main) | 1118 · 367 050 satır |
+| Ekran | 100 · UI paketi 22 |
 | Dilim | 13 (bağımlılığı olan: 1) |
 | Risk kuralı | 43 — DENY 5 · karta düşen 38 |
 | Özellik anahtarı | 25 — açık 21 · kapalı 4 |
 | İzin | 27 Android + 2 özel |
-| Test | 7 938 birim (904 dosya) + 124 cihaz |
-| Çeviri | en 3443 · tr 3003 · eksik 440 (yeni 0) |
+| Test | 7 965 birim (905 dosya) + 124 cihaz |
+| Çeviri | en 3504 · tr 3064 · eksik 440 (yeni 0) |
 | Sözleşme | 13 · kayıt 72 |
 
 Ayrıntı ve yönlendirme: [`docs/harita/00-GIRIS.md`](../harita/00-GIRIS.md)

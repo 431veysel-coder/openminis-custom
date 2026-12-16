@@ -259,6 +259,13 @@ object Routes {
 
     /** [2026-12-14] Model radarı — sağlayıcı başına model sayısı + kategori. */
     const val MODEL_RADAR = "model_radar"
+
+    /**
+     * [City] Şehir — gerçek ekip/kadro/sağlayıcı verisinden beslenen katman:
+     * avatarlar, şikayet masası, rol+beceri dağıtımı, odalar, çoklu model, analiz.
+     * Mevcut koşu motoruna dokunmaz; TeamsScreen'den ayrı push edilir.
+     */
+    const val TEAM_CITY = "team_city"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -792,6 +799,7 @@ fun AppNavigation(
             com.openminis.app.ui.team.TeamsScreen(
                 onBack = { navController.safePopBackStack() },
                 onOpenTeam = { teamId -> navController.safeNavigate(Routes.teamEditor(teamId)) },
+                onOpenCity = { navController.safeNavigate(Routes.TEAM_CITY) },
                 onOpenRuns = if (councilOn) {
                     { navController.safeNavigate(Routes.TEAM_RUNS) }
                 } else {
@@ -896,6 +904,12 @@ fun AppNavigation(
             }
             com.openminis.app.ui.team.TeamBoardScreen(
                 members = roster,
+                onBack = { navController.safePopBackStack() },
+            )
+        }
+
+        composable(Routes.TEAM_CITY) {
+            com.openminis.app.city.CityScreen(
                 onBack = { navController.safePopBackStack() },
             )
         }

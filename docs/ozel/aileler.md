@@ -1,7 +1,7 @@
 # Aileler — her kavramın bir evi, ailelerin akrabaları
 
 > Üretilir: `scripts/ozel/aile.py`. Elle düzenlenmez.
-> 1093 dosya · 24 aile · 33 akrabalık bağı
+> 1121 dosya · 24 aile · 33 akrabalık bağı
 
 Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad
 `sınıflandırılmamış` listesine düşer — tahmin edilmez.
@@ -14,19 +14,19 @@ Bir dosyanın ailesi **adının sonundan** okunur. Tanınmayan ad
 | **eksik** ⚠️ | 0 | Ölçülmüş **boşluk**: olmayan şey, sayısıyla. | '38 ekranın testi yok' gibi ölçüm |
 | **kapi**  | 25 | Ölçütü uygular: **geçti/kaldı** der, düzeltmez. | kapı onarmaz — onarım `cozum` ailesinde |
 | **islem**  | 19 | Bir işi **yapar**: yan etkisi olan tek adım. | dosya yaz, istek at, kaydı sil |
-| **yonetim**  | 47 | İşi **yürütür**: hangi adım ne zaman, kim sorumlu. | işi kendisi yapmaz, adımları yürütür |
+| **yonetim**  | 49 | İşi **yürütür**: hangi adım ne zaman, kim sorumlu. | işi kendisi yapmaz, adımları yürütür |
 | **olay**  | 5 | Dışarıdan gelen **olayı karşılar** (tık, bildirim, yayın). | olayı karşılamak ≠ işi yapmak; iş `islem`'e devredilir |
 | **olcum**  | 20 | Sayı üretir; üretemezse **null** döner, 0 değil. | jpeg boyutu, boş RAM, model sayısı |
-| **durum**  | 24 | Şu anki hâli tutar; geçmişi değil. | hangi oturum çalışıyor, hangi yuva dolu |
+| **durum**  | 26 | Şu anki hâli tutar; geçmişi değil. | hangi oturum çalışıyor, hangi yuva dolu |
 | **rapor**  | 6 | Ölçümleri **insan okuyacağı** biçime çevirir. | günlük özet, üye karnesi |
-| **kayit**  | 84 | Kalıcı/yarı kalıcı **veriyi** tutar, iş yapmaz. | ekip tanımı, model kataloğu, kadro |
+| **kayit**  | 86 | Kalıcı/yarı kalıcı **veriyi** tutar, iş yapmaz. | ekip tanımı, model kataloğu, kadro |
 | **log**  | 16 | Zaman sırasıyla **olan biteni** yazar; karar vermez. | iş bitiş kaydı, hata günlüğü |
 | **cozum**  | 12 | Arızayı **onarır**; arızayı sınıflandırmak başka iş. | bozuk kaydı at, planı yeniden yaz |
 | **kural**  | 27 | İzin/sınır tanımı — yaptırım değil, **ölçüt**. | hangi rol hangi aracı kullanır, üst sınır kaç |
-| **plan**  | 12 | Sırayı ve atamayı kurar; **yürütmez**. | işi böl, kime gideceğini söyle |
-| **sema**  | 35 | Verinin **şekli**; davranış taşımaz. | şema düğümü, JSON ayrıştırıcı |
-| **kopru**  | 20 | İki katmanı **bağlar**; iki tarafın da dilini bilir. | bağlanmamış çekirdek = `cakisma` kapısının konusu |
-| **ayar**  | 17 | Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir. | ayar bir değerdir, ayar okumak `kayit`'tır |
+| **plan**  | 13 | Sırayı ve atamayı kurar; **yürütmez**. | işi böl, kime gideceğini söyle |
+| **sema**  | 36 | Verinin **şekli**; davranış taşımaz. | şema düğümü, JSON ayrıştırıcı |
+| **kopru**  | 21 | İki katmanı **bağlar**; iki tarafın da dilini bilir. | bağlanmamış çekirdek = `cakisma` kapısının konusu |
+| **ayar**  | 18 | Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir. | ayar bir değerdir, ayar okumak `kayit`'tır |
 | **ag**  | 17 | Ağ üzerinden **konuşur**; yanıtı şemaya çevirir. | istek atar, yanıtı ayrıştırır (`sema` ile ortak) |
 | **eksen**  | 4 | Sınıflandırmanın **ekseni**: hangi katman, hangi alan. | eksen bir ölçüdür, sınıflandırma değil |
 | **aktarim**  | 8 | Veriyi bir yerden alıp **başka biçimde** yazar. | kopyalar, kırpar, sürüm yükseltir |
@@ -88,7 +88,7 @@ Yok: her bağın iki ucunda da dosya var.
 | `backup` | 27 | yedek |
 | `security` | 0 | güvenlik |
 
-## Sınıflandırılmamış (359)
+## Sınıflandırılmamış (377)
 
 Adı hiçbir aileye uymayan dosyalar (`ui/` hariç — o ayrı eksen):
 
@@ -132,4 +132,4 @@ Adı hiçbir aileye uymayan dosyalar (`ui/` hariç — o ayrı eksen):
 - `agent/team/ProviderConcurrency.kt`
 - `agent/team/RecordedMatrix.kt`
 - `agent/team/ResponseCompare.kt`
-- … ve 319 tane daha
+- … ve 337 tane daha

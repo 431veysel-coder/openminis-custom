@@ -79,6 +79,8 @@ fun TeamsScreen(
     onOpenScan: () -> Unit = {},
     /** [2026-12-14] Model radarı — sağlayıcı başına model/kategori/ücretsiz. */
     onOpenRadar: () -> Unit = {},
+    /** [City] Şehir — avatarlar, şikayet, dağıtım, odalar, çoklu model, analiz. */
+    onOpenCity: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     // Re-read on every mutation: the list is a handful of small files, and a
@@ -223,9 +225,17 @@ fun TeamsScreen(
                 SettingsRow(
                     title = "Sağlayıcı tarama",
                     subtitle = "Hangi model var · hangisi ücretsiz · limit ne · kaynaklı",
-                    showDivider = false,
+                    showDivider = onOpenCity != null,
                     onClick = onOpenScan,
                 )
+                if (onOpenCity != null) {
+                    SettingsRow(
+                        title = stringResource(R.string.city_entry_title),
+                        subtitle = stringResource(R.string.city_entry_subtitle),
+                        showDivider = false,
+                        onClick = onOpenCity,
+                    )
+                }
             }
 
             // ── 4 · İŞLER ────────────────────────────────────────────────

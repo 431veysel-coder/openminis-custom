@@ -289,6 +289,70 @@
    "yorum": 578,
    "yorum_taban": 578
   },
+  "src/android/app/src/main/java/com/openminis/app/city/CityAnalysis.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 420,
+   "sorumluluk": "",
+   "yorum": 34,
+   "yorum_taban": 34
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityCatalog.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 504,
+   "sorumluluk": "Bütünlük: her referans gerçek bir hedefe çıkıyor mu? */ fun validate(): List<String> { val bad = mutableListOf<String>()",
+   "yorum": 29,
+   "yorum_taban": 29
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityCatalogExpand.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 400,
+   "sorumluluk": "",
+   "yorum": 19,
+   "yorum_taban": 19
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityEngine.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 517,
+   "sorumluluk": "Şehrin tam anlık görüntüsü. Immutable — kalıcılığa doğrudan yazılır. */ data class CityState(",
+   "yorum": 37,
+   "yorum_taban": 37
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityInterior.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 537,
+   "sorumluluk": "Bir odadaki/bir evdeki dokunulabilir nesne.",
+   "yorum": 38,
+   "yorum_taban": 38
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityProviders.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 407,
+   "sorumluluk": "Üç değerli: var / yok (doğrulandı) / bilinmiyor. \"Bilmiyorum\"u \"yok\" saymak yanlış olur. */ enum class Tier { YES, NO, UNKNOWN }",
+   "yorum": 32,
+   "yorum_taban": 32
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityScreen.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 687,
+   "sorumluluk": "",
+   "yorum": 17,
+   "yorum_taban": 17
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityV5State.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 609,
+   "sorumluluk": "Bir vatandaşla canlı konuşma satırı. `from` = \"kullanıcı\" ya da vatandaş id'si. */ data class ChatLine(val from: String, val text: String, val at: Instant)",
+   "yorum": 54,
+   "yorum_taban": 54
+  },
   "src/android/app/src/main/java/com/openminis/app/config/ConfigBridge.kt": {
    "katman": "temel",
    "sahip": "",
@@ -1412,9 +1476,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2281,
+   "satir": 2295,
    "sorumluluk": "",
-   "yorum": 494,
+   "yorum": 499,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {

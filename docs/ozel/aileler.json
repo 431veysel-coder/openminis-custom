@@ -1,5 +1,5 @@
 {
-  "dosya_sayisi": 1093,
+  "dosya_sayisi": 1121,
   "aileler": {
     "ariza": {
       "adet": 6,
@@ -139,7 +139,7 @@
       ]
     },
     "yonetim": {
-      "adet": 47,
+      "adet": 49,
       "amac": "İşi **yürütür**: hangi adım ne zaman, kim sorumlu.",
       "degil": "işi kendisi yapmaz, adımları yürütür",
       "uyeler": [
@@ -148,6 +148,8 @@
         "agent/team/StepController.kt",
         "agent/userask/UserAskRecoveryCoordinator.kt",
         "backup/BackupRunController.kt",
+        "city/CityEngine.kt",
+        "city/CitySettingsRuntime.kt",
         "crash/NativeCrashHandler.kt",
         "debug/DebugRPCHandler.kt",
         "debug/DevServerController.kt",
@@ -282,7 +284,7 @@
       ]
     },
     "durum": {
-      "adet": 24,
+      "adet": 26,
       "amac": "Şu anki hâli tutar; geçmişi değil.",
       "degil": "hangi oturum çalışıyor, hangi yuva dolu",
       "uyeler": [
@@ -297,6 +299,8 @@
         "browser/BrowserTabPool.kt",
         "browser/BrowserTabPoolRegistry.kt",
         "browser/InterceptedDialogQueue.kt",
+        "city/CityAppState.kt",
+        "city/CityV5State.kt",
         "config/ConfigRegistry.kt",
         "debug/DebugMethodRegistry.kt",
         "policy/ApprovalQueue.kt",
@@ -350,7 +354,7 @@
       ]
     },
     "kayit": {
-      "adet": 84,
+      "adet": 86,
       "amac": "Kalıcı/yarı kalıcı **veriyi** tutar, iş yapmaz.",
       "degil": "ekip tanımı, model kataloğu, kadro",
       "uyeler": [
@@ -377,6 +381,8 @@
         "backup/remote/RcloneBackendCatalog.kt",
         "backup/remote/RcloneRemoteStore.kt",
         "budget/BudgetLedger.kt",
+        "city/CityCatalog.kt",
+        "city/CityStore.kt",
         "config/ConfigCollection.kt",
         "config/MinisConfigPermissionStore.kt",
         "config/collections/EnvVarsCollection.kt",
@@ -577,7 +583,7 @@
       ]
     },
     "plan": {
-      "adet": 12,
+      "adet": 13,
       "amac": "Sırayı ve atamayı kurar; **yürütmez**.",
       "degil": "işi böl, kime gideceğini söyle",
       "uyeler": [
@@ -588,6 +594,7 @@
         "agent/team/SwarmPlanner.kt",
         "agent/team/TeamOrder.kt",
         "agent/userask/UserAskNotificationPlan.kt",
+        "city/CityAssign.kt",
         "tools/BatchToolOrder.kt",
         "ui/chat/ContextTrimPlanner.kt",
         "ui/chat/SelectionDocumentOrder.kt",
@@ -606,7 +613,7 @@
       ]
     },
     "sema": {
-      "adet": 35,
+      "adet": 36,
       "amac": "Verinin **şekli**; davranış taşımaz.",
       "degil": "şema düğümü, JSON ayrıştırıcı",
       "uyeler": [
@@ -619,6 +626,7 @@
         "agent/team/PositionParser.kt",
         "agent/team/WorkerSpec.kt",
         "backup/BackupFormat.kt",
+        "city/CityMultiModel.kt",
         "config/ConfigSchema.kt",
         "data/model/LLMModel.kt",
         "policy/RiskModel.kt",
@@ -666,7 +674,7 @@
       ]
     },
     "kopru": {
-      "adet": 20,
+      "adet": 21,
       "amac": "İki katmanı **bağlar**; iki tarafın da dilini bilir.",
       "degil": "bağlanmamış çekirdek = `cakisma` kapısının konusu",
       "uyeler": [
@@ -674,6 +682,7 @@
         "agent/team/TeamAgentBridge.kt",
         "backup/BackupRecordMapper.kt",
         "backup/remote/RcloneBridge.kt",
+        "city/CityModelBridge.kt",
         "config/ConfigBridge.kt",
         "debug/BackupDebugMethods.kt",
         "debug/BrowserDebugMethods.kt",
@@ -703,13 +712,14 @@
       ]
     },
     "ayar": {
-      "adet": 17,
+      "adet": 18,
       "amac": "Kullanıcı/ortam **ayarını** tutar; davranışı değiştirir.",
       "degil": "ayar bir değerdir, ayar okumak `kayit`'tır",
       "uyeler": [
         "agent/jobs/AgentSettings.kt",
         "agent/team/MemberConfig.kt",
         "agent/userask/UserAskSettings.kt",
+        "city/CitySettings.kt",
         "data/AutoCompactPrefs.kt",
         "data/ContextSettings.kt",
         "data/EnhancedCachePrefs.kt",
@@ -909,7 +919,7 @@
     "eksik": "boşluk ölçümü `nerede-yasar.py` + `cakisma.py` + `katalog-denetim.py` kapılarında yaşıyor — Kotlin'de ikinci liste iki kaynak olurdu."
   },
   "kirik_akraba": [],
-  "siniflandirilmamis_sayisi": 359,
+  "siniflandirilmamis_sayisi": 377,
   "siniflandirilmamis": [
     "AppBuildInfo.kt",
     "MainActivity.kt",
@@ -1006,6 +1016,24 @@
     "browser/BrowserUseManager.kt",
     "browser/HeadlessRenderHost.kt",
     "browser/SiteCookieCleaner.kt",
+    "city/CityActor.kt",
+    "city/CityAnalysis.kt",
+    "city/CityAppSources.kt",
+    "city/CityAvatar.kt",
+    "city/CityBoards.kt",
+    "city/CityCatalogExpand.kt",
+    "city/CityComplaints.kt",
+    "city/CityConcurrency.kt",
+    "city/CityExec.kt",
+    "city/CityFoundation.kt",
+    "city/CityGuide.kt",
+    "city/CityInterior.kt",
+    "city/CityMap.kt",
+    "city/CityMotion.kt",
+    "city/CityProviders.kt",
+    "city/CityRooms.kt",
+    "city/CityScreen.kt",
+    "city/CityWork.kt",
     "config/ConfigBuiltins.kt",
     "config/ConfigField.kt",
     "config/ConfigValue.kt",
