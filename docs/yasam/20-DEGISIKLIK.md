@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 424 commit.
+Son **60 gün**, 426 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 193 | %46 |
+| `feat` — Yeni özellik | 195 | %46 |
 | `fix` — Düzeltme | 167 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,8 @@ Son **60 gün**, 424 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `624926db` | 2026-12-16 | feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı |
+| `da54cb72` | 2026-12-15 | feat(ekip): uye sonucuna KANIT KAPISI baglandi (v231) |
 | `52ee1b21` | 2026-12-15 | fix(model): mesgul model sona dusmuyordu - compareByDescending ters calisiyordu |
 | `99f900f8` | 2026-12-15 | feat(model): dagitim motoru + kullanim semasi + inceleme paketi (v229) |
 | `e3c11252` | 2026-12-15 | fix(ci): lint JVM bellegi 3g -> 6g (OutOfMemoryError ile coktu) |
@@ -51,5 +53,3 @@ Son **60 gün**, 424 commit.
 | `afef67ca` | 2026-12-14 | fix(org): wideOf gercek Anayasa gruplarina baglandi + genis mod kadrosu turetildi |
 | `0dcea2de` | 2026-12-14 | fix(org): anayasaGroups ve synergyEdges kaybolmustu — testler yakaladi |
 | `5acdc8f1` | 2026-12-14 | feat(ekip): ekip sayfasi yeniden duzenlendi + kadro katmani (v219) |
-| `2a590217` | 2026-12-14 | fix(kurum): iki derleme hatasi — string template ve @Composable eksik |
-| `66321665` | 2026-12-14 | feat(kurum): sanal ofis semasi — 20 ekip, 70 masa, baglar ve guzergahlar (v218) |

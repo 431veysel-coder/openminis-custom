@@ -28,6 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.228` → **2 commit** dalda.
-- 52ee1b21 fix(model): mesgul model sona dusmuyordu - compareByDescending ters calisiyordu
-- 99f900f8 feat(model): dagitim motoru + kullanim semasi + inceleme paketi (v229)
+Son etiket `v1.15-ozel.231` → **1 commit** dalda.
+- 624926db feat(city): Şehir katmanı uygulamaya uyarlandı — TeamStore/ProviderConfig/TaskStore bağlı

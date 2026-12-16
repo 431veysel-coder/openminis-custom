@@ -61,14 +61,14 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 
 | Paket | Onu import eden satır |
 |---|---|
-| `data` | 781 |
+| `data` | 788 |
 | `logging` | 202 |
-| `agent` | 158 |
+| `agent` | 163 |
 | `provider` | 81 |
 | `sandbox` | 69 |
 | `tools` | 43 |
+| `ui` | 42 |
 | `policy` | 42 |
-| `ui` | 41 |
 | `network` | 41 |
 | `offload` | 39 |
 | `backup` | 39 |
@@ -104,6 +104,6 @@ Her satır: *bu paketi kaç `import` satırı hedefliyor.* Yüksek sayı, deği�
 
 ## Bağımsızlık
 
-Kimsenin import etmediği paketler (yaprak, 4): `plan`, `providers`, `share`, `webapp`
+Kimsenin import etmediği paketler (yaprak, 5): `city`, `plan`, `providers`, `share`, `webapp`
 
 > Yaprak olmak kötü değil: `ui` ve `MainActivity` gibi giriş katmanları doğal olarak yapraktır. Ama `data/` gibi bir çekirdek yapraksa kimse onu kullanmıyor demektir.

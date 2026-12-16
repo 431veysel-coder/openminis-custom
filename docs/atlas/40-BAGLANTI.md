@@ -104,6 +104,7 @@
 | `TEAMS_READY` | `teams_ready` | `ReadyTeamsScreen` |
 | `TEAMS_RUNNING` | `teams_running` | `RunningTeamsScreen` |
 | `TEAM_BOARD` | `team_board` | `TeamBoardScreen` |
+| `TEAM_CITY` | `team_city` | `CityScreen` |
 | `TEAM_EDITOR` | `team/{teamId}` | `TeamEditorScreen` |
 | `TEAM_MEMBER_TERMINAL` | `team_member_terminal/{sessionId}` | `TerminalScreen` |
 | `TEAM_RUN` | `team_run/{runId}` | `CouncilScreen` |
@@ -118,7 +119,7 @@
 | `VERSIONS` | `versions` | `VersionsScreen` |
 | `VIRTUAL_SCREEN` | `virtual_screen` | `VirtualScreenSettingsScreen` |
 
-> 111 rota tanımlı, 108 tanesinin hedef çağrısı bu tablodan okunabildi.
+> 112 rota tanımlı, 109 tanesinin hedef çağrısı bu tablodan okunabildi.
 
 ## Özellik anahtarı → tüketici
 

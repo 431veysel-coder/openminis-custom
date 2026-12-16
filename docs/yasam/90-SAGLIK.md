@@ -48,9 +48,9 @@ Kırık göreli bağlantı yok.
 
 ### 90 gündür değişmemiş (ilk 25)
 
-- `.github/ISSUE_TEMPLATE/bug_report.md` — 233 gün
-- `docs/specs/debug-server-api.md` — 143 gün
-- `docs/specs/ios-sandbox-ish-summary.md` — 143 gün
-- `docs/specs/minis-url-scheme.md` — 143 gün
+- `.github/ISSUE_TEMPLATE/bug_report.md` — 234 gün
+- `docs/specs/debug-server-api.md` — 144 gün
+- `docs/specs/ios-sandbox-ish-summary.md` — 144 gün
+- `docs/specs/minis-url-scheme.md` — 144 gün
 
 > **Yetim = bağlılık yok.** Bir belge hiçbir yerden bağlanmıyorsa onu okuyacak kişi de yok. Bu liste her üretimde kısalıyorsa depo kendini topluyor demektir.
