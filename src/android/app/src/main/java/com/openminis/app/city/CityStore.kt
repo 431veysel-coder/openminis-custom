@@ -3,12 +3,17 @@
 //  Tek Json yapılandırması. Dosya yazımı atomik (tmp → rename).
 //  Android'e özel API yok: JVM testlerinde de aynı kod çalışır.
 // ============================================================================
+// [2026-12-16] MemoryEntry.expiresAt: Instant — contextual serializer dosya
+// düzeyinde açılmalı (CI Compile yakaladı: "Serializer has not been found for
+// type java.time.Instant"; yerel kotlinc bunu görmüyor).
+@file:UseContextualSerialization(java.time.Instant::class, java.time.Duration::class)
 package com.openminis.app.city
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.decodeFromString
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseContextualSerialization
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.contextual
