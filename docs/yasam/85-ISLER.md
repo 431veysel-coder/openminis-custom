@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.232` → **1 commit** dalda.
-- 258698e3 feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233)
+Son etiket `v1.15-ozel.233` → **1 commit** dalda.
+- 0d83dd8e feat(sehir): Uzmanlik katalogu — alan, model, rol, uye eslesmesi (v234)

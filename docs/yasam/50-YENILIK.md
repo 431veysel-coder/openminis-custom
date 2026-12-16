@@ -2,7 +2,7 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.232` · çalışma ağacı: `1.15-ozel.233`
+Son etiket: `v1.15-ozel.233` · çalışma ağacı: `1.15-ozel.234`
 
 **1 commit** yayınlanmadı.
 
@@ -14,10 +14,10 @@ Son etiket: `v1.15-ozel.232` · çalışma ağacı: `1.15-ozel.233`
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | src/android/app/src/main/res/values/strings.xml    /   21 + |
-| — | .../java/com/openminis/app/city/CityCoreTest.kt    /   55 +- |
-| — | 24 files changed, 1399 insertions(+), 399 deletions(-) |
+| — | src/android/app/src/main/res/values/strings.xml    /   8 + |
+| — | .../com/openminis/app/city/CityExpertiseTest.kt    / 121 +++++++++ |
+| — | 19 files changed, 643 insertions(+), 39 deletions(-) |
 
 ## Başlıklar
 
-- feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233)
+- feat(sehir): Uzmanlik katalogu — alan, model, rol, uye eslesmesi (v234)

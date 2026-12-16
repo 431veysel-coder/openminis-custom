@@ -2,11 +2,11 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 430 commit.
+Son **60 gün**, 431 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 197 | %46 |
+| `feat` — Yeni özellik | 198 | %46 |
 | `fix` — Düzeltme | 169 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
@@ -33,6 +33,7 @@ Son **60 gün**, 430 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `0d83dd8e` | 2026-12-17 | feat(sehir): Uzmanlik katalogu — alan, model, rol, uye eslesmesi (v234) |
 | `258698e3` | 2026-12-16 | feat(sehir ui): Sehir ekrani yeniden tasarlandi — vurgu rengi, avatar sekilleri, kart duzeni (v233) |
 | `6ae74042` | 2026-12-16 | fix(city test): RoomProtocol cagrilarinda named arg now=T0 — CI Unit tests hatasi |
 | `6b3c96a1` | 2026-12-16 | fix(city): CityStore MemoryEntry Instant serializer — CI Compile hatasi (v232) |
@@ -52,4 +53,3 @@ Son **60 gün**, 430 commit.
 | `ac032e8f` | 2026-12-14 | feat(radar): model radari (hibrit) + planlayici genisledi (v222) |
 | `be0c3085` | 2026-12-14 | feat(mimari): aile mimarisi + cakisma kapisi + eszamanli canli ayar (v221) |
 | `baddb76c` | 2026-12-14 | fix(ui): rememberIo coklu anahtar + nullable ResourceSnapshot |
-| `9476dbb2` | 2026-12-14 | fix(ui): valueOrNull/statusLine uzanti importlari eksikti |
