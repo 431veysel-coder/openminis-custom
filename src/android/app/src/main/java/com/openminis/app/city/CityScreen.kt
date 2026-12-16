@@ -62,15 +62,22 @@ import com.openminis.app.ui.theme.LocalChatPalette
  * Şehir ekranı: üst sayı tahtası, sekmeli gezinme ve 11 sekme —
  * vatandaşlar, gez, şikâyet, dağıtım, modeller, eşzamanlılık, odalar, çoklu model, analiz, ayarlar, kılavuz.
  */
-private const val TAB_COUNT = 11
+private const val TAB_COUNT = 12
 
 // Sekme ikonları — sıra `tabLabel` ile aynı.
-private val TAB_ICONS: List<String> = listOf("🧑", "🏙", "📮", "📋", "🔌", "⚡", "🏛", "🧠", "🔍", "⚙", "📖")
+private val TAB_ICONS: List<String> = listOf("🧑", "🏙", "📮", "📋", "🔌", "⚡", "🏛", "🧠", "🔍", "⚙", "📖", "🎯")
 
 @Composable
-private fun CityHint(text: String, modifier: Modifier = Modifier) {
+private fun CityHint(text: String, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
     if (text.isNotBlank()) {
-        Text(text, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+        Text(
+            text = text,
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier,
+        )
     }
 }
 
@@ -130,7 +137,8 @@ private fun CityContent(state: CityAppState, onBack: () -> Unit, onOpenClassic: 
                         7 -> CityMultiTab(state)
                         8 -> CityAuditTab(state)
                         9 -> CitySettingsTab(state)
-                        else -> CityGuideTab()
+                        10 -> CityGuideTab()
+                        else -> CityExpertiseTab(state, view)
                     }
                 }
             }
@@ -183,7 +191,8 @@ private fun tabLabel(i: Int): String = stringResource(
         7 -> R.string.city_tab_multi
         8 -> R.string.city_tab_audit
         9 -> R.string.city_tab_settings
-        else -> R.string.city_tab_guide
+        10 -> R.string.city_tab_guide
+        else -> R.string.city_tab_expertise
     }
 )
 
@@ -1105,6 +1114,152 @@ private fun CityGuideTab() {
                         Text("›", fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
                     }
                     if (i < CityGuide.chapters.lastIndex) SectionDivider()
+                }
+            }
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────── 12 · uzmanlık ──
+
+private fun familyLabel(f: RoleFamily): String = when (f) {
+    RoleFamily.GOVERNANCE -> "Yönetim"
+    RoleFamily.ENGINEERING -> "Mühendislik"
+    RoleFamily.SECURITY -> "Güvenlik"
+    RoleFamily.DATA -> "Veri"
+    RoleFamily.DESIGN -> "Tasarım"
+    RoleFamily.CONTENT -> "İçerik / yazı"
+    RoleFamily.OPERATIONS -> "Operasyon"
+    RoleFamily.WELLBEING -> "Refah"
+    RoleFamily.COMMUNITY -> "Topluluk"
+}
+
+/**
+ * Uzmanlık sekmesi: alan → model (kanıtıyla), rol ailesi → alan, ve her
+ * vatandaş için uzmanlığa göre koltuk önerisi. "Ata" kullanıcıya bağlıdır.
+ */
+@Composable
+private fun CityExpertiseTab(state: CityAppState, view: CityView) {
+    val v5 = state.v5
+    val board by v5.board.collectAsState()
+    val settings by v5.settings.collectAsState()
+    var note by remember { mutableStateOf("") }
+    var showAll by remember { mutableStateOf(false) }
+    val suggestions = remember(board, view.state.citizens, state.catalog.roles) {
+        ExpertiseAssign.suggest(board, view.state.citizens.values, state.catalog.roles)
+    }
+    val visibleDomains = remember(showAll) {
+        if (showAll) Domain.entries.toList() else Domain.entries.filter { d ->
+            ExpertiseBook.modelsIn(d, board.models, minStrength = 70).isNotEmpty()
+        }
+    }
+    LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
+        item {
+            SectionHeader(stringResource(R.string.city_expertise_roles), modifier = Modifier.padding(top = 6.dp))
+            SectionCard {
+                RoleFamily.entries.forEachIndexed { i, f ->
+                    CityRow(verticalPadding = CityLook.rowPadding(SettingsBook.bool(settings, "gen.compact"))) {
+                        Text(familyLabel(f), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        Text(
+                            text = ExpertiseBook.dutyOf(f).joinToString(" · ") { "${it.icon} ${it.label}" },
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(2f),
+                        )
+                    }
+                    if (i < RoleFamily.entries.lastIndex) SectionDivider()
+                }
+            }
+        }
+        item {
+            SectionHeader(stringResource(R.string.city_expertise_suggest), modifier = Modifier.padding(top = 12.dp))
+            Row(modifier = Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                CityChip(stringResource(R.string.city_expertise_apply), selected = true, icon = "✨") {
+                    var ok = 0
+                    var fail = 0
+                    suggestions.forEach { s ->
+                        val seat = s.seat
+                        if (seat != null) {
+                            when (v5.assignModel(s.citizenId, seat)) {
+                                is Outcome.Ok -> ok++
+                                is Outcome.Err -> fail++
+                            }
+                        }
+                    }
+                    note = "✓ $ok" + if (fail > 0) " · ✗ $fail" else ""
+                }
+                CityHint(note)
+            }
+            SectionCard {
+                if (suggestions.none { it.seat != null }) {
+                    CityRow { CityHint(stringResource(R.string.city_expertise_empty)) }
+                }
+                suggestions.forEachIndexed { i, s ->
+                    CityRow(verticalPadding = 8.dp) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = s.citizenName,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            CityHint(s.family?.let { familyLabel(it) } ?: "—")
+                            if (s.seat != null) {
+                                CityHint("${s.modelName} · ${s.score}")
+                                if (s.why.isNotBlank()) CityHint(s.why, maxLines = 2)
+                            } else {
+                                CityHint(s.why)
+                            }
+                        }
+                        if (s.seat != null) {
+                            CityChip(stringResource(R.string.city_assign), icon = "➕") {
+                                note = when (val r = v5.assignModel(s.citizenId, s.seat)) {
+                                    is Outcome.Ok -> "${s.citizenName} ← ${s.modelName}"
+                                    is Outcome.Err -> r.message
+                                }
+                            }
+                        }
+                    }
+                    if (i < suggestions.lastIndex) SectionDivider()
+                }
+            }
+        }
+        item {
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CityChip(stringResource(R.string.city_expertise_all), selected = showAll, icon = "🔭") { showAll = !showAll }
+                CityHint(stringResource(R.string.city_expertise_models_n, board.models.size))
+            }
+        }
+        visibleDomains.forEach { d ->
+            val hits = remember(d, board.models) { ExpertiseBook.modelsIn(d, board.models, minStrength = 50) }
+            item {
+                SectionHeader("${d.icon} ${d.label} · ${hits.size}", modifier = Modifier.padding(top = 10.dp))
+                SectionCard {
+                    if (hits.isEmpty()) {
+                        CityRow { CityHint(stringResource(R.string.city_expertise_none)) }
+                    }
+                    hits.take(8).forEachIndexed { i, (m, s) ->
+                        val ex = remember(m.id) { ExpertiseBook.of(m.id.value, m.name, m.capabilities) }
+                        val hit = ex.hits.firstOrNull { it.domain == d }
+                        CityRow(verticalPadding = 8.dp) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = m.name,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                CityHint(m.id.value)
+                                if (hit != null) CityHint("${hit.why} · ${hit.basis.label}")
+                            }
+                            CityPill(s.toString(), MaterialTheme.colorScheme.primary)
+                        }
+                        if (i < minOf(hits.size, 8) - 1) SectionDivider()
+                    }
                 }
             }
         }

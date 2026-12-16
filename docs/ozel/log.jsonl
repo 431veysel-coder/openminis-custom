@@ -504,3 +504,5 @@
 {"i": 504, "at": "2026-12-16T20:35:22Z", "kanal": "guvenlik", "seviye": "OK", "ozet": "0 guvenlik sorunu, 18 is akisi", "once": "0d82ca690638ef3c", "hash": "127076b7eb9aab6c"}
 {"i": 505, "at": "2026-12-16T20:36:08Z", "kanal": "pano", "seviye": "OK", "ozet": "🔴 0 hata · 🟠 0 yarım · 🟡 0 uyarı · ⚪ 0 ölçülmedi · 🟢 36 temiz", "once": "127076b7eb9aab6c", "hash": "5345708cc21144eb"}
 {"i": 506, "at": "2026-12-16T20:39:45Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 179 sn", "detay": {"sn": 179, "hata": 496, "yeni": 0}, "once": "5345708cc21144eb", "hash": "420c506a4a51cef4"}
+{"i": 507, "at": "2026-12-16T22:36:27Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 140 sn", "detay": {"sn": 140, "hata": 496, "yeni": 0}, "once": "420c506a4a51cef4", "hash": "7621ad5fdc1bada4"}
+{"i": 508, "at": "2026-12-16T22:42:21Z", "kanal": "olcum", "seviye": "OK", "ozet": "tip denetimi 122 dosya hata 496 · 150 sn", "detay": {"sn": 150, "hata": 496, "yeni": 0}, "once": "7621ad5fdc1bada4", "hash": "5a7d58c9034dfb5e"}

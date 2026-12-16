@@ -340,9 +340,9 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityScreen.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 1113,
+   "satir": 1267,
    "sorumluluk": "Şehir ekranı: üst sayı tahtası, sekmeli gezinme ve 11 sekme — vatandaşlar, gez, şikâyet, dağıtım, modeller, eşzamanlılık, odalar, çoklu model, analiz, ayarlar, kılavuz.",
-   "yorum": 29,
+   "yorum": 34,
    "yorum_taban": 17
   },
   "src/android/app/src/main/java/com/openminis/app/city/CityTheme.kt": {

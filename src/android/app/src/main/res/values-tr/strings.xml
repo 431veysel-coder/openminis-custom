@@ -3085,6 +3085,14 @@
     <string name="city_tab_settings">Ayarlar</string>
     <string name="city_tab_guide">Kılavuz</string>
     <string name="city_open_classic">Klasik liste</string>
+    <string name="city_tab_expertise">Uzmanlık</string>
+    <string name="city_expertise_roles">Rol → alan</string>
+    <string name="city_expertise_suggest">Üye başına önerilen model</string>
+    <string name="city_expertise_empty">Henüz rolüne uyan seçili koltuk yok — Modeller sekmesinden model seç</string>
+    <string name="city_expertise_apply">Önerilenleri uygula</string>
+    <string name="city_expertise_all">Tüm alanlar</string>
+    <string name="city_expertise_models_n">%1$d model</string>
+    <string name="city_expertise_none">Seçili modeller arasında bu alanda kanıtlanmış model yok</string>
     <string name="city_stat_teams">Ekip</string>
     <string name="city_stat_members">Üye</string>
     <string name="city_stat_citizens">Vatandaş</string>

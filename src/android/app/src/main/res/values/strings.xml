@@ -3773,6 +3773,14 @@
     <string name="city_tab_settings">Settings</string>
     <string name="city_tab_guide">Guide</string>
     <string name="city_open_classic">Classic list</string>
+    <string name="city_tab_expertise">Expertise</string>
+    <string name="city_expertise_roles">Role → domain</string>
+    <string name="city_expertise_suggest">Suggested model per member</string>
+    <string name="city_expertise_empty">No selected seat matches a role yet — pick models in the Models tab</string>
+    <string name="city_expertise_apply">Apply suggestions</string>
+    <string name="city_expertise_all">All domains</string>
+    <string name="city_expertise_models_n">%1$d models</string>
+    <string name="city_expertise_none">No model proven in this domain among selected models</string>
     <string name="city_stat_teams">Teams</string>
     <string name="city_stat_members">Members</string>
     <string name="city_stat_citizens">Citizens</string>

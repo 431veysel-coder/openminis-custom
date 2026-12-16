@@ -1,6 +1,17 @@
 {
- "measured_at": "2026-12-16T20:30:08Z",
+ "measured_at": "2026-12-16T22:38:22Z",
  "releases": [
+  {
+   "tag": "v1.15-ozel.233",
+   "body_len": 1459,
+   "code": 233,
+   "target_commitish": "ba96058dc9d613b07b9ad578f7a563c6801e6127",
+   "published_at": "2026-12-16T21:01:42Z",
+   "prerelease": false,
+   "assets": [
+    "MinisApp-1.15-ozel.233-build37313-arm64-v8a.apk"
+   ]
+  },
   {
    "tag": "v1.15-ozel.232",
    "body_len": 1192,
@@ -98,17 +109,6 @@
    "prerelease": false,
    "assets": [
     "MinisApp-1.15-ozel.223-build37303-arm64-v8a.apk"
-   ]
-  },
-  {
-   "tag": "v1.15-ozel.222",
-   "body_len": 452,
-   "code": 222,
-   "target_commitish": "b3ad63f768f9d2147a93721712247db335b44a79",
-   "published_at": "2026-12-14T15:29:09Z",
-   "prerelease": false,
-   "assets": [
-    "MinisApp-1.15-ozel.222-build37302-arm64-v8a.apk"
    ]
   }
  ]
