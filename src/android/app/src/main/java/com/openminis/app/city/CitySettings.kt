@@ -74,6 +74,8 @@ object SettingsBook {
         b("gen.showOnboarding", SettingSection.GENERAL, "İlk açılış kılavuzu", "Uygulama ilk açıldığında 5 adımlı tanıtımı göster.", true),
         i("gen.fontScale", SettingSection.GENERAL, "Yazı boyutu (%)", "Arayüz yazı boyutu ölçeği.", 100, 80.0, 150.0, unit = "%"),
         c("gen.dateFormat", SettingSection.GENERAL, "Tarih biçimi", "Günlük ve olay kayıtlarında tarih.", "dd.MM.yyyy", listOf("dd.MM.yyyy", "yyyy-MM-dd")),
+        c("gen.accent", SettingSection.GENERAL, "Vurgu rengi", "Düğmelerin, seçili sekmelerin ve bağlantıların rengi.", "default", listOf("default", "violet", "green", "amber", "rose", "teal")),
+        b("gen.compact", SettingSection.GENERAL, "Sıkı yerleşim", "Liste satırlarının dikey boşluğunu azaltır; ekrana daha çok satır sığar.", false),
 
         // ── ŞEHİR ──
         c("city.timezone", SettingSection.CITY, "Saat dilimi", "İş saatleri ve enerji hesabında kullanılır.", "Europe/Istanbul", listOf("Europe/Istanbul", "UTC", "system")),
@@ -96,6 +98,7 @@ object SettingsBook {
         i("members.minEnergyToWork", SettingSection.MEMBERS, "Çalışmak için asgari enerji", "Bu puanın altındaki üyeye yeni iş verilmez.", 20, 0.0, 100.0, unit = "puan"),
         b("members.avatarShowTeamEmblem", SettingSection.MEMBERS, "Avatar takım rozeti", "Avatarın köşesinde takım armasını göster.", true),
         b("members.avatarShowStatusRing", SettingSection.MEMBERS, "Avatar durum halkası", "Avatar çerçevesi durumu (meşgul/boşta/acil) göstersin.", true),
+        c("members.avatarSize", SettingSection.MEMBERS, "Avatar boyutu", "Kişi listesindeki avatar çapı.", "md", listOf("sm", "md", "lg")),
         c("members.assignmentPolicy", SettingSection.MEMBERS, "Dağıtım kuralı", "İş dağıtımında hangi ölçüt ağır bassın.", "balanced", listOf("balanced", "skills_first", "role_first", "least_loaded")),
         b("members.reassignOnLeave", SettingSection.MEMBERS, "İzindeyken yeniden ata", "İzne ayrılan üyenin açık işlerini uygun başkasına devret.", false),
 
@@ -164,12 +167,14 @@ object SettingsBook {
         "rooms.maxRounds", "rooms.voteQuorumPercent", "rooms.requireEvidence", "rooms.saveTranscript", "rooms.autoCloseOnConsensus",
         // genel (ekran)
         "gen.language", "gen.theme", "gen.showOnboarding", "gen.fontScale", "gen.dateFormat",
+        "gen.accent", "gen.compact",
         // şehir (motor + gez)
         "city.timezone", "city.workStartHour", "city.workEndHour", "city.showFloorLabels", "city.showRoomNames", "city.showInteriors",
         // simülasyon (motor config)
         "sim.tickSeconds", "sim.autoStart", "sim.energyDrainPerHour", "sim.energyRestPerHour", "sim.maxTasksPerTick", "sim.autoPauseOnBudget",
         // üyeler (dağıtım + avatar)
         "members.defaultMaxParallel", "members.minEnergyToWork", "members.avatarShowTeamEmblem", "members.avatarShowStatusRing",
+        "members.avatarSize",
         "members.assignmentPolicy", "members.reassignOnLeave",
         // modeller (pano + yoklama)
         "models.showOnlySelected", "models.requireSingleAccountPerMember", "models.overloadWarning", "models.defaultPurpose",

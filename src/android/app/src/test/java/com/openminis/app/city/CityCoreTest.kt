@@ -235,12 +235,12 @@ class CityConcurrencyTest {
 class CitySettingsTest {
 
     @Test
-    fun `ayar semasi tutarli ve 58 ayarin tamami bagli`() {
+    fun `ayar semasi tutarli ve 61 ayarin tamami bagli`() {
         val bad = SettingsBook.validateDefs()
         assertTrue(bad.toString(), bad.isEmpty())
         val defs = SettingsBook.defs.map { it.key }.toSet()
         assertEquals(defs, SettingsBook.wiredKeys)
-        assertEquals(58, defs.size)
+        assertEquals(61, defs.size)
     }
 
     @Test
@@ -420,5 +420,56 @@ class CityAppSourceTest {
         assertEquals(Priority.LOW, w.priority)
         assertEquals(setOf(TaskId("z")), w.dependsOn)
         assertEquals(AppTeamSource.teamIdOf("t1"), w.teamId)
+    }
+}
+
+class CityLookTest {
+
+    @Test
+    fun `vurgu rengi bilinmeyen anahtarda varsayilana duser`() {
+        assertEquals(CityAccent.DEFAULT, CityLook.accentOf("default"))
+        assertEquals(CityAccent.VIOLET, CityLook.accentOf("violet"))
+        assertEquals(CityAccent.DEFAULT, CityLook.accentOf("yok-boyle-bir-sey"))
+        assertEquals(CityAccent.DEFAULT, CityLook.accentOf(""))
+    }
+
+    @Test
+    fun `tema ayari acik koyu sistem`() {
+        assertTrue(CityLook.darkFor("dark", appDark = false))
+        assertFalse(CityLook.darkFor("light", appDark = true))
+        assertTrue(CityLook.darkFor("system", appDark = true))
+        assertFalse(CityLook.darkFor("system", appDark = false))
+    }
+
+    @Test
+    fun `avatar boyutu ve sikilik ayari gecerli degerlerde olcek degistirir`() {
+        assertEquals(34, CityLook.avatarSizeDp("sm"))
+        assertEquals(46, CityLook.avatarSizeDp("md"))
+        assertEquals(60, CityLook.avatarSizeDp("lg"))
+        assertEquals(46, CityLook.avatarSizeDp("bilinmeyen"))
+        assertTrue(CityLook.rowPadding(compact = true) < CityLook.rowPadding(compact = false))
+    }
+
+    @Test
+    fun `durum ve sikayet etiketleri bos degil`() {
+        CitizenStatus.entries.forEach { assertTrue(CityLook.statusLabel(it).isNotBlank()) }
+        ComplaintStatus.entries.forEach { assertTrue(CityLook.complaintStatusLabel(it).isNotBlank()) }
+        ComplaintSeverity.entries.forEach { assertTrue(CityLook.severityLabel(it).isNotBlank()) }
+        SettingSection.entries.forEach { assertTrue(CityLook.sectionLabel(it).isNotBlank()) }
+        RoomType.entries.forEach { assertTrue(CityLook.roomIcon(it).isNotBlank()) }
+        ObjectKind.entries.forEach { assertTrue(CityLook.objectIcon(it).isNotBlank()) }
+    }
+
+    @Test
+    fun `kisisellestirme ayarlari semada ve bagli`() {
+        listOf("gen.accent", "gen.compact", "members.avatarSize").forEach { k ->
+            assertNotNull("ayar yok: $k", SettingsBook.def(k))
+            assertTrue("ayar bagli degil: $k", SettingsBook.isWired(k))
+        }
+        val accent = SettingsBook.def("gen.accent")!!
+        assertEquals(SettingKind.CHOICE, accent.kind)
+        assertEquals(CityAccent.entries.map { it.key }.toSet(), accent.choices.toSet())
+        assertEquals(6, accent.choices.size)
+        assertEquals("md", SettingsBook.get(emptyMap(), "members.avatarSize"))
     }
 }

@@ -316,7 +316,7 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityEngine.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 517,
+   "satir": 519,
    "sorumluluk": "Şehrin tam anlık görüntüsü. Immutable — kalıcılığa doğrudan yazılır. */ data class CityState(",
    "yorum": 37,
    "yorum_taban": 37
@@ -340,10 +340,18 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityScreen.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 687,
-   "sorumluluk": "",
-   "yorum": 17,
+   "satir": 1113,
+   "sorumluluk": "Şehir ekranı: üst sayı tahtası, sekmeli gezinme ve 11 sekme — vatandaşlar, gez, şikâyet, dağıtım, modeller, eşzamanlılık, odalar, çoklu model, analiz, ayarlar, kılavuz.",
+   "yorum": 29,
    "yorum_taban": 17
+  },
+  "src/android/app/src/main/java/com/openminis/app/city/CityTheme.kt": {
+   "katman": "city",
+   "sahip": "",
+   "satir": 477,
+   "sorumluluk": "Arayüz tasarım sistemi: vurgu rengi, tema, avatar çizimi, kart satırı, rozet, enerji çubuğu ve durum renkleri — şehir ekranlarının tek görsel kaynağı.",
+   "yorum": 49,
+   "yorum_taban": 45
   },
   "src/android/app/src/main/java/com/openminis/app/city/CityV5State.kt": {
    "katman": "city",
@@ -1476,9 +1484,9 @@
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/AppNavigation.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 2295,
+   "satir": 2332,
    "sorumluluk": "",
-   "yorum": 499,
+   "yorum": 513,
    "yorum_taban": 469
   },
   "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {
@@ -1708,7 +1716,7 @@
   "src/android/app/src/main/java/com/openminis/app/ui/settings/OzelFeaturesScreen.kt": {
    "katman": "ekran",
    "sahip": "",
-   "satir": 440,
+   "satir": 446,
    "sorumluluk": "Settings › Minis X › Features.",
    "yorum": 64,
    "yorum_taban": 64

@@ -1,5 +1,5 @@
 {
-  "dosya_sayisi": 1121,
+  "dosya_sayisi": 1122,
   "aileler": {
     "ariza": {
       "adet": 6,
@@ -919,7 +919,7 @@
     "eksik": "boşluk ölçümü `nerede-yasar.py` + `cakisma.py` + `katalog-denetim.py` kapılarında yaşıyor — Kotlin'de ikinci liste iki kaynak olurdu."
   },
   "kirik_akraba": [],
-  "siniflandirilmamis_sayisi": 377,
+  "siniflandirilmamis_sayisi": 378,
   "siniflandirilmamis": [
     "AppBuildInfo.kt",
     "MainActivity.kt",
@@ -1033,6 +1033,7 @@
     "city/CityProviders.kt",
     "city/CityRooms.kt",
     "city/CityScreen.kt",
+    "city/CityTheme.kt",
     "city/CityWork.kt",
     "config/ConfigBuiltins.kt",
     "config/ConfigField.kt",
