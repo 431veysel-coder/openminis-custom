@@ -280,6 +280,7 @@ class CityV5(
                 _concurrencyNote.value = ConcurrencyGate.effect(old, r.value, running, queued)
                 _concurrency.value = r.value
                 writeConcurrencySettings(r.value)
+                engine.config = SettingsRuntime.toCityConfig(_settings.value, engine.config)
                 autoPersist()
                 r
             }
@@ -292,6 +293,7 @@ class CityV5(
         if (bad.isNotEmpty()) return err("CONCURRENCY_INVALID", bad.joinToString("; "))
         _concurrency.value = next
         writeConcurrencySettings(next)
+        engine.config = SettingsRuntime.toCityConfig(_settings.value, engine.config)
         autoPersist()
         return Outcome.Ok(next)
     }

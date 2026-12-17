@@ -31,6 +31,9 @@ object SettingsRuntime {
             autoPauseOnBudget = b("sim.autoPauseOnBudget", base.autoPauseOnBudget),
             eventHistoryLimit = hist,
             reassignOnLeave = b("members.reassignOnLeave", base.reassignOnLeave),
+            maxConcurrentMembers = SettingsBook.int(settings, "concurrency.maxMembers").takeIf { it > 0 && settings.containsKey("concurrency.maxMembers") } ?: base.maxConcurrentMembers,
+            maxConcurrentPerTeam = SettingsBook.int(settings, "concurrency.perTeam").takeIf { it > 0 && settings.containsKey("concurrency.perTeam") } ?: base.maxConcurrentPerTeam,
+            queuePolicy = if (settings.containsKey("concurrency.queuePolicy")) SettingsBook.get(settings, "concurrency.queuePolicy").takeIf { it in setOf("FIFO", "PRIORITY") } ?: base.queuePolicy else base.queuePolicy,
         )
     }
 

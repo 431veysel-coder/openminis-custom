@@ -324,6 +324,12 @@ data class CityConfig(
     val eventHistoryLimit: Int = 300,
     /** İzindeki üyenin açık işini kuyruğa geri koy (ayar: members.reassignOnLeave). */
     val reassignOnLeave: Boolean = false,
+    /** Aynı anda çalışabilecek üye tavanı (ayar: concurrency.maxMembers). 0 = sınırsız. */
+    val maxConcurrentMembers: Int = 0,
+    /** Bir ekipten aynı anda en fazla kaç üye (ayar: concurrency.perTeam). 0 = sınırsız. */
+    val maxConcurrentPerTeam: Int = 0,
+    /** Kuyruk sırası: FIFO | PRIORITY (ayar: concurrency.queuePolicy). Varsayılan eski davranış: öncelik. */
+    val queuePolicy: String = "PRIORITY",
 ) {
     init {
         require(tickMillis in 100..10_000) { "tick 100..10000 ms arası olmalı" }

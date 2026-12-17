@@ -316,9 +316,9 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityEngine.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 519,
+   "satir": 530,
    "sorumluluk": "Şehrin tam anlık görüntüsü. Immutable — kalıcılığa doğrudan yazılır. */ data class CityState(",
-   "yorum": 37,
+   "yorum": 40,
    "yorum_taban": 37
   },
   "src/android/app/src/main/java/com/openminis/app/city/CityInterior.kt": {
@@ -340,9 +340,9 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityScreen.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 1267,
+   "satir": 1904,
    "sorumluluk": "Şehir ekranı: üst sayı tahtası, sekmeli gezinme ve 11 sekme — vatandaşlar, gez, şikâyet, dağıtım, modeller, eşzamanlılık, odalar, çoklu model, analiz, ayarlar, kılavuz.",
-   "yorum": 34,
+   "yorum": 52,
    "yorum_taban": 17
   },
   "src/android/app/src/main/java/com/openminis/app/city/CityTheme.kt": {
@@ -356,7 +356,7 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityV5State.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 609,
+   "satir": 611,
    "sorumluluk": "Bir vatandaşla canlı konuşma satırı. `from` = \"kullanıcı\" ya da vatandaş id'si. */ data class ChatLine(val from: String, val text: String, val at: Instant)",
    "yorum": 54,
    "yorum_taban": 54

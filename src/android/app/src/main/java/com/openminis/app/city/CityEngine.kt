@@ -214,13 +214,24 @@ class CityEngine(
             }
         }
 
-        // 2) boşta olanlara iş ver: önce panodaki kuyruk (yüksek öncelik), sonra üretilmiş iş
+        // 2) boşta olanlara iş ver: önce panodaki kuyruk, sonra üretilmiş iş.
+        // Eşzamanlılık tavanı (ayar: concurrency.maxMembers / perTeam) burada gerçekten uygulanır:
+        // çalışan (activity != null) sayısı tavana ulaştıysa yeni iş başlamaz — kesintisiz akış için
+        // sıra bekleyenler kuyrukta kalır.
+        val busyNow = citizens.values.filter { it.activity != null }
+        val runningTotal = busyNow.size
+        val runningByTeam = busyNow.mapNotNull { it.teamId }.groupingBy { it }.eachCount()
+        val capTotal = if (config.maxConcurrentMembers > 0) (config.maxConcurrentMembers - runningTotal).coerceAtLeast(0) else Int.MAX_VALUE
         val idle = citizens.values.filter { it.activity == null && it.canWork && hour in it.workStartHour until it.workEndHour }
-            .take(config.maxTasksPerTick.coerceAtLeast(0))
+            .filter { c ->
+                val teamCap = config.maxConcurrentPerTeam
+                teamCap <= 0 || c.teamId == null || (runningByTeam[c.teamId] ?: 0) < teamCap
+            }
+            .take(minOf(config.maxTasksPerTick.coerceAtLeast(0), capTotal))
         idle.forEach { c ->
-            val queued = work.values
-                .filter { it.state == WorkState.QUEUED && (it.teamId == null || it.teamId == c.teamId) && (it.skill == null || c.hasSkill(it.skill)) }
-                .minByOrNull { -it.priority.rank }
+            val eligibility = work.values.filter { it.state == WorkState.QUEUED && (it.teamId == null || it.teamId == c.teamId) && (it.skill == null || c.hasSkill(it.skill)) }
+            val queued = if (config.queuePolicy == "FIFO") eligibility.minByOrNull { it.createdAt }
+                else eligibility.minByOrNull { -it.priority.rank }
             val started = startWork(c, now, queued)
             if (started != null) {
                 citizens = citizens + (c.id to started.first)
