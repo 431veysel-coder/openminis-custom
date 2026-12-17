@@ -316,9 +316,9 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityEngine.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 530,
+   "satir": 539,
    "sorumluluk": "Şehrin tam anlık görüntüsü. Immutable — kalıcılığa doğrudan yazılır. */ data class CityState(",
-   "yorum": 40,
+   "yorum": 42,
    "yorum_taban": 37
   },
   "src/android/app/src/main/java/com/openminis/app/city/CityInterior.kt": {
@@ -340,7 +340,7 @@
   "src/android/app/src/main/java/com/openminis/app/city/CityScreen.kt": {
    "katman": "city",
    "sahip": "",
-   "satir": 1904,
+   "satir": 1920,
    "sorumluluk": "Şehir ekranı: üst sayı tahtası, sekmeli gezinme ve 11 sekme — vatandaşlar, gez, şikâyet, dağıtım, modeller, eşzamanlılık, odalar, çoklu model, analiz, ayarlar, kılavuz.",
    "yorum": 52,
    "yorum_taban": 17

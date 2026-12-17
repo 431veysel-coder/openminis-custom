@@ -228,7 +228,14 @@ class CityEngine(
                 teamCap <= 0 || c.teamId == null || (runningByTeam[c.teamId] ?: 0) < teamCap
             }
             .take(minOf(config.maxTasksPerTick.coerceAtLeast(0), capTotal))
+        val teamRunning = runningByTeam.toMutableMap()
+        var globalStart = 0
         idle.forEach { c ->
+            // [2026-12-17] Tavan döngü İÇİNDE de uygulanır: bu tick'te başlatılan üye
+            // sayacı artırır. Yoksa perTeam=2 iken 3 boşta üye aynı tick'te 3 iş başlatırdı.
+            if (config.maxConcurrentMembers > 0 && globalStart >= capTotal) return@forEach
+            val tCap = config.maxConcurrentPerTeam
+            if (tCap > 0 && c.teamId != null && (teamRunning[c.teamId] ?: 0) >= tCap) return@forEach
             val eligibility = work.values.filter { it.state == WorkState.QUEUED && (it.teamId == null || it.teamId == c.teamId) && (it.skill == null || c.hasSkill(it.skill)) }
             val queued = if (config.queuePolicy == "FIFO") eligibility.minByOrNull { it.createdAt }
                 else eligibility.minByOrNull { -it.priority.rank }
@@ -236,6 +243,8 @@ class CityEngine(
             if (started != null) {
                 citizens = citizens + (c.id to started.first)
                 work = work + (started.second.id to started.second)
+                globalStart++
+                if (c.teamId != null) teamRunning[c.teamId] = (teamRunning[c.teamId] ?: 0) + 1
             }
         }
 
