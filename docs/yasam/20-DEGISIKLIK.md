@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 433 commit.
+Son **60 gün**, 434 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
 | `feat` — Yeni özellik | 199 | %46 |
-| `fix` — Düzeltme | 170 | %39 |
+| `fix` — Düzeltme | 171 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 433 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `e3e8ab1f` | 2026-12-17 | fix(sehir): Odalar sekmesinde remember LazyColumn icindeydi — Compile hatasi (v235) |
 | `e38a156b` | 2026-12-17 | feat(sehir): is takibi, uye paneli, rol->model, oda detayi, eszamanlilik motoru + Istasyon cekirdegi (v235) |
 | `c107cd9d` | 2026-12-17 | fix(sehir): Uzmanlik sekmesinde remember item disinda cagriliyordu — Compile hatasi (v234) |
 | `0d83dd8e` | 2026-12-17 | feat(sehir): Uzmanlik katalogu — alan, model, rol, uye eslesmesi (v234) |
@@ -52,4 +53,3 @@ Son **60 gün**, 433 commit.
 | `b7f481d4` | 2026-12-14 | feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224) |
 | `51c1605c` | 2026-12-14 | chore: 223 - lint kapisi dogrulamasi icin surum artisi |
 | `b3ad63f7` | 2026-12-14 | fix(org): planlayici uyeleri members listesinin DISINA eklenmisti |
-| `ac032e8f` | 2026-12-14 | feat(radar): model radari (hibrit) + planlayici genisledi (v222) |
