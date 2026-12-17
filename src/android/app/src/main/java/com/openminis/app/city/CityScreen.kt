@@ -886,6 +886,8 @@ private fun CityRoomsTab(state: CityAppState, view: CityView) {
         CityRoomDetail(state, view, spaces, board, settings, rid, onBack = { openRoom = null })
         return
     }
+    val district = map.districts[DistrictId(districtId)]
+    val places = remember(districtId) { district?.let { map.roomsInDistrict(it.id) } ?: emptyList() }
 
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
         // 1) Şehir odaları: hangi odada kim var → bas → oda detayı
@@ -897,8 +899,6 @@ private fun CityRoomsTab(state: CityAppState, view: CityView) {
                 }
             }
         }
-        val district = map.districts[DistrictId(districtId)]
-        val places = remember(districtId) { district?.let { map.roomsInDistrict(it.id) } ?: emptyList() }
         if (places.isEmpty()) item { CityEmpty(stringResource(R.string.city_no_rooms)) }
         items(places, key = { it.id.value }) { r ->
             val here = view.state.citizens.values.filter { it.room == r.id }
