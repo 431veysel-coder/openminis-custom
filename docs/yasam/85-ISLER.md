@@ -28,6 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.234` → **2 commit** dalda.
-- e3e8ab1f fix(sehir): Odalar sekmesinde remember LazyColumn icindeydi — Compile hatasi (v235)
-- e38a156b feat(sehir): is takibi, uye paneli, rol->model, oda detayi, eszamanlilik motoru + Istasyon cekirdegi (v235)
+Son etiket `v1.15-ozel.235` → **1 commit** dalda.
+- 713fb58a fix(sehir): perTeam eszamanlilik tavani ayni tickte asiliyordu + regresyon testi (v236)

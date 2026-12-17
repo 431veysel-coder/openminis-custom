@@ -2,24 +2,22 @@
 
 # Yenilik — son yayından bu yana
 
-Son etiket: `v1.15-ozel.234` · çalışma ağacı: `1.15-ozel.235`
+Son etiket: `v1.15-ozel.235` · çalışma ağacı: `1.15-ozel.236`
 
-**2 commit** yayınlanmadı.
+**1 commit** yayınlanmadı.
 
 | Tür | Adet |
 |---|---|
 | `fix` | 1 |
-| `feat` | 1 |
 
 ## Dosya alanına göre
 
 | Alan | Dosya değişikliği |
 |---|---|
-| — | .../java/com/openminis/app/city/StationCoreTest.kt /  52 ++ |
-| — | .../com/openminis/app/city/StationStateTest.kt     /  56 ++ |
-| — | 34 files changed, 1213 insertions(+), 84 deletions(-) |
+| — | .../main/java/com/openminis/app/city/CityEngine.kt /  9 +++ |
+| — | .../com/openminis/app/city/CityConcTickTest.kt     / 65 ++++++++++++++++++++++ |
+| — | 18 files changed, 127 insertions(+), 36 deletions(-) |
 
 ## Başlıklar
 
-- fix(sehir): Odalar sekmesinde remember LazyColumn icindeydi — Compile hatasi (v235)
-- feat(sehir): is takibi, uye paneli, rol->model, oda detayi, eszamanlilik motoru + Istasyon cekirdegi (v235)
+- fix(sehir): perTeam eszamanlilik tavani ayni tickte asiliyordu + regresyon testi (v236)
