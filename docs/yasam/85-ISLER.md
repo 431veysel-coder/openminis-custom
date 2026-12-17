@@ -28,6 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.233` → **2 commit** dalda.
-- c107cd9d fix(sehir): Uzmanlik sekmesinde remember item disinda cagriliyordu — Compile hatasi (v234)
-- 0d83dd8e feat(sehir): Uzmanlik katalogu — alan, model, rol, uye eslesmesi (v234)
+Son etiket `v1.15-ozel.234` → **1 commit** dalda.
+- e38a156b feat(sehir): is takibi, uye paneli, rol->model, oda detayi, eszamanlilik motoru + Istasyon cekirdegi (v235)
