@@ -28,5 +28,6 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.236` → **1 commit** dalda.
+Son etiket `v1.15-ozel.236` → **2 commit** dalda.
+- 25c4c67d fix(ekip-web): TopAppBar deneysel API onayı (@OptIn) — derleme hatası
 - c1bf35f2 feat(ekip-web): Ekip bölümünden web sitelerine köprü (WebView + TEAMS_WEB) (v237)
