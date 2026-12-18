@@ -2,12 +2,12 @@
 
 # Değişiklik akışı
 
-Son **60 gün**, 435 commit.
+Son **60 gün**, 436 commit.
 
 | Tür | Adet | Pay |
 |---|---|---|
-| `feat` — Yeni özellik | 199 | %46 |
-| `fix` — Düzeltme | 172 | %40 |
+| `feat` — Yeni özellik | 200 | %46 |
+| `fix` — Düzeltme | 172 | %39 |
 | `test` — Test | 6 | %1 |
 | `docs` — Belge | 4 | %1 |
 | `ci` — CI/derleme | 1 | %0 |
@@ -33,6 +33,7 @@ Son **60 gün**, 435 commit.
 
 | Commit | Gün | Başlık |
 |---|---|---|
+| `c1bf35f2` | 2026-12-18 | feat(ekip-web): Ekip bölümünden web sitelerine köprü (WebView + TEAMS_WEB) (v237) |
 | `713fb58a` | 2026-12-17 | fix(sehir): perTeam eszamanlilik tavani ayni tickte asiliyordu + regresyon testi (v236) |
 | `e3e8ab1f` | 2026-12-17 | fix(sehir): Odalar sekmesinde remember LazyColumn icindeydi — Compile hatasi (v235) |
 | `e38a156b` | 2026-12-17 | feat(sehir): is takibi, uye paneli, rol->model, oda detayi, eszamanlilik motoru + Istasyon cekirdegi (v235) |
@@ -52,4 +53,3 @@ Son **60 gün**, 435 commit.
 | `4e66b340` | 2026-12-14 | feat(kadro): beceri-kadro acigi kapatildi - 2 uye (v225) |
 | `4a571c35` | 2026-12-14 | fix(ekip): orkestrator yedek zinciri + Modifier uzanti kapisi |
 | `b7f481d4` | 2026-12-14 | feat(ayar): eszamanlilik kaydiricisi + kalici ayar (v224) |
-| `51c1605c` | 2026-12-14 | chore: 223 - lint kapisi dogrulamasi icin surum artisi |

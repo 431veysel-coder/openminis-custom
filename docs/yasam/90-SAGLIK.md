@@ -6,8 +6,8 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Markdown belgesi | 192 |
-| Kimse bağlantı vermiyor (yetim) | 127 |
+| Markdown belgesi | 193 |
+| Kimse bağlantı vermiyor (yetim) | 128 |
 | Arşiv belgesi (kasıtlı yetim) | 16 |
 | Kırık göreli bağlantı | 0 |
 | 90 gündür güncellenmeyen | 4 |
@@ -44,13 +44,13 @@ Kırık göreli bağlantı yok.
 - `docs/ozel/SURUM-NOTU-1.15-ozel.43.md`
 - `docs/ozel/SURUM-NOTU-1.15-ozel.44.md`
 - `docs/ozel/SURUM-NOTU-1.15-ozel.45.md`
-- … 102 tane daha
+- … 103 tane daha
 
 ### 90 gündür değişmemiş (ilk 25)
 
-- `.github/ISSUE_TEMPLATE/bug_report.md` — 235 gün
-- `docs/specs/debug-server-api.md` — 145 gün
-- `docs/specs/ios-sandbox-ish-summary.md` — 145 gün
-- `docs/specs/minis-url-scheme.md` — 145 gün
+- `.github/ISSUE_TEMPLATE/bug_report.md` — 236 gün
+- `docs/specs/debug-server-api.md` — 146 gün
+- `docs/specs/ios-sandbox-ish-summary.md` — 146 gün
+- `docs/specs/minis-url-scheme.md` — 146 gün
 
 > **Yetim = bağlılık yok.** Bir belge hiçbir yerden bağlanmıyorsa onu okuyacak kişi de yok. Bu liste her üretimde kısalıyorsa depo kendini topluyor demektir.

@@ -28,5 +28,5 @@
 
 ## Yayınlanmamış commit'ler
 
-Son etiket `v1.15-ozel.235` → **1 commit** dalda.
-- 713fb58a fix(sehir): perTeam eszamanlilik tavani ayni tickte asiliyordu + regresyon testi (v236)
+Son etiket `v1.15-ozel.236` → **1 commit** dalda.
+- c1bf35f2 feat(ekip-web): Ekip bölümünden web sitelerine köprü (WebView + TEAMS_WEB) (v237)

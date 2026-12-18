@@ -4,8 +4,8 @@
 
 | Ölçüm | Değer |
 |---|---|
-| Çalışma ağacı sürümü | `1.15-ozel.236` / `versionCode 37316` |
-| Son yayın | `v1.15-ozel.235` |
+| Çalışma ağacı sürümü | `1.15-ozel.237` / `versionCode 37317` |
+| Son yayın | `v1.15-ozel.236` |
 | Kapı sayısı | 95 |
 | Ekran (`*Screen.kt`) | 98 |
 | Birim test sınıfı | 897 |

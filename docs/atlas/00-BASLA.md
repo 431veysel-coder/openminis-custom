@@ -34,7 +34,7 @@ Bu klasör **kaynaktan üretilir**; elle düzenlenmez. Bayatlarsa
 | Ajan aracı tanımı | 14 |
 | Hazır ekip şablonu | 6 |
 | Özellik anahtarı | 26 |
-| Navigasyon rotası | 113 |
+| Navigasyon rotası | 114 |
 
 ## Bir şey eklerken
 
