@@ -273,6 +273,9 @@ object Routes {
      * gider. Eski ekran silinmedi, rafa kaldırıldı: bir ayarla geri gelir.
      */
     const val TEAMS_CLASSIC = "teams_classic"
+
+    /** [2026-12-18] Ekip web köprüsü — Ekip bölümünün web siteleri (yerel sunucu 127.0.0.1:8810). */
+    const val TEAMS_WEB = "teams_web"
     const val TEAM_EDITOR = "team/{teamId}"
     fun teamEditor(teamId: String) = "team/$teamId"
 
@@ -808,6 +811,7 @@ fun AppNavigation(
                 com.openminis.app.city.CityScreen(
                     onBack = { navController.safePopBackStack() },
                     onOpenClassic = { navController.safeNavigate(Routes.TEAMS_CLASSIC) },
+                    onOpenWeb = { navController.safeNavigate(Routes.TEAMS_WEB) },
                 )
             } else {
                 TeamsClassicRoute(navController)
@@ -818,6 +822,11 @@ fun AppNavigation(
         // "Klasik ekran" düğmesi buraya gelir. Rota her zaman açık.
         composable(Routes.TEAMS_CLASSIC) {
             TeamsClassicRoute(navController)
+        }
+
+        // Ekip web siteleri: alan siteleri · canlı diyagram · simülasyon · sanal ofis.
+        composable(Routes.TEAMS_WEB) {
+            com.openminis.app.city.TeamWebScreen(onBack = { navController.safePopBackStack() })
         }
 
         // [2026-12-12] **Hazır ekipler.** Üç katalog (anayasa 5 grup, 8 şablon,

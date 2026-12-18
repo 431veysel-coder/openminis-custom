@@ -3195,4 +3195,11 @@
     <string name="city_save">Kaydet</string>
     <string name="city_entry_title">Şehir</string>
     <string name="city_entry_subtitle">Avatarlar · şikayet · dağıtım · odalar · çoklu model · analiz</string>
+    <string name="city_web_title">Ekip web</string>
+    <string name="city_web_back">Geri</string>
+    <string name="city_web_reload">Yenile</string>
+    <string name="city_web_open">Web sitelerini aç</string>
+    <string name="city_web_offline">Yerel sunucu kapalı görünüyor</string>
+    <string name="city_web_retry">Tekrar dene</string>
+    <string name="city_web_start">Sunucuyu başlat</string>
 </resources>

@@ -84,7 +84,11 @@ private fun CityHint(text: String, modifier: Modifier = Modifier, maxLines: Int 
 }
 
 @Composable
-fun CityScreen(onBack: () -> Unit, onOpenClassic: (() -> Unit)? = null) {
+fun CityScreen(
+    onBack: () -> Unit,
+    onOpenClassic: (() -> Unit)? = null,
+    onOpenWeb: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     // [2026-12-16] Şehir ekranı Ekip girişi oldu: CityApp.build diskten okur
     // (TeamStore, TaskStore, v5.json). Composition gövdesinde çağırmak ana
@@ -110,11 +114,16 @@ fun CityScreen(onBack: () -> Unit, onOpenClassic: (() -> Unit)? = null) {
         return
     }
     DisposableEffect(state) { onDispose { state.shutdown() } }
-    CityContent(state, onBack, onOpenClassic)
+    CityContent(state, onBack, onOpenClassic, onOpenWeb)
 }
 
 @Composable
-private fun CityContent(state: CityAppState, onBack: () -> Unit, onOpenClassic: (() -> Unit)?) {
+private fun CityContent(
+    state: CityAppState,
+    onBack: () -> Unit,
+    onOpenClassic: (() -> Unit)?,
+    onOpenWeb: (() -> Unit)? = null,
+) {
     val v5 = state.v5
     var tab by remember { mutableStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
@@ -127,7 +136,7 @@ private fun CityContent(state: CityAppState, onBack: () -> Unit, onOpenClassic: 
         SettingsScaffold(title = stringResource(R.string.city_title), onBack = onBack, scrollable = false) {
             Column(modifier = Modifier.fillMaxSize()) {
                 CityOverview(state, view)
-                CityTabBar(tab, onOpenClassic) { tab = it }
+                CityTabBar(tab, onOpenClassic, onOpenWeb) { tab = it }
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     val who = picked
                     if (who != null) {
@@ -176,13 +185,21 @@ private fun CityOverview(state: CityAppState, view: CityView) {
 
 /** Sekme çubuğu: ikonlu çipler + klasik ekran köprüsü. */
 @Composable
-private fun CityTabBar(tab: Int, onOpenClassic: (() -> Unit)?, onPick: (Int) -> Unit) {
+private fun CityTabBar(
+    tab: Int,
+    onOpenClassic: (() -> Unit)?,
+    onOpenWeb: (() -> Unit)? = null,
+    onPick: (Int) -> Unit,
+) {
     LazyRow(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
         items(TAB_COUNT) { i ->
             CityChip(tabLabel(i), selected = tab == i, icon = TAB_ICONS.getOrNull(i)) { onPick(i) }
         }
         if (onOpenClassic != null) {
             item { CityChip(stringResource(R.string.city_open_classic), icon = "↩") { onOpenClassic() } }
+        }
+        if (onOpenWeb != null) {
+            item { CityChip(stringResource(R.string.city_web_open), icon = "🌐") { onOpenWeb() } }
         }
     }
 }

@@ -1,6 +1,6 @@
 <!-- ÜRETİLDİ: scripts/ozel/harita.py — elle düzenlemeyin. -->
 
-# Belgeler — 224 dosya
+# Belgeler — 225 dosya
 
 | Belge | Başlık | İlk satır |
 |---|---|---|
@@ -211,6 +211,7 @@
 | `docs/ozel/yayin-notu/v1.15-ozel.234.md` | v1.15-ozel.234.md |  |
 | `docs/ozel/yayin-notu/v1.15-ozel.235.md` | v1.15-ozel.235.md | Teknik: `city/StationCore.kt`, `city/StationState.kt`, `city/CityEngine.kt` (eşzamanlılık tavanı + kuyruk sıra |
 | `docs/ozel/yayin-notu/v1.15-ozel.236.md` | v1.15-ozel.236.md |  |
+| `docs/ozel/yayin-notu/v1.15-ozel.237.md` | v1.15-ozel.237.md |  |
 | `docs/specs/debug-server-api.md` | Debug Server API | MinisApp includes a built-in JSON-RPC 2.0 debug server (DEBUG builds only) for runtime view inspection. |
 | `docs/specs/ios-sandbox-ish-summary.md` | iOS Sandbox Environment: iSH Virtualization Summary | MinisApp uses a customized fork of [iSH](https://github.com/OpenMinis/ish-arm64) (OpenMinis/ish-arm64) to prov |
 | `docs/specs/minis-url-scheme.md` | Minis URL Scheme Specification | `minis://` is a **session-scoped** unified resource locator for persistent, addressable resources within the M |

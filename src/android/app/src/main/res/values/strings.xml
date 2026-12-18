@@ -3883,4 +3883,11 @@
     <string name="city_save">Save</string>
     <string name="city_entry_title">City</string>
     <string name="city_entry_subtitle">Avatars · complaints · assignment · rooms · multi-model · audit</string>
+    <string name="city_web_title">Team web</string>
+    <string name="city_web_back">Back</string>
+    <string name="city_web_reload">Reload</string>
+    <string name="city_web_open">Open web sites</string>
+    <string name="city_web_offline">Local server looks offline</string>
+    <string name="city_web_retry">Retry</string>
+    <string name="city_web_start">Start server</string>
 </resources>
