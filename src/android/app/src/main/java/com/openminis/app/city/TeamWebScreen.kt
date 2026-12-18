@@ -48,7 +48,7 @@ import com.openminis.app.R
 const val TEAM_WEB_BASE = "http://127.0.0.1:8810"
 
 @SuppressLint("SetJavaScriptEnabled")
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun TeamWebScreen(onBack: () -> Unit, baseUrl: String = TEAM_WEB_BASE) {
     val context = LocalContext.current
